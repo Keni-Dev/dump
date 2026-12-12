@@ -1,0 +1,206 @@
+{
+ "item_name": "Retention benchmarks with denominators",
+ "decision_supported": "Which retention and renewal numbers the retention skill may state as benchmarks, and with what sample, year, platform and denominator.",
+ "claims": [
+  {
+   "claim": "UXCam table: D1/D7/D30 medians and P75 by category (Social 40/18/12, Fintech 28/12/7, Gaming 32/8/3, All 25/8/4, etc.).",
+   "verdict": "verified",
+   "correct_statement": "UXCam's page lists exactly these medians and 'strong performer' (about P75) ranges. The page says its baseline is AppsFlyer State of App Marketing 2025 (full-year 2025 data, 28B+ installs), cross-checked with Adjust Mobile App Trends 2026 (100K+ apps), Sensor Tower and UXCam's own data (37,000+ products) used 'directionally'. The page does not say the numbers are a straight copy of AppsFlyer. It does not contain a Gen AI row or any iOS/Android split.",
+   "source_url": "https://uxcam.com/blog/mobile-app-retention-benchmarks/",
+   "source_type": "vendor_blog",
+   "published": "2026 (page titled 2026; exact date not shown)",
+   "date_checked": "2026-12-08",
+   "limits": "Denominator: installs, N-day return (the page does not define it). A blend of several sources, not one dataset. The ranges 'P75' are UXCam's own rough bands. Company/vendor compilation. Different from AppsFlyer's Q3 2026 tool: UXCam Social D30 is 12%, AppsFlyer tool 'Social Media' D30 is 2.7% (via aggregator), Fintech 7% vs Finance 4.8%. Do not put the two in one table."
+  },
+  {
+   "claim": "AppsFlyer Q3 2026: Generative AI Day-30 retention is 0.9% (lowest of 25 categories).",
+   "verdict": "uncertain",
+   "correct_statement": "AppsFlyer's benchmarks tool does list a 'Generative AI' category (AI Art Generator, AI Chatbot) and 25 categories, but the numbers are in an interactive tool I could not read. The only place I found 0.9% is the Spreadcast aggregator, which gives Gen AI D1 10.9%, D7 3.1%, D30 0.9% (Q3 2025: 1.3%), described as 'average per app, global, iOS and Android together, checked 2026-11-02'. Not confirmed at AppsFlyer itself.",
+   "source_url": "https://spreadcast.app/resources/app-retention-benchmarks",
+   "source_type": "secondary_summary",
+   "published": "Q3 2026 data; page checked by its author 2026-11-02",
+   "date_checked": "2026-12-08",
+   "limits": "Aggregator relaying a vendor tool. AppsFlyer's FAQ: per-app averages (each qualifying app weighted equally, top/bottom 10% trimmed), cohort of two months, up to 30 days after install; whether installs are paid or organic is not stated. Denominator is installs per app, averaged across apps (not user-weighted). Vendor data. Treat 0.9% as 'reported by an aggregator'."
+  },
+  {
+   "claim": "AppsFlyer Q3 2026: iOS beats Android on D1 in 24 of 25 categories (25.4% vs 20.2% overall) and on D30 in 21 of 25 (5.3% vs 3.8%); Casinos & Gambling is the exception.",
+   "verdict": "corrected",
+   "correct_statement": "Two different sources were joined. The '24 of 25' and '21 of 25' counts (Casinos & Gambling the D1 exception) come from the Spreadcast aggregator reading AppsFlyer's Q3 2026 tool. The overall 25.4%/5.3% (iOS) and 20.2%/3.8% (Android) are NOT from the Q3 2026 tool: Spreadcast attributes them to Business of Apps (page updated 2026-07-14) citing AppsFlyer, with 'the data period behind a sign up wall'. So the report's 'Q3 2026 global dataset: 25.4% vs 20.2%' is a mix. I could not open Business of Apps (HTTP 403) or the AppsFlyer tool.",
+   "source_url": "https://spreadcast.app/resources/app-retention-benchmarks",
+   "source_type": "secondary_summary",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Secondary only; neither number set was seen at AppsFlyer. The direction (iOS higher on D1 in nearly all categories) is plausible, but cite counts and overall averages separately and label them 'per aggregator'."
+  },
+  {
+   "claim": "Report table row Business: D1 24.8% (iOS Q3'26) and D30 4.9% (Android Q3'26); Travel D1 19.5%, D30 2.4% (Q3'26 avg).",
+   "verdict": "corrected",
+   "correct_statement": "Business 24.8% is the iOS D1 and 4.9% is the Android D30, so one row mixes two platforms (Spreadcast platform table: Business iOS D1 24.8, Android D1 23.7, iOS D30 5.2, Android D30 4.9). The all-platform AppsFlyer Q3 2026 Business averages are D1 24.2%, D7 12.4%, D30 5.1%. Travel 19.5% and 2.4% match the all-platform averages (D7 7.3%).",
+   "source_url": "https://spreadcast.app/resources/app-retention-benchmarks",
+   "source_type": "secondary_summary",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Same aggregator caveat. This is an example of the report mixing platforms inside a single row. Never combine an iOS value with an Android value."
+  },
+  {
+   "claim": "Adjust: iOS 27% D1 and 8% D30 versus Android 24% D1 and 6% D30.",
+   "verdict": "uncertain",
+   "correct_statement": "Could not open Adjust's pages (HTTP 429 and a Vercel security check). A search result attributes 27/8 and 24/6 to Adjust's user-retention guide (undated), while an older Adjust post gives iOS 28%/7% and Android 25%/6%. In the Adjust Mobile App Trends 2026 PDF (data Jan 2024 to Jan 2026, Adjust's top 5,000 apps plus all tracked apps) I found no iOS/Android retention split; the '27% D1 and 5% D30' there is for ALL gaming apps globally, not iOS.",
+   "source_url": "https://www.adjust.com/resources/guides/user-retention/",
+   "source_type": "vendor_blog",
+   "published": "undated",
+   "date_checked": "2026-12-08",
+   "limits": "Likely an older, undated Adjust guide, not the 2026 report. Platform, year and denominator not verified. Vendor claim. Do not label it 2026."
+  },
+  {
+   "claim": "Amplitude benchmarks: D1 4.33/11.09/20.79, D7 1.95/5.59/12.38, M1 5.57/13.02/25.08, M3 3.11/8.19/17.58 (P50/P75/P90).",
+   "verdict": "verified",
+   "correct_statement": "All twelve numbers match Amplitude's benchmark page exactly (also D14 1.29/3.81/8.90; M2 3.89/9.65/19.65). Sample: the page says 'over 2,500 companies', the 7% blog says 'over 2,600 companies' (2025 Product Benchmark Report). 'Activation' = share of NEW users of a product who return on day N; 'Retention' = share who return in month N after first visit.",
+   "source_url": "https://amplitude.com/benchmarks/product-performance",
+   "source_type": "original_benchmark_report",
+   "published": "2025 report (blog dated 2025-09-30)",
+   "date_checked": "2026-12-08",
+   "limits": "Denominator: new users of a digital product (web and app, B2B and B2C, all company sizes), taken as product-level percentiles, not mobile installs. Not comparable to AppsFlyer/Adjust install cohorts. Company data from Amplitude customers only (self-selected). The report mixes this with install-based mobile numbers in one section."
+  },
+  {
+   "claim": "Amplitude '7% rule': keeping at least 7% at Day 7 puts a product in the top quartile and predicts Month-3 retention, provided the curve flattens above about 7% instead of decaying to zero.",
+   "verdict": "corrected",
+   "correct_statement": "Amplitude says: if 7% of the original cohort returns on day 7, the product is 'in the top 25% for activation performance'; 69% of top Day-7 performers were also top Month-3 performers; the Day-7 activation correlates with Month-3 retention. The 'curve must flatten asymptotically' condition is not in Amplitude's post. Also an internal inconsistency in Amplitude's own numbers: its table gives Day-7 P75 = 5.59% and P90 = 12.38%, so 7% sits between the 75th and 90th percentile, not exactly at the top-quartile line.",
+   "source_url": "https://amplitude.com/blog/7-percent-retention-rule",
+   "source_type": "company_blog",
+   "published": "2025-09-30",
+   "date_checked": "2026-12-08",
+   "limits": "Correlation across thousands of products (2,600 companies), not causal. 'Rule' is Amplitude's marketing label. Day-7 return among new users of a product, includes B2B software; not an app-install benchmark. Median product: 98% of new users gone by week 2 for half of products."
+  },
+  {
+   "claim": "RevenueCat 2026: first-renewal medians by category, monthly (Social 42%, Business 61%, etc.) and annual (Business 40%, Travel 40%, Productivity 23%).",
+   "verdict": "verified",
+   "correct_statement": "RevenueCat's renewal-rate page matches every category in the report table (monthly: Business 61/74, Media 58/72, Shopping 58/69, Health 57/68, Education 56/66, Productivity 54/66, Gaming 53/68, Travel 53/66, Social 42/61; annual: Travel 40/60, Business 40/53, Media 37/56, Gaming 26/45, Social 25/41, Health 25/37, Education 24/32, Productivity 23/38). Report 'State of Subscription Apps 2026': over 115,000 apps, more than $16B revenue, over 1B transactions, mainly 2025 data. Note the blog page carries 2022 metadata dates but cites the 2026 report.",
+   "source_url": "https://www.revenuecat.com/blog/growth/average-subscription-renewal-rates-by-app-category",
+   "source_type": "company_blog",
+   "published": "2026 (data mostly calendar 2025)",
+   "date_checked": "2026-12-08",
+   "limits": "Denominator: renewing subscriptions on apps that use RevenueCat (the page does not define it); the median is across apps, not across subscribers. Self-selected RevenueCat customers; the report's 'derived M1 churn = 100% minus first renewal' is the report's own arithmetic, and it also counts early cancels before the first renewal. Vendor data."
+  },
+  {
+   "claim": "Trial length: 17-32 day trials convert at 42.5% median versus 25.5% for under-4-day trials (about 70% lift); 46.5% of apps use trials under 4 days (42.1% in 2025).",
+   "verdict": "corrected",
+   "correct_statement": "Medians are verified: 17-32 days 42.5%, 5-9 days 37.4%, 4 days or less 25.5% (top quartile above 59.4% / 52.8% / 38.5%). RevenueCat itself says 'trials of 17+ days convert 70% better'. Corrections: the bucket is 4 days or less, not 'under 4'; 46.5% (previous year 42.1%) is the share using 4-day-or-less trials; and RevenueCat notes 5-9 days is a 'sweet spot', while 17-32 day trials are only 5.0% of trials.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (2025 data)",
+   "date_checked": "2026-12-08",
+   "limits": "Correlation across apps: apps choose their own trial length, and apps with long trials may differ (price, category, audience). Not a randomized test. Denominator: trial starts to paid, median across apps."
+  },
+  {
+   "claim": "55.4% of all cancellations happen on Day 0 and 84% by Day 1.",
+   "verdict": "corrected",
+   "correct_statement": "RevenueCat says 55.4% of 3-DAY trial cancellations happen on Day 0 (7-day: 39.8%, 14-day: 35.7%, 30-day: 31.1%); 84% of 3-day and 64% of 7-day trial cancellations occur between Day 0 and Day 1. It is not 'all cancellations'.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "source_type": "original_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Denominator: trial cancellations within one trial length, not all subscription cancellations. Shows when trialists cancel, not why. Vendor data."
+  },
+  {
+   "claim": "Year-1 annual cancellations rose from about 56% (2025) to about 72% (2026); nearly 30% of annual plans are cancelled in Month 1 (35% of Year-1 cancellations).",
+   "verdict": "corrected",
+   "correct_statement": "Neither '56%' nor '72%' appears in RevenueCat's 2026 report. What it says: annual Year-1 median retention fell from 31% to 28% (monthly 10% to 8%, weekly about 1%), so the not-retained share went about 69% to 72% (the 72% is just 100 minus 28), and Month 1 accounts for 35% of all annual cancellations. The '56% to 72%' pair and 'nearly 30% of annual subscriptions cancelled in month 1' come from the SQ Magazine aggregator, which mixes the 2026 report with a line from the 2025 report ('Nearly 30% of annual subscriptions are canceled in the first month', 75,000 apps, $10B, 2024 data). I did not find a 56% anywhere in RevenueCat's 2025 or 2026 report.",
+   "source_url": "https://sqmagazine.co.uk/revenuecat-statistics/",
+   "source_type": "secondary_summary",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Two RevenueCat editions (2025 and 2026) blended by a blog. 'Retention' is the median share of annual subscribers still subscribed after 12 months, per app. The 56% to 72% jump is not a real year-over-year change in the original. 31% to 28% is the original change (about 3 points)."
+  },
+  {
+   "claim": "Low-priced annual plans keep up to 36% of subscribers at Month 12 versus 6.7% for high-priced monthly; weekly third-renewal survival is 74-91%.",
+   "verdict": "corrected",
+   "correct_statement": "The 36% and 6.7% are from the 2025 RevenueCat report (2024 data: 'cheap annual plans keep up to 36.0%... high-priced monthly plans 6.7%'). In the 2026 report, annual Year-1 median retention is 36% for low-priced, 26% mid-priced and 23% high-priced plans, and 6.7% is not present. Weekly: 2026 report gives third-renewal medians of about 74-85%, not 74-91%; the 91% was not found.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2025",
+   "source_type": "original_benchmark_report",
+   "published": "2025 report (2024 data); 2026 report (2025 data)",
+   "date_checked": "2026-12-08",
+   "limits": "Mix of two editions. The 2026 report says pricing tier and access model have 'far less impact' than duration and category, so price alone is not a retention lever."
+  },
+  {
+   "claim": "AI apps: +41% Year-1 LTV, churn 30% faster, retain 36% worse at M12.",
+   "verdict": "corrected",
+   "correct_statement": "+41% is verified as Realized LTV per payer after 1 year, median $30.16 AI vs $21.37 non-AI (per payer, not per install; realized, not forecast). RevenueCat's letter says 'churn 30% faster' without a definition. The 12-month retained share is: weekly 1.2% vs 1.7%, monthly 6.1% vs 9.5% (about 36% lower, the source of '36%'), annual 21.1% vs 30.7% (about 31% lower). So '36% worse at M12' is true only for monthly plans, and the report places it in a first-renewal column. SQ Magazine states '36% faster churn', which conflicts with RevenueCat's own 30%.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "source_type": "original_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "AI = apps whose primary value uses AI/ML (RevenueCat definition); not Gen AI category of AppsFlyer. Medians across apps; correlation. Different units: payers (LTV), retained subscribers (M12)."
+  },
+  {
+   "claim": "Duolingo: CURR +21%, DAU 4.5x, monthly churn 47% (2020) to 28%.",
+   "verdict": "corrected",
+   "correct_statement": "CURR +21% and DAU 4.5x are verified at the original: Jorge Mazal (former CPO) in Lenny's Newsletter, 2023-02-28: 'over four years, we were able to increase CURR by 21%, which represents a reduction in the daily churn of our best users by over 40%' and together with other bets 'an increase in our DAU of 4.5x'. CURR = chance a user comes back if active in each of the previous two periods (weekly in the Zynga version, daily at Duolingo). The 47% to 28% churn is NOT from Duolingo or Lenny. It traces to Sensor Tower: 'from around 47% in mid 2020 to around 37% in early 2023' (Aug 2023; churn = opened the app one month, did not the next; no region stated) and a separate Nov 2023 piece: '28% churn rate among its users in Western markets as of Oct 23, a 23% YoY decrease' (churn not defined). StriveCloud and other blogs join the two into '47% to 28%'.",
+   "source_url": "https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth",
+   "source_type": "company_blog",
+   "published": "2023-02-28 (Lenny); Sensor Tower Aug 2023 and Nov 2023",
+   "date_checked": "2026-12-08",
+   "limits": "Company self-report (Duolingo) for CURR and DAU: the +21% and 4.5x come from many changes together (leaderboards, push, streaks, marketing, TikTok), so none of them is a causal effect of gamification alone. Sensor Tower numbers are third-party estimates with no stated sample; 47% to 37% and 28% have different regions and definitions, so '47% to 28%' is not one measured trend."
+  },
+  {
+   "claim": "GameAnalytics medians: about 22% D1, under 4% D7, 0.68-0.79% D30.",
+   "verdict": "verified",
+   "correct_statement": "GameAnalytics' mobile retention benchmark (hosted PDF) gives median D1 about 22%, D7 about 4%, D30 about 0.7% for 2025, and top-10% games about 40%, 12%, 4%. A secondary write-up gives the sample as about 16,262 mobile titles with at least 1,000 MAU. The exact '0.68-0.79%' range was not seen; the PDF says about 0.7%.",
+   "source_url": "https://investgame.net/wp-content/uploads/2026/01/2026-01-20-Mobile_retention_benchmarks_2026.pdf",
+   "source_type": "original_benchmark_report",
+   "published": "2026-01 (calendar 2025 data)",
+   "date_checked": "2026-12-08",
+   "limits": "Median per game on GameAnalytics (skewed to indie and early-stage studios; many large studios are not included, per the PDF). Games only, not comparable with AppsFlyer per-app averages (Gaming D1 25.2%, D30 2.0%). Hosted by a third party; GameAnalytics' own page not opened."
+  },
+  {
+   "claim": "Recurly: average B2B SaaS monthly churn 3.5% (top performers under 2%).",
+   "verdict": "corrected",
+   "correct_statement": "Recurly's churn benchmark page gives only ANNUAL medians (labelled July 2026 data): SaaS 3.04% or 3.22% (two figures on the page), business and professional services 3.21% or 3.44%, $250+ ARPC 3.54%, all industries 3.60%. No monthly 3.5% B2B SaaS figure and no 'top performers under 2%'. The page does not disclose sample size.",
+   "source_url": "https://recurly.com/research/churn-rate-benchmarks",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (July 2026 data; page undated)",
+   "date_checked": "2026-12-08",
+   "limits": "Recurly network data, sample not stated; the page contradicts itself between chart and text. Annual-labelled values look implausibly low next to monthly SaaS norms, so the unit may be mislabelled; do not use either as a monthly benchmark without Recurly clarifying. Vendor data."
+  },
+  {
+   "claim": "SaaS churn tiers: Enterprise 0.5-1% monthly, Mid-Market 1-3%, SMB 3-7%.",
+   "verdict": "uncertain",
+   "correct_statement": "No primary dataset found that states these three bands. Searches show a Prospeo table close to it, while other 2026 compilations differ (e.g. SMB 4.2% or 6.2%, mid-market 2.1% or 4.1%, enterprise 0.7%; Lenny/ProfitWell: SMB+mid-market 2.5-5% 'good', enterprise 1-2%). Most are vendor blogs; definitions of segment (ACV bands) and of churn (logo or revenue) differ.",
+   "source_url": "https://prospeo.io/s/saas-churn-rate-benchmark",
+   "source_type": "secondary_summary",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Composite of vendor blogs. Do not state as a benchmark. Not opened: the original per-source studies."
+  }
+ ],
+ "contradictions": [
+  "Report 02 (benchmark matrix) mixes at least four incompatible measures in one table: UXCam install-based D1/D7/D30 (AppsFlyer 2025 baseline), AppsFlyer Q3 2026 tool averages, RevenueCat per-subscription renewals, and Amplitude per-product new-user returns. Example: Social D30 is 12% (UXCam) but 2.7% (AppsFlyer Q3 2026 Social Media, via aggregator); Fintech 7% vs Finance 4.8%.",
+  "Report 02 Business row joins iOS D1 (24.8%) with Android D30 (4.9%).",
+  "Report 02 iOS vs Android: counts from Q3 2026 tool plus overall 25.4/20.2 and 5.3/3.8 from an undated Business of Apps page, presented as one Q3 2026 dataset.",
+  "Report 02 cites Year-1 annual cancellation 56% to 72%, 'nearly 30% in Month 1', 36%/6.7% retention and '36% worse' AI retention through sqmagazine; originals say 31% to 28% retention (2026), 36%/6.7% are 2025-report numbers, and '36% worse' applies to monthly plans only. RevenueCat's own headline says AI churns 30% faster; sqmagazine says 36%.",
+  "Amplitude: 7% is called 'top 25%' on Day 7 while the same report's P75 for Day 7 is 5.59%. Sample is 2,500 on the benchmark page, 2,600 in the blog.",
+  "Report 02 attributes the Duolingo 47% to 28% churn to a mix of Lenny/StriveCloud; the original is two Sensor Tower pieces with different dates, regions and definitions. research/emotional-design/results Duolingo figures came from secondary pages (per outline) and should use this trace.",
+  "Report 02 'Adjust 27/8 vs 24/6' may be from an older undated Adjust guide; a different Adjust post lists 28/7 and 25/6.",
+  "Report 02 aggregators named by the user (spreadcast, vmobify, sqmagazine): Spreadcast (reads AppsFlyer tool) and SQ Magazine are the only places for Gen AI 0.9% and for 56% to 72%/6.7%; vmobify was not opened (it is cited only for the 7% rule extras, and the 'curve must flatten' condition is absent from Amplitude's post)."
+ ],
+ "practical_effect": [
+  "When a benchmark table is requested, ask for the publisher, year, platform (iOS, Android or both), unit (installs, new users, paying subscriptions, trials) and statistic (average per app or median), then take action: show one source per table and never mix columns from different publishers, and check the output has the denominator in every row.",
+  "When a figure appears only on an aggregator (Spreadcast, SQ Magazine, vmobify), take the figure to the vendor page; if it cannot be opened, label it 'reported by <aggregator>, unverified'.",
+  "When the user asks what trial length to use, ask for the app's own trial-to-paid data and test 7 vs 14 days; RevenueCat's 42.5% vs 25.5% is a correlation across apps, so then check the result against the app's own first-renewal rate.",
+  "When quoting RevenueCat renewal or cancellation numbers, ask which edition (2025 report, 2024 data or 2026 report, 2025 data) and which plan (3-day trial, weekly, monthly, annual); then check the sentence says '3-day trial' for the Day-0 figure.",
+  "When citing Duolingo, ask for the original (Lenny 2023-02-28 for CURR/DAU, Sensor Tower for churn) and state they are company or third-party estimates of many changes together, then check no sentence says gamification alone caused them.",
+  "When setting a target for a new app, ask for the category and platform, give the AppsFlyer/UXCam band as a rough range only, and tell the user to measure their own D1/D7/D30 per install cohort; then check the target is not taken from a different unit (for example Amplitude web products)."
+ ],
+ "skill_section_affected": "references/benchmarks.md (table design, denominator column, edition and platform labels); benchmark-use rule in the main skill; Duolingo case note; trial-length note in the paywall/trial route.",
+ "gaps": [
+  "AppsFlyer's own benchmarks tool is interactive and could not be read; Gen AI 0.9%, the 24/25 and 21/25 platform counts and all Q3 2026 category numbers rest on the Spreadcast aggregator.",
+  "Business of Apps (source of overall iOS 25.4/5.3 and Android 20.2/3.8) returned 403.",
+  "Adjust pages returned 429 or a security check; the 27/8 vs 24/6 claim and its year were not confirmed. The Adjust 2026 PDF was read and has no iOS/Android retention.",
+  "RevenueCat 2026 report: the 56% figure was not found in the 2025 or 2026 report; the report defines no denominator for first-renewal rates; the 'derived M1 churn' is not a RevenueCat number.",
+  "Amplitude's sector Month-3 P90 values (B2B 15.6%, Travel 25.6%) were not checked; Financial Services 19.5% was confirmed. Amplitude's full PDF and the vmobify page were not opened.",
+  "GameAnalytics sample count (about 16,262) is from a secondary write-up; the 0.68-0.79% range was not seen.",
+  "Recurly page is internally inconsistent and discloses no sample; the SaaS tier bands have no primary source. Not checked: DTC health 7-10% churn, SaaS GRR/NRR/logo-retention medians, Education 14-15% D1 (Phiture), and the 'organic vs paid' UXCam claims.",
+  "Sensor Tower's Duolingo churn: no sample or method published on the pages read; the full 'Monetizing Through Product Stickiness' report was not opened."
+ ],
+ "uncertain": []
+}

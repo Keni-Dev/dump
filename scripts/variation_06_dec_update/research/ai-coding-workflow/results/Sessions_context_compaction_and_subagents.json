@@ -1,0 +1,174 @@
+{
+ "item_name": "Sessions, context, compaction and subagents",
+ "decision_supported": "How to structure sessions: when to start a fresh session or /clear, whether to /compact, how much to rely on auto-compaction, when subagents or parallel helpers are worth their token cost, and which Codex and Cursor features map to these.",
+ "claims": [
+  {
+   "claim": "Claude Code best practices tell you to prompt 'Interview me until you could write the spec, then write it to SPEC.md', then build from it in a fresh session.",
+   "verdict": "verified",
+   "correct_statement": "The page's 'Brainstorm with Claude first' section gives the prompt: 'I want to add rate limiting to the public API but haven't thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.' It says Claude asks multiple-choice questions, and once SPEC.md exists you start a fresh session to build from it. A second session is also suggested as an independent reviewer.",
+   "source_url": "https://code.claude.com/docs/en/best-practices",
+   "source_type": "vendor docs",
+   "published": "no date shown on page (current docs as fetched 2026-12-11)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation; the wording is an example prompt, not a required command."
+  },
+  {
+   "claim": "'/clear between tasks' is still official Claude Code advice.",
+   "verdict": "verified",
+   "correct_statement": "The same page says /clear between unrelated tasks costs nothing and stops the next task paying for the old history; after two failed corrections, run /clear and write a better prompt. The costs page repeats: clear between tasks when switching to unrelated work. But the page's 'What you can stop doing' table says 'manage context window aggressively' is old advice because 1M windows and auto-compaction make running out rare; /clear is kept because a focused context is cheaper and gives better answers.",
+   "source_url": "https://code.claude.com/docs/en/best-practices ; https://code.claude.com/docs/en/costs",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. A report that frames /clear as an urgent context-limit fix is out of date; the docs frame it as cost and focus."
+  },
+  {
+   "claim": "/compact accepts focus instructions and is itself a costly request on a long session.",
+   "verdict": "verified",
+   "correct_statement": "Docs: '/compact' with a focus (example: keep the API changes and the test commands). On a long session /compact reads the whole conversation to summarize it, so it is a big request, more so once the cache has expired. Custom compaction instructions can also go in CLAUDE.md under a 'Compact instructions' heading.",
+   "source_url": "https://code.claude.com/docs/en/costs ; https://code.claude.com/docs/en/best-practices",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation."
+  },
+  {
+   "claim": "/context shows what is using context space.",
+   "verdict": "verified",
+   "correct_statement": "The costs page says to run /context to see what is consuming space (in the MCP section). Best practices uses '/context all' to confirm a file was loaded. The docs do not describe /context as a compaction trigger.",
+   "source_url": "https://code.claude.com/docs/en/costs",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation; flags like 'all' seen only in best-practices text."
+  },
+  {
+   "claim": "Claude Code auto-compacts before the window fills (auto-compaction).",
+   "verdict": "corrected",
+   "correct_statement": "Verified that auto-compaction exists. But the stated threshold is model-specific: on current native-1M models (Fable, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) the default 'auto' window is 400K, with compaction at about 367K tokens, not near 1M. Models without extended context (Sonnet 4.6, Opus 4.6) compact at the 200K boundary. Users can change it with /autocompact, --autocompact, autoCompactWindow or CLAUDE_CODE_AUTO_COMPACT_WINDOW. Idle sessions can also be compacted (idleCompaction setting).",
+   "source_url": "https://code.claude.com/docs/en/model-config",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation as of 2026-12-11; thresholds are tuned per model and Anthropic says they may change for future models."
+  },
+  {
+   "claim": "Anthropic's context-engineering post says context rot comes from n-squared attention.",
+   "verdict": "verified",
+   "correct_statement": "The post (Anthropic Engineering, 'Effective context engineering for AI agents') says recall accuracy falls as the token count grows, which it calls context rot. It ties this to the transformer design where every token attends to every other, giving n-squared pairwise relationships for n tokens, and adds that models see fewer long sequences in training. It says the effect appears in all models, some more gently. It does not claim a sudden cliff.",
+   "source_url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "source_type": "vendor engineering post",
+   "published": "2025-09-29",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor engineering post (not a controlled study). I did not separately check the report's extra mention of 'position-encoding interpolation'; the fetch summary named only n-squared attention and fewer long training sequences."
+  },
+  {
+   "claim": "Subagents return 1,000-2,000 token summaries.",
+   "verdict": "corrected",
+   "correct_statement": "The post says a subagent 'returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)'. 'Often' means typical, not a limit or guarantee. Claude Code docs give no token figure; they say only the final summary returns, and that many subagents returning detailed results can use a lot of main context.",
+   "source_url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents ; https://code.claude.com/docs/en/sub-agents",
+   "source_type": "vendor engineering post and docs",
+   "published": "2025-09-29 (post)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim describing a design pattern, not a measurement."
+  },
+  {
+   "claim": "Subagents cost extra tokens and do not give a better answer by themselves.",
+   "verdict": "verified",
+   "correct_statement": "Claude Code docs: each subagent makes its own requests counted against the same usage limits; results returning also use main context. Best practices says delegating the same task to a subagent does not improve the answer, though a fresh reviewer helps because it has not seen your reasoning, and that 'use subagents to protect your context window' is now old advice because running out of context is rare. Subagents remain useful for parallel work, noisy output and independent review, each at extra token cost. Agent teams (disabled by default) are described as roughly 7x tokens versus standard sessions when teammates run in plan mode.",
+   "source_url": "https://code.claude.com/docs/en/best-practices ; https://code.claude.com/docs/en/sub-agents ; https://code.claude.com/docs/en/costs",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. The 7x figure is the vendor's approximate statement for agent teams in plan mode, not for ordinary subagents."
+  },
+  {
+   "claim": "Subagents run in their own context window, start fresh, and can nest.",
+   "verdict": "verified",
+   "correct_statement": "Docs: each subagent has its own context window, system prompt and tool access; it does not see your conversation history (a fork inherits it). Only its final summary returns. By default a subagent can spawn subagents up to three layers below the main conversation (CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH; set to 1 to turn nesting off). Built-ins include Explore, Plan and general-purpose.",
+   "source_url": "https://code.claude.com/docs/en/sub-agents",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. Subagent depth default checked only from the fetched summary."
+  },
+  {
+   "claim": "Plan mode: Claude researches and proposes before editing; enter with Shift+Tab.",
+   "verdict": "verified",
+   "correct_statement": "Docs: in plan mode Claude reads files and explores, writes a plan, and edits through file tools are usually blocked until you approve. Enter with Shift+Tab, a /plan prefix, or --permission-mode plan. Approving does not clear planning context by default; an option to clear it appears only if showClearContextOnPlanAccept is enabled. Shell commands can still change files in plan mode depending on setup.",
+   "source_url": "https://code.claude.com/docs/en/permission-modes",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. Plan mode is not a hard read-only guarantee."
+  },
+  {
+   "claim": "Claude Code SDK was renamed Claude Agent SDK on 2025-09-29; it no longer uses Claude Code's system prompt by default.",
+   "verdict": "corrected",
+   "correct_statement": "Rename verified: Anthropic's post of 2025-09-29 says 'we're renaming the Claude Code SDK to the Claude Agent SDK' because the harness is used beyond coding. Defaults per the migration guide: v0.1.0 stopped using Claude Code's system prompt by default (minimal prompt; opt in with the claude_code preset). The reported filesystem-settings default is out of date: it was briefly changed to load nothing, then reverted, so omitting settingSources loads user, project and local settings and CLAUDE.md, matching the CLI; pass [] to isolate. Package names: @anthropic-ai/claude-agent-sdk, claude-agent-sdk; Python ClaudeCodeOptions became ClaudeAgentOptions.",
+   "source_url": "https://claude.com/blog/building-agents-with-the-claude-agent-sdk ; https://code.claude.com/docs/en/agent-sdk/migration-guide",
+   "source_type": "vendor blog and docs",
+   "published": "2025-09-29 (blog); migration guide undated",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. The blog URL on anthropic.com/engineering redirects to claude.com/blog."
+  },
+  {
+   "claim": "Claude Code defers MCP tool loading, keeping only tool names in context until a tool is used.",
+   "verdict": "verified",
+   "correct_statement": "Costs page: MCP tool definitions are deferred by default, so only tool names and server instructions enter context until Claude uses a specific tool; run /context to see what uses space. MCP page: tool search is on by default and can be turned off with ENABLE_TOOL_SEARCH=false; it is off on Google Cloud's Agent Platform for models earlier than Opus 4.5, Sonnet 4.5 or Haiku 4.5. The docs still say CLI tools like gh are more context-efficient than MCP because they add no per-tool listing. Thresholds for tool search were not read (page truncated).",
+   "source_url": "https://code.claude.com/docs/en/costs ; https://code.claude.com/docs/en/mcp",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation. The Checkly July 2026 benchmark in the report was not checked here."
+  },
+  {
+   "claim": "Codex has a fresh-chat equivalent (/new, /clear), /compact, /fork and resume.",
+   "verdict": "verified",
+   "correct_statement": "OpenAI's Codex command docs: /new starts a new chat in the same CLI session (optionally in a new worktree); /clear clears the terminal and starts a fresh chat; /compact summarizes the chat to free context; /fork clones the current chat into a new chat leaving the original unchanged; codex resume continues a session. Docs state no rule like 'one fresh session per task'.",
+   "source_url": "https://learn.chatgpt.com/docs/developer-commands?surface=cli (redirected from https://developers.openai.com/codex/cli/slash-commands)",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation; the developers.openai.com URL now redirects to learn.chatgpt.com. Commands exist, but the docs fetched do not recommend them as a workflow rule."
+  },
+  {
+   "claim": "Codex has parallel helpers (subagents).",
+   "verdict": "verified",
+   "correct_statement": "Codex subagents docs: Codex starts subagents for tasks when you ask (for example 'spawn two agents') or when AGENTS.md or skill instructions request it; they run in parallel and results are collected into one response. Workflows 'consume more tokens than comparable single-agent runs'. Enabled by default (agents.enabled true); built-ins are default, worker and explorer.",
+   "source_url": "https://learn.chatgpt.com/docs/agent-configuration/subagents (redirected from https://developers.openai.com/codex/multi-agent)",
+   "source_type": "vendor docs",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor documentation; Ultra level in ChatGPT Work can delegate proactively."
+  },
+  {
+   "claim": "Cursor has parallel helpers: subagents with their own context, run in parallel.",
+   "verdict": "verified",
+   "correct_statement": "Cursor changelog 2.4 (2026-01-22): subagents are independent agents that take separate parts of a parent's task, run in parallel and use their own context, with custom prompts, tools and models. A docs page reachable from cursor.com/docs/agent/subagents says each subagent starts fresh, returns a final message, and total token use rises with parallel subagents; built-ins named Explore and Browser.",
+   "source_url": "https://cursor.com/changelog/2-4 ; https://docs.grok.com/build/agents-window/subagents",
+   "source_type": "vendor changelog and docs",
+   "published": "2026-01-22 (changelog)",
+   "date_checked": "2026-12-11",
+   "limits": "The Cursor docs URLs (cursor.com/docs/...) now redirect to docs.grok.com and the page is branded 'Grok Build' while using Cursor paths. I cannot confirm that page is Cursor's own current documentation, so docs-level details are lower confidence than the changelog."
+  },
+  {
+   "claim": "Cursor has a documented 'fresh chat per task' rule.",
+   "verdict": "uncertain",
+   "correct_statement": "Only a search-result snippet attributes 'start a new chat when changing tasks' to a Cursor docs page; I could not open an original Cursor page that states it, because cursor.com/docs and cursor.com/help URLs redirect to docs.grok.com. Do not claim a Cursor equivalent of /clear from docs until verified.",
+   "source_url": "https://cursor.com/docs/inline-edit/terminal (search snippet only, not opened)",
+   "source_type": "vendor docs (unopened)",
+   "published": "unknown",
+   "date_checked": "2026-12-11",
+   "limits": "Could not open original; verdict uncertain per brief."
+  }
+ ],
+ "contradictions": "The report implies context management is an urgent limit problem and that subagents mainly protect context. Anthropic's current best-practices page says that is old advice (1M windows, auto-compaction); /clear is kept for cost and focus, and subagents are for parallel work, noisy output and independent review at extra token cost. The report's '1,000-2,000 token' figure is presented as fixed; the source says 'often'.",
+ "practical_effect": "Keep: write SPEC.md via the interview prompt, then build in a fresh session; /clear between unrelated tasks; /compact with a focus line. Change: do not describe compaction as happening only near the window limit (400K auto on current 1M models), and do not say subagents give better answers or are free. Add Codex /new, /clear, /fork and subagents as equivalents. For Cursor, cite the 2.4 changelog for subagents and leave a fresh-chat rule out until verified.",
+ "file_affected": "Report 05-ai-vibe-coding-agents.md lines 75-102 (context engineering, deferred MCP) and the SOP phases covering SPEC.md, /clear, /compact and parallel subagents (lines 11-50).",
+ "gaps": "Not verified: Claude Code memory docs; the report's other four context-engineering rules (right altitude, just-in-time retrieval, structured notes); the Checkly July 2026 benchmark; MCP tool search thresholds; exact Codex /compact behavior beyond its description; any original Cursor docs page (redirects to docs.grok.com); the best-practices and costs pages show no last-updated date.",
+ "uncertain": [
+  "Cursor fresh-chat-per-task guidance: original page not opened.",
+  "Whether docs.grok.com is Cursor's current official documentation host."
+ ]
+}

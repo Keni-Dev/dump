@@ -1,0 +1,58 @@
+# Fields for verifying onboarding and paywall claims that could become rules in a skill.
+# Top-level fields are required. Fields under claim_record describe each entry in `claims`.
+fields:
+  item:
+    - name: item_name
+      description: Item name exactly as in outline.yaml.
+      detail_level: brief
+      required: true
+    - name: decision_supported
+      description: The skill decision this item informs, in one sentence.
+      detail_level: brief
+      required: true
+    - name: claims
+      description: One entry per checked claim, using the claim_record fields below.
+      detail_level: detailed
+      required: true
+    - name: contradictions
+      description: Where report 03, report 08a/08b, the onboarding v2 chain or the earlier onboarding-v2 research disagree with the primary source. Name the file and section.
+      detail_level: detailed
+      required: true
+    - name: practical_effect
+      description: For each finding that should become a rule, write "When <input or condition>, ask for <evidence> or take <action>, then check <output>." Say "none" when a finding should stay a research note.
+      detail_level: detailed
+      required: true
+    - name: chain_section_affected
+      description: Exact file and section in master-prompts/onboarding-v2/ or research-development/05_paywall_and_pricing.md that the finding would change.
+      detail_level: moderate
+      required: true
+    - name: gaps
+      description: Sources that could not be opened, measurements missing, or questions left open.
+      detail_level: moderate
+      required: true
+  claim_record:
+    - name: claim
+      description: The claim as stated in the report, with its report section number.
+      required: false
+    - name: verdict
+      description: verified, corrected, or uncertain.
+      required: false
+    - name: correct_statement
+      description: What the primary source actually supports (same as claim when verified).
+      required: false
+    - name: source_url
+      description: Original source URL (primary for policy, fees and law; original report for benchmarks).
+      required: false
+    - name: source_type
+      description: primary_policy, primary_law, court_record, original_benchmark_report, vendor_blog, secondary_summary.
+      required: false
+    - name: published
+      description: Publication or effective date of the source.
+      required: false
+    - name: date_checked
+      description: Date the source was opened.
+      required: false
+    - name: limits
+      description: Sample, denominator, platform, region, date range, and what the source does not show.
+      required: false
+uncertain: []

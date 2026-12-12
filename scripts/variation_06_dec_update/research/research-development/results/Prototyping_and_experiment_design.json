@@ -1,0 +1,893 @@
+{
+  "item_name": {
+    "name": "Prototyping and experiment design",
+    "as_of": "2026-10-17",
+    "scope": "Choose a prototype or experiment that can resolve a specific uncertainty, plan valid observations, build or run only within actual authority, and preserve bounded results including failure."
+  },
+  "decision_scope": {
+    "decisions_supported": [
+      "Which uncertainty should be tested next, and what observation could distinguish the leading explanations?",
+      "What needs to be realistic in the prototype, and what can remain simplified or mocked?",
+      "Can the available units, measurement, time, and resources support the intended inference?",
+      "Should the team proceed, revise the method, collect more information, stop, or hand the artifact to validation?"
+    ],
+    "exploratory": "Investigate mechanisms, usability, parameter ranges, instrumentation, or feasibility while allowing documented changes. Findings can generate hypotheses; they do not retroactively become predictions.",
+    "confirmatory": "Specify the claim, outcome, comparison, analysis, sample or precision rationale, exclusions, and stopping rule before exposure to the relevant outcomes. Disclose prior data access and deviations. Preregistration may strengthen the record when appropriate, but it is not mandatory for every prototype.",
+    "claim_limits": [
+      "A mockup demonstrates its visible representation; it does not establish working integration.",
+      "A functional local prototype demonstrates bounded behavior in its tested environment; it does not establish intended-user value, production reliability, safety, or market demand.",
+      "A simulation reports model-dependent results. Its relevance to a physical system requires evidence about the model and its intended use.",
+      "Synthetic participants and model critique are generated or analytical material; they are not human-subject, customer, or field observations.",
+      "An unsuccessful or inconclusive experiment can complete the agreed learning task. It need not confirm the favored effect."
+    ],
+    "prerequisites": [
+      "Decision or learning aim",
+      "Candidate mechanism, concept, or intervention and credible alternative/baseline",
+      "Available artifact, population/material/system, environment, and measurements",
+      "Resource and authority boundaries relevant to the actual action"
+    ],
+    "smallest_adequate_path": "For a reversible local question, define one uncertainty and observation, build only what is needed, run a bounded check when already authorized, retain the actual result, and state the next limitation. Add formal design, review, and records when the claim or consequences require them.",
+    "formal_rd_boundary": "An experiment may contribute new knowledge or resolve technical uncertainty, while routine implementation checks and usability improvements may be adjacent development work. The prototype label does not establish formal R&D eligibility.",
+    "design_status": "The combined workflow is a kit design recommendation adapted across domains; it has not been empirically validated as one universal method."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Software and product prototypes",
+      "adaptation": "Choose a sketch for concept discussion, interactive mock for navigation or comprehension, functional slice for integration, and suitable performance environment for latency or load. Label stubbed data/services and record app/API versions. Test intended-user tasks with actual participants only when authorized.",
+      "limits": "A researcher clicking a prototype is a functional observation, not a user study. A successful API fixture is not a connected provider result."
+    },
+    {
+      "domain": "AI and ML evaluation",
+      "adaptation": "Specify task, baseline, input distribution, scoring rubric, data provenance, model/prompt/tool versions, parameters, and evaluation environment. Separate development cases from protected evaluation material. Record repeated stochastic runs where relevant and retain actual outputs/failures. Review whether the metric reflects intended use.",
+      "limits": "An evaluator model can assist scoring but does not supply human judgment or user behavior. Calibrate consequential automated grading against appropriate expert judgments and inspect disagreements. Offline benchmark gains require separate contextual validation."
+    },
+    {
+      "domain": "Engineering and physical systems",
+      "adaptation": "Select the mechanism, interface, scale, materials, loads, tolerances, environment, units, sensors, and calibration relevant to the question. Distinguish repeated readings from independently constructed/tested units. Use qualified review and bounded operation where hazards or equipment constraints apply.",
+      "limits": "A scaled or idealized prototype can omit effects that dominate at full scale. A bench result establishes its tested conditions, not a general safety or operational claim."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "adaptation": "Specify phenomenon, experimental unit, treatment/control, measurement, potential confounders, assignment, blinding when feasible, replication, analysis, and applicable institutional requirements. Use a pilot to examine feasibility questions when a definitive claim is not supportable.",
+      "limits": "Technical replicates and independent biological/material units answer different variance questions. A pilot's recruitment or measurement success does not establish efficacy."
+    },
+    {
+      "domain": "Business discovery and commercial pilots",
+      "adaptation": "Identify buyer/user/account, actual offer, delivery obligations, payment or nonpayment consequences, acquisition channel, comparison, and observation horizon. Choose concept/comprehension work, operational pilot, or randomized offer comparison according to the claim.",
+      "limits": "Stated interest, observed trial use, signed commitments, and paid transactions establish different things. Low-volume negotiated pilots usually cannot identify a general causal revenue effect."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Question or decision the experiment should inform",
+      "Current concept/artifact or enough detail to propose a bounded one",
+      "Intended population, material, system, or context",
+      "What work is actually authorized"
+    ],
+    "optional": [
+      "Prior evidence and failed attempts",
+      "Candidate explanations and baseline",
+      "Existing protocol, requirements, data, prototype, source, or instrumentation",
+      "Constraints on time, sample, equipment, costs, access, and reversibility",
+      "Relevant safety, consent, privacy, institutional, or operational procedures",
+      "Review owner and intended acceptance decision"
+    ],
+    "inspect_first": "Read supplied artifacts, prior results, definitions, existing authority, and environment constraints before asking. Do not ask for a new approval merely to restate a scope already granted.",
+    "questions_max_three": [
+      "What uncertainty should this test resolve, and what decision would a different answer change?",
+      "Which people/materials/systems, baseline, environment, and measurements are available?",
+      "What build/run actions are already authorized, and which resource or oversight constraints could change the design?"
+    ],
+    "missing_inputs": "Propose a conditional design and identify the material unknown. Continue independent source review, artifact inspection, or authorized local preparation. Do not invent expected effects, sample availability, participant permissions, or execution results.",
+    "authority": "A direct request for a scoped reversible local build or test can supply authority for that work. Honor its limits and proceed with necessary authorized steps. New participant activity, costs, external contact, hazardous operation, public release, or live changes require whatever authority applies to those actions."
+  },
+  "method_selection": {
+    "status": "Kit design recommendations. Select a method for its inferential purpose and domain assumptions.",
+    "prototype_fidelity": "Fidelity is how closely an artifact reproduces relevant aspects of the intended system. Choose realism by question: appearance, content, interaction, function, integration, data, physical behavior, scale, environment, and timing can differ independently. Increase only what the intended observation needs.",
+    "options": [
+      {
+        "method": "Sketch, storyboard, or concept model",
+        "use": "Explain or compare concepts and identify misunderstandings.",
+        "output": "Questions, alternatives, and qualitative observations.",
+        "limit": "Does not establish functional feasibility or population preference."
+      },
+      {
+        "method": "Interactive or role-play prototype",
+        "use": "Investigate flow, comprehension, handoffs, or service operations.",
+        "output": "Traceable task observations and issues.",
+        "limit": "Mocked fulfillment and researcher assistance can hide operational constraints."
+      },
+      {
+        "method": "Functional slice or bench prototype",
+        "use": "Test a mechanism or integration under specified conditions.",
+        "output": "Measured behavior, failures, and operating limits.",
+        "limit": "Production scale, full-system interactions, and intended-use performance remain separate."
+      },
+      {
+        "method": "Simulation or analytical model",
+        "use": "Explore parameter effects, candidate designs, or otherwise difficult conditions.",
+        "output": "Versioned model, assumptions, input ranges, uncertainty/sensitivity, and comparison with appropriate referents.",
+        "limit": "Agreement with its own assumptions or generated data does not establish real-world validity."
+      },
+      {
+        "method": "Feasibility pilot",
+        "use": "Check procedures, recruitment, measurement, delivery, or resource feasibility.",
+        "output": "Feasibility estimates and proceed/revise/stop rationale.",
+        "limit": "Do not silently turn a small feasibility exercise into a definitive efficacy test."
+      },
+      {
+        "method": "Controlled experiment",
+        "use": "Estimate a treatment or design effect under a suitable comparison.",
+        "output": "Effect estimate, uncertainty, assignment/measurement checks, deviations, and bounded interpretation.",
+        "limit": "Randomization alone does not fix invalid measures, attrition, interference, or poor target applicability."
+      },
+      {
+        "method": "Paired, blocked, repeated-measures, or crossover design",
+        "use": "Relevant units or conditions allow nuisance variation to be handled appropriately.",
+        "output": "A comparison honoring dependence, order, carryover, and assignment.",
+        "limit": "Select with appropriate design expertise; repetitions are not automatically independent samples."
+      },
+      {
+        "method": "Offline software/AI evaluation",
+        "use": "Compare a defined capability against a baseline on task-relevant cases.",
+        "output": "Versioned cases, rubric, actual outputs, failures, and uncertainty.",
+        "limit": "Protect assessment data from tuning and report coverage; benchmark performance does not substitute for field validation."
+      }
+    ],
+    "controls_and_assignment": "Choose relevant existing-process, untreated, vehicle, placebo/sham, positive, negative, or alternative-design controls according to mechanism, ethics, and feasibility. Specify the assignment unit separately from observation and analysis units; randomize treatment/run order where suitable. Block or pair on important nuisance conditions when the design supports it.",
+    "avoid": "Avoid elaborate inferential machinery for a simple artifact check. Avoid unsound low-power 'definitive' tests, inappropriate controls, or prototype realism that consumes resources without changing what can be learned."
+  },
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Brief, prior evidence, and actual authority",
+      "action": "Name the decision, scope, owner, uncertain explanation, and current alternative. Identify what outcome would change the next action.",
+      "output": "A short learning question and authority boundary.",
+      "owner": "AI drafts; named owner resolves consequential scope.",
+      "dependency": "None",
+      "review_checkpoint": "Check that the test can change a decision rather than merely demonstrate a favored idea.",
+      "reopen_when": "Prior evidence or intended use changes the question."
+    },
+    {
+      "step": 2,
+      "input": "Question and available artifacts/resources",
+      "action": "Choose the smallest prototype/method and the dimensions that must be realistic. State every material mock, assumption, excluded condition, and limit.",
+      "output": "Prototype specification and method rationale.",
+      "owner": "Research/build lead with relevant domain input.",
+      "dependency": "Step 1",
+      "review_checkpoint": "Verify that the proposed artifact can produce the discriminating observation.",
+      "reopen_when": "A simplification invalidates the intended inference."
+    },
+    {
+      "step": 3,
+      "input": "Method and hypothesis",
+      "action": "Define comparison, units, factors, controls, assignment/order, outcome, measurement, sampling, and handling of nuisance variation. State how competing explanations will be separated.",
+      "output": "Bounded design or formal protocol when required.",
+      "owner": "Research lead; statistician/domain reviewer when needed.",
+      "dependency": "Step 2",
+      "review_checkpoint": "Check measurement validity and independence before collecting outcomes.",
+      "reopen_when": "Available units, operating conditions, or measurement cannot support the design."
+    },
+    {
+      "step": 4,
+      "input": "Design, constraints, and intended inference",
+      "action": "Justify sample and run count through precision, effect/power planning, available population, or explicit resource constraints. Define analysis, exclusions, missingness handling, stopping, guardrails, and what would remain inconclusive.",
+      "output": "Analysis/measurement plan and resource envelope.",
+      "owner": "Analyst/research lead.",
+      "dependency": "Step 3",
+      "review_checkpoint": "Confirm detectable/estimable effects and follow-up are meaningful for the decision.",
+      "reopen_when": "Variance, sample, attrition, or traffic assumptions prove materially wrong."
+    },
+    {
+      "step": 5,
+      "input": "Plan and accessible environment",
+      "action": "Build and instrument the bounded artifact where authorized. Check input/output paths, logs, units, calibration, identity, assignment, and representative failure cases. Record versions and actual dependencies.",
+      "output": "Prepared artifact and readiness-check record.",
+      "owner": "Builder and measurement owner.",
+      "dependency": "Steps 2–4 as applicable",
+      "review_checkpoint": "A dry run verifies procedure and instrumentation; it does not become outcome evidence for a different claim.",
+      "reopen_when": "Instrumentation or implementation changes."
+    },
+    {
+      "step": 6,
+      "input": "Prepared artifact, protocol, and action authority",
+      "action": "Execute only the authorized scope. Capture raw results, conditions, deviations, exclusions, errors, and stop events. Retain negative or failed runs. Escalate or stop affected work under the applicable procedure when real limits are exceeded.",
+      "output": "Execution record or explicit not-run status.",
+      "owner": "Authorized operator/researcher.",
+      "dependency": "Step 5 and genuinely required review/authority",
+      "review_checkpoint": "Check scope and critical readiness; do not repeat approvals already granted.",
+      "reopen_when": "A protocol deviation or new condition changes the evidence obtained."
+    },
+    {
+      "step": 7,
+      "input": "Actual observations and planned analysis",
+      "action": "Analyze the prespecified comparison and uncertainty. Separate exploratory follow-up, mechanism failure, implementation/measurement failure, and insufficient-information outcomes. Reproduce decisive calculations or checks.",
+      "output": "Results with bounded inference and limitations.",
+      "owner": "Analyst; independent or domain check proportional to stakes.",
+      "dependency": "Step 6",
+      "review_checkpoint": "Ask whether alternative explanations or broken measurement could account for the result.",
+      "reopen_when": "A correction or new result changes the interpretation."
+    },
+    {
+      "step": 8,
+      "input": "Results and decision criteria",
+      "action": "Recommend continue, revise, validate more broadly, or stop. Pass artifact versions, evidence, limitations, and unresolved assumptions to the receiving owner. Record actual acceptance separately.",
+      "output": "Learning/decision record and next-stage handoff.",
+      "owner": "AI recommends; named person chooses consequential next action.",
+      "dependency": "Step 7",
+      "review_checkpoint": "Ensure the next claim requires no evidence class that was never collected.",
+      "reopen_when": "Named conditions such as changed scale, population, environment, cost, or failed downstream validation occur."
+    }
+  ],
+  "quality_checks": {
+    "discrimination": "Write the predicted observation under the favored explanation and at least one credible alternative. A test whose likely outcomes support the same predetermined action may not be worth running.",
+    "measurement": "Specify operational definitions, units, resolution, timing, scoring, denominator, and calibration or validation relevant to the outcome. A precise measurement can still measure the wrong construct.",
+    "units_and_replication": "Record experimental/assignment, observation, and analysis units. Repeated readings or many rows from one unit do not create independent treatment replications. Account for clustered and paired observations in design and analysis.",
+    "selection_and_applicability": "Name the population/material/environment and recruitment or selection rule. Report missing voices, inaccessible settings, excluded conditions, attrition, and the limits of generalization.",
+    "sample_and_effect": "Justify sample size using the inferential aim and actual constraints. Distinguish the smallest effect worth acting on from the minimum effect the planned design can detect. If assumptions are weak, show sensitivity or precision limits instead of inventing a conventional effect.",
+    "low_sample": "Consider a narrower feasibility question, paired or blocked design where justified, richer qualitative observation, repeated bounded measurements, or an explicit resource-limited estimate. These approaches answer different questions; none automatically establishes a general treatment effect from a tiny sample.",
+    "planning_record": "For confirmatory work, preserve a dated analysis plan or preregistration when useful. Record deviations and exploratory findings transparently. An informal local artifact check may need only a short test note.",
+    "instrumentation": "Check that the observation can be captured before running the substantive test. For digital experiments, verify assignment/exposure and event joins; inspect sample-ratio mismatch where relevant. For physical work, verify sensors, conditions, and handling.",
+    "simulation": "As a design recommendation, record intended use, assumptions, units, inputs, implementation checks, empirical or other justified referents, validated conditions, uncertainty, sensitivity, and uses not supported. Calibration on one dataset does not by itself validate extrapolation.",
+    "ai_eval": "Retain task cases, rubric, model/prompt/configuration versions, outputs, and failures. Keep final assessment distinct from development; document prior exposure and potential contamination. Check consequential grader judgments against suitable human expertise and report disagreement. Synthetic cases and generated personas remain synthetic evidence.",
+    "stopping": "Distinguish statistical stopping from safety or operational stop conditions. Plan interim looks and multiplicity handling when making inferential decisions. A small local functional check can stop when the specified behavior is observed or fails. Avoid a universal sample count, confidence cutoff, run duration, or 'all tests must pass' rule.",
+    "failure_interpretation": "A null finding may be compatible with several effect sizes. Separate evidence against a mechanism, a broken implementation, invalid measurement, and an underinformative test. Preserve the failed method and explain the repair needed before retesting.",
+    "verification_validation_acceptance": {
+      "verification": "The artifact/procedure and measurements meet their specified design and the computation reflects the recorded data.",
+      "validation": "The method or artifact adequately addresses the intended use in the tested context; broader claims require broader evidence.",
+      "acceptance": "The named owner accepts a bounded result or next step with limitations. A completed plan or prototype alone supplies no recipient acceptance."
+    }
+  },
+  "failure_modes": [
+    {
+      "mistake": "Building the most realistic prototype by default",
+      "symptom": "The team completes a full application or full-scale device before clarifying the uncertainty.",
+      "consequence": "Resources are spent on details that cannot change the next decision.",
+      "prevention": "Select realism by observation needed.",
+      "recovery": "Reduce scope to the mechanism, interaction, or interface that matters."
+    },
+    {
+      "mistake": "Confusing a demonstration with an experiment",
+      "symptom": "Only a favorable example is shown and no alternative or failure condition is considered.",
+      "consequence": "The result cannot distinguish explanations.",
+      "prevention": "Define a comparison or discriminating observation.",
+      "recovery": "Relabel the demonstration and plan the missing comparison."
+    },
+    {
+      "mistake": "Pseudoreplication",
+      "symptom": "Many readings from one treated unit are counted as many independent units.",
+      "consequence": "Uncertainty is understated.",
+      "prevention": "Identify assignment and analysis units and dependence before collecting.",
+      "recovery": "Reanalyze at the appropriate level or collect genuine replication."
+    },
+    {
+      "mistake": "Promoting a pilot into proof of efficacy",
+      "symptom": "Successful delivery or a few favorable cases become a general effect claim.",
+      "consequence": "The method's learning aim is overstated.",
+      "prevention": "Set feasibility objectives and progression criteria.",
+      "recovery": "Report feasibility and prepare a separately justified definitive study if needed."
+    },
+    {
+      "mistake": "Peeking and stopping at a favorable result",
+      "symptom": "Repeated outcome checks continue until a desired threshold appears.",
+      "consequence": "The inference can become unreliable.",
+      "prevention": "Set suitable stopping/monitoring methods beforehand.",
+      "recovery": "Report deviations and use an appropriate analysis or independent follow-up."
+    },
+    {
+      "mistake": "Using generated users as participant evidence",
+      "symptom": "An AI role-play is reported as interviews, usability findings, or customer validation.",
+      "consequence": "Human behavior is fabricated.",
+      "prevention": "Label synthetic critique and route human questions to actual authorized research.",
+      "recovery": "Correct the evidence class and remove unsupported user claims."
+    },
+    {
+      "mistake": "Testing a model with development cases alone",
+      "symptom": "Prompts or parameters are tuned on every evaluation example.",
+      "consequence": "The score may reflect adaptation to known cases.",
+      "prevention": "Preserve an appropriate independent assessment and report prior exposure.",
+      "recovery": "Label developmental results and obtain a suitable fresh assessment."
+    },
+    {
+      "mistake": "Treating simulation output as physical proof",
+      "symptom": "A model result is accepted without its assumptions, limits, or validation context.",
+      "consequence": "An unmodeled mechanism can invalidate the decision.",
+      "prevention": "State intended use and evaluate credibility for that use.",
+      "recovery": "Bound the conclusion and collect appropriate referent evidence."
+    },
+    {
+      "mistake": "Blocking authorized local work with a blanket experiment approval",
+      "symptom": "The AI repeatedly asks to build or run what the user already requested.",
+      "consequence": "A reversible task stalls without reducing real uncertainty.",
+      "prevention": "Read and preserve existing authority; distinguish new external consequences.",
+      "recovery": "Proceed within granted scope and ask only about the genuinely missing action."
+    },
+    {
+      "mistake": "Discarding failed or inconclusive runs",
+      "symptom": "Only successful trials remain in the report.",
+      "consequence": "The artifact's limits and the true learning record disappear.",
+      "prevention": "Retain exclusions, failures, and deviations with reasons.",
+      "recovery": "Restore the record and reassess the conclusion."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "EXPER-C01",
+      "statement": "GOV.UK describes prototypes ranging from sketches to realistic code, choosing the form for the need. It distinguishes realistic interaction testing from production code quality and warns against moving prototype code directly into a live service.",
+      "source_ids": [
+        "EXPER-S01"
+      ],
+      "evidence_class": "Official service-design practice guidance",
+      "applicability": "Software/service prototyping; adapting fidelity selection to other domains is kit design judgment.",
+      "limitations": "Its alpha-phase requirements and prototype-kit rules apply to its service context, not every R&D task."
+    },
+    {
+      "claim_id": "EXPER-C02",
+      "statement": "NIST's completely randomized design assigns factor levels randomly to experimental units and discusses run order, factor levels, and replications.",
+      "source_ids": [
+        "EXPER-S02"
+      ],
+      "evidence_class": "Official engineering-statistics handbook",
+      "applicability": "Suitable controlled scientific/engineering designs with the stated assumptions.",
+      "limitations": "The page's single-factor model is an example, not a universal design or sample-size formula for all experiments."
+    },
+    {
+      "claim_id": "EXPER-C03",
+      "statement": "NIST describes blocking as grouping comparable conditions to account for important nuisance factors while comparing the factor of interest, with randomization handling remaining variation where appropriate.",
+      "source_ids": [
+        "EXPER-S03"
+      ],
+      "evidence_class": "Official engineering-statistics handbook",
+      "applicability": "Experiments where batches, operators, time, material, or other controllable conditions could affect the response.",
+      "limitations": "The design and analysis must accommodate the actual factors, dependence, and interactions; blocking is not a remedy for every confounder."
+    },
+    {
+      "claim_id": "EXPER-C04",
+      "statement": "Lakens describes several sample-size justifications, including precision, power, population coverage, and resource constraints. The choice should match the inferential goal and communicate which effect sizes or uncertainty the study can inform.",
+      "source_ids": [
+        "EXPER-S04"
+      ],
+      "evidence_class": "Original methodological guidance article",
+      "applicability": "Quantitative experiment and estimation planning.",
+      "limitations": "A resource-limited study can be informative for a bounded question without supporting a definitive effect claim. No universal sample or power threshold follows."
+    },
+    {
+      "claim_id": "EXPER-C05",
+      "statement": "The CONSORT pilot extension distinguishes feasibility objectives from definitive efficacy/effectiveness questions and calls for explaining pilot objectives, sample rationale, progression criteria where applicable, and relevant unintended consequences.",
+      "source_ids": [
+        "EXPER-S05"
+      ],
+      "evidence_class": "Original consensus reporting guideline",
+      "applicability": "Directly applies to randomized pilot/feasibility trials ahead of definitive RCTs; other pilot uses require adaptation.",
+      "limitations": "A reporting checklist does not establish valid conduct, and a clinical-trial extension is not mandatory for a local software prototype."
+    },
+    {
+      "claim_id": "EXPER-C06",
+      "statement": "COS preregistration guidance separates planned from unplanned analyses, discusses protected data for testing discoveries, and recommends transparent changes. It also permits valuable exploratory follow-up.",
+      "source_ids": [
+        "EXPER-S06"
+      ],
+      "evidence_class": "Official open-science method guidance",
+      "applicability": "Preserving the status of confirmatory hypotheses and analysis decisions.",
+      "limitations": "Preregistration does not certify sound design or require every exploratory artifact check to use a public registry."
+    },
+    {
+      "claim_id": "EXPER-C07",
+      "statement": "NASA-STD-7009B addresses model intended/permissible use, assumptions, verification against design, validation against suitable representations or data, and characterization of uncertainty and limits.",
+      "source_ids": [
+        "EXPER-S07"
+      ],
+      "evidence_class": "Official NASA technical standard, dated 2024-03-05",
+      "applicability": "NASA-scope modeling/simulation; selected reasoning can inform other model-based decisions.",
+      "limitations": "The full NASA process and authority structure are not universal requirements. A model must be assessed for the proposed use; documentation alone supplies no physical validation."
+    },
+    {
+      "claim_id": "EXPER-C08",
+      "statement": "Microsoft's pre-experiment guidance ties a hypothesis to measurable outcomes, considers affected-unit statistical power, and discusses stable identity, interference, enterprise assignment, and exposure logging.",
+      "source_ids": [
+        "EXPER-S08"
+      ],
+      "evidence_class": "Primary operating-platform practice guidance",
+      "applicability": "Controlled digital experiments and analogous assignment problems.",
+      "limitations": "The operating details of a large platform do not establish a small team's default traffic, duration, or design."
+    },
+    {
+      "claim_id": "EXPER-C09",
+      "statement": "Microsoft's monitoring guidance includes data-quality, overall, diagnostic, and guardrail metrics, handles repeated looks and sample-ratio mismatch, and warns that novelty and unstable segment selection can distort interpretation.",
+      "source_ids": [
+        "EXPER-S09"
+      ],
+      "evidence_class": "Primary operating-platform practice guidance",
+      "applicability": "Monitoring suitable digital experiments while distinguishing inference from defect detection.",
+      "limitations": "Guardrails and statistical methods must fit the study and follow-up; the page's example durations should not be copied as universal rules."
+    },
+    {
+      "claim_id": "EXPER-C10",
+      "statement": "Google's ML engineering guidance recommends testing infrastructure separately from model behavior, checking held-out and later data, and examining discrepancies between training and serving paths. It notes that developers are not typical end users.",
+      "source_ids": [
+        "EXPER-S10"
+      ],
+      "evidence_class": "Primary practitioner guidance",
+      "applicability": "ML software prototypes, evaluation infrastructure, and separation of offline checks from user outcomes.",
+      "limitations": "The source largely concerns predictive ML and includes legacy examples. It is not a complete generative-AI evaluation standard."
+    },
+    {
+      "claim_id": "EXPER-R01",
+      "statement": "Recommendation: make the reusable prompt select a test by uncertainty and evidence needed, then preserve separate plan, authorized build/run action, actual execution record, and bounded learning result. Allow a small authorized local check to proceed without unnecessary approval rituals.",
+      "source_ids": [
+        "EXPER-S01",
+        "EXPER-S04",
+        "EXPER-S05",
+        "EXPER-S06",
+        "EXPER-S07"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "All kit domains with proportionate adaptation.",
+      "limitations": "The combined workflow and authority wording are design judgments rather than an externally validated universal process."
+    }
+  ],
+  "sources": [
+    {
+      "id": "EXPER-S01",
+      "title": "Making prototypes",
+      "url": "https://www.gov.uk/service-manual/design/making-prototypes",
+      "publisher": "GOV.UK Service Manual / Design community",
+      "published_or_updated": "Published 2016-10-18; no later update date displayed in the inspected page.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official practice guidance",
+      "supported_claim_ids": [
+        "EXPER-C01",
+        "EXPER-R01"
+      ],
+      "limitations": "Government service context; prototype quality exceptions do not waive actual privacy or operational obligations.",
+      "note": "Inspected prototype types, code-prototype uses, sharing, and prototype-versus-live service distinctions."
+    },
+    {
+      "id": "EXPER-S02",
+      "title": "NIST/SEMATECH e-Handbook, 5.3.3.1 Completely randomized designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+      "publisher": "NIST/SEMATECH",
+      "published_or_updated": "[uncertain] No page-specific publication/update date is displayed.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering-statistics handbook",
+      "supported_claim_ids": [
+        "EXPER-C02"
+      ],
+      "limitations": "Single-factor examples and statistical assumptions require adaptation.",
+      "note": "Inspected random assignment to experimental units, randomized run order, and replications."
+    },
+    {
+      "id": "EXPER-S03",
+      "title": "NIST/SEMATECH e-Handbook, 5.3.3.2 Randomized block designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "publisher": "NIST/SEMATECH",
+      "published_or_updated": "[uncertain] No page-specific publication/update date is displayed.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering-statistics handbook",
+      "supported_claim_ids": [
+        "EXPER-C03"
+      ],
+      "limitations": "Illustrative blocking designs do not specify the best analysis for every dependent or interacting system.",
+      "note": "Inspected nuisance factors, homogeneous blocks, randomization, and a batch/furnace example."
+    },
+    {
+      "id": "EXPER-S04",
+      "title": "Sample Size Justification",
+      "url": "https://online.ucpress.edu/collabra/article/8/1/33267/120491/Sample-Size-Justification",
+      "publisher": "Collabra: Psychology / Daniel Lakens",
+      "published_or_updated": "2022-03-22",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original methodological article",
+      "supported_claim_ids": [
+        "EXPER-C04",
+        "EXPER-R01"
+      ],
+      "limitations": "Quantitative inference guidance; domain-specific ethical and design requirements remain separate.",
+      "note": "Inspected inferential aims, resource constraints, desired precision, power, effect-size justification, and sensitivity."
+    },
+    {
+      "id": "EXPER-S05",
+      "title": "CONSORT 2010 statement: extension to randomised pilot and feasibility trials",
+      "url": "https://link.springer.com/article/10.1186/s40814-016-0105-8",
+      "publisher": "Pilot and Feasibility Studies / Eldridge and colleagues",
+      "published_or_updated": "2016-10-21",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original consensus reporting guideline",
+      "supported_claim_ids": [
+        "EXPER-C05",
+        "EXPER-R01"
+      ],
+      "limitations": "Scope is randomized pilots preceding definitive RCTs; check current formal reporting requirements for a new study.",
+      "note": "Inspected scope, feasibility aims, sample rationale, progression, and interpretation. This is the journal's companion publication of the BMJ extension."
+    },
+    {
+      "id": "EXPER-S06",
+      "title": "Preregistration",
+      "url": "https://www.cos.io/initiatives/prereg",
+      "publisher": "Center for Open Science",
+      "published_or_updated": "[uncertain] No publication/update date is displayed in the inspected content.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official research-method guidance",
+      "supported_claim_ids": [
+        "EXPER-C06",
+        "EXPER-R01"
+      ],
+      "limitations": "Some FAQs refer to a legacy campaign. Current registry procedures need fresh inspection before a submission.",
+      "note": "Inspected planned/unplanned work, holdouts, exploratory analysis, and transparent changes."
+    },
+    {
+      "id": "EXPER-S07",
+      "title": "NASA-STD-7009B: Standard for Models and Simulations",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+      "publisher": "NASA Office of the Chief Engineer",
+      "published_or_updated": "2024-03-05",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official technical standard",
+      "supported_claim_ids": [
+        "EXPER-C07",
+        "EXPER-R01"
+      ],
+      "limitations": "NASA requirements apply within their stated scope. The catalog page contains mixed historical metadata; the dated revision-B document was inspected.",
+      "note": "Inspected sections 4.1.1, 4.2.1, 4.2.3–4.2.7, and 4.3 use limits."
+    },
+    {
+      "id": "EXPER-S08",
+      "title": "Patterns of Trustworthy Experimentation: Pre-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2020-07-31",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary practitioner guidance",
+      "supported_claim_ids": [
+        "EXPER-C08"
+      ],
+      "limitations": "Large-scale digital-product context; illustrative defaults are not adopted as universal requirements.",
+      "note": "Inspected hypothesis, units/power, identifier stability, enterprise constraints, logging, and rollout discussion."
+    },
+    {
+      "id": "EXPER-S09",
+      "title": "Patterns of Trustworthy Experimentation: During-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2021-01-25",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary practitioner guidance",
+      "supported_claim_ids": [
+        "EXPER-C09"
+      ],
+      "limitations": "Study-specific monitoring and inferential design remain necessary.",
+      "note": "Inspected metric taxonomy, repeated looks, allocation checks, segments, and novelty effects."
+    },
+    {
+      "id": "EXPER-S10",
+      "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "publisher": "Google for Developers / Martin Zinkevich",
+      "published_or_updated": "Displayed last updated 2025-08-25 UTC.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary engineering practice guidance",
+      "supported_claim_ids": [
+        "EXPER-C10"
+      ],
+      "limitations": "Predictive-ML practitioner advice with legacy examples, not a universal AI assurance standard.",
+      "note": "Inspected infrastructure testing, held-out/later-data checks, training-serving differences, and developer-versus-user context."
+    }
+  ],
+  "source_url": "https://www.gov.uk/service-manual/design/making-prototypes",
+  "research_gaps": [
+    "[uncertain] No actual experiment, artifact, sample, or intended-use context was supplied. No execution, causal finding, power calculation, hazard assessment, participant approval, or readiness claim is made.",
+    "[uncertain] No single sample size, effect threshold, prototype fidelity, statistical method, or stopping rule is justified across these domains. The task-specific question and evidence must supply those choices.",
+    "Generative-AI evaluation needs task-specific rubric quality, data provenance, contamination assessment, stochastic behavior handling, and appropriate expert review beyond the predictive-ML source used here.",
+    "Clinical reporting guidance was inspected as a bounded example of feasibility-versus-efficacy distinctions. A current formal clinical study must check applicable current standards and institutional requirements.",
+    "The full Google ML Test Score PDF could not be opened; it is not included as a verified source. Google's accessible practitioner guidance supports the narrower claims recorded instead.",
+    "The NASA catalog has inconsistent historical date fields. Use the inspected dated 2024 revision-B document and verify the applicable revision before formal use.",
+    "The effectiveness of this combined prompt workflow for the user's team remains untested."
+  ],
+  "artifact_templates": {
+    "small_test_note": {
+      "fields": [
+        "Test ID/version/date",
+        "Question and decision",
+        "Artifact/context/baseline",
+        "What is real versus mocked",
+        "Observation and criterion",
+        "Authorized action and resource boundary",
+        "Actual run/result or not-run status",
+        "Limitation and next action/owner"
+      ]
+    },
+    "experiment_plan": {
+      "fields": [
+        "Artifact/protocol ID and versions",
+        "Exploratory or confirmatory status; prior outcome exposure",
+        "Hypothesis and competing explanation",
+        "Decision and intended use",
+        "Prototype fidelity and excluded conditions",
+        "Population/material/environment",
+        "Assignment, observation, and analysis units",
+        "Factors, controls, order, randomization/blocking",
+        "Outcome/metric definitions and measurement",
+        "Sample/precision/effect rationale and constraints",
+        "Analysis/exclusions/missingness",
+        "Stopping, monitoring, guardrails and response owner",
+        "Dependencies/resources and actual authority",
+        "Domain review/participant procedure when applicable",
+        "Evidence expected and remaining limitations",
+        "Review/continue/revise/stop criteria"
+      ]
+    },
+    "prototype_record": {
+      "fields": [
+        "Version and source/artifact location",
+        "Relevant architecture or mechanism",
+        "Fidelity by dimension",
+        "Stubbed/mock components",
+        "Data/material provenance",
+        "Setup and operating conditions",
+        "Known limitations",
+        "Local/connected/physical/participant status",
+        "Owner"
+      ]
+    },
+    "run_record": {
+      "columns": [
+        "Run ID/time",
+        "Protocol and artifact versions",
+        "Unit/condition/assignment",
+        "Actual inputs",
+        "Instrument/configuration",
+        "Raw output location",
+        "Outcome",
+        "Errors/deviations/exclusions",
+        "Stop event",
+        "Operator"
+      ],
+      "rule": "Do not omit failed runs without recording the reason. Protect sensitive records under the actual project procedure."
+    },
+    "results_record": {
+      "fields": [
+        "Question and planned comparison",
+        "Actual execution/coverage",
+        "Data-quality and protocol deviations",
+        "Outcome estimates and uncertainty where justified",
+        "Exploratory follow-up separately labeled",
+        "Support/contradiction/inconclusive status",
+        "Alternative explanations",
+        "Generalization/scale limits",
+        "Recommendation and next owner",
+        "Sources/raw records and reproduction steps"
+      ]
+    },
+    "simulation_record": {
+      "fields": [
+        "Intended/proposed use",
+        "Model/version and assumptions",
+        "Inputs, units, and parameter ranges",
+        "Implementation checks",
+        "Validation referents and supported domain",
+        "Uncertainty and sensitivity",
+        "Excluded mechanisms and unsupported uses",
+        "Actual results and decision limit"
+      ],
+      "rule": "Tailor detail to consequences; do not impose NASA documentation on a trivial local calculation."
+    },
+    "handoff": {
+      "fields": [
+        "Origin artifact/protocol/run versions",
+        "Accepted bounded finding",
+        "Actual evidence class",
+        "Unresolved assumptions/failures",
+        "Setup and data access",
+        "Required next validation",
+        "Receiving owner and acceptance condition",
+        "Reopening trigger"
+      ]
+    }
+  },
+  "worked_examples": [
+    {
+      "label": "Illustrative software/AI example; no build or evaluation occurred",
+      "weak_input": "Build an AI helper and prove users prefer it.",
+      "useful_output_fragment": {
+        "question": "Can the proposed helper complete a defined setup task with fewer specified errors than the current guidance on suitable assessment cases?",
+        "prototype": "A bounded functional slice; label stubbed identity/payment integrations.",
+        "design": "Separate development examples from protected assessment; use an explicit rubric and retain outputs and failures. Actual user preference remains a different question requiring suitable participant research.",
+        "authority": "If the user authorized the scoped local build and local evaluation, proceed within that scope; new user recruitment or live rollout remains separate."
+      },
+      "unproven": "Population preference, sustained task benefit, live reliability, costs, and demand."
+    },
+    {
+      "label": "Illustrative engineering example; no physical test occurred",
+      "weak_input": "Print a miniature enclosure and show the final product will not overheat.",
+      "useful_output_fragment": {
+        "question": "Which thermal mechanism and operating condition should this prototype investigate?",
+        "prototype": "A bench artifact with dimensions, material, load, airflow, sensor location, and calibration relevant to the question.",
+        "design": "Record what scale changes omit. Define a baseline and independent units/runs; distinguish repeated sensor readings from replication.",
+        "result_status": "Not run. A valid local result would support only the tested envelope."
+      },
+      "unproven": "Full-scale performance, safe operation, manufacturing variation, and lifetime reliability."
+    },
+    {
+      "label": "Illustrative scientific pilot; no participants or samples were studied",
+      "weak_input": "Use a tiny pilot to prove treatment A works.",
+      "useful_output_fragment": {
+        "question": "Can the measurement and delivery procedures support a later study?",
+        "outcomes": "Feasibility of obtaining usable measurements and following the planned procedure.",
+        "progression": "Proceed, revise, or stop criteria need a rationale tied to the future study. Do not present this pilot as a definitive efficacy test."
+      },
+      "unproven": "Treatment effect, precise effect size, generalization, and applicable study authorization."
+    },
+    {
+      "label": "Illustrative business pilot; no customers were contacted or charged",
+      "weak_input": "Run an offer test with our few leads and declare a winning price.",
+      "useful_output_fragment": {
+        "question": "Which offer terms and delivery assumptions can be learned with the available leads?",
+        "design": "First assess whether a causal price comparison is informative. If not, propose an appropriately labeled comprehension or paid-delivery pilot with realistic obligations and explicit authority.",
+        "outcomes": "Record actual commitments, purchases, delivery, refunds, and follow-up only if execution occurs."
+      },
+      "unproven": "A general revenue effect, broad willingness to pay, mature retention, and profit."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inspect artifacts, propose discriminating questions, choose a proportional method, draft plans, implement/run authorized reversible local work when actually requested, analyze records, and preserve limitations.",
+    "decision_owner": "Choose consequential learning investments, scope changes, adoption, and continue/revise/stop decisions. Existing instructions may already settle these choices.",
+    "builder_operator": "Prepare the actual artifact, instrumentation, environment, operating procedure, raw records, and bounded execution within competence and authority.",
+    "method_and_domain_review": "Review design, measurement, inference, physical/scientific constraints, and applicable participant/institutional procedures where the actual task requires expertise.",
+    "authority": "Separate plan completeness, action authorization, execution, and result acceptance. Do not use a workflow checkpoint as a reason to repeat permission for authorized steps.",
+    "stop": "Pause only the dependent action when essential authority, safe procedure, measurement validity, or required review is absent. Continue unaffected preparation and analysis and name the exact unresolved condition."
+  },
+  "handoffs": [
+    {
+      "to": "Exploratory research",
+      "pass": "Unexpected results, competing explanations, failed assumptions, scope/context, and actual evidence records.",
+      "acceptance": "Research lead agrees which framing changed.",
+      "reopen": "A new mechanism or measurement issue changes the learning question."
+    },
+    {
+      "to": "Feature planning",
+      "pass": "Bounded capability/user-task findings, artifact/version, limitations, remaining requirements, and resource implications.",
+      "acceptance": "Planning owner distinguishes observed evidence from expected value.",
+      "reopen": "New use conditions or user evidence contradict the finding."
+    },
+    {
+      "to": "Data analysis",
+      "pass": "Protocol/analysis plan, unit definitions, raw records, randomization/order, measurement, exclusions, deviations, and prior data exposure.",
+      "acceptance": "Analyst confirms the records support the planned question.",
+      "reopen": "Data-quality issues or dependence changes the inference."
+    },
+    {
+      "to": "Problem solving and feasibility",
+      "pass": "Mechanism results, failed runs, actual conditions, constraints, and unresolved alternative explanations.",
+      "acceptance": "Technical owner accepts what is feasible within the tested envelope.",
+      "reopen": "Scale, integration, environment, or cost assumptions change."
+    },
+    {
+      "to": "Testing and validation",
+      "pass": "Artifact, requirements, prototype fidelity, known mocks, actual measurements, uncertainty, and broader intended-use questions.",
+      "acceptance": "Validation owner agrees the evidence needed beyond the prototype.",
+      "reopen": "Downstream testing reveals an omitted mechanism or intended-use failure."
+    },
+    {
+      "to": "Commercial analysis",
+      "pass": "Actual offer/behavior evidence, cohort/follow-up, delivery conditions, costs, and distinction between stated and observed actions.",
+      "acceptance": "Commercial owner accepts the claim boundary.",
+      "reopen": "Refunds, retention, or fulfillment change the outcome."
+    },
+    {
+      "to": "Documentation and transfer",
+      "pass": "Versioned artifact/protocol/raw records, setup, limitations, failure modes, data rights/access, and recipient task.",
+      "acceptance": "Receiving owner demonstrates the agreed task and records actual acceptance.",
+      "reopen": "Recipient cannot reproduce setup or the proposed use exceeds the evidence."
+    }
+  ],
+  "prompt_design": {
+    "route": "Use for designing or building a bounded prototype, simulation, pilot, or experiment; support plan-only and already-authorized execution modes.",
+    "entry_modes": [
+      "New hypothesis or concept",
+      "Existing prototype or proposed design",
+      "Supplied protocol/data",
+      "Failed or inconclusive test",
+      "A narrow authorized local build/check"
+    ],
+    "opening": "Identify what uncertainty the artifact should resolve and choose the smallest method that can discriminate it. Inspect existing material and authority first. Ask at most three material questions; continue independent work.",
+    "depths": {
+      "quick": "One learning question, minimal artifact, observation, authority, actual result if run, limitation, and next action.",
+      "working": "A versioned plan, relevant design/instrumentation checks, bounded build/run records, results and handoff.",
+      "formal": "A domain-appropriate protocol, quantitative justification or qualitative rationale, required review, preserved analysis plan, and independently checked evidence."
+    },
+    "outputs": [
+      "experiment_plan.md or one small test note",
+      "prototype specification and actual artifact only if creation is authorized and possible",
+      "experiment_results.md and execution/raw records only after actual execution",
+      "Explicit not-run, failed, or inconclusive status when applicable"
+    ],
+    "tools": "Use only available tools/access. Without build/runtime access, provide a concrete design, setup steps, and expected record structure; do not claim an artifact or run exists. Browsing supports current method/dependency checks, not fabricated participant or field evidence.",
+    "beginner_coaching": "Define fidelity, control, experimental unit, nuisance factor, power, guardrail, and preregistration briefly only when used. Show one small plan/result fragment. Keep the next action concrete.",
+    "checks": [
+      "Question and competing explanation explicit",
+      "Real/mocked dimensions visible",
+      "Units and dependence handled",
+      "Measurement and analysis fit the claim",
+      "Sample/time/resources support a bounded inference",
+      "Stopping and applicable risks covered",
+      "Actual authority honored without repeat approval",
+      "Planned, executed, and accepted states separated",
+      "Negative/synthetic evidence honestly labeled"
+    ],
+    "refresh": "Check current versions, platform behavior, costs, methods/standards, and applicable institutional procedures before consequential use. Record source access date and scope."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Choose prototype fidelity by what must be observed, not by how finished the artifact can look.",
+      "reason": "A small useful artifact can answer the next question without pretending to be production-ready.",
+      "basis": [
+        "EXPER-C01"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 2,
+      "recommendation": "Require an explicit discriminating question and units before proposing an experiment.",
+      "reason": "Controls, assignment, nuisance variation, and replication depend on the actual comparison.",
+      "basis": [
+        "EXPER-C02",
+        "EXPER-C03",
+        "EXPER-C08"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 3,
+      "recommendation": "Make resource-constrained and low-sample routes honest and useful.",
+      "reason": "Sample justification should match the inferential aim; infeasible definitive tests can be reframed as narrower learning.",
+      "basis": [
+        "EXPER-C04",
+        "EXPER-C05"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 4,
+      "recommendation": "Keep exploratory changes and confirmatory analysis status visible.",
+      "reason": "Planning and transparency support interpretation without banning discovery.",
+      "basis": [
+        "EXPER-C06"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 5,
+      "recommendation": "State simulation and offline-evaluation limits before adoption claims.",
+      "reason": "Model validity and infrastructure behavior answer narrower questions than real-world intended-use results.",
+      "basis": [
+        "EXPER-C07",
+        "EXPER-C10"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 6,
+      "recommendation": "Plan monitoring and retain failure, deviation, and inconclusive outcomes.",
+      "reason": "A valid learning record can change the next action even when the preferred result does not appear.",
+      "basis": [
+        "EXPER-C05",
+        "EXPER-C09"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 7,
+      "recommendation": "Explicitly support authorized local building and checking without repeated permission.",
+      "reason": "Plan/action/result distinctions should prevent false execution claims while preserving useful autonomy.",
+      "basis": [
+        "EXPER-R01"
+      ],
+      "status": "Kit design judgment rather than a source-established rule"
+    }
+  ],
+  "uncertain": [
+    "sources",
+    "research_gaps"
+  ]
+}

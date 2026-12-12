@@ -1,0 +1,57 @@
+topic: App quality pass skill - verification of rule-forming claims (report 13, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/13-premium-app-psychology.md that would become a rule in an
+  "app quality pass" skill: the states every screen needs (empty, loading, error, offline, permission denied, limit
+  reached, payment failed, undo), response-time limits, and a one-hour "break it on purpose" test. Psychology and
+  pricing claims are checked to decide what must NOT become a rule. Haptics (interaction-motion), the look of a screen
+  (ui-visual-craft), failed-payment messages and cancel flows (user-retention) and sound design are out of scope.
+freshness: "Sources current to 2026-12-11. Prefer the paper, the platform's own documentation or the vendor's own report. A blog that repeats a number is not the source."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android), websites and web apps. Flutter out of scope."
+prior_work: >
+  Already checked, reuse and do not redo: master-prompts/interaction-motion/references/perceived-speed.md (Nielsen 0.1/1/10 s
+  limits, checked 2026-12-08); research/ux-retention/results/ (RevenueCat 32.2% vs 15.2% billing-error cancellations, 55.4% of
+  3-day-trial cancellations on day 0, AI-app figures, Apple billing grace 3/16/28 days); research/onboarding-paywalls/results/
+  Apple_and_Google_billing_recovery_states.json. Re-open the source only if the claim here differs.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Response time limits and loading feedback
+    priority: 1
+    description: >
+      Miller 1968 and Nielsen 0.1/1/10 s limits; UX Tigers progress-indicator rules (delay spinner about 1 s, skeleton up to 3 s,
+      percent-done past 10 s, notify past 60 s); Superhuman "100 ms rule" credited to Paul Buchheit; Linear "sub-16 ms";
+      platform thresholds from primary docs: Android vitals (slow cold start, ANR, slow and frozen frames), web.dev Core Web
+      Vitals (LCP, INP, CLS), Apple HIG loading and launching guidance, MetricKit hang rates.
+  - name: Screen states and recovery rules
+    priority: 1
+    description: >
+      The 9-state checklist: empty-state types and the "what, why, next" formula; undo versus confirm (Aza Raskin, WCAG 3.3.4,
+      WCAG 2.2.1 for toasts); permission priming and denied recovery (Apple HIG and guideline 5.1.1, Android permission docs,
+      deep link to Settings); HTTP 429 and Retry-After; offline outbox and last-write-wins; Apple StoreKit grace period and
+      Adapty 15-20% claim; App Review guideline 2.1 app completeness; "never colour alone" (WCAG 1.4.1).
+  - name: Break it on purpose test tooling
+    priority: 1
+    description: >
+      Playwright facts (setOffline, page.route, route.fulfill, toHaveScreenshot, pinned Docker image tag mcr.microsoft.com/playwright:v1.64.0-noble,
+      Playwright MCP), Maestro and Maestro MCP, Stripe CLI trigger invoice.payment_failed with --override, Stripe test cards
+      4000000000000341 and 4000002760003184, Stripe Smart Retries default, Xcode StoreKit configuration (billing grace, billing retry,
+      renewal rate, Transaction Manager), Apple Sandbox cannot simulate grace; iOS and Android network throttling tools for a
+      native app (Network Link Conditioner, Android emulator network settings, Expo notes).
+  - name: Psychology claims behind the polish argument
+    priority: 1
+    description: >
+      Shi, Huo and Hou 2021 EEG N400 price and design; Tuch et al. 2012 and Hamborg et al. 2014 "what is usable is beautiful";
+      Kurosu and Kashimura, Tractinsky r=0.63; Reber, Schwarz and Winkielman 2004; Kahneman and Redelmeier peak-end and the
+      682-patient study; de Matos 2007 service recovery paradox; McCollough 2000; Tim Gabe "25% of UX reasoning never ships"
+      and the 2009 University of York navigation study; Buell and Norton 2011 labor illusion numbers; Kirmani and Rao 2000.
+  - name: Pricing power, RevenueCat figures and app teardowns
+    priority: 1
+    description: >
+      "2x-5x pricing power" (find any source); Rao and Monroe 1989 r=0.341 and the 0.286 update; Wadhwa and Zhang 2015 rounded
+      prices; RevenueCat State of Subscription Apps 2026 and 2025 (115,000 apps, 16B USD, 3% revenue from 2025 apps, 9.8% vs 4.3%
+      trial rate by price, 38.7% vs 2.1%, plan duration shares, lifetime share); Blinkist +23% and -55%, Mojo 60% to 80%; Flighty
+      (15 flight phases, first flight free, prices); Superhuman Van Westendorp 29 dollars rounded to 30; Opal 10M ARR; Endel
+      pricing; Arc to Dia quote; Raycast 2.0 memory; Not Boring Camera award; Gentler Streak.

@@ -1,0 +1,527 @@
+{
+ "item_name": "Reanimated 4 and Gesture Handler 2 (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "RN-01",
+   "report_claim": "Reanimated 4 is the current line; animations run on the UI thread via useSharedValue/useAnimatedStyle/withSpring.",
+   "verdict": "verified",
+   "corrected_statement": "Reanimated 4.x is current (docs compatibility table lists 4.9.x; the GitHub release feed shows 4.8.1 on 2026-12-04, so 4.9 may be unreleased or pre-release [uncertain]). useSharedValue/useAnimatedStyle/withSpring remain the worklet API.",
+   "source_ids": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Docs table (4.9.x) and releases feed (4.8.1) disagree on newest; treat 4.8 as safe latest stable."
+  },
+  {
+   "claim_id": "RN-02",
+   "report_claim": "Reanimated 4 retains backward-compatible worklets (report omits the install requirements).",
+   "verdict": "corrected",
+   "corrected_statement": "Reanimated 4 supports only the New Architecture (Paper/Legacy dropped) and requires the separate react-native-worklets package; worklets Babel plugin moved to 'react-native-worklets/plugin' (old path re-exported). Reanimated 3 will not work with react-native-worklets installed. Apps on Legacy Architecture should stay on latest 3.x.",
+   "source_ids": [
+    "S1",
+    "S2"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Migration page states no minimum RN version; the compatibility table pairs each 4.x minor with RN and worklets versions."
+  },
+  {
+   "claim_id": "RN-03",
+   "report_claim": "Reanimated 4 adds CSS Transitions and CSS Animations style props.",
+   "verdict": "verified",
+   "corrected_statement": "Reanimated 4 has CSS animations (animationName keyframes object, duration, timing function, delay, iteration count, direction, fill mode, play state) and CSS transitions (transitionProperty, transitionDuration, etc.) on Animated components.",
+   "source_ids": [
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Only some style props animate (see 'Supported style properties' page, not read)."
+  },
+  {
+   "claim_id": "RN-04",
+   "report_claim": "Use CSS transitions for simple declarative state changes; worklets and Gesture Handler for continuous gestures.",
+   "verdict": "verified",
+   "corrected_statement": "Docs say transitions fire on a re-render with a new style value, and updating a shared value does NOT trigger a transition (use useAnimatedStyle). Gesture-, scroll- or shared-value-driven motion should use useAnimatedStyle. Discrete props (e.g. flexDirection, justifyContent) switch without animating unless transitionBehavior is set. CSS animations take keyframes as an object (no global @keyframes).",
+   "source_ids": [
+    "S4",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Web support for CSS animations not stated on the pages read."
+  },
+  {
+   "claim_id": "RN-05",
+   "report_claim": "Older spring stopping options were removed in Reanimated 4.",
+   "verdict": "verified",
+   "corrected_statement": "withSpring restDisplacementThreshold and restSpeedThreshold were replaced by a single relative energyThreshold (default 6e-9). Also, duration now means perceptual duration; real time is 1.5x, so divide old duration values by 1.5. Old defaults are importable as Reanimated3DefaultSpringConfig.",
+   "source_ids": [
+    "S1",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Current withSpring page does not itself mention the removal; the migration page does."
+  },
+  {
+   "claim_id": "RN-06",
+   "report_claim": "The removal requires updated withSpring configs in @gorhom/react-native-bottom-sheet.",
+   "verdict": "uncertain",
+   "corrected_statement": "No source found that says gorhom bottom-sheet breaks on the removed thresholds. Gorhom's animate config still passes restDisplacementThreshold/restSpeedThreshold (value 10) on iOS; unknown props are ignored by Reanimated 4 so it likely degrades to default rest behaviour rather than crashing [uncertain]. The Reanimated migration guide's gorhom note concerns useWorkletCallback removal (needs a patch/PR #2356), not springs. Issue/PR #1848 is a 2024 reduceMotion read-only crash fix, unrelated to Reanimated 4.",
+   "source_ids": [
+    "S1",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Did not read gorhom current v5 source or issues for Reanimated 4; check its changelog before asserting."
+  },
+  {
+   "claim_id": "RN-07",
+   "report_claim": "useAnimatedScrollHandler requires scrollEventThrottle={16} on the ScrollView.",
+   "verdict": "uncertain",
+   "corrected_statement": "No official statement found that it is required. The Reanimated useAnimatedScrollHandler page (as fetched) does not mention scrollEventThrottle. React Native docs say scrollEventThrottle limits event frequency in ms (default 0) and values <= 16 disable throttling. Treat {16} as a practitioner convention for per-frame events, not a Reanimated rule. [uncertain]",
+   "source_ids": [
+    "S9",
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "A search snippet claimed an official example includes scrollEventThrottle={16}; the page fetch did not show it. Fetch-tool summaries can miss code; re-read the raw page to settle."
+  },
+  {
+   "claim_id": "RN-08",
+   "report_claim": "Reanimated animations respect reduced motion via config (implied: Bypass withSpring manually).",
+   "verdict": "corrected",
+   "corrected_statement": "All Reanimated animations default to ReduceMotion.System: when the OS setting is on, withTiming/withSpring jump straight to the target, withDecay returns current value, layout entering/layout animations reach end state instantly, exiting animations and shared transitions are omitted. ReduceMotion.Always disables regardless; ReduceMotion.Never keeps animating. So manual bypass is only needed for custom opacity cross-fades or Never/worklet-driven motion.",
+   "source_ids": [
+    "S11"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Page does not document ReducedMotionConfig component; withSpring page lists reduceMotion option default ReduceMotion.System."
+  },
+  {
+   "claim_id": "RN-09",
+   "report_claim": "useReducedMotion hook exists in Reanimated (implied live signal).",
+   "verdict": "corrected",
+   "corrected_statement": "useReducedMotion returns a boolean read synchronously for the setting as of app start; changing the setting does not re-render components, so it is not live. Supported on Android, iOS, web.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "For live updates use AccessibilityInfo reduceMotionChanged."
+  },
+  {
+   "claim_id": "RN-10",
+   "report_claim": "React Native detects reduced motion with AccessibilityInfo.isReduceMotionEnabled().",
+   "verdict": "verified",
+   "corrected_statement": "AccessibilityInfo.isReduceMotionEnabled() returns Promise<boolean>; AccessibilityInfo.addEventListener('reduceMotionChanged', handler) gives a live boolean and returns a subscription to remove(). Handler is true also when Android Transition Animation Scale is 'Animation off'. iOS-only prefersCrossFadeTransitions() reports Prefer Cross-Fade Transitions.",
+   "source_ids": [
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The report's citation cites it without the change event; the event is needed for live updates."
+  },
+  {
+   "claim_id": "RN-11",
+   "report_claim": "Gesture.Simultaneous / Gesture.Exclusive / Race compose gestures in Gesture Handler 2.",
+   "verdict": "verified",
+   "corrected_statement": "In GH 2: Race = one gesture wins, first to activate cancels others; Simultaneous = all may be active; Exclusive = priority by argument order, later ones wait for earlier to fail (e.g. double tap over single tap).",
+   "source_ids": [
+    "S14"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "2.x docs are marked no longer actively maintained."
+  },
+  {
+   "claim_id": "RN-12",
+   "report_claim": "Use simultaneousWith / waitFor / simultaneousHandlers to pair ScrollView with pan.",
+   "verdict": "corrected",
+   "corrected_statement": "GH 2 cross-component relations are .simultaneousWithExternalGesture(), .requireExternalGestureToFail(), .blocksExternalGesture(ref). 'simultaneousHandlers' and 'waitFor' are props of the older handler-component API. In GH 3 these are renamed simultaneousWith, requireToFail, block and accept gesture objects directly.",
+   "source_ids": [
+    "S14",
+    "S15"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Report mixes old (waitFor/simultaneousHandlers) and new naming; GH 2 docs page did not document waitFor itself."
+  },
+  {
+   "claim_id": "RN-13",
+   "report_claim": "Gesture Handler 2 is the current line.",
+   "verdict": "outdated-in-report",
+   "corrected_statement": "Gesture Handler 3 is stable (blog dated 2026-05-28; changelog shows 3.1.0 on 2026-07-17 and 3.5.1 on 2026-12-01). It is New-Architecture-only, adds a hooks API (usePanGesture etc.), renames callbacks (onStart->onActivate, onEnd->onDeactivate, onChange merged into onUpdate), and replaces Gesture.Race/Simultaneous/Exclusive with useCompetingGestures/useSimultaneousGestures/useExclusiveGestures. Old builder API kept; hooks and builder gestures cannot be mixed in relations.",
+   "source_ids": [
+    "S15",
+    "S16",
+    "S17"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Exact 3.0.0 release date not confirmed; blog page has conflicting dates (2026-05-28 vs 2026-02-05 metadata) [uncertain]."
+  },
+  {
+   "claim_id": "RN-14",
+   "report_claim": "ReanimatedSwipeable action rows arbitrate against vertical scrolling via Exclusive/waitFor.",
+   "verdict": "uncertain",
+   "corrected_statement": "ReanimatedSwipeable exists and was rewritten on the hooks API in GH 3 (props such as enabled, hitSlop, dragOffsetFromLeft accept SharedValues; dragOffsetFromRight accepts negative values). Could not fetch its own docs page (404), so the arbitration advice is unverified. [uncertain]",
+   "source_ids": [
+    "S15"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Component page URL returned 404; verify swipe-vs-scroll behaviour on device."
+  },
+  {
+   "claim_id": "RN-15",
+   "report_claim": "Set disableReanimated: true only on legacy gestures bypassing worklets.",
+   "verdict": "corrected",
+   "corrected_statement": "disableReanimated is a documented gesture config (default false) that turns off Reanimated integration for that gesture; it cannot be changed during the gesture lifecycle. It is not limited to 'legacy' gestures. GestureDetector uses Reanimated when any callback is a worklet and it is not disabled; inline callbacks are auto-workletized by the Babel plugin, separate or useCallback callbacks need 'worklet'. runOnJS is the other control.",
+   "source_ids": [
+    "S18"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Page is from the GH docs 'Reanimated interactions' section; version scope (2 vs 3 hooks) not stated."
+  },
+  {
+   "claim_id": "RN-16",
+   "report_claim": "useAnimatedGestureHandler (implied still usable with Reanimated).",
+   "verdict": "outdated-in-report",
+   "corrected_statement": "useAnimatedGestureHandler was removed in Reanimated 4; migrate to the Gesture Handler Gesture API (or hooks in GH 3).",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Report does not mention it; included because Reanimated 3-era code in the kit may use it."
+  },
+  {
+   "claim_id": "RN-17",
+   "report_claim": "Expo SDK ships Reanimated 4 (implied).",
+   "verdict": "corrected",
+   "corrected_statement": "Per sdk-N branch bundledNativeModules.json: SDK 53 -> Reanimated ~3.17.4 (RN 0.79); SDK 54 -> ~4.1.1 + worklets 0.5.1 (RN 0.81); SDK 55 -> 4.2.1 + 0.7.4, GH ~2.30 (RN 0.83); SDK 56 -> 4.3.1 + 0.8.3, GH ~2.31 (RN 0.85); SDK 57 -> 4.5.1 + 0.10.1, GH ~2.32 (RN 0.86); SDK 58 (latest, RN 0.88) -> 4.7.1 + 0.13.0, GH ~3.3.0. SDK 55 enforces the New Architecture. Install with 'npx expo install react-native-reanimated react-native-worklets'; babel-preset-expo wires the plugin.",
+   "source_ids": [
+    "S19",
+    "S20",
+    "S21"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Branch files can change with patch releases; SDK 52 and earlier not checked. Expo Go ships only its SDK's native version."
+  },
+  {
+   "claim_id": "RN-18",
+   "report_claim": "Layout animations and shared element transitions status (not in report; reduced-motion row says bypass layout flights).",
+   "verdict": "verified",
+   "corrected_statement": "Shared Element Transitions are on by default from Reanimated 4.8 (disable via ENABLE_SHARED_ELEMENT_TRANSITIONS=false); 4.2-4.7 had them behind that flag as experimental. Android needs react-native-screens >= 4.28; Web is not supported (children render without transition). Under ReduceMotion.System, shared transitions and exiting animations are omitted.",
+   "source_ids": [
+    "S22",
+    "S23",
+    "S11"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Limitations/troubleshooting page not read; 4.8.0 notes do not say all edge cases are fixed."
+  },
+  {
+   "claim_id": "RN-19",
+   "report_claim": "expo-haptics offers impactAsync, notificationAsync, selectionAsync.",
+   "verdict": "verified",
+   "corrected_statement": "All three exist (Android, iOS, web). impactAsync(style) styles Light/Medium/Heavy/Rigid/Soft (default Medium); notificationAsync(type) Success/Warning/Error (default Success). Android-only performAndroidHapticsAsync(AndroidHaptics.*) (Confirm, Reject, Toggle_On, etc.) is preferred over Vibrator-simulated impact/notification and needs no VIBRATE permission. Presets only; no custom patterns.",
+   "source_ids": [
+    "S24"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Android fidelity varies by device hardware; not verified on devices."
+  },
+  {
+   "claim_id": "RN-20",
+   "report_claim": "Haptics limits (not in report).",
+   "verdict": "verified",
+   "corrected_statement": "iOS haptics do nothing when Low Power Mode is on, the user disabled Taptic Engine, camera is active, or dictation is active. Web uses the Vibration API and needs browser and hardware support.",
+   "source_ids": [
+    "S24"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Haptic guidance on reduced motion is separate; no official source linking the two was found."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Migration from Reanimated 3.x",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/guides/migration-from-3.x/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "New Architecture only, worklets package, babel plugin, energyThreshold, removed APIs, gorhom note",
+   "limitations": "Fetched through a summarising tool; no minimum RN version stated."
+  },
+  {
+   "id": "S2",
+   "title": "Reanimated compatibility table",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/guides/compatibility/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "4.x vs RN and worklets versions",
+   "limitations": "Lists 4.9.x while GitHub releases show 4.8.1 newest."
+  },
+  {
+   "id": "S3",
+   "title": "Reanimated GitHub releases (API feed)",
+   "url": "https://api.github.com/repos/software-mansion/react-native-reanimated/releases",
+   "publisher": "Software Mansion / GitHub",
+   "published_or_updated": "2026-12-04 (4.8.1)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Latest published release 4.8.1",
+   "limitations": "Only the first 8 entries read."
+  },
+  {
+   "id": "S4",
+   "title": "Reanimated CSS animations overview",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/css-animations/overview",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "CSS animation props, keyframes object, limits",
+   "limitations": "Supported-properties page not read."
+  },
+  {
+   "id": "S5",
+   "title": "Reanimated CSS transitions overview",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/css-transitions/overview",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Transition trigger rules, shared value caveat, discrete props",
+   "limitations": "No web statement."
+  },
+  {
+   "id": "S6",
+   "title": "Reanimated 4 stable release post",
+   "url": "https://swmansion.com/blog/reanimated-4-stable-release-the-future-of-react-native-animations-ba68210c3713",
+   "publisher": "Software Mansion",
+   "published_or_updated": "2025",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "CSS animations and transitions as headline feature",
+   "limitations": "Seen only as a search result; not opened."
+  },
+  {
+   "id": "S7",
+   "title": "Reanimated withSpring",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/animations/withSpring/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Current options incl. energyThreshold and reduceMotion default System",
+   "limitations": "Does not describe removed options."
+  },
+  {
+   "id": "S8",
+   "title": "gorhom/react-native-bottom-sheet PR #1848",
+   "url": "https://github.com/gorhom/react-native-bottom-sheet/issues/1848",
+   "publisher": "gorhom (GitHub)",
+   "published_or_updated": "2024-07-28",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Shows gorhom config uses both thresholds (value 10) and an unrelated reduceMotion fix",
+   "limitations": "Not about Reanimated 4."
+  },
+  {
+   "id": "S9",
+   "title": "Reanimated useAnimatedScrollHandler",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/scroll/useAnimatedScrollHandler",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Page fetched shows no scrollEventThrottle mention",
+   "limitations": "Summariser may have dropped code; conflicting search snippet."
+  },
+  {
+   "id": "S10",
+   "title": "React Native ScrollView scrollEventThrottle",
+   "url": "https://reactnative.dev/docs/scrollview#scrolleventthrottle-ios",
+   "publisher": "Meta / React Native",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Values <= 16 disable throttling; default 0",
+   "limitations": "Does not mention Reanimated."
+  },
+  {
+   "id": "S11",
+   "title": "Reanimated accessibility guide",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/guides/accessibility/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "ReduceMotion System/Always/Never, default System, per-animation behaviour",
+   "limitations": "ReducedMotionConfig not covered."
+  },
+  {
+   "id": "S12",
+   "title": "Reanimated useReducedMotion",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/device/useReducedMotion/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Hook returns launch-time boolean, no live update",
+   "limitations": "-"
+  },
+  {
+   "id": "S13",
+   "title": "React Native AccessibilityInfo",
+   "url": "https://reactnative.dev/docs/accessibilityinfo",
+   "publisher": "Meta / React Native",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "isReduceMotionEnabled, reduceMotionChanged, prefersCrossFadeTransitions",
+   "limitations": "-"
+  },
+  {
+   "id": "S14",
+   "title": "Gesture Handler 2.x gesture composition",
+   "url": "https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/fundamentals/gesture-composition",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (2.x archive)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Race, Simultaneous, Exclusive and external-gesture relations",
+   "limitations": "Page banner: 2.x no longer actively maintained; waitFor not documented."
+  },
+  {
+   "id": "S15",
+   "title": "Upgrading to Gesture Handler 3",
+   "url": "https://docs.swmansion.com/react-native-gesture-handler/docs/guides/upgrading-to-3",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Hooks API, renamed callbacks and relations, ReanimatedSwipeable rewrite",
+   "limitations": "-"
+  },
+  {
+   "id": "S16",
+   "title": "Introducing Gesture Handler 3.0",
+   "url": "https://swmansion.com/blog/introducing-gesture-handler-3-0-hook-based-api-deeper-reanimated-integration-more-9185b0c8e305",
+   "publisher": "Software Mansion",
+   "published_or_updated": "2026-05-28 (byline)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "GH 3 release, New Architecture only, old API kept",
+   "limitations": "Structured-data date (2026-02-05) conflicts with byline."
+  },
+  {
+   "id": "S17",
+   "title": "Gesture Handler changelog",
+   "url": "https://swmansion.com/changelog/react-native-gesture-handler/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "2026-12-01 (3.5.1)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Latest 3.5.1; 3.1.0 on 2026-07-17",
+   "limitations": "3.0.0 entry not visible in the fetch."
+  },
+  {
+   "id": "S18",
+   "title": "Gesture Handler: Reanimated interactions",
+   "url": "https://docs.swmansion.com/react-native-gesture-handler/docs/fundamentals/reanimated-interactions",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "disableReanimated, runOnJS, worklet workletization",
+   "limitations": "Version not stated."
+  },
+  {
+   "id": "S19",
+   "title": "Expo SDK 58 bundledNativeModules.json",
+   "url": "https://raw.githubusercontent.com/expo/expo/sdk-58/packages/expo/bundledNativeModules.json",
+   "publisher": "Expo",
+   "published_or_updated": "2026-12-08 (accessed)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "SDK 58 pins Reanimated 4.7.1, worklets 0.13.0, GH ~3.3.0, RN 0.88.2",
+   "limitations": "Same pattern checked for sdk-53 to sdk-57 branches."
+  },
+  {
+   "id": "S20",
+   "title": "Expo Reanimated SDK page (latest)",
+   "url": "https://docs.expo.dev/versions/latest/sdk/reanimated/",
+   "publisher": "Expo",
+   "published_or_updated": "undated (SDK 58 docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Recommended 4.7.1; install command; Expo Go included",
+   "limitations": "Does not mention New Architecture."
+  },
+  {
+   "id": "S21",
+   "title": "Expo SDK 55 changelog",
+   "url": "https://expo.dev/changelog/sdk-55",
+   "publisher": "Expo",
+   "published_or_updated": "2026",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "SDK 55 enforces New Architecture; RN 0.83",
+   "limitations": "Seen via search snippet only."
+  },
+  {
+   "id": "S22",
+   "title": "Reanimated 4.8.0 release notes",
+   "url": "https://github.com/software-mansion/react-native-reanimated/releases/tag/4.8.0",
+   "publisher": "Software Mansion / GitHub",
+   "published_or_updated": "2026-11-19",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Shared Element Transitions on by default; RN 0.87-0.89; worklets 0.14",
+   "limitations": "-"
+  },
+  {
+   "id": "S23",
+   "title": "Reanimated shared element transitions overview",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/shared-element-transitions/overview/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "undated (current docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "SET status, screens >= 4.28 on Android, web unsupported",
+   "limitations": "Limitations page not read."
+  },
+  {
+   "id": "S24",
+   "title": "Expo Haptics",
+   "url": "https://docs.expo.dev/versions/latest/sdk/haptics/",
+   "publisher": "Expo",
+   "published_or_updated": "undated (SDK 58 docs)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Haptics API, Android methods, iOS no-op conditions, web",
+   "limitations": "-"
+  }
+ ],
+ "skill_rule_effects": [
+  "When a React Native/Expo project uses Reanimated and the kit says 'Reanimated 3', ask for the Expo SDK or RN version and the installed react-native-reanimated and react-native-worklets versions, then check: SDK 54+/New Architecture means Reanimated 4.x plus react-native-worklets; SDK 53 or older New-Arch-off projects stay on 3.x.",
+  "When writing Reanimated 4 code (React Native/Expo SDK 54+), take 'react-native-worklets/plugin' as the Babel plugin (Expo's babel-preset-expo does it automatically) and replace useAnimatedGestureHandler with Gesture Handler Gesture or hooks, then check the app builds with 'npx expo install react-native-reanimated react-native-worklets' and a rebuilt native app.",
+  "When a spec asks for spring tuning in Reanimated 4, specify stiffness/damping/mass or duration (perceptual, real time = 1.5x) and dampingRatio, never restDisplacementThreshold/restSpeedThreshold (replaced by energyThreshold), then check the spring settles in the expected time on a device.",
+  "When a screen needs a simple state-driven fade, slide or color change in Reanimated 4.x, ask for CSS transitions (transitionProperty, transitionDuration) on an Animated component; for gesture-, scroll- or shared-value-driven motion ask for useAnimatedStyle, then check no inline shared value is expected to trigger a transition.",
+  "When a React Native design needs reduced-motion behaviour, ask for the default ReduceMotion.System (animations jump to the end state) plus an explicit opacity fade only where meaning needs it, using AccessibilityInfo.isReduceMotionEnabled() and the 'reduceMotionChanged' event for live changes (useReducedMotion is launch-time only), then check with the OS setting toggled while the app is open.",
+  "When a React Native screen scrolls with Reanimated (Reanimated 4.x), use useAnimatedScrollHandler or useScrollOffset on an Animated.ScrollView and set scrollEventThrottle={16} as a practitioner default [uncertain], then check scroll-linked values update every frame on an iOS device.",
+  "When an interaction mixes scrolling with pan/swipe in Gesture Handler 2 (React Native), ask for Gesture.Exclusive, simultaneousWithExternalGesture, requireExternalGestureToFail or blocksExternalGesture rather than waitFor/simultaneousHandlers; in Gesture Handler 3 ask for useExclusiveGestures and simultaneousWith/requireToFail/block, then check diagonal drags do not lock up scroll or the sheet.",
+  "When a project is on Gesture Handler 3 (Expo SDK 58, ~3.3), ask for the hooks API (usePanGesture with onActivate/onDeactivate) and do not mix hook gestures with Gesture.* builder gestures in one relation, then check all related gestures use the same API.",
+  "When shared element transitions are requested on React Native, ask for Reanimated 4.8+ (on by default) and, on Android, react-native-screens >= 4.28, treat web as unsupported, and add a fallback for reduced motion (omitted under ReduceMotion.System), then check native stack, modal and back-gesture cases on iOS and Android.",
+  "When a spec asks for haptics on Expo, ask for expo-haptics impactAsync/notificationAsync/selectionAsync with presets only, add performAndroidHapticsAsync on Android where finer semantics matter, and treat haptics as optional (iOS no-ops in Low Power Mode, camera or dictation), then check the UI is still understandable with no haptic.",
+  "When a spec uses @gorhom/react-native-bottom-sheet with Reanimated 4, ask the author to check the library's installed version and issue tracker for Reanimated 4 notes instead of assuming a spring-config break [uncertain], then check the sheet opens, snaps and closes on both platforms."
+ ],
+ "conflicts_with_kit": "Conflict: master-prompts/v2/02_emotional_spec.md (lines ~159, 165, 453, 565, 630, 639) says 'React Native Reanimated 3' as the mobile default and 'Reanimated 3 spring API'. Evidence supports Reanimated 4.x (New Architecture only, requires react-native-worklets) for Expo SDK 54 and later; Reanimated 3 only fits SDK 53 or older or Legacy-Architecture apps. The withSpring API shape (mass/stiffness/damping, duration+dampingRatio) is shared, but rest thresholds are removed and 'duration' changed meaning. The report's Gesture Handler 2 framing is also stale: Gesture Handler 3 is stable and Expo SDK 58 pins ~3.3. The report's 'bypass withSpring manually under reduced motion' overlooks that Reanimated defaults to ReduceMotion.System. Did not compare research/ai-design-workflow/ files.",
+ "research_gaps": "Not settled: (1) whether the gorhom bottom-sheet needs spring config changes under Reanimated 4 [uncertain]; (2) whether scrollEventThrottle={16} is required for useAnimatedScrollHandler (no official statement found; docs page fetch showed none) [uncertain]; (3) exact Gesture Handler 3.0.0 release date (blog byline 2026-05-28, metadata conflicts); (4) docs say Reanimated 4.9.x while the release feed shows 4.8.1 newest; (5) ReanimatedSwipeable and Swipeable doc pages returned 404, so swipe-vs-scroll arbitration is unverified; (6) Reanimated 'Supported style properties' and shared-element 'Limitations' pages not read; (7) Expo bundled versions are from sdk-N branch files and SDK 52 and older were not checked; (8) no device testing of haptics or reduced-motion behaviour; (9) web fetches went through a summarising tool, so quoted details may omit caveats.",
+ "uncertain": [
+  "claims_checked",
+  "skill_rule_effects",
+  "research_gaps"
+ ]
+}

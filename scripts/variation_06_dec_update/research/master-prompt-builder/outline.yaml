@@ -1,0 +1,15 @@
+topic: Creating or upgrading Claude Code master prompts from Gemini reports
+items:
+  - name: Claude prompt design
+    category: authoring
+    description: Check primary Anthropic guidance on system versus task instructions, long reports, Gemini source checking and observable Claude evaluations.
+  - name: Prompt format and reuse
+    category: workflow
+    description: Compare bounded prompts, stage handoffs, selectable kits and skill triggers using official guidance and the local v2, R&D and UI/UX collections.
+  - name: Portable skill mapping
+    category: packaging
+    description: Inspect Claude Code skill discovery and the sickn33/agentic-awesome-skills catalog. Map seven product areas, verify names and scope, and distinguish local files from upstream candidates.
+execution:
+  batch_size: 3
+  items_per_agent: 1
+  output_dir: ./results

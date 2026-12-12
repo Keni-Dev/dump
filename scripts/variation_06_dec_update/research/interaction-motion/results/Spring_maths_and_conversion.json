@@ -1,0 +1,476 @@
+{
+ "item_name": "Spring maths and cross-platform conversion (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "C01",
+   "report_claim": "SwiftUI duration maps to stiffness at mass 1 via k=(2π/duration)^2",
+   "verdict": "verified",
+   "corrected_statement": "Correct. WWDC23 10158 gives mass=1, stiffness=(2π/duration)^2. Runtime check of SwiftUI Spring: duration 0.5 gives k=157.914 (=(2π/0.5)^2); duration 0.3 gives k=438.65. Damping is c=4π(1-bounce)/duration for bounce>=0 and 4π/(duration(1+bounce)) for bounce<0 (confirmed against Spring.damping, not the garbled transcript text).",
+   "source_ids": [
+    "S2",
+    "S4",
+    "S5",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Formula check uses the Spring type on the Swift 6.4 toolchain installed on this Mac, not Apple's source."
+  },
+  {
+   "claim_id": "C02",
+   "report_claim": "bounce range -1 to 1; 0 critically damped; >0 underdamped; <0 overdamped",
+   "verdict": "verified",
+   "corrected_statement": "Correct. Apple docs: 0 = critically damped, up to 1.0 = undamped oscillation, down to -1.0 = overdamped. Runtime: zeta=1-bounce for bounce>=0 (0.3 gives 0.7), zeta=1/(1+bounce) for bounce<0 (-0.5 gives 2.0), bounce 1 gives c=0 and infinite settling time. WWDC23 says be cautious above about 0.4.",
+   "source_ids": [
+    "S1",
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Report's 'strict 0.1-0.3 for intentional bounce' band is a practitioner choice; Apple only says be cautious above ~0.4."
+  },
+  {
+   "claim_id": "C03",
+   "report_claim": "SwiftUI .smooth / .snappy / .bouncy presets (no bounce / slight / visible) and the dropdown row treating .snappy as zero-bounce",
+   "verdict": "corrected",
+   "corrected_statement": "Preset bounce values are 0 (.smooth), 0.15 (.snappy), 0.30 (.bouncy) per Apple docs; default duration is 0.5 s for all three (runtime). That means zeta = 1.0, 0.85, 0.70. The report's dropdown row calls '.snappy or .smooth (zero-bounce default)': only .smooth is zero-bounce; .snappy overshoots slightly. Use .snappy(extraBounce: -0.15) or .smooth for zero overshoot.",
+   "source_ids": [
+    "S3",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Docs state bounce values in the extraBounce parameter text; the 0.5 s default was read from the runtime, not from a documentation sentence."
+  },
+  {
+   "claim_id": "C04",
+   "report_claim": "Apple's legacy API takes 'damping and response'; .spring(response: 0.3) equals snappy duration 0.3",
+   "verdict": "corrected",
+   "corrected_statement": "The legacy SwiftUI call is .spring(response:dampingFraction:blendDuration:), defaults 0.5 / 0.825. response is the stiffness expressed as an approximate duration in seconds; dampingFraction is the damping ratio zeta (fraction of critical damping). Runtime: Spring(response:0.5,dampingRatio:0.8) reports duration 0.5, bounce 0.2, k=157.9, so response equals duration and bounce = 1 - zeta. So 'response 0.3' is the same stiffness as duration 0.3 but is not .snappy unless dampingFraction is 0.85.",
+   "source_ids": [
+    "S5",
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Apple's own text is thin; the equivalence is from running Spring(response:dampingRatio:) on this machine."
+  },
+  {
+   "claim_id": "C05",
+   "report_claim": "Table row: SwiftUI .smooth Default k=157.9, zeta=1.00, c=25.13, T=0.500 s",
+   "verdict": "verified",
+   "corrected_statement": "All cells recompute correctly: k=(2π/0.5)^2=157.91, c=2*sqrt(157.91)=25.13, T=2π/sqrt(k)=0.5 s. Runtime reports the same.",
+   "source_ids": [
+    "S5",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Mass 1 only."
+  },
+  {
+   "claim_id": "C06",
+   "report_claim": "Table row: M3 Standard Spatial default k=700, zeta=0.90, c=47.62, T=0.237 s",
+   "verdict": "verified",
+   "corrected_statement": "Matches Google's androidx token source (StandardMotionTokens SpringDefaultSpatialStiffness 700, Damping 0.9). Recomputed c=2*0.9*sqrt(700)=47.62, T=0.2375 s.",
+   "source_ids": [
+    "S6",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "T is the undamped period 2π/sqrt(k), not the time to settle."
+  },
+  {
+   "claim_id": "C07",
+   "report_claim": "Table rows: M3 Expressive Spatial default 380/0.8 (c 31.19, T 0.322) and Fast 800/0.6 (c 33.94, T 0.222)",
+   "verdict": "verified",
+   "corrected_statement": "Matches ExpressiveMotionTokens: default spatial 380/0.8, fast spatial 800/0.6, slow spatial 200/0.8. Recomputed c=31.19 and 33.94, T=0.3223 and 0.2221. Missing from the report: Standard fast spatial 1400/0.9 and slow 300/0.9, Expressive slow 200/0.8. The component table says 'M3 Fast Spatial (zeta 0.6, k 800)' without naming the scheme; that is the Expressive scheme, and Standard fast is a much stiffer, non-bouncy 1400/0.9.",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S8",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Compose spring() takes stiffness and damping ratio and has no mass parameter, so these are unit-mass values."
+  },
+  {
+   "claim_id": "C08",
+   "report_claim": "M3 values come from 'community extractions', Google's page did not expose the numbers",
+   "verdict": "corrected",
+   "corrected_statement": "Google publishes the exact values in AndroidX source (androidx.compose.material3 tokens StandardMotionTokens and ExpressiveMotionTokens, wired up in MotionScheme.kt). Every spatial number in the report equals the Google source, so the community repos were not needed and are not the authority. The report also omitted the effects springs: damping ratio 1.0 with stiffness 1600 (default), 3800 (fast), 800 (slow) in both schemes.",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "I did not fetch m3.material.io (script-rendered); whether that page shows the numbers is [uncertain]."
+  },
+  {
+   "claim_id": "C09",
+   "report_claim": "Effect springs (color, opacity) must be heavily damped with zero overshoot",
+   "verdict": "verified",
+   "corrected_statement": "Source confirms effects springs have damping ratio exactly 1.0 (critically damped) in both Standard and Expressive schemes; spatial springs are 0.6-0.9. Simulated overshoot: effects 0%, Expressive default spatial about 1.5-2%, Expressive fast 0.6 about 9.5% (see C07 values).",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Overshoot percentages are my simulation of an ideal spring, not a Google statement."
+  },
+  {
+   "claim_id": "C10",
+   "report_claim": "Material 3 guidance sets 0.2 as the practical floor for dampingRatio; never use 0",
+   "verdict": "corrected",
+   "corrected_statement": "0.2 is the Compose constant DampingRatioHighBouncy ('very bouncy'), not a documented minimum or M3 guidance. Compose docs name 1.0 (no bounce), 0.75, 0.5 and 0.2 as presets and say nothing about a floor. The M3 token values used for UI are 0.6-1.0. 'dampingRatio 0 gives endless oscillation' is true in SwiftUI (bounce 1 gives c=0, infinite settle).",
+   "source_ids": [
+    "S9",
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "I did not find Compose source that rejects 0; whether Compose throws for 0 is [uncertain]."
+  },
+  {
+   "claim_id": "C11",
+   "report_claim": "Table row: Learn UI Playground 'Snappy' config m=0.6, k=420, zeta=0.94, c=30, T=0.237 s",
+   "verdict": "uncertain",
+   "corrected_statement": "Arithmetic is right (zeta=30/(2*sqrt(420*0.6))=0.945, T=2π*sqrt(0.6/420)=0.2375 s), but T and zeta here use mass 0.6, so it is not comparable with the unit-mass rows. I could not locate the original Learn UI page or any search hit for these numbers, so the provenance is unconfirmed.",
+   "source_ids": [
+    "S14",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Learn UI page not reachable via search or fetch in this run."
+  },
+  {
+   "claim_id": "C12",
+   "report_claim": "Table row: 'Reanimated / Physics Reference Config' mass 1, k=100, c=10, zeta=0.5, T=0.628 s is the documentation baseline",
+   "verdict": "outdated-in-report",
+   "corrected_statement": "Arithmetic is right (zeta=0.5, T=0.628 s). But 1/100/10 is the Reanimated 3 default, now kept as Reanimated3DefaultSpringConfig. Reanimated 4 defaults are mass 4, stiffness 900, damping 120, which is zeta=120/(2*sqrt(900*4))=1.0 (critically damped), natural period 2π*sqrt(4/900)=0.419 s. The v3 duration-mode default was 1333 ms / dampingRatio 0.5; v4's is 550 ms / dampingRatio 1.",
+   "source_ids": [
+    "S10",
+    "S11",
+    "S12",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Source read from react-native-reanimated 4.4.0 on unpkg; docs page says 4.x. A newer 4.8.1 exists; I did not diff it."
+  },
+  {
+   "claim_id": "C13",
+   "report_claim": "Reanimated 4 removed older spring stopping options",
+   "verdict": "verified",
+   "corrected_statement": "Correct but vague. restDisplacementThreshold and restSpeedThreshold were replaced by a single relative energyThreshold (default 6e-9); remove the old props, do not override. Also in v4: duration is perceptual and actual time is 1.5x the value (divide old v3 durations by 1.5 to keep timing); duration plus dampingRatio override stiffness/damping and cannot be mixed with them; clamp raises dampingRatio near min/max; v4 ships Gentle, Snappy (overshootClamping true) and Wiggly presets.",
+   "source_ids": [
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Docs page itself does not say it describes v4 changes; the migration page does."
+  },
+  {
+   "claim_id": "C14",
+   "report_claim": "Reanimated accepts physical constants (mass, stiffness, damping); a unit-mass conversion works across toolkits",
+   "verdict": "corrected",
+   "corrected_statement": "Conversion needs mass passed explicitly: zeta=c/(2*sqrt(k*m)), natural period T=2π*sqrt(m/k), and damping c=2*zeta*sqrt(k*m). Because Reanimated 4's default mass is 4, copying a unit-mass k and c (e.g. M3 380/0.8 converted to c=31.19) into withSpring without setting mass:1 gives a different spring (mass 4 gives zeta 0.4 for c=31.19, k=380). Always set mass: 1 or use duration+dampingRatio.",
+   "source_ids": [
+    "S10",
+    "S12",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Mass-4 example computed by me."
+  },
+  {
+   "claim_id": "C15",
+   "report_claim": "'Duration' is roughly the settling time (response T used as the duration of the motion)",
+   "verdict": "corrected",
+   "corrected_statement": "Apple says duration is a perceptual duration, 'approximately' the settling duration; the runtime says otherwise for common springs: .smooth duration 0.5 settles in 0.80 s, .snappy 0.88 s, .bouncy 1.04 s, Spring(duration 0.5, bounce -0.5) 2.1 s. Reanimated says actual time is 1.5x perceptual duration. So the table's 'SwiftUI response T' is a pace label, not an end time; timing budgets (300 ms rule) must use settling or visible-motion time.",
+   "source_ids": [
+    "S2",
+    "S4",
+    "S5",
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "SwiftUI settlingDuration uses Apple's default epsilon; threshold choice moves the number."
+  },
+  {
+   "claim_id": "C16",
+   "report_claim": "Interruptible spring beats fixed-duration curves for velocity continuity",
+   "verdict": "verified",
+   "corrected_statement": "Apple documents that .spring(response:dampingFraction:) preserves velocity when it replaces another spring on the same property, and WWDC23 10158 recommends springs as the default animation and says the completion handler uses perceptual duration.",
+   "source_ids": [
+    "S4",
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "I verified the Apple statements only; Reanimated and web velocity behaviour not rechecked here."
+  },
+  {
+   "claim_id": "C17",
+   "report_claim": "Repo v2 profile 'Snappy 220/25/1 ~250 ms perceived'",
+   "verdict": "corrected",
+   "corrected_statement": "zeta=0.843, SwiftUI-equivalent duration 0.42 s (bounce 0.157), 2% settling about 0.28 s, overshoot 0.7%. 'About 250 ms' holds only as time to be within 2% of target, not as SwiftUI duration or Reanimated perceptual duration (which would be 420 ms and about 630 ms actual). Sane, slightly underdamped.",
+   "source_ids": [
+    "S5",
+    "S15",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "2% threshold is my choice."
+  },
+  {
+   "claim_id": "C18",
+   "report_claim": "Repo v2 profile 'Soft 140/18/1 ~400 ms perceived'",
+   "verdict": "corrected",
+   "corrected_statement": "zeta=0.761, overshoot 2.5%, 2% settling 0.475 s (about 19% longer than the label), SwiftUI-equivalent duration 0.53 s. Sane as 'soft' with a small visible overshoot; the label should say about 450-500 ms.",
+   "source_ids": [
+    "S5",
+    "S15",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "2% threshold is my choice."
+  },
+  {
+   "claim_id": "C19",
+   "report_claim": "Repo v2 profile 'Bold-cinematic 120/22/mass 1.2 ~500 ms perceived'",
+   "verdict": "verified",
+   "corrected_statement": "zeta=22/(2*sqrt(120*1.2))=0.917, 2% settling 0.49 s, overshoot 0.07% (effectively none). The 500 ms label holds. Note it is nearly critically damped: it feels slow and heavy, not bouncy.",
+   "source_ids": [
+    "S5",
+    "S15",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Mass 1.2 must be passed explicitly in Reanimated (default mass is 4) and Motion."
+  },
+  {
+   "claim_id": "C20",
+   "report_claim": "Repo v2 profile 'Subtle-craft (Apple iOS) 380/38/1 ~150 ms, almost imperceptible'",
+   "verdict": "corrected",
+   "corrected_statement": "zeta=0.975, undamped period 0.322 s, 2% settling 0.285 s, 0% overshoot. The 150 ms label is wrong by about 2x; it is a quick critically-damped-like spring of roughly 300 ms. Also 380/38 is not a published Apple value; Apple's real presets are duration 0.5 with bounce 0/0.15/0.3 (C03).",
+   "source_ids": [
+    "S3",
+    "S5",
+    "S15",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Whether some iOS surfaces use 380/38 internally is unknown [uncertain]."
+  },
+  {
+   "claim_id": "C21",
+   "report_claim": "Report: default to critically damped springs for routine UI",
+   "verdict": "corrected",
+   "corrected_statement": "Platform defaults are not critically damped: M3 spatial 0.6-0.9, SwiftUI .snappy 0.85, Reanimated 4 default 1.0 but Snappy preset 0.92 with overshoot clamped. Use ζ about 0.85-1.0 for routine controls and reserve <0.8 for deliberate playfulness; effects (opacity/colour) at 1.0.",
+   "source_ids": [
+    "S3",
+    "S6",
+    "S7",
+    "S12"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Judgement built on cited platform defaults; no study cited on perceived feel."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "SwiftUI Spring",
+   "url": "https://developer.apple.com/documentation/swiftui/spring",
+   "publisher": "Apple",
+   "published_or_updated": "not stated on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Spring type converts between duration/bounce, response/dampingRatio and mass/stiffness/damping.",
+   "limitations": "Mostly structural; few numbers."
+  },
+  {
+   "id": "S2",
+   "title": "Spring.init(duration:bounce:)",
+   "url": "https://developer.apple.com/documentation/swiftui/spring/init(duration:bounce:)",
+   "publisher": "Apple",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Bounce range -1..1, 0 critically damped, duration approx settling duration.",
+   "limitations": "No formula."
+  },
+  {
+   "id": "S3",
+   "title": "Animation.smooth / snappy / bouncy (+ duration:extraBounce: variants)",
+   "url": "https://developer.apple.com/documentation/swiftui/animation/snappy(duration:extrabounce:)",
+   "publisher": "Apple",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Base bounce 0 / 0.15 / 0.3.",
+   "limitations": "Default duration 0.5 not stated on page; read from runtime (S5)."
+  },
+  {
+   "id": "S4",
+   "title": "Animate with springs (WWDC23 10158)",
+   "url": "https://developer.apple.com/videos/play/wwdc2023/10158/",
+   "publisher": "Apple",
+   "published_or_updated": "2023-06",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "mass=1, stiffness=(2π/duration)^2, perceptual duration vs settling, bounce -1..1, caution above ~0.4.",
+   "limitations": "Transcript damping formula was garbled in the fetch; re-derived in S5/S16."
+  },
+  {
+   "id": "S5",
+   "title": "Local run of SwiftUI Spring on Swift 6.4.2 (macOS toolchain)",
+   "url": "local: Spring(duration:bounce:) etc. compiled with swiftc",
+   "publisher": "Apple SDK on the user's Mac",
+   "published_or_updated": "2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Ground-truth k, c, zeta, settlingDuration for presets, repo profiles and M3 values.",
+   "limitations": "Reflects the installed SDK version only."
+  },
+  {
+   "id": "S6",
+   "title": "StandardMotionTokens.kt (androidx.compose.material3)",
+   "url": "https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt",
+   "publisher": "Google / AOSP",
+   "published_or_updated": "androidx-main, read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Standard spatial 700/0.9, 1400/0.9, 300/0.9; effects 1600, 3800, 800 at 1.0.",
+   "limitations": "Source file, not prose guidance."
+  },
+  {
+   "id": "S7",
+   "title": "ExpressiveMotionTokens.kt (androidx.compose.material3)",
+   "url": "https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt",
+   "publisher": "Google / AOSP",
+   "published_or_updated": "androidx-main, read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Expressive spatial 380/0.8, 800/0.6, 200/0.8; effects as Standard.",
+   "limitations": "Same."
+  },
+  {
+   "id": "S8",
+   "title": "MotionScheme.kt",
+   "url": "https://raw.githubusercontent.com/androidx/androidx/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/MotionScheme.kt",
+   "publisher": "Google / AOSP",
+   "published_or_updated": "androidx-main, read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Tokens feed spring(dampingRatio, stiffness) for standard() and expressive().",
+   "limitations": "Which scheme is default per theme version not rechecked."
+  },
+  {
+   "id": "S9",
+   "title": "Compose animation-core Spring constants",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/animation/core/Spring",
+   "publisher": "Google",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "DampingRatioHighBouncy 0.2, Medium 0.5, Low 0.75, NoBouncy 1.0; stiffness constants.",
+   "limitations": "No statement of a minimum damping ratio."
+  },
+  {
+   "id": "S10",
+   "title": "Reanimated withSpring",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/animations/withSpring/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "4.x",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "v4 defaults mass 4 / damping 120 / stiffness 900, duration 550, dampingRatio 1, energyThreshold 6e-9, duration x1.5.",
+   "limitations": "Page does not list v4 changes."
+  },
+  {
+   "id": "S11",
+   "title": "Reanimated migration from 3.x",
+   "url": "https://docs.swmansion.com/react-native-reanimated/docs/guides/migration-from-3.x/",
+   "publisher": "Software Mansion",
+   "published_or_updated": "4.x",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Defaults changed, thresholds replaced by energyThreshold, duration is perceptual (divide by 1.5), Reanimated3DefaultSpringConfig.",
+   "limitations": "No new numeric defaults on the page."
+  },
+  {
+   "id": "S12",
+   "title": "react-native-reanimated 4.4.0 src/animation/spring/springConfigs.ts",
+   "url": "https://unpkg.com/react-native-reanimated@4.4.0/src/animation/spring/springConfigs.ts",
+   "publisher": "Software Mansion via unpkg",
+   "published_or_updated": "4.4.0",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Exact v3 vs v4 defaults and Gentle/Snappy/Wiggly presets.",
+   "limitations": "Version 4.4.0 not latest (4.8.1)."
+  },
+  {
+   "id": "S13",
+   "title": "Animation.spring(response:dampingFraction:blendDuration:)",
+   "url": "https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)",
+   "publisher": "Apple",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Defaults 0.5 / 0.825; response is stiffness as approximate duration; dampingFraction is fraction of critical damping; velocity preserved across springs.",
+   "limitations": "Brief text."
+  },
+  {
+   "id": "S14",
+   "title": "Gemini report 04-interaction-motion.md",
+   "url": "research/gemini-reports-2026-12/04-interaction-motion.md",
+   "publisher": "unverified model report",
+   "published_or_updated": "2026-12",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Source of the claims checked.",
+   "limitations": "Unverified by design."
+  },
+  {
+   "id": "S15",
+   "title": "Repo master-prompts/v2/02_emotional_spec.md lines 137-166",
+   "url": "master-prompts/v2/02_emotional_spec.md",
+   "publisher": "this repo",
+   "published_or_updated": "local",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Own spring profiles and 'perceived' labels.",
+   "limitations": "No cited sources for the numbers."
+  },
+  {
+   "id": "S16",
+   "title": "Python recomputation (zeta, T, settling and overshoot by time-stepping)",
+   "url": "local python3 script",
+   "publisher": "this audit",
+   "published_or_updated": "2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Independent recompute of every table cell and repo profile.",
+   "limitations": "Ideal spring simulation, 2% settling threshold chosen by me."
+  }
+ ],
+ "skill_rule_effects": [
+  "When a SwiftUI spring is requested by feel, ask for duration (default 0.5 s) and bounce, use .smooth (bounce 0), .snappy (0.15) or .bouncy (0.30), then check no routine control exceeds bounce 0.3 and that .snappy is not described as zero-bounce.",
+  "When converting duration/bounce to physical values for React Native/Expo or web, ask for mass first, then compute k=(2π/duration)^2*mass, c=4π*mass*(1-bounce)/duration, then check zeta=c/(2*sqrt(k*mass)) equals 1-bounce.",
+  "When writing withSpring in Reanimated 4 (React Native/Expo), ask whether mass is set; set mass: 1 whenever using unit-mass values from SwiftUI or Material, or use duration+dampingRatio, then check the result is not the v4 default mass 4 by accident.",
+  "When a Reanimated spring uses duration, ask for the intended total time, set duration to that time divided by 1.5 (React Native/Expo), then check the animation finishes inside the interaction budget.",
+  "When migrating Reanimated 3 configs to 4 (React Native/Expo), remove restDisplacementThreshold/restSpeedThreshold, do not set energyThreshold unless needed, and divide old duration values by 1.5, then check the motion still matches the old build or import Reanimated3DefaultSpringConfig.",
+  "When porting a Material 3 spatial spring to SwiftUI or web, take stiffness and damping ratio from the Google token source (Standard 700/0.9, Expressive 380/0.8, Expressive fast 800/0.6), convert with duration=2π/sqrt(k) and bounce=1-zeta, then check the converted duration is about 0.24, 0.32 and 0.22 s.",
+  "When a spec says 'M3 Fast Spatial', ask which scheme (Standard 1400/0.9 or Expressive 800/0.6), then check the damping ratio and that effects (opacity, colour) use damping ratio 1.0 (SwiftUI/web: bounce 0).",
+  "When a spec cites a minimum damping ratio, ask for the source; do not state 0.2 as an M3 floor (it is Compose's 'very bouncy' preset), then check no UI spring is below about 0.6 unless the brief asks for playfulness.",
+  "When a spring is described with a time label (e.g. '250 ms'), ask whether it means SwiftUI duration, Reanimated perceptual duration or time to settle within 2%, then check the label against the computed settling time (SwiftUI .smooth at duration 0.5 settles in about 0.8 s).",
+  "When using the repo v2 motion profiles, use zeta 0.84 (snappy), 0.76 (soft), 0.92 (bold, mass 1.2) and 0.97 (subtle) and 2% settling of about 0.28, 0.48, 0.49 and 0.29 s on web, SwiftUI and RN, then check labels say settle time and that 'subtle 150 ms' is replaced by about 300 ms.",
+  "When the Learn UI 'snappy' (mass 0.6, stiffness 420, damping 30) is requested, ask for the original source, then check the mass is passed in Reanimated/web, since it is not a unit-mass spring."
+ ],
+ "conflicts_with_kit": "Agrees: repo v2 springs have damping ratios 0.76-0.97, consistent with Material and SwiftUI defaults. Conflicts: (1) the 'perceived duration' labels in master-prompts/v2/02_emotional_spec.md are 2%-settling-style estimates, and subtle (~150 ms) is wrong by about 2x (real about 285-320 ms); evidence supports the computed numbers. (2) The spec says 'Library: Reanimated 3'; Reanimated 4 is current with new defaults (mass 4, damping 120, stiffness 900) so v2 profiles must pass mass explicitly. (3) '380/38 = Apple iOS' is not a published Apple value. The report's 'default to critically damped' conflicts with platform defaults (SwiftUI .snappy 0.85, M3 spatial 0.6-0.9).",
+ "research_gaps": "Learn UI snappy config (m 0.6, k 420, c 30) could not be traced to its original page [uncertain]. m3.material.io token tables were not fetched (script-rendered), so only the AndroidX source was used. Whether Compose rejects dampingRatio 0 was not found [uncertain]. Reanimated 4.8.1 (latest) defaults were not diffed against 4.4.0. Web: Motion/Framer spring parameters (stiffness 100, damping 10, mass 1 defaults) and CSS linear() conversion were not checked here. No perceptual study on 'feel' of damping bands was reviewed; the 0.85-1.0 routine band is a judgement.",
+ "uncertain": [
+  "research_gaps"
+ ]
+}

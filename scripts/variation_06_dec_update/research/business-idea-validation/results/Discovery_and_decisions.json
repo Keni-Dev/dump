@@ -1,0 +1,25 @@
+{
+  "evidence": [
+    {
+      "checked": "2026-12-10",
+      "url": "https://www.producttalk.org/customer-interviews/",
+      "finding": "Story-based interviews reconstruct a specific past event. A retrospective account and direct observation have different limits."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://www.insead.edu/faculty-research/publications/journal-articles/a-scientific-approach-entrepreneurial-decision-0",
+      "finding": "Randomized replication studies examine the effect of hypothesis-driven decision making. They do not prescribe an interview quota or tournament score."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "finding": "Channel capabilities depend on setup, authentication and backend availability. Public and user-supplied material can suffice."
+    },
+    "[uncertain] Representativeness, purchase intent and actual channel access depend on the future project."
+  ],
+  "prompt_change": "Trace each incident, classify what happened, record contrary evidence and set a context-specific decision rule before testing.",
+  "acceptance_case": "Three friends and two forwards of one post do not establish independent buyer behavior.",
+  "uncertain": [
+    "evidence"
+  ]
+}

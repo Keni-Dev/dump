@@ -1,0 +1,822 @@
+{
+  "$description": "Example brand-tokens.json. The values are a worked example, not a recommendation: replace every font and color. Color shape follows the Design Tokens Community Group format 2025.10, a community group report and not a W3C standard (designtokens.org/tr/2025.10, checked 2026-12-07). Run scripts/check_tokens.py on this file after every change.",
+  "color": {
+    "$type": "color",
+    "light": {
+      "background": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.004,
+            95
+          ],
+          "alpha": 1,
+          "hex": "#FBFAF7"
+        },
+        "$description": "Page background. A tinted off-white or near-black, never pure #FFFFFF or #000000."
+      },
+      "surface": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.962,
+            0.006,
+            95
+          ],
+          "alpha": 1,
+          "hex": "#F4F2EE"
+        },
+        "$description": "Cards, sheets and panels that sit on the background."
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.24,
+            0.02,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#182029"
+        },
+        "$description": "Main text."
+      },
+      "textMuted": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.47,
+            0.02,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#535C66"
+        },
+        "$description": "Secondary text. Must still pass 4.5:1."
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.9,
+            0.008,
+            95
+          ],
+          "alpha": 1,
+          "hex": "#DFDED8"
+        },
+        "$description": "Decorative divider. Not used to mark a control, so it has no contrast minimum."
+      },
+      "controlBorder": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.58,
+            0.02,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#727C86"
+        },
+        "$description": "Outline of inputs and other controls. Needs 3:1 against what is next to it (WCAG 1.4.11)."
+      },
+      "brand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.45,
+            0.07,
+            200
+          ],
+          "alpha": 1,
+          "hex": "#156165"
+        },
+        "$description": "The one brand color: main buttons, links, selected states."
+      },
+      "onBrand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.985,
+            0.004,
+            95
+          ],
+          "alpha": 1,
+          "hex": "#FBFAF7"
+        },
+        "$description": "Text and icons placed on the brand color."
+      },
+      "accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.12,
+            340
+          ],
+          "alpha": 1,
+          "hex": "#8F4478"
+        },
+        "$description": "The one accent. Used sparingly for highlights, icons and graphics."
+      },
+      "success": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.47,
+            0.1,
+            150
+          ],
+          "alpha": 1,
+          "hex": "#296A3B"
+        },
+        "$description": "Good result. Pair with an icon or words; never color alone (WCAG 1.4.1)."
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.1,
+            75
+          ],
+          "alpha": 1,
+          "hex": "#845A0F"
+        },
+        "$description": "Needs attention. Pair with an icon or words."
+      },
+      "danger": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.17,
+            27
+          ],
+          "alpha": 1,
+          "hex": "#B02B27"
+        },
+        "$description": "Error or destructive action. Pair with an icon or words."
+      }
+    },
+    "dark": {
+      "background": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.18,
+            0.015,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#0D1218"
+        },
+        "$description": "Page background. A tinted off-white or near-black, never pure #FFFFFF or #000000."
+      },
+      "surface": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.225,
+            0.017,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#161C24"
+        },
+        "$description": "Cards, sheets and panels that sit on the background."
+      },
+      "text": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.94,
+            0.006,
+            95
+          ],
+          "alpha": 1,
+          "hex": "#ECEBE7"
+        },
+        "$description": "Main text."
+      },
+      "textMuted": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.74,
+            0.015,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#A4ACB4"
+        },
+        "$description": "Secondary text. Must still pass 4.5:1."
+      },
+      "border": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.3,
+            0.015,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#282F35"
+        },
+        "$description": "Decorative divider. Not used to mark a control, so it has no contrast minimum."
+      },
+      "controlBorder": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.56,
+            0.02,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#6C7680"
+        },
+        "$description": "Outline of inputs and other controls. Needs 3:1 against what is next to it (WCAG 1.4.11)."
+      },
+      "brand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.09,
+            195
+          ],
+          "alpha": 1,
+          "hex": "#72D0D0"
+        },
+        "$description": "The one brand color: main buttons, links, selected states."
+      },
+      "onBrand": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.18,
+            0.015,
+            250
+          ],
+          "alpha": 1,
+          "hex": "#0D1218"
+        },
+        "$description": "Text and icons placed on the brand color."
+      },
+      "accent": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.78,
+            0.1,
+            340
+          ],
+          "alpha": 1,
+          "hex": "#E39ECC"
+        },
+        "$description": "The one accent. Used sparingly for highlights, icons and graphics."
+      },
+      "success": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.13,
+            150
+          ],
+          "alpha": 1,
+          "hex": "#7CD591"
+        },
+        "$description": "Good result. Pair with an icon or words; never color alone (WCAG 1.4.1)."
+      },
+      "warning": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.83,
+            0.12,
+            85
+          ],
+          "alpha": 1,
+          "hex": "#EBC166"
+        },
+        "$description": "Needs attention. Pair with an icon or words."
+      },
+      "danger": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.76,
+            0.13,
+            25
+          ],
+          "alpha": 1,
+          "hex": "#F98F87"
+        },
+        "$description": "Error or destructive action. Pair with an icon or words."
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "$description": "Headings and large display text. The first name is the brand font; the rest are fallbacks."
+    },
+    "body": {
+      "$value": [
+        "Figtree",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Body text and interface text."
+    }
+  },
+  "type": {
+    "$description": "Text roles. 'size' is the base size on a phone at the default text setting; it must grow with the user's text-size setting and is never a fixed size. On iPhone the number is in points and scales with the text style named in iosTextStyle. 'sizeWeb' is the website size in rem.",
+    "display": {
+      "$description": "Largest heading. One per screen at most.",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.1
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "largeTitle"
+        }
+      }
+    },
+    "title": {
+      "$description": "Screen or page title.",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.15
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "title"
+        }
+      }
+    },
+    "heading": {
+      "$description": "Section heading.",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "title2"
+        }
+      }
+    },
+    "body": {
+      "$description": "Main reading text. 17 matches the iPhone default body size (Apple HIG, checked 2026-12-07).",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.5
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "body"
+        }
+      }
+    },
+    "small": {
+      "$description": "Supporting text.",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 15,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.45
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "subheadline"
+        }
+      }
+    },
+    "caption": {
+      "$description": "Labels and captions. Do not go below 11 on iPhone (Apple HIG minimum, checked 2026-12-07).",
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sizeWeb": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 500
+      },
+      "lineHeight": {
+        "$type": "number",
+        "$value": 1.35
+      },
+      "$extensions": {
+        "brand-tokens": {
+          "iosTextStyle": "caption"
+        }
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing steps. Points on iPhone, density-independent units in React Native, px on the web.",
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "$extensions": {
+    "brand-tokens": {
+      "schemaVersion": "1.0",
+      "product": "Example product",
+      "platforms": [
+        "ios-swiftui",
+        "react-native-expo",
+        "web"
+      ],
+      "dateWritten": "2026-12-08",
+      "fonts": {
+        "Fraunces": {
+          "licence": "SIL Open Font License 1.1",
+          "reservedFontName": null,
+          "source": "https://github.com/google/fonts/tree/main/ofl/fraunces",
+          "surfaces": {
+            "app": "allowed-with-conditions",
+            "website": "allowed-with-conditions",
+            "logo": "not-confirmed"
+          },
+          "conditions": "Ship the family's OFL.txt and copyright notice with the font files. Logo use was not checked in the licence research; check before relying on it.",
+          "subsettingAllowed": true,
+          "subsettingNote": "No Reserved Font Name is declared, so a subset may keep the name. A changed font must stay under the OFL.",
+          "dateChecked": "2026-12-07",
+          "status": "cleared"
+        },
+        "Figtree": {
+          "licence": "SIL Open Font License 1.1",
+          "reservedFontName": null,
+          "source": "https://github.com/google/fonts/tree/main/ofl/figtree",
+          "surfaces": {
+            "app": "allowed-with-conditions",
+            "website": "allowed-with-conditions",
+            "logo": "not-confirmed"
+          },
+          "conditions": "Ship the family's OFL.txt and copyright notice with the font files. Logo use was not checked in the licence research; check before relying on it.",
+          "subsettingAllowed": true,
+          "subsettingNote": "No Reserved Font Name is declared, so a subset may keep the name. A changed font must stay under the OFL.",
+          "dateChecked": "2026-12-07",
+          "status": "cleared"
+        }
+      },
+      "contrast": [
+        {
+          "foreground": "color.light.text",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 15.75,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.text",
+          "background": "color.light.surface",
+          "use": "text",
+          "ratio": 14.7,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.textMuted",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 6.51,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.textMuted",
+          "background": "color.light.surface",
+          "use": "text",
+          "ratio": 6.08,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.onBrand",
+          "background": "color.light.brand",
+          "use": "text",
+          "ratio": 6.87,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.brand",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 6.87,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.success",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 6.25,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.warning",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 5.83,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.danger",
+          "background": "color.light.background",
+          "use": "text",
+          "ratio": 6.25,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.accent",
+          "background": "color.light.background",
+          "use": "ui",
+          "ratio": 6.16,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.controlBorder",
+          "background": "color.light.background",
+          "use": "ui",
+          "ratio": 4.07,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.light.controlBorder",
+          "background": "color.light.surface",
+          "use": "ui",
+          "ratio": 3.8,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.text",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 15.76,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.text",
+          "background": "color.dark.surface",
+          "use": "text",
+          "ratio": 14.36,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.textMuted",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 8.18,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.textMuted",
+          "background": "color.dark.surface",
+          "use": "text",
+          "ratio": 7.46,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.onBrand",
+          "background": "color.dark.brand",
+          "use": "text",
+          "ratio": 10.43,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.brand",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 10.43,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.success",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 10.55,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.warning",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 11.06,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.danger",
+          "background": "color.dark.background",
+          "use": "text",
+          "ratio": 8.33,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.accent",
+          "background": "color.dark.background",
+          "use": "ui",
+          "ratio": 8.98,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.controlBorder",
+          "background": "color.dark.background",
+          "use": "ui",
+          "ratio": 4.07,
+          "apcaLc": null
+        },
+        {
+          "foreground": "color.dark.controlBorder",
+          "background": "color.dark.surface",
+          "use": "ui",
+          "ratio": 3.7,
+          "apcaLc": null
+        }
+      ],
+      "contrastNote": "Ratios are WCAG 2.2 contrast ratios computed from the hex values by scripts/check_tokens.py. Minimums: text 4.5:1, large-text 3:1, ui 3:1. apcaLc is an optional advisory number; APCA is not part of any standard.",
+      "references": [
+        {
+          "url": "https://example.com/replace-me",
+          "shows": "What the reference shows.",
+          "taken": "What direction was taken from it. Nothing is copied."
+        }
+      ],
+      "styleFlags": [],
+      "notChecked": [
+        "Logo use of both fonts under their licences.",
+        "Layout at the largest text sizes on a real device.",
+        "Language coverage beyond English."
+      ]
+    }
+  }
+}

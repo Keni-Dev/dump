@@ -1,0 +1,45 @@
+# Fields for verifying coding-agent workflow claims that could become rules.
+fields:
+  item:
+    - name: item_name
+      description: Item name exactly as in outline.yaml.
+      detail_level: brief
+      required: true
+    - name: decision_supported
+      description: The rule or file decision this item informs, in one sentence.
+      detail_level: brief
+      required: true
+    - name: claims
+      description: One entry per checked claim, using the claim_record fields below.
+      detail_level: detailed
+      required: true
+    - name: contradictions
+      description: Where report 05, a vendor page or another source disagree. Name the source.
+      detail_level: detailed
+      required: true
+    - name: practical_effect
+      description: For each finding that should become a rule, write "When <input or condition>, do <action> or ask for <evidence>, then check <output>." Say "none" when it stays a research note.
+      detail_level: detailed
+      required: true
+    - name: file_affected
+      description: Which file a rule would change (implementation guide, project-workflow stage 5, new skill SKILL.md, tool notes reference).
+      detail_level: moderate
+      required: true
+    - name: gaps
+      description: Sources that could not be opened and questions left open.
+      detail_level: moderate
+      required: true
+  claim_record:
+    - name: claim
+    - name: verdict
+      description: verified, corrected, or uncertain.
+    - name: correct_statement
+    - name: source_url
+    - name: source_type
+      description: vendor_docs, standard_page, peer_reviewed_paper, preprint, original_survey_report, company_blog, secondary_summary, incident_report.
+    - name: published
+    - name: date_checked
+      description: 2026-12-11.
+    - name: limits
+      description: Sample, who measured, version of the tool, date range, evidence kind (measured, vendor claim, anecdote).
+uncertain: []

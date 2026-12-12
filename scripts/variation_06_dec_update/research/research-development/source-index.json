@@ -1,0 +1,2775 @@
+{
+  "sources": [
+    {
+      "id": "EXP-S01",
+      "title": "Oslo Manual 2018, Chapter 4: Measuring business innovation activities",
+      "url": "https://www.oecd.org/en/publications/2018/10/oslo-manual-2018_g1g9373b/full-report/component-10.html",
+      "publisher": "OECD and Eurostat",
+      "published_or_updated": "2018",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official manual",
+      "supported_claim_ids": [
+        "EXP-C01"
+      ],
+      "limitations": "Statistical definitions for business innovation; not a jurisdiction-specific eligibility ruling.",
+      "note": "Inspected sections 4.2.1 through 4.2.6, particularly paragraphs 4.10, 4.12, 4.18, and 4.27.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S02",
+      "title": "Preregistration",
+      "url": "https://www.cos.io/initiatives/prereg",
+      "publisher": "Center for Open Science",
+      "published_or_updated": "[uncertain] Page publication and last-update dates are not displayed in the inspected content.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official method guidance",
+      "supported_claim_ids": [
+        "EXP-C02",
+        "EXP-R01"
+      ],
+      "limitations": "Contains legacy preregistration-campaign FAQs; use current registry instructions for any live submission.",
+      "note": "Inspected introduction, planned and unplanned research, holdout discussion, and FAQs on exploratory work and changes.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S03",
+      "title": "PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews",
+      "url": "https://link.springer.com/article/10.1186/s13643-020-01542-z",
+      "publisher": "Systematic Reviews / Rethlefsen and colleagues",
+      "published_or_updated": "2021-01-26",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original reporting guideline",
+      "supported_claim_ids": [
+        "EXP-C03",
+        "EXP-R01"
+      ],
+      "limitations": "Reporting guidance; search completeness and review conduct require separate assessment.",
+      "note": "Inspected purpose, checklist scope, and explanations of database/platform, full strategy, restrictions, dates, updates, counts, and deduplication.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S04",
+      "title": "Plan user research for your service",
+      "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+      "publisher": "GOV.UK Service Manual / User research community",
+      "published_or_updated": "Published 2016-03-14; page displays last updated 2026-10-15.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official practice guidance",
+      "supported_claim_ids": [
+        "EXP-C04",
+        "EXP-R01"
+      ],
+      "limitations": "Designed for UK government services; local cadence and sampling examples need adaptation.",
+      "note": "Inspected objectives, questions, user groups, method selection, prioritizing rounds, inclusivity, and sharing findings.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S05",
+      "title": "Framework for Innovation",
+      "url": "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+      "publisher": "Design Council",
+      "published_or_updated": "[uncertain] Current webpage does not display a publication or last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original method-owner guidance",
+      "supported_claim_ids": [
+        "EXP-C05"
+      ],
+      "limitations": "A design process framework rather than an empirical assurance standard.",
+      "note": "Inspected Discover, Define, Develop, Deliver, nonlinearity, and principles for involving affected people.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S06",
+      "title": "Reproducibility and Replicability in Science: Summary",
+      "url": "https://www.nationalacademies.org/read/25303/chapter/3",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Scientific consensus study",
+      "supported_claim_ids": [
+        "EXP-C06",
+        "EXP-R01"
+      ],
+      "limitations": "Report-specific definitions should be declared because disciplinary usage differs.",
+      "note": "Inspected discussion of exploration, confirmation, uncertainty, reproducibility, replicability, and generalizability.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "EXP-S07",
+      "title": "Cochrane Handbook, Chapter 21: Qualitative evidence",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-21",
+      "publisher": "Cochrane / Noyes and colleagues",
+      "published_or_updated": "Chapter last updated October 2019; displayed in Handbook version 6.5, 2024.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official methods handbook",
+      "supported_claim_ids": [
+        "EXP-C07"
+      ],
+      "limitations": "Intervention-review context and experienced audience; complex formal synthesis needs current specialist guidance.",
+      "note": "Inspected sections 21.3, 21.8, 21.10, and 21.12, including appraisal and qualitative confidence methods.",
+      "research_item": "exploratory",
+      "report": "results/Exploratory_research_and_problem_framing.json"
+    },
+    {
+      "id": "ANA-S1",
+      "title": "Learning about users and their needs",
+      "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2017-03-23",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C1",
+        "ANA-R1"
+      ],
+      "limitations": "UK public-service guidance; not experimental evidence.",
+      "note": "Inspected research sources, user coverage, need statements, and traceability.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S2",
+      "title": "Contextual research and observation",
+      "url": "https://www.gov.uk/service-manual/user-research/contextual-research-and-observation",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2017-09-01",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C2"
+      ],
+      "limitations": "Service examples; researcher involvement can affect behavior.",
+      "note": "Inspected observation options, planning, consent, and clarification.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S3",
+      "title": "Finding participants for user research",
+      "url": "https://www.gov.uk/service-manual/user-research/find-user-research-participants",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2026-09-22",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C3"
+      ],
+      "limitations": "Illustrative participant counts do not establish adequacy for every study.",
+      "note": "Inspected criteria, access needs, bias, privacy, and update history.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S4",
+      "title": "Analyse a research session",
+      "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2016-05-24",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C4",
+        "ANA-R1"
+      ],
+      "limitations": "Advice permits discarding isolated notes; broader R&D should preserve relevant counterexamples.",
+      "note": "Inspected extraction, grouping, findings, actions, and date.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S5",
+      "title": "4.1 Stakeholder Expectations Definition",
+      "url": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-07-26 web page update; handbook revision 2 is 2016",
+      "evidence_class": "Official engineering handbook",
+      "supported_claim_ids": [
+        "ANA-C5",
+        "ANA-R1"
+      ],
+      "limitations": "Space-system context; scale formality and retain domain review.",
+      "note": "Inspected lifecycle roles, scenarios, source traceability, agreement, and outputs.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S6",
+      "title": "Market research and competitive analysis",
+      "url": "https://legacy.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "publisher": "U.S. Small Business Administration",
+      "published_or_updated": "2026-03-24",
+      "evidence_class": "Official business guidance",
+      "supported_claim_ids": [
+        "ANA-C6"
+      ],
+      "limitations": "Legacy URL holds detailed guide; original route redirected to broader planning. U.S. business context.",
+      "note": "Inspected market questions, source/direct research, indirect alternatives, and update date.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S7",
+      "title": "Transparency Initiative",
+      "url": "https://aapor.org/standards-and-ethics/transparency-initiative/",
+      "publisher": "American Association for Public Opinion Research",
+      "published_or_updated": "unknown",
+      "evidence_class": "Professional association methodological disclosure standard",
+      "supported_claim_ids": [
+        "ANA-C7",
+        "ANA-R1"
+      ],
+      "limitations": "Disclosure does not certify quality; no update date stated in inspected content.",
+      "note": "Inspected instruments, sampling, content selection, precision, processing, and AI disclosure.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S8",
+      "title": "Best Practices for Survey Research",
+      "url": "https://aapor.org/standards-and-ethics/best-practices/",
+      "publisher": "American Association for Public Opinion Research",
+      "published_or_updated": "unknown",
+      "evidence_class": "Professional association guidance",
+      "supported_claim_ids": [
+        "ANA-C8"
+      ],
+      "limitations": "Overview; specialist designs need further work. No update date stated in inspected content.",
+      "note": "Inspected method choice, pretesting, quality checks, and reporting.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "ANA-S9",
+      "title": "About I-Corps",
+      "url": "https://www.nsf.gov/funding/initiatives/i-corps/about-i-corps",
+      "publisher": "U.S. National Science Foundation",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official program description",
+      "supported_claim_ids": [
+        "ANA-C9"
+      ],
+      "limitations": "Program self-description; no causal impact estimate used. No update date stated in inspected content.",
+      "note": "Inspected customer discovery purpose and scientific/engineering commercialization scope.",
+      "accessed_on": "2026-10-17",
+      "research_item": "feature_analysis",
+      "report": "results/User_market_competitor_and_feature_analysis.json"
+    },
+    {
+      "id": "PLN-S01",
+      "title": "NASA Systems Engineering Handbook, 6.8 Decision Analysis",
+      "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official method guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C01",
+        "PLN-C11"
+      ],
+      "limitations": "Aerospace systems context; normative guidance rather than a trial of prioritization methods.",
+      "note": "Inspected sections on decision scope, alternatives, constraints, uncertainty, recommendation, and decision records.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S02",
+      "title": "NASA Systems Engineering Handbook, 4.2 Technical Requirements Definition",
+      "url": "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official requirements guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C02"
+      ],
+      "limitations": "Formal baselines and reviews need tailoring to the project's scale and stakes.",
+      "note": "Inspected requirement categories, rationale and assumption records, stakeholder tracing, and requirement-validation checks.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S03",
+      "title": "The Green Book (2026)",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "publisher": "HM Treasury",
+      "published_or_updated": "2026 edition; exact day not captured",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official appraisal guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C03",
+        "PLN-C11"
+      ],
+      "limitations": "UK public-sector social-value appraisal context. Do not transplant institutional requirements as general rules.",
+      "note": "Inspected alternative baselines, weighting cautions, and sensitivity-analysis sections.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S04",
+      "title": "RICE: Simple prioritization for product managers",
+      "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers",
+      "publisher": "Intercom; Sean McBride",
+      "published_or_updated": "2018-01-05",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "First-party practitioner method, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C04",
+        "PLN-C11"
+      ],
+      "limitations": "One company's practice; no controlled evidence of general superiority.",
+      "note": "Inspected inputs, estimate scales, effort units, formula explanation, and dependency exceptions.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S05",
+      "title": "Developing a roadmap",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap",
+      "publisher": "Government Digital Service / GOV.UK Service Manual",
+      "published_or_updated": "2017-11-16",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official service-delivery guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C05"
+      ],
+      "limitations": "Older public-service guidance; no universal roadmap horizon is inferred.",
+      "note": "Inspected user-value, stakeholder input, priority transparency, uncertainty, and roadmap-maintenance principles.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S06",
+      "title": "Use of Multi-Criteria Decision Analysis in options appraisal of economic cases",
+      "url": "https://www.gov.uk/government/publications/green-book-supplementary-guidance-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases",
+      "publisher": "HM Treasury",
+      "published_or_updated": "2024-05-16",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official MCDA supplement, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C06",
+        "PLN-C11"
+      ],
+      "limitations": "Introductory supplement, not a complete practitioner manual; UK longlist-appraisal scope.",
+      "note": "Inspected when-to-use guidance, performance scales, swing weighting, sensitivity, and treatment of disagreement.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S07",
+      "title": "Technology Readiness Assessment Guide, GAO-20-48G",
+      "url": "https://www.gao.gov/products/gao-20-48g",
+      "publisher": "U.S. Government Accountability Office",
+      "published_or_updated": "2020-01-07; reissued with revisions 2020-02-11",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guide summary, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C07"
+      ],
+      "limitations": "Inspected summary and stated objectives; the full 149-page guide was not read for this item.",
+      "note": "Supports demonstrated maturity as a planning concern for integration; no numeric readiness threshold adopted.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S08",
+      "title": "Enhancing Reproducibility through Rigor and Transparency",
+      "url": "https://www.grants.nih.gov/policy-and-compliance/policy-topics/reproducibility",
+      "publisher": "U.S. National Institutes of Health",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official scientific-method guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C08"
+      ],
+      "limitations": "Biomedical grant and research context; no study-specific design is provided.",
+      "note": "Inspected the definition of scientific rigor, stated goals, and links to application and design resources.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S09",
+      "title": "Oslo Manual 2018, Measuring business innovation activities, section 4.2.1",
+      "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-10.html",
+      "publisher": "OECD / Eurostat",
+      "published_or_updated": "2018",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official statistical manual, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C09"
+      ],
+      "limitations": "Business innovation measurement context; not legal or tax advice.",
+      "note": "Paragraph 4.10 restates the Frascati R&D criteria; surrounding sections distinguish wider innovation activities.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "PLN-S10",
+      "title": "The Scrum Guide, November 2020",
+      "url": "https://scrumguides.org/scrum-guide.html",
+      "publisher": "Ken Schwaber and Jeff Sutherland / Scrum Guides",
+      "published_or_updated": "2020-11",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original framework specification, directly inspected HTML.",
+      "supported_claim_ids": [
+        "PLN-C10"
+      ],
+      "limitations": "Framework-specific roles and rules; no comparison proving universal fitness.",
+      "note": "Inspected product-goal, backlog, sizing, capacity, inspection, and adaptation passages.",
+      "research_item": "feature_planning",
+      "report": "results/Feature_planning_and_prioritization.json"
+    },
+    {
+      "id": "MON-S01",
+      "title": "Auto-renewable subscriptions",
+      "url": "https://developer.apple.com/app-store/subscriptions/",
+      "publisher": "Apple Developer",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official platform guidance",
+      "supported_claim_ids": [
+        "MON-C01",
+        "MON-R01"
+      ],
+      "limitations": "Dynamic page; policy and commercial terms vary with channel, region, program, and agreement.",
+      "note": "Inspected subscription setup, pricing, clear description, billed amount hierarchy, trials, offers, and management guidance. No universal fee assumption is adopted.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S02",
+      "title": "Subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533?hl=en",
+      "publisher": "Google Play Console Help",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official platform policy",
+      "supported_claim_ids": [
+        "MON-C02",
+        "MON-R01"
+      ],
+      "limitations": "Current policy must be checked against the actual offer and distribution context.",
+      "note": "Inspected transparency, recurring value, violations, trial/introductory offers, and subscription management/cancellation sections.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S03",
+      "title": "Sales and Trends metrics and dimensions",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/reporting/sales-and-trends-metrics-and-dimensions",
+      "publisher": "Apple Developer / App Store Connect Help",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official metric reference",
+      "supported_claim_ids": [
+        "MON-C03",
+        "MON-R01"
+      ],
+      "limitations": "These definitions belong to named provider reports and may differ from other analytics products.",
+      "note": "Inspected sales, proceeds, subscription units, active subscriptions, retention, and offer conversion definitions.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S04",
+      "title": "Stripe Billing: Analytics",
+      "url": "https://docs.stripe.com/billing/subscriptions/analytics",
+      "publisher": "Stripe Documentation",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official provider documentation",
+      "supported_claim_ids": [
+        "MON-C04",
+        "MON-R01"
+      ],
+      "limitations": "Metrics are configurable and the documentation is dynamic; inspect actual account definitions before comparing.",
+      "note": "Inspected export/report timezones, configurable discount/active definitions, MRR, ARPU, LTV, and trial-conversion sections.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S05",
+      "title": "How Should Consumers' Willingness to Pay Be Measured? An Empirical Comparison of State-of-the-Art Approaches",
+      "url": "https://journals.sagepub.com/doi/10.1509/jmkr.48.1.172",
+      "publisher": "Journal of Marketing Research / Miller, Hofstetter, Krohmer, and Zhang",
+      "published_or_updated": "2011-02-01",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original empirical study; abstract and publication metadata inspected",
+      "supported_claim_ids": [
+        "MON-C05"
+      ],
+      "limitations": "Full article was access-restricted on the publisher page; no claims about uninspected study details are made.",
+      "note": "Publisher abstract compares four elicitation methods with real purchase outcomes and distinguishes statistical and decision-oriented performance.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S06",
+      "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+      "url": "https://link.springer.com/article/10.1007/s11747-019-00666-6",
+      "publisher": "Journal of the Academy of Marketing Science / Schmidt and Bijmolt",
+      "published_or_updated": "Published 2019-06-07; issue May 2020.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original methodological meta-analysis",
+      "supported_claim_ids": [
+        "MON-C06"
+      ],
+      "limitations": "Consumer-goods research with context-dependent effects; not a subscription or B2B calibration rule.",
+      "note": "Inspected abstract, measurement classification, results, and discussion of methodological and contextual variation.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S07",
+      "title": "Patterns of Trustworthy Experimentation: Pre-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2020-07-31",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary operating-platform practice guidance",
+      "supported_claim_ids": [
+        "MON-C07",
+        "MON-R01"
+      ],
+      "limitations": "Large-scale digital experimentation context; implementation patterns require adaptation.",
+      "note": "Inspected hypothesis, metrics, affected-unit power, identifier stability, enterprise constraints, and safe rollout discussion.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S08",
+      "title": "Patterns of Trustworthy Experimentation: During-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2021-01-25",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary operating-platform practice guidance",
+      "supported_claim_ids": [
+        "MON-C08",
+        "MON-R01"
+      ],
+      "limitations": "Illustrative durations and operating thresholds are not adopted as universal standards.",
+      "note": "Inspected metric categories, peeking, degradation, allocation integrity, stable segments, and novelty-effect discussion.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S09",
+      "title": "Technology Transfer Agreements",
+      "url": "https://www.wipo.int/en/web/technology-transfer/agreements",
+      "publisher": "World Intellectual Property Organization",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official general technology-transfer guidance",
+      "supported_claim_ids": [
+        "MON-C09"
+      ],
+      "limitations": "General guidance rather than a local legal determination or license valuation.",
+      "note": "Inspected case-specific agreements, scope of license rights, royalties, and transfer/adoption distinction.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "MON-S10",
+      "title": "IP Assignment and Licensing",
+      "url": "https://www.wipo.int/en/web/business/assignment-licensing",
+      "publisher": "World Intellectual Property Organization",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official general IP-commercialization guidance",
+      "supported_claim_ids": [
+        "MON-C10"
+      ],
+      "limitations": "Country and institutional rules differ; payment structures do not supply benchmark rates.",
+      "note": "Inspected assignment, licensing compensation, technology licensing, and country-specific requirements.",
+      "research_item": "monetization",
+      "report": "results/Paywall_pricing_and_monetization_analysis.json"
+    },
+    {
+      "id": "DAT-S1",
+      "title": "Data Dictionaries",
+      "url": "https://www.usgs.gov/data-management/data-dictionaries",
+      "publisher": "U.S. Geological Survey",
+      "published_or_updated": "2025-02-27",
+      "evidence_class": "Official data-management guidance",
+      "supported_claim_ids": [
+        "DAT-C1",
+        "DAT-R1"
+      ],
+      "limitations": "Agency context; documentation alone does not establish collection validity.",
+      "note": "Inspected dictionary contents, missing/quality codes, update guidance, and page date.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S2",
+      "title": "1.1.1. What is EDA?",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
+      "publisher": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official statistical handbook",
+      "supported_claim_ids": [
+        "DAT-C2",
+        "DAT-R1"
+      ],
+      "limitations": "Foundational introduction; page update date not stated and specialized methods need further guidance.",
+      "note": "Inspected goals, assumptions, structure, anomalies, and graphical approach.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S3",
+      "title": "NIST TN 1297: 7. Reporting Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+      "publisher": "NIST",
+      "published_or_updated": "1994 edition; web page updated 2026-06-03",
+      "evidence_class": "Official metrology guidance",
+      "supported_claim_ids": [
+        "DAT-C3"
+      ],
+      "limitations": "Page states it is no longer updated and may be out of date. Verify current domain requirements for formal use.",
+      "note": "Inspected reporting components, evaluation methods, coverage/probability interpretation, and archive notice.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S4",
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values",
+      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "publisher": "American Statistical Association",
+      "published_or_updated": "2016-03-07",
+      "evidence_class": "Official association statement release",
+      "supported_claim_ids": [
+        "DAT-C4"
+      ],
+      "limitations": "Inspected release summarizes six principles; it is not the full journal elaboration or a complete design guide.",
+      "note": "Read the three-page release, six principles, and selective-reporting warning.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S5",
+      "title": "Strengthening the Reporting of Observational Studies in Epidemiology (STROBE): Explanation and Elaboration",
+      "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040297",
+      "publisher": "Vandenbroucke et al., PLOS Medicine",
+      "published_or_updated": "2007-10-16",
+      "evidence_class": "Original methodological reporting guideline",
+      "supported_claim_ids": [
+        "DAT-C5"
+      ],
+      "limitations": "Observational epidemiology reporting, not a study-conduct recipe; selected passages inspected rather than a full review of all cited studies.",
+      "note": "Inspected missing-data, sensitivity, confounding, planned/exploratory, precision, and interpretation sections.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S6",
+      "title": "Thematic Analysis FAQs",
+      "url": "https://www.thematicanalysis.net/faqs/",
+      "publisher": "Virginia Braun and Victoria Clarke",
+      "published_or_updated": "unknown",
+      "evidence_class": "Original method authors guidance",
+      "supported_claim_ids": [
+        "DAT-C6"
+      ],
+      "limitations": "Indexed source passages inspected; direct full-page retrieval returned errors. Repository abstract corroborated methodological plurality. No claim of full-source appraisal.",
+      "note": "Inspected author statements on reflexivity, coding traditions, and why intercoder reliability is not universal.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S7",
+      "title": "Reproducible Analytical Pipelines (RAP) strategy",
+      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/reproducible-analytical-pipelines-strategy/",
+      "publisher": "UK Government Analysis Function",
+      "published_or_updated": "2022-2026 strategy; exact page update unknown",
+      "evidence_class": "Official analytical-practice strategy",
+      "supported_claim_ids": [
+        "DAT-C7"
+      ],
+      "limitations": "Government strategy; preferred tools and public sharing are conditional on context and access restrictions.",
+      "note": "Inspected reproducibility definition, minimum practices, audit/versioning, review, and confidentiality exceptions.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S8",
+      "title": "Data science is science's second chance to get causal inference right: A classification of data science tasks",
+      "url": "https://arxiv.org/pdf/1804.10846",
+      "publisher": "Miguel A. Hernan, John Hsu, and Brian Healy",
+      "published_or_updated": "Inspected manuscript dated 2019-01-14",
+      "evidence_class": "Original methodological paper manuscript",
+      "supported_claim_ids": [
+        "DAT-C8",
+        "DAT-R1"
+      ],
+      "limitations": "Conceptual paper with examples; not a universal identification protocol.",
+      "note": "Inspected task distinctions, domain knowledge, causal assumptions, confounding, and prediction limits.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S9",
+      "title": "Best Practices for Mixed Methods Research in the Health Sciences",
+      "url": "https://obssr.od.nih.gov/sites/g/files/mnhszr296/files/Best_Practices_for_Mixed_Methods_Research.pdf",
+      "publisher": "Creswell, Klassen, Plano Clark, and Smith for NIH OBSSR",
+      "published_or_updated": "2011-08",
+      "evidence_class": "Official commissioned methodological guidance",
+      "supported_claim_ids": [
+        "DAT-C9",
+        "DAT-R1"
+      ],
+      "limitations": "Health-science/grant context and foundational date; do not reuse old application instructions as current.",
+      "note": "Inspected question-method fit, intentional integration, roles, resource tradeoffs, and ethics context.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "DAT-S10",
+      "title": "ASA President's Task Force Statement on Statistical Significance and Replicability",
+      "url": "https://magazine.amstat.org/blog/2021/08/01/task-force-statement-p-value/",
+      "publisher": "ASA President's Task Force, published in Amstat News",
+      "published_or_updated": "2021-08-01",
+      "evidence_class": "Original task-force methodological statement",
+      "supported_claim_ids": [
+        "DAT-C10"
+      ],
+      "limitations": "Task-force statement clarifies interpretation; it does not mandate tests for every task or universal thresholds.",
+      "note": "Inspected uncertainty, multiplicity, selective reporting, proper tests, and goal-based decision thresholds.",
+      "accessed_on": "2026-10-17",
+      "research_item": "data_analysis",
+      "report": "results/Quantitative_and_qualitative_data_analysis.json"
+    },
+    {
+      "id": "FEA-S01",
+      "title": "Site Reliability Engineering, Chapter 12: Effective Troubleshooting",
+      "url": "https://sre.google/sre-book/effective-troubleshooting/",
+      "publisher": "Google; Chris Jones",
+      "published_or_updated": "unknown; original SRE book chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "First-party practitioner guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C01",
+        "FEA-C11"
+      ],
+      "limitations": "Operational software context; no authority to apply example live actions elsewhere.",
+      "note": "Inspected hypothesis testing, system knowledge, common reasoning pitfalls, problem reporting, triage, and evidence preservation.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S02",
+      "title": "NASA-STD-7009B: Standard for Models and Simulations",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+      "publisher": "NASA Office of the Chief Engineer",
+      "published_or_updated": "2024-03-05, Revision B",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official standard, selected PDF text directly inspected.",
+      "supported_claim_ids": [
+        "FEA-C02",
+        "FEA-C11"
+      ],
+      "limitations": "Selected scope and requirements passages read, not a complete compliance review. The metadata page contains legacy date fields, so the PDF's revision and approval date are used.",
+      "note": "Inspected intended/permissible use and records of assumptions, units, limits, capability assessment, verification, and validation scope.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S03",
+      "title": "NIST TN 1297, Section 2: Classification of Components of Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-2-classification-components-uncertainty",
+      "publisher": "NIST; Barry N. Taylor and Chris E. Kuyatt",
+      "published_or_updated": "1994 edition; webpage updated 2023-03-01",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official measurement guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C03"
+      ],
+      "limitations": "Measurement uncertainty context; no automatic distribution for a generic business or research unknown.",
+      "note": "Read Type A/Type B classification, uncertainty-versus-error distinction, and correlation components.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S04",
+      "title": "NIST TN 1297, Section 7: Reporting Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+      "publisher": "NIST",
+      "published_or_updated": "1994 edition; webpage update day not captured",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official measurement-reporting guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C04"
+      ],
+      "limitations": "The source's numerical examples and coverage choices depend on stated assumptions.",
+      "note": "Read reporting components, evaluation methods, and basis required for probability interpretations.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S05",
+      "title": "Cost Estimating and Assessment Guide, GAO-20-195G",
+      "url": "https://www.gao.gov/products/gao-20-195g",
+      "publisher": "U.S. Government Accountability Office",
+      "published_or_updated": "2020-03-12",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guide summary, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C05",
+        "FEA-C11"
+      ],
+      "limitations": "Inspected the summary and scope, not the entire guide. Tailor to decision size.",
+      "note": "Supports documented baseline, assumptions, data, methods, risk/sensitivity, and actual-cost updates.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S06",
+      "title": "Adoption Readiness Levels",
+      "url": "https://www.energy.gov/arl/adoption-readiness-levels",
+      "publisher": "U.S. Department of Energy",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official commercialization framework, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C06",
+        "FEA-C11"
+      ],
+      "limitations": "Energy and technology-commercialization orientation; first-party success narratives are not independent validation.",
+      "note": "Read the complementary role to TRL and the four adoption-risk areas.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S07",
+      "title": "Human factors in accident investigations",
+      "url": "https://www.hse.gov.uk/humanfactors/topics/investigation.htm",
+      "publisher": "UK Health and Safety Executive",
+      "published_or_updated": "unknown; page displays 2024-10-29 without a labeled update field",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official investigation overview, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C07"
+      ],
+      "limitations": "Short overview; not a complete safety investigation method.",
+      "note": "Supports investigating underlying conditions behind human failures.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S08",
+      "title": "Technology Readiness Assessment Guide, GAO-20-48G",
+      "url": "https://www.gao.gov/products/gao-20-48g",
+      "publisher": "U.S. Government Accountability Office",
+      "published_or_updated": "2020-01-07; reissued with revisions 2020-02-11",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guide summary, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C08",
+        "FEA-C11"
+      ],
+      "limitations": "Full guide not read for this item; no universal TRL threshold inferred.",
+      "note": "Read purposes concerning demonstrated maturity, integration, and program risk.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S09",
+      "title": "The Green Book (2026)",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "publisher": "HM Treasury",
+      "published_or_updated": "2026-02-05",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official appraisal guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C09",
+        "FEA-C11"
+      ],
+      "limitations": "UK public-sector context and social-value objectives; institutional requirements are not universal.",
+      "note": "Read proportionality, appraisal/evaluation distinction, alternative baselines, and sensitivity guidance.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "FEA-S10",
+      "title": "NIST Special Publication 330, Section 5: Expressing values of quantities",
+      "url": "https://www.nist.gov/pml/special-publication-330/sp-330-section-5",
+      "publisher": "NIST",
+      "published_or_updated": "2019 SI edition; section update day not captured",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official SI guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "FEA-C10"
+      ],
+      "limitations": "Notation and quantity calculus do not validate a physical model. Earlier SP 811 was not used as a current SI definition because its own page says it predates the 2019 SI changes.",
+      "note": "Read unit-symbol algebra, quantity values, unambiguous products/quotients, and numerical value with unit.",
+      "research_item": "feasibility",
+      "report": "results/Technical_problem_solving_and_feasibility_studies.json"
+    },
+    {
+      "id": "EXPER-S01",
+      "title": "Making prototypes",
+      "url": "https://www.gov.uk/service-manual/design/making-prototypes",
+      "publisher": "GOV.UK Service Manual / Design community",
+      "published_or_updated": "Published 2016-10-18; no later update date displayed in the inspected page.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official practice guidance",
+      "supported_claim_ids": [
+        "EXPER-C01",
+        "EXPER-R01"
+      ],
+      "limitations": "Government service context; prototype quality exceptions do not waive actual privacy or operational obligations.",
+      "note": "Inspected prototype types, code-prototype uses, sharing, and prototype-versus-live service distinctions.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S02",
+      "title": "NIST/SEMATECH e-Handbook, 5.3.3.1 Completely randomized designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+      "publisher": "NIST/SEMATECH",
+      "published_or_updated": "[uncertain] No page-specific publication/update date is displayed.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering-statistics handbook",
+      "supported_claim_ids": [
+        "EXPER-C02"
+      ],
+      "limitations": "Single-factor examples and statistical assumptions require adaptation.",
+      "note": "Inspected random assignment to experimental units, randomized run order, and replications.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S03",
+      "title": "NIST/SEMATECH e-Handbook, 5.3.3.2 Randomized block designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "publisher": "NIST/SEMATECH",
+      "published_or_updated": "[uncertain] No page-specific publication/update date is displayed.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering-statistics handbook",
+      "supported_claim_ids": [
+        "EXPER-C03"
+      ],
+      "limitations": "Illustrative blocking designs do not specify the best analysis for every dependent or interacting system.",
+      "note": "Inspected nuisance factors, homogeneous blocks, randomization, and a batch/furnace example.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S04",
+      "title": "Sample Size Justification",
+      "url": "https://online.ucpress.edu/collabra/article/8/1/33267/120491/Sample-Size-Justification",
+      "publisher": "Collabra: Psychology / Daniel Lakens",
+      "published_or_updated": "2022-03-22",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original methodological article",
+      "supported_claim_ids": [
+        "EXPER-C04",
+        "EXPER-R01"
+      ],
+      "limitations": "Quantitative inference guidance; domain-specific ethical and design requirements remain separate.",
+      "note": "Inspected inferential aims, resource constraints, desired precision, power, effect-size justification, and sensitivity.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S05",
+      "title": "CONSORT 2010 statement: extension to randomised pilot and feasibility trials",
+      "url": "https://link.springer.com/article/10.1186/s40814-016-0105-8",
+      "publisher": "Pilot and Feasibility Studies / Eldridge and colleagues",
+      "published_or_updated": "2016-10-21",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original consensus reporting guideline",
+      "supported_claim_ids": [
+        "EXPER-C05",
+        "EXPER-R01"
+      ],
+      "limitations": "Scope is randomized pilots preceding definitive RCTs; check current formal reporting requirements for a new study.",
+      "note": "Inspected scope, feasibility aims, sample rationale, progression, and interpretation. This is the journal's companion publication of the BMJ extension.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S06",
+      "title": "Preregistration",
+      "url": "https://www.cos.io/initiatives/prereg",
+      "publisher": "Center for Open Science",
+      "published_or_updated": "[uncertain] No publication/update date is displayed in the inspected content.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official research-method guidance",
+      "supported_claim_ids": [
+        "EXPER-C06",
+        "EXPER-R01"
+      ],
+      "limitations": "Some FAQs refer to a legacy campaign. Current registry procedures need fresh inspection before a submission.",
+      "note": "Inspected planned/unplanned work, holdouts, exploratory analysis, and transparent changes.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S07",
+      "title": "NASA-STD-7009B: Standard for Models and Simulations",
+      "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf",
+      "publisher": "NASA Office of the Chief Engineer",
+      "published_or_updated": "2024-03-05",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official technical standard",
+      "supported_claim_ids": [
+        "EXPER-C07",
+        "EXPER-R01"
+      ],
+      "limitations": "NASA requirements apply within their stated scope. The catalog page contains mixed historical metadata; the dated revision-B document was inspected.",
+      "note": "Inspected sections 4.1.1, 4.2.1, 4.2.3\u20134.2.7, and 4.3 use limits.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S08",
+      "title": "Patterns of Trustworthy Experimentation: Pre-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2020-07-31",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary practitioner guidance",
+      "supported_claim_ids": [
+        "EXPER-C08"
+      ],
+      "limitations": "Large-scale digital-product context; illustrative defaults are not adopted as universal requirements.",
+      "note": "Inspected hypothesis, units/power, identifier stability, enterprise constraints, logging, and rollout discussion.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S09",
+      "title": "Patterns of Trustworthy Experimentation: During-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2021-01-25",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary practitioner guidance",
+      "supported_claim_ids": [
+        "EXPER-C09"
+      ],
+      "limitations": "Study-specific monitoring and inferential design remain necessary.",
+      "note": "Inspected metric taxonomy, repeated looks, allocation checks, segments, and novelty effects.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "EXPER-S10",
+      "title": "Rules of Machine Learning: Best Practices for ML Engineering",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+      "publisher": "Google for Developers / Martin Zinkevich",
+      "published_or_updated": "Displayed last updated 2025-08-25 UTC.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary engineering practice guidance",
+      "supported_claim_ids": [
+        "EXPER-C10"
+      ],
+      "limitations": "Predictive-ML practitioner advice with legacy examples, not a universal AI assurance standard.",
+      "note": "Inspected infrastructure testing, held-out/later-data checks, training-serving differences, and developer-versus-user context.",
+      "research_item": "experimentation",
+      "report": "results/Prototyping_and_experiment_design.json"
+    },
+    {
+      "id": "VAL-S1",
+      "title": "5.3 Product Verification",
+      "url": "https://www.nasa.gov/reference/5-3-product-verification/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-09-29 web page update",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C1",
+        "VAL-R1"
+      ],
+      "limitations": "Aerospace process and terminology; scale formality to the task.",
+      "note": "Inspected tailored verification, requirement tracing, versions/results, discrepancies, and reverification.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S2",
+      "title": "5.4 Product Validation",
+      "url": "https://www.nasa.gov/reference/5-4-product-validation/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C2",
+        "VAL-R1"
+      ],
+      "limitations": "NASA context; page update not retrieved. Validation remains bounded by examined conditions.",
+      "note": "Inspected intended-use distinction, operational context, user/operator involvement, and evidence outputs.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S3",
+      "title": "5.5 Product Transition",
+      "url": "https://www.nasa.gov/reference/5-5-product-transition/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-07-26 web page update",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C3",
+        "VAL-R1"
+      ],
+      "limitations": "Context-specific transition requirements; no universal contractual acceptance rule inferred.",
+      "note": "Inspected receiving readiness, documentation, installation checks, and acceptance record.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S4",
+      "title": "Reproducibility and Replicability in Science: Executive Summary and Chapter3 definitions",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK547535/?report=printable",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019-05-07",
+      "evidence_class": "National Academies consensus study",
+      "supported_claim_ids": [
+        "VAL-C4",
+        "VAL-R1"
+      ],
+      "limitations": "Terms vary across disciplines; definitions are the report's stated convention.",
+      "note": "Inspected original report summary definitions; publisher chapter confirms terminology variation.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S5",
+      "title": "JCGM106:2012 Evaluation of measurement data: The role of measurement uncertainty in conformity assessment",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25",
+      "publisher": "Joint Committee for Guides in Metrology / BIPM",
+      "published_or_updated": "2012",
+      "evidence_class": "Official metrology guidance",
+      "supported_claim_ids": [
+        "VAL-C5"
+      ],
+      "limitations": "Foundational document; current domain/contract rules and expertise determine applicability.",
+      "note": "Inspected decision rules, uncertainty, near-limit decisions, and false acceptance/rejection tradeoffs.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S6",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF1.0)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "publisher": "NIST",
+      "published_or_updated": "2023-01",
+      "evidence_class": "Official voluntary AI framework",
+      "supported_claim_ids": [
+        "VAL-C6"
+      ],
+      "limitations": "Framework version1.0; not a prescriptive universal test suite or threshold.",
+      "note": "Inspected MEASURE2.1-2.5,2.13 and context/measurement feedback provisions.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S7",
+      "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "publisher": "JSON Schema specification authors",
+      "published_or_updated": "2022-06-16; Draft2020-12 dialect",
+      "evidence_class": "Original technical specification",
+      "supported_claim_ids": [
+        "VAL-C7",
+        "VAL-R1"
+      ],
+      "limitations": "Draft/dialect and implementation options matter; structural assertions do not independently establish external truth.",
+      "note": "Inspected structural assertion scope and separate format annotation/assertion vocabularies.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S8",
+      "title": "Selecting Web Accessibility Evaluation Tools",
+      "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "published_or_updated": "First published2006-03; list interface updated2023-12; tool records updated separately",
+      "evidence_class": "Official accessibility guidance",
+      "supported_claim_ids": [
+        "VAL-C8"
+      ],
+      "limitations": "Guidance is about web accessibility; no universal automated coverage percentage inferred.",
+      "note": "Inspected limits of automation, human judgment, scope, and page date notes.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S9",
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values",
+      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "publisher": "American Statistical Association",
+      "published_or_updated": "2016-03-07",
+      "evidence_class": "Official association statement release",
+      "supported_claim_ids": [
+        "VAL-C9"
+      ],
+      "limitations": "Inspected summary release, not a complete statistical method guide; does not ban tests.",
+      "note": "Read six principles distinguishing p-values, effect magnitude, importance, and decision context.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "VAL-S10",
+      "title": "Magenta Book: Central Government guidance on evaluation",
+      "url": "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html",
+      "publisher": "HM Treasury and Evaluation Task Force",
+      "published_or_updated": "2026-05-15",
+      "evidence_class": "Official evaluation guidance",
+      "supported_claim_ids": [
+        "VAL-C10"
+      ],
+      "limitations": "Government context; choose relevant evaluation types/methods proportionately.",
+      "note": "Inspected process/impact/value distinctions, intended questions, proportionality, and causal alternative explanations.",
+      "accessed_on": "2026-10-17",
+      "research_item": "validation",
+      "report": "results/Testing_validation_and_reproducibility.json"
+    },
+    {
+      "id": "IPD-S01",
+      "title": "Multi-Step U.S. Patent Search Strategy",
+      "url": "https://www.uspto.gov/patents/search/patent-search-strategy",
+      "publisher": "USPTO",
+      "published_or_updated": "2024-05-07, as shown by page/search metadata",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official search guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C01",
+        "IPD-C11"
+      ],
+      "limitations": "Preliminary U.S. search context; verify current tool syntax rather than reuse legacy seven-step PDFs.",
+      "note": "Read the current six-step sequence and search-documentation instructions.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S02",
+      "title": "Patent families",
+      "url": "https://www.epo.org/en/searching-for-patents/helpful-resources/first-time-here/patent-families",
+      "publisher": "European Patent Office",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official patent-data explanation, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C02"
+      ],
+      "limitations": "Describes EPO family definitions, which can differ from another database's grouping.",
+      "note": "Read priority relationship, simple/extended families, and cross-database definition warning.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S03",
+      "title": "Using Inventions in the Public Domain Toolkit, Tool 5: Freedom to Operate",
+      "url": "https://www.wipo.int/documents/d/tisc/docs-en-tisc-toolkit-freedom-to-operate-description.pdf",
+      "publisher": "WIPO",
+      "published_or_updated": "2024, WIPO Reference RN2024-29EN",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official toolkit, selected PDF passages directly inspected.",
+      "supported_claim_ids": [
+        "IPD-C03",
+        "IPD-C11"
+      ],
+      "limitations": "Preliminary technical tool; not a legal FTO opinion or a full assessment of all IP types.",
+      "note": "Read country/time/claim/status scope and the explicit distinction between informal technical screening and qualified legal analysis.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S04",
+      "title": "WIPO Patent Drafting Manual, Second edition",
+      "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-867-23-en-wipo-patent-drafting-manual.pdf",
+      "publisher": "WIPO",
+      "published_or_updated": "2023",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official training manual, selected PDF passages directly inspected.",
+      "supported_claim_ids": [
+        "IPD-C04",
+        "IPD-C11"
+      ],
+      "limitations": "Selected chapters/annex only, not a complete professional training or current national-law review. The kit does not reproduce its form.",
+      "note": "Inspected disclosure/support, invention intake, inventorship/ownership, and example-form sections.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S05",
+      "title": "Provisional Application for Patent",
+      "url": "https://www.uspto.gov/patents/basics/apply/provisional-application",
+      "publisher": "USPTO",
+      "published_or_updated": "unknown; current page inspected",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official U.S. procedural guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C05"
+      ],
+      "limitations": "General information, not a fact-specific deadline or rights opinion. Do not generalize U.S. grace-period provisions to other jurisdictions.",
+      "note": "Read unexamined status, written-description/support requirements, and disclosure/foreign-rights caution.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S06",
+      "title": "Inventors' handbook: Disclosure and confidentiality",
+      "url": "https://www.epo.org/en/learning/learning-resources-profile/business-and-ip-managers/inventors-handbook/disclosure-and-confidentiality",
+      "publisher": "European Patent Office",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official inventor education, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C06"
+      ],
+      "limitations": "Broad education; does not decide the effect of a particular disclosure or NDA.",
+      "note": "Read public/private disclosure contexts and examples involving exhibitions, student projects, and publicity.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S07",
+      "title": "Revised inventorship guidance for AI-assisted inventions",
+      "url": "https://www.uspto.gov/subscription-center/2025/revised-inventorship-guidance-ai-assisted-inventions",
+      "publisher": "USPTO",
+      "published_or_updated": "Published 2025-11-26; updated 2025-11-27",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guidance announcement, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C07",
+        "IPD-C11"
+      ],
+      "limitations": "Announcement rather than case-specific legal analysis; verify underlying current guidance when inventorship is material.",
+      "note": "Confirms rescission of February 2024 guidance and the stated U.S. natural-person inventorship standard.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S08",
+      "title": "Contributor Roles",
+      "url": "https://credit.niso.org/contributor-roles/",
+      "publisher": "CRediT / NISO",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original taxonomy guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C08",
+        "IPD-C11"
+      ],
+      "limitations": "Contribution descriptions do not define authorship or legal inventorship/ownership.",
+      "note": "Read multi-role assignments, contributor confirmation, and explicit non-authorship-definition statement.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S09",
+      "title": "Preparing a Manuscript for Submission to a Medical Journal",
+      "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+      "publisher": "International Committee of Medical Journal Editors",
+      "published_or_updated": "unknown; current HTML guidance inspected",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original publication guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C09",
+        "IPD-C11"
+      ],
+      "limitations": "Medical-journal focus; use appropriate study/venue requirements in other domains.",
+      "note": "Read general structure, reporting guidance, abstract consistency, methods detail, and interpretation limits.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "IPD-S10",
+      "title": "Start here: Diataxis in five minutes",
+      "url": "https://diataxis.fr/start-here/",
+      "publisher": "Diataxis documentation framework",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original practitioner method, directly inspected HTML.",
+      "supported_claim_ids": [
+        "IPD-C10",
+        "IPD-C11"
+      ],
+      "limitations": "Framework guidance; no universal mandate to create four document sets.",
+      "note": "Read distinct learning, task, reference, and understanding purposes.",
+      "research_item": "invention_documentation",
+      "report": "results/Prior_art_invention_records_and_technical_documentation.json"
+    },
+    {
+      "id": "TRN-S01",
+      "title": "NASA Systems Engineering Handbook, 5.5 Product Transition",
+      "url": "https://www.nasa.gov/reference/5-5-product-transition/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C01",
+        "TRN-C10"
+      ],
+      "limitations": "NASA process context; adapt the detail to the actual product and consequence.",
+      "note": "Read preparation, receiving site/enabling resources, training, documentation, installation, acceptance, and transition outputs.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S02",
+      "title": "Site Reliability Engineering, Chapter 32: The Evolving SRE Engagement Model",
+      "url": "https://sre.google/sre-book/evolving-sre-engagement-model/",
+      "publisher": "Google SRE",
+      "published_or_updated": "unknown; original SRE book chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "First-party operational guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C02",
+        "TRN-C10"
+      ],
+      "limitations": "Large-service SRE context; not a mandatory team structure or universal onboarding schedule.",
+      "note": "Read readiness concerns, training, progressive ownership transfer, development-team support, and continuous improvement.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S03",
+      "title": "WHO TRS 1044, Annex 4: Technology transfer in pharmaceutical manufacturing",
+      "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1044-annex4-technology-transfer-in-pharmaceutical-manufacturing.pdf?download=true&sfvrsn=9a174f1a_1",
+      "publisher": "World Health Organization",
+      "published_or_updated": "2022; landing page dated 2022-04-30",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official domain guidance, selected PDF passages directly inspected.",
+      "supported_claim_ids": [
+        "TRN-C03",
+        "TRN-C10"
+      ],
+      "limitations": "Pharmaceutical manufacturing scope, not a universal handoff requirement; selected passages are not a full regulatory review.",
+      "note": "Read sender/receiver roles, gap assessment, recipient capability, training effectiveness, agreed criteria, execution records, and closeout.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S04",
+      "title": "Forms and Model Agreements",
+      "url": "https://www.techtransfer.nih.gov/partnerships/forms-model-agreements",
+      "publisher": "NIH Technology Transfer",
+      "published_or_updated": "unknown; individual model dates vary",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official institutional model index, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C04",
+        "TRN-C10"
+      ],
+      "limitations": "Index inspected, not the terms of individual agreements; no legal permission or agreement suitability inferred.",
+      "note": "Identifies distinct material, confidentiality, collaboration, and license model categories.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S05",
+      "title": "The FAIR Guiding Principles",
+      "url": "https://www.gofair.foundation/fair-principles",
+      "publisher": "GO FAIR Foundation",
+      "published_or_updated": "unknown; reference to the 2016 principles",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary framework implementation guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C05",
+        "TRN-C10"
+      ],
+      "limitations": "Implementation/reference page; the original journal full text was inaccessible during this run. No claim of unrestricted openness follows.",
+      "note": "Read identifiers, metadata, authorized access, usage license, provenance, and community standards.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S06",
+      "title": "Adoption Readiness Levels",
+      "url": "https://www.energy.gov/arl/adoption-readiness-levels",
+      "publisher": "U.S. Department of Energy",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official commercialization framework, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C06",
+        "TRN-C10"
+      ],
+      "limitations": "Technology-commercialization context; reported success narratives were not used as independent effectiveness evidence.",
+      "note": "Read complementary technical/adoption framing and value, market, resource, and nontechnical risk areas.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S07",
+      "title": "Who Should Use ARL?",
+      "url": "https://www.energy.gov/technologycommercialization/who-should-use-arl",
+      "publisher": "U.S. Department of Energy",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official framework-use guidance, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C07"
+      ],
+      "limitations": "Not a manufacturing-readiness manual or rigorous quantitative validation of each risk dimension.",
+      "note": "Read intended simplicity, limits of quantitative interpretation, and distinction from manufacturing-focused frameworks.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S08",
+      "title": "Improving Reproducibility and Replicability in Research: Highlights from three National Academies reports",
+      "url": "https://nap.nationalacademies.org/resource/25303/Combined%20Reproducibility%20Brief%20vs2.pdf",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official report brief, directly inspected PDF text.",
+      "supported_claim_ids": [
+        "TRN-C08",
+        "TRN-C10"
+      ],
+      "limitations": "Brief rather than full report; report-specific computational terminology needs explicit definition in cross-domain use.",
+      "note": "Read same-data/code versus new-data distinction and documentation of methods, materials, decisions, limits, and uncertainty.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    },
+    {
+      "id": "TRN-S09",
+      "title": "NIST SP 800-218: SSDF Version 1.1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "publisher": "NIST",
+      "published_or_updated": "2022-02-03",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official framework abstract/metadata, directly inspected HTML.",
+      "supported_claim_ids": [
+        "TRN-C09"
+      ],
+      "limitations": "Only overview/metadata read for this item. Named version is not asserted to be the newest or implemented by any project.",
+      "note": "Supports context-appropriate supplier/consumer communication about secure-development responsibilities.",
+      "research_item": "technology_transfer",
+      "report": "results/Technology_transfer_and_implementation_handoff.json"
+    }
+  ],
+  "findings": [
+    {
+      "claim_id": "EXP-C01",
+      "statement": "OECD distinguishes formal R&D from broader innovation activity. Its R&D definition has five criteria: novelty, creativity, uncertain outcome, systematic work, and transferable or reproducible results. Engineering, design, marketing, IP, software, and other activities can support innovation without all meeting R&D criteria.",
+      "source_ids": [
+        "EXP-S01"
+      ],
+      "evidence_class": "Official statistical classification guidance",
+      "applicability": "Useful for clear language and scope across the kit.",
+      "limitations": "This classification does not itself decide eligibility under a country's tax, funding, or patent rules.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C02",
+      "statement": "The Center for Open Science distinguishes hypothesis-generating exploration from planned tests. It recommends identifying planned and unplanned analyses and reporting changes transparently. Its guidance discusses fresh data or protected holdouts for testing a hypothesis developed through exploration.",
+      "source_ids": [
+        "EXP-S02"
+      ],
+      "evidence_class": "Official research-method guidance from the operating organization",
+      "applicability": "Empirical research and experiments where data-dependent analysis could overstate confirmation.",
+      "limitations": "Preregistration does not establish that the question, measures, design, or interpretation are sound; its details depend on method and prior data exposure.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C03",
+      "statement": "PRISMA-S is a search-reporting extension with 16 items, intended for reporting rather than prescribing conduct. It covers databases and platforms, exact strategies, restrictions, dates, update methods, record counts, and deduplication, with relevant items selected for the search performed.",
+      "source_ids": [
+        "EXP-S03"
+      ],
+      "evidence_class": "Original consensus-based reporting guideline",
+      "applicability": "Formal reviews; selected provenance fields also inform a lighter research log as a kit recommendation.",
+      "limitations": "Completing reporting items does not establish comprehensive retrieval or appropriate review methods. Web rankings and proprietary search tools can change.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C04",
+      "statement": "GOV.UK recommends turning unsupported opinions into research questions, choosing methods for the knowledge needed, and preparing research the team can act upon. Its service guidance says questions often evolve during discovery and should become more specific later.",
+      "source_ids": [
+        "EXP-S04"
+      ],
+      "evidence_class": "Official government service-research practice guidance",
+      "applicability": "Directly relevant to service and product discovery; broader use is an adaptation.",
+      "limitations": "The guidance's operational cadence and participant-number examples are context-specific and should not become universal kit thresholds.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C05",
+      "statement": "Design Council describes discovery as learning about a problem with affected people, then defining the challenge. Its Double Diamond moves between broader exploration and focused action, allows early tests, and explicitly permits returning to earlier framing.",
+      "source_ids": [
+        "EXP-S05"
+      ],
+      "evidence_class": "Original method-owner guidance",
+      "applicability": "Communicating an iterative discovery-to-development workflow.",
+      "limitations": "A process model does not demonstrate that a particular problem statement or solution is correct.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C06",
+      "statement": "The National Academies describes exploration as an early part of building knowledge, followed by scrutiny, confirmation, and examination of limits. It calls for communicating uncertainty and distinguishes obtaining results again with the same computational inputs from consistency across studies with new data.",
+      "source_ids": [
+        "EXP-S06"
+      ],
+      "evidence_class": "National scientific consensus study",
+      "applicability": "Scientific and engineering inquiry, with useful terminology for evidence handoffs.",
+      "limitations": "Reproducibility terminology varies across fields. Consistency alone does not establish relevance to another population or operating context.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-C07",
+      "statement": "Cochrane's qualitative-evidence chapter recommends scoping the available evidence before choosing synthesis methods. It discusses context, methodological limitations, negative cases, and alternative explanations, and advises against reducing appraisal to total quality scores.",
+      "source_ids": [
+        "EXP-S07"
+      ],
+      "evidence_class": "Official evidence-synthesis handbook",
+      "applicability": "Directly relevant to formal qualitative synthesis; the kit can adapt the reasoning for small discovery projects.",
+      "limitations": "The chapter targets experienced review teams in intervention research. Applying its ideas informally does not constitute a Cochrane review or a validated confidence assessment.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "EXP-R01",
+      "statement": "Recommendation: make the reusable prompt produce a decision brief, proportional evidence ledger, material gaps, and a next learning action, with a research log added when retrieval provenance matters. Keep exploratory findings separate from confirmatory tests.",
+      "source_ids": [
+        "EXP-S02",
+        "EXP-S03",
+        "EXP-S04",
+        "EXP-S06"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "General R&D and adjacent innovation work across all four domains.",
+      "limitations": "The combined artifact design is an author recommendation; its effectiveness for this team remains untested.",
+      "research_item": "exploratory"
+    },
+    {
+      "claim_id": "ANA-C1",
+      "statement": "GOV.UK recommends using existing evidence and actual or likely users, covering different users and support roles, and expressing needs around problems and outcomes.",
+      "source_ids": [
+        "ANA-S1"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Service/product needs research; adaptable outcome framing.",
+      "limitations": "Government guidance, not controlled evidence of universal workflow superiority.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C2",
+      "statement": "Contextual observation examines tasks in ordinary settings; more questioning can improve understanding while changing how naturally the activity unfolds.",
+      "source_ids": [
+        "ANA-S2"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Workflow, environment, barriers, and workarounds.",
+      "limitations": "Observation can alter behavior; adapt outside service research.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C3",
+      "statement": "GOV.UK advises recruiting actual or likely users, including access needs, and varying recruitment approaches to reduce bias. Participant numbers depend on method.",
+      "source_ids": [
+        "ANA-S3"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Qualitative recruitment.",
+      "limitations": "The example of four to eight interview/usability participants is not a universal adequacy or representativeness rule.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C4",
+      "statement": "GOV.UK distinguishes captured observations, interpreted findings, and proposed actions.",
+      "source_ids": [
+        "ANA-S4"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Traceable qualitative synthesis.",
+      "limitations": "Its grouping advice permits discarding isolated notes. This kit recommends preserving relevant negative or critical cases in a separate register, a design judgment for broader R&D.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C5",
+      "statement": "NASA identifies customer and other lifecycle stakeholders, refines expectations with operational scenarios, traces expectations to sources, and obtains stakeholder agreement.",
+      "source_ids": [
+        "ANA-S5"
+      ],
+      "evidence_class": "Official engineering handbook",
+      "applicability": "Engineering requirements and mission-oriented scientific systems.",
+      "limitations": "Scale NASA formality to the project; agreement does not prove performance or safety.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C6",
+      "statement": "SBA distinguishes existing-source from direct research and includes market segments and indirect competitors in competitive analysis.",
+      "source_ids": [
+        "ANA-S6"
+      ],
+      "evidence_class": "Official business guidance",
+      "applicability": "Commercial products, services, and translation.",
+      "limitations": "U.S. small-business context; actual market claims need local evidence.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C7",
+      "statement": "AAPOR specifies methodological disclosure for instruments, population, sampling, content selection, processing, dates, limitations, and AI use. Nonprobability precision measures require an explicit justified model.",
+      "source_ids": [
+        "ANA-S7"
+      ],
+      "evidence_class": "Professional association methodological standard",
+      "applicability": "Surveys and content-analysis reporting.",
+      "limitations": "Transparency allows assessment; it does not certify method quality.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C8",
+      "statement": "AAPOR recommends checking whether a survey answers the question, considering existing data or other methods, pretesting the questionnaire, and checking quality through collection and analysis.",
+      "source_ids": [
+        "ANA-S8"
+      ],
+      "evidence_class": "Professional association guidance",
+      "applicability": "Quantitative needs and market research.",
+      "limitations": "An overview, not a full sample-design or causal-inference method.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-C9",
+      "statement": "NSF describes customer discovery as part of I-Corps work to assess inventions' market potential and prepare scientists and engineers for translation beyond laboratories.",
+      "source_ids": [
+        "ANA-S9"
+      ],
+      "evidence_class": "Official program description",
+      "applicability": "Commercial discovery and technology translation.",
+      "limitations": "Program purpose is not independent proof that interviews establish demand or scientific validity.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "ANA-R1",
+      "statement": "Recommendation: separate capability, evidence, need, outcome, and next-test records so desk comparisons cannot silently become demand or causal claims.",
+      "source_ids": [
+        "ANA-S1",
+        "ANA-S4",
+        "ANA-S5",
+        "ANA-S7"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from guidance",
+      "applicability": "Portable master prompt and skill route.",
+      "limitations": "This proposed template has not been validated with the team.",
+      "research_item": "feature_analysis"
+    },
+    {
+      "claim_id": "PLN-C01",
+      "statement": "NASA's decision-analysis guidance scales rigor to the consequence and uncertainty of a choice, includes mandatory criteria and alternatives, and separates analytical recommendations from the decision-maker's selection. It recommends considering uncertainty reduction when it could change the ranking.",
+      "source_ids": [
+        "PLN-S01"
+      ],
+      "evidence_class": "Official systems-engineering method guidance; desk research.",
+      "applicability": "Strong basis for proportionate option analysis and explicit ownership of consequential engineering decisions; useful planning analogy elsewhere.",
+      "limitations": "NASA guidance does not validate a general AI planning prompt or establish a universal scoring method.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C02",
+      "statement": "NASA's requirements guidance includes functional, performance, interface, and crosscutting requirements. It calls for stakeholder traceability, recorded assumptions and rationale, feasibility, verifiability, and checks for redundancy or overspecification.",
+      "source_ids": [
+        "PLN-S02"
+      ],
+      "evidence_class": "Official requirements-engineering guidance; desk research.",
+      "applicability": "Requirements and acceptance planning, especially integrated or consequential systems.",
+      "limitations": "The full NASA baseline and review process should not be imposed on low-impact team decisions.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C03",
+      "statement": "The 2026 UK Green Book includes business-as-usual and do-minimum comparisons, discusses sensitivity and switching values, and warns that simple weighting and scoring lacks an objective basis. It distinguishes formal MCDA from that practice.",
+      "source_ids": [
+        "PLN-S03"
+      ],
+      "evidence_class": "Official UK public-investment appraisal guidance; desk research.",
+      "applicability": "Directly relevant to UK government appraisal; supports fair baselines and caution about numeric prioritization in the kit.",
+      "limitations": "Its required appraisal stages and social-value framework are jurisdictional and institutional, not universal product-planning rules.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C04",
+      "statement": "Intercom's original RICE article uses reach, impact, confidence, and effort to compare product projects and explicitly allows lower-scoring work to precede higher-scoring work because of dependencies or other needs.",
+      "source_ids": [
+        "PLN-S04"
+      ],
+      "evidence_class": "First-party practitioner method description; desk research.",
+      "applicability": "Optional product backlog discussion when inputs share a useful horizon and objective.",
+      "limitations": "The article is not an independent evaluation; its rough scales are not a calibrated predictive model. It provides no evidence that the method is suitable for every R&D domain.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C05",
+      "statement": "The GOV.UK roadmap guidance centers user value, transparent priority, team and stakeholder input, and changing intent. It states that more distant work is more uncertain and can be added or removed.",
+      "source_ids": [
+        "PLN-S05"
+      ],
+      "evidence_class": "Official service-delivery guidance; desk research.",
+      "applicability": "Outcome roadmaps and coordination for services or similar iterative work.",
+      "limitations": "Published in 2017; still accessible as guidance, but its delivery context does not establish the best roadmap horizon for a lab or physical-engineering program.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C06",
+      "statement": "HM Treasury's MCDA supplement describes swing weighting in relation to performance differences and stakeholder preferences, addresses sensitivity and disagreement, and calls for proportionate expert support. Its use is scoped to the Green Book longlist stage rather than substituting for shortlist appraisal.",
+      "source_ids": [
+        "PLN-S06"
+      ],
+      "evidence_class": "Official methodological guidance; desk research.",
+      "applicability": "Clarifies why formal multi-criteria analysis differs from arbitrary weights in a spreadsheet.",
+      "limitations": "The 2024 supplement has a specific UK economic-case scope; an AI should not claim to perform compliant formal MCDA without the required process and competence.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C07",
+      "statement": "GAO treats technology readiness assessment as evidence about maturity and demonstrated readiness for system integration. Its guide describes immature technology as a source of acquisition delay and cost increases.",
+      "source_ids": [
+        "PLN-S07"
+      ],
+      "evidence_class": "Official acquisition and technology-assessment guidance; desk research.",
+      "applicability": "Engineering capability planning and evidence milestones for technology maturation.",
+      "limitations": "The inspected page summarizes the guide; no specific readiness-level threshold or claimed quantitative effect is adopted here.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C08",
+      "statement": "NIH defines scientific rigor through unbiased, controlled design and through methodology, analysis, interpretation, and reporting. Its resources connect planning quality with reproducibility and scientific review.",
+      "source_ids": [
+        "PLN-S08"
+      ],
+      "evidence_class": "Official biomedical-research guidance; desk research.",
+      "applicability": "Scientific planning should include design and evidence quality rather than prioritize only hoped-for impact.",
+      "limitations": "Biomedical guidance does not supply the design, sample size, ethics status, or acceptance criteria for an unspecified study.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C09",
+      "statement": "OECD distinguishes R&D from wider innovation activities using five criteria: novelty, creativity, uncertain outcome, systematic work, and transferability or reproducibility.",
+      "source_ids": [
+        "PLN-S09"
+      ],
+      "evidence_class": "International statistical classification guidance; desk research.",
+      "applicability": "Prevents the library from calling every routine feature or organizational change formal R&D.",
+      "limitations": "Statistical definitions do not determine patentability, local tax eligibility, or project-specific legal treatment.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C10",
+      "statement": "The 2020 Scrum Guide connects an ordered, evolving backlog with a Product Goal, assigns sizing to the people doing the work, and bases planning on capacity and previous performance. Scrum is presented as a framework for complex work.",
+      "source_ids": [
+        "PLN-S10"
+      ],
+      "evidence_class": "Original framework definition; desk research.",
+      "applicability": "Useful when an existing team uses Scrum; supports explicit goals and implementer involvement in estimates.",
+      "limitations": "It is prescriptive framework guidance rather than comparative evidence that Scrum is best for all R&D; the kit should not require its roles or events.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "PLN-C11",
+      "statement": "Recommendation: make qualitative option comparison the default and numeric ranking optional. Preserve criteria, evidence, estimates, sensitivity, and recorded overrides when a team uses scores. Require the accountable person to choose consequential tradeoffs.",
+      "source_ids": [
+        "PLN-S01",
+        "PLN-S03",
+        "PLN-S04",
+        "PLN-S06"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from differing method contexts.",
+      "applicability": "Portable beginner-friendly planning across the library's four domains.",
+      "limitations": "This recommendation is a design judgment. The research did not empirically test the proposed prompt or establish a universal best method.",
+      "research_item": "feature_planning"
+    },
+    {
+      "claim_id": "MON-C01",
+      "statement": "Apple's subscription guidance requires clear sign-up information about duration, supplied content or services, full renewal price, and restore or sign-in access. It says the actual billed amount should dominate equivalent-period breakdowns, and free-trial duration and later price should be clear.",
+      "source_ids": [
+        "MON-S01"
+      ],
+      "evidence_class": "Current official platform guidance inspected 2026-10-17",
+      "applicability": "Auto-renewable subscriptions distributed through relevant Apple channels.",
+      "limitations": "Territory, product type, agreement, and current review requirements matter. This is a platform disclosure check, not a legal or approval determination.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C02",
+      "statement": "Google Play's subscription policy requires transparent offer cost, billing frequency, renewal terms, and material information. It addresses recurring value, trial conversion disclosures, and an accessible cancellation method, and gives examples of misleading annual-price breakdowns and hidden access options.",
+      "source_ids": [
+        "MON-S02"
+      ],
+      "evidence_class": "Current official platform policy inspected 2026-10-17",
+      "applicability": "Apps and offers governed by the relevant Google Play policies.",
+      "limitations": "Policy, distribution method, geography, and offer details must be rechecked at execution; examples do not constitute a universal legal checklist.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C03",
+      "statement": "Apple defines subscription retention using renewals divided by subscriptions eligible to renew in the period, with specified treatment of plan changes. It distinguishes billed sales from estimated developer proceeds and defines offer conversion using offers that have ended.",
+      "source_ids": [
+        "MON-S03"
+      ],
+      "evidence_class": "Official provider metric definitions",
+      "applicability": "Interpretation of App Store Connect's named reports.",
+      "limitations": "Provider metrics are not interchangeable with a team's custom user-level funnel or margin model; use current definitions and report context.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C04",
+      "statement": "Stripe's Billing analytics supports configurable definitions, discounts, underlying records, and recurring-revenue reports. Its current page distinguishes chart and export timezones, defines monthly-normalized recurring revenue, and labels ARPU/churn-based subscriber value as an estimate.",
+      "source_ids": [
+        "MON-S04"
+      ],
+      "evidence_class": "Official provider documentation",
+      "applicability": "Stripe Billing analytics and reconciliation of its exports.",
+      "limitations": "Configuration and product availability affect values. A revenue-based provider estimate does not automatically include contribution margin or establish future retention.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C05",
+      "statement": "Miller and colleagues compared direct questions, choice-based conjoint, an incentive-compatible mechanism, and incentive-aligned conjoint against actual purchase data. Their reported findings show that assessment can depend on whether one evaluates WTP levels, demand curves, or pricing decisions.",
+      "source_ids": [
+        "MON-S05"
+      ],
+      "evidence_class": "Original empirical pricing-method comparison; publisher abstract inspected",
+      "applicability": "Choosing how to investigate consumer willingness to pay and recognizing different accuracy targets.",
+      "limitations": "Only the publisher's abstract and metadata were directly inspected; the full study was access-restricted. Its product and sample context cannot establish a universally superior method.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C06",
+      "statement": "Schmidt and Bijmolt's meta-analysis found hypothetical WTP overestimation on average, with substantial dependence on method and setting. This cautions against treating survey responses as realized demand or assuming indirect methods are always more accurate.",
+      "source_ids": [
+        "MON-S06"
+      ],
+      "evidence_class": "Original published methodological meta-analysis",
+      "applicability": "Consumer goods WTP research and early commercial studies.",
+      "limitations": "The aggregate estimate should not be used as a mechanical correction for a particular subscription, B2B contract, scientific license, or new product.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C07",
+      "statement": "Microsoft's pre-experiment guidance links the detectable effect to the number of affected randomization units, recommends an explicit hypothesis and outcome set, and discusses identity stability and enterprise-level randomization constraints.",
+      "source_ids": [
+        "MON-S07"
+      ],
+      "evidence_class": "Primary practitioner guidance from an operating experimentation platform",
+      "applicability": "Planning controlled digital experiments and checking low-traffic feasibility.",
+      "limitations": "Large-platform operating details and example durations or allocation rules are not universal requirements for small businesses or negotiated B2B offers.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C08",
+      "statement": "Microsoft's during-experiment guidance distinguishes data-quality, overall, diagnostic, and guardrail metrics. It calls for monitoring unintended degradation and accounting for repeated looks, and discusses sample-ratio mismatch, stable segments, and temporary novelty effects.",
+      "source_ids": [
+        "MON-S08"
+      ],
+      "evidence_class": "Primary practitioner experimentation guidance",
+      "applicability": "Paywall and pricing experiments when randomized measurement is suitable.",
+      "limitations": "The appropriate analysis and monitoring rules depend on design; revenue or renewal outcomes can require longer follow-up than the examples on the page.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C09",
+      "statement": "WIPO describes licensing as granting defined rights under negotiated terms, with scope such as field and territory. Its guidance says technology-transfer contracts must be adapted to circumstances and discusses delivery and recipient learning as part of effective transfer.",
+      "source_ids": [
+        "MON-S09"
+      ],
+      "evidence_class": "Official technology-transfer guidance",
+      "applicability": "Commercial analysis for scientific and engineering technology licensing.",
+      "limitations": "A licensing scenario is not an ownership opinion, enforceability assessment, valuation, or negotiated agreement.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-C10",
+      "statement": "WIPO distinguishes assignment of ownership from licensing use rights, and describes license compensation through lump sums, royalties, or combinations. It notes that requirements vary by country.",
+      "source_ids": [
+        "MON-S10"
+      ],
+      "evidence_class": "Official general IP-commercialization guidance",
+      "applicability": "Choosing commercial models and preparing questions for a license or transfer owner.",
+      "limitations": "No standard royalty rate or contract term is established; current jurisdiction-specific and institutional review remains necessary.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "MON-R01",
+      "statement": "Recommendation: route screenshot-only work to a bounded audit, data-backed work to explicit funnel and cohort definitions, and adoption decisions to economics plus relevant downstream outcomes. Preserve a no-data outcome when those records do not exist.",
+      "source_ids": [
+        "MON-S01",
+        "MON-S02",
+        "MON-S03",
+        "MON-S04",
+        "MON-S07",
+        "MON-S08"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "General commercial research across the kit.",
+      "limitations": "The combined workflow has not been empirically evaluated for this team.",
+      "research_item": "monetization"
+    },
+    {
+      "claim_id": "DAT-C1",
+      "statement": "USGS describes data dictionaries as definitions of data structure/content, including types, missing/quality codes, and validation rules, and recommends updating them when structures change.",
+      "source_ids": [
+        "DAT-S1"
+      ],
+      "evidence_class": "Official data-management guidance",
+      "applicability": "Scientific data, engineering telemetry, product events, and business tables.",
+      "limitations": "The USGS policy context is agency-specific; a dictionary does not itself establish valid collection.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C2",
+      "statement": "NIST presents EDA as an approach for examining structure, anomalies, and assumptions, often using graphical techniques.",
+      "source_ids": [
+        "DAT-S2"
+      ],
+      "evidence_class": "Official statistical handbook",
+      "applicability": "Quantitative exploration before choosing or interpreting a model.",
+      "limitations": "The selected introduction does not supply complete procedures for every data type or formal inference.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C3",
+      "statement": "NIST measurement-uncertainty reporting includes uncertainty components, how they were evaluated, and the basis for any coverage/probability interpretation.",
+      "source_ids": [
+        "DAT-S3"
+      ],
+      "evidence_class": "Official metrology guidance",
+      "applicability": "Physical and scientific measurement reports.",
+      "limitations": "This is a 1994-edition treatment; the page warns it is no longer maintained. Check current domain metrology requirements before formal use.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C4",
+      "statement": "The ASA 2016 principles warn against interpreting p-values as hypothesis probabilities, effect sizes, or sole decision rules, and require transparent reporting.",
+      "source_ids": [
+        "DAT-S4"
+      ],
+      "evidence_class": "Professional association statement",
+      "applicability": "Quantitative inference and communication.",
+      "limitations": "The inspected ASA release summarizes the principles; it is not a complete analysis-design guide and does not prohibit p-values.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C5",
+      "statement": "STROBE recommends reporting missing-data amounts and handling assumptions, sensitivity analyses, and planned versus data-suggested analyses; adjustment does not eliminate all threats to causal interpretation.",
+      "source_ids": [
+        "DAT-S5"
+      ],
+      "evidence_class": "Original methodological reporting guideline",
+      "applicability": "Observational research; selected reporting principles transfer to other contexts.",
+      "limitations": "STROBE guides reporting of cohort, case-control, and cross-sectional studies; it is not a study-conduct recipe or quality certificate.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C6",
+      "statement": "Braun and Clarke distinguish qualitative traditions and explain that intercoder reliability is not a universal quality criterion for reflexive thematic analysis. Reflexive work foregrounds researcher interpretation.",
+      "source_ids": [
+        "DAT-S6"
+      ],
+      "evidence_class": "Original method authors guidance",
+      "applicability": "Choosing coherent qualitative coding and review practices.",
+      "limitations": "Indexed author text was inspected; full-page retrieval failed. This does not imply reliability measures are inappropriate for coding-reliability approaches.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C7",
+      "statement": "The UK RAP strategy recommends reducing undocumented manual processing, versioning analytical work, and peer review; access/confidentiality restrictions may limit which parts can be automated or shared.",
+      "source_ids": [
+        "DAT-S7"
+      ],
+      "evidence_class": "Official analytical-practice strategy",
+      "applicability": "Repeatable quantitative pipelines and audit trails.",
+      "limitations": "Government strategy for 2022-2026, not a universal mandate to use a specific language or publish sensitive data.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C8",
+      "statement": "Hernan, Hsu, and Healy distinguish descriptive, predictive, and counterfactual/causal tasks and explain that causal interpretation requires domain causal knowledge beyond predictive fit.",
+      "source_ids": [
+        "DAT-S8"
+      ],
+      "evidence_class": "Original methodological paper",
+      "applicability": "Question framing and causal-claim limits across data analysis.",
+      "limitations": "The inspected arXiv manuscript is dated January 14, 2019; it is conceptual guidance rather than an empirical comparison of every method.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C9",
+      "statement": "NIH mixed-methods guidance calls for intentional integration of qualitative and quantitative work and recognizes that added complexity, expertise, and time are not justified for every question.",
+      "source_ids": [
+        "DAT-S9"
+      ],
+      "evidence_class": "Official commissioned methodological guidance",
+      "applicability": "Mixed-method study design and integration.",
+      "limitations": "Health-science grant context; current funding instructions and domain rules must be checked separately.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-C10",
+      "statement": "The 2021 ASA president's task-force statement defends properly applied significance tests while emphasizing uncertainty, multiplicity, transparent reporting, and goal-based decision thresholds.",
+      "source_ids": [
+        "DAT-S10"
+      ],
+      "evidence_class": "Task-force methodological statement published by ASA",
+      "applicability": "Avoiding both automatic threshold decisions and blanket rejection of tests.",
+      "limitations": "It is the task-force statement, not a claim that every analysis requires a test or a universal cutoff.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "DAT-R1",
+      "statement": "Recommendation: make the prompt choose a claim type and target quantity or interpretive question before tools or tests, then offer descriptive, inferential, qualitative, mixed, and plan-only paths.",
+      "source_ids": [
+        "DAT-S1",
+        "DAT-S2",
+        "DAT-S8",
+        "DAT-S9"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from guidance",
+      "applicability": "Portable R&D prompt and skill route.",
+      "limitations": "The combined prompt has not been empirically validated with the team.",
+      "research_item": "data_analysis"
+    },
+    {
+      "claim_id": "FEA-C01",
+      "statement": "Google's SRE troubleshooting chapter describes iterative hypotheses and tests grounded in system observations and knowledge. It warns about misleading metrics, improbable explanations, and spurious or shared-cause correlations; it distinguishes restoring service from later diagnosis.",
+      "source_ids": [
+        "FEA-S01"
+      ],
+      "evidence_class": "First-party practitioner method guidance; desk research.",
+      "applicability": "Software and distributed-system diagnosis; a useful reasoning pattern elsewhere when adapted by domain experts.",
+      "limitations": "The original book context is operational software. It is not authority to perform its example interventions on another system, nor comparative proof of one universally best method.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C02",
+      "statement": "NASA-STD-7009B records intended use, model assumptions, units, limits, verification/validation scope, and permissible use. It distinguishes development capability assessment from assessment of results used for a particular decision.",
+      "source_ids": [
+        "FEA-S02"
+      ],
+      "evidence_class": "Official technical standard, selected passages directly inspected; desk research.",
+      "applicability": "Consequential modeling and simulation, with tailored use in a general feasibility prompt.",
+      "limitations": "NASA applicability is project-specific. Reading selected passages does not establish compliance with the entire standard or validate a particular model.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C03",
+      "statement": "NIST TN 1297 distinguishes uncertainty components evaluated statistically from those evaluated by other means. It notes that error and uncertainty differ and that correlations between components matter.",
+      "source_ids": [
+        "FEA-S03"
+      ],
+      "evidence_class": "Official measurement-method guidance; desk research.",
+      "applicability": "Measurement-backed calculations and feasibility evidence.",
+      "limitations": "The metrology framework does not turn every planning unknown into a defensible probability distribution.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C04",
+      "statement": "NIST's uncertainty-reporting guidance calls for describing uncertainty components and how they were evaluated; a probability interpretation requires a stated basis.",
+      "source_ids": [
+        "FEA-S04"
+      ],
+      "evidence_class": "Official measurement reporting guidance; desk research.",
+      "applicability": "Reporting numerical uncertainty without inventing confidence claims.",
+      "limitations": "Specific coverage factors and numerical examples depend on their assumptions and should not be adopted as generic defaults.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C05",
+      "statement": "GAO's cost-estimating guidance includes a technical baseline, assumptions, work breakdown, data collection, estimating methods, sensitivity and risk analysis, documentation, and updates using actual costs.",
+      "source_ids": [
+        "FEA-S05"
+      ],
+      "evidence_class": "Official cost-estimating guide summary; desk research.",
+      "applicability": "Making material cost estimates traceable and revisable.",
+      "limitations": "The inspected page summarizes a larger guide. A lightweight team estimate need not reproduce acquisition-program bureaucracy, and no universal contingency percentage follows.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C06",
+      "statement": "DOE's Adoption Readiness Level framework complements technical readiness by examining adoption risks, including value proposition, market acceptance, resources, and license to operate.",
+      "source_ids": [
+        "FEA-S06"
+      ],
+      "evidence_class": "Official commercialization framework description; desk research.",
+      "applicability": "Demonstrates why technical feasibility alone does not settle commercial deployment conditions.",
+      "limitations": "The framework is oriented toward technology commercialization. Its own readiness score should not become a universal score for scientific validity or every team's adoption decision. First-party success accounts were not treated as independent effectiveness evidence.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C07",
+      "statement": "HSE's human-factors investigation guidance says accident investigation should ask why human failures occurred and examine underlying causes to help prevent recurrence.",
+      "source_ids": [
+        "FEA-S07"
+      ],
+      "evidence_class": "Official safety investigation guidance; desk research.",
+      "applicability": "Prompts examination of system and organizational conditions rather than ending a diagnosis at human error.",
+      "limitations": "The inspected overview is not an incident investigation protocol or permission to investigate hazardous equipment.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C08",
+      "statement": "GAO's technology readiness guidance emphasizes demonstrated maturity and readiness for system integration; it identifies immature technologies as a source of acquisition delay and increased costs.",
+      "source_ids": [
+        "FEA-S08"
+      ],
+      "evidence_class": "Official technology-assessment guide summary; desk research.",
+      "applicability": "Planning evidence about critical technologies and integration.",
+      "limitations": "No particular readiness level is adopted as a universal go/no-go condition, and the full guide was not read for this item.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C09",
+      "statement": "The UK Green Book treats appraisal as assessment of alternative costs, benefits, and risks before approval and implementation. It includes business-as-usual and do-minimum comparisons and uses sensitivity analysis for uncertain assumptions.",
+      "source_ids": [
+        "FEA-S09"
+      ],
+      "evidence_class": "Official public-investment appraisal guidance; desk research.",
+      "applicability": "Fair alternatives and conditional economic reasoning.",
+      "limitations": "The social-value framework and required processes are specific to UK public appraisal; the prompt must not claim general compliance or apply fixed financial thresholds across contexts.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C10",
+      "statement": "NIST's SI guidance treats a quantity value as a numerical value with a unit and applies ordinary algebra to quantity and unit expressions, supporting unambiguous products, quotients, and reported values.",
+      "source_ids": [
+        "FEA-S10"
+      ],
+      "evidence_class": "Official measurement-units guidance; desk research.",
+      "applicability": "Calculation records and unit checks across engineering and scientific work.",
+      "limitations": "Unit correctness cannot establish a correct mechanism, input, model, or safety conclusion.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "FEA-C11",
+      "statement": "Recommendation: report feasibility by relevant dimension, demonstrated conditions, evidence level, and unresolved blockers. Choose the next investigation by its ability to change the decision within available resources rather than by its technical impressiveness.",
+      "source_ids": [
+        "FEA-S01",
+        "FEA-S02",
+        "FEA-S05",
+        "FEA-S06",
+        "FEA-S08",
+        "FEA-S09"
+      ],
+      "evidence_class": "Kit design synthesis and recommendation.",
+      "applicability": "The proposed cross-domain master prompt.",
+      "limitations": "No empirical evaluation of the combined prompt or universal optimal investigation strategy was established.",
+      "research_item": "feasibility"
+    },
+    {
+      "claim_id": "EXPER-C01",
+      "statement": "GOV.UK describes prototypes ranging from sketches to realistic code, choosing the form for the need. It distinguishes realistic interaction testing from production code quality and warns against moving prototype code directly into a live service.",
+      "source_ids": [
+        "EXPER-S01"
+      ],
+      "evidence_class": "Official service-design practice guidance",
+      "applicability": "Software/service prototyping; adapting fidelity selection to other domains is kit design judgment.",
+      "limitations": "Its alpha-phase requirements and prototype-kit rules apply to its service context, not every R&D task.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C02",
+      "statement": "NIST's completely randomized design assigns factor levels randomly to experimental units and discusses run order, factor levels, and replications.",
+      "source_ids": [
+        "EXPER-S02"
+      ],
+      "evidence_class": "Official engineering-statistics handbook",
+      "applicability": "Suitable controlled scientific/engineering designs with the stated assumptions.",
+      "limitations": "The page's single-factor model is an example, not a universal design or sample-size formula for all experiments.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C03",
+      "statement": "NIST describes blocking as grouping comparable conditions to account for important nuisance factors while comparing the factor of interest, with randomization handling remaining variation where appropriate.",
+      "source_ids": [
+        "EXPER-S03"
+      ],
+      "evidence_class": "Official engineering-statistics handbook",
+      "applicability": "Experiments where batches, operators, time, material, or other controllable conditions could affect the response.",
+      "limitations": "The design and analysis must accommodate the actual factors, dependence, and interactions; blocking is not a remedy for every confounder.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C04",
+      "statement": "Lakens describes several sample-size justifications, including precision, power, population coverage, and resource constraints. The choice should match the inferential goal and communicate which effect sizes or uncertainty the study can inform.",
+      "source_ids": [
+        "EXPER-S04"
+      ],
+      "evidence_class": "Original methodological guidance article",
+      "applicability": "Quantitative experiment and estimation planning.",
+      "limitations": "A resource-limited study can be informative for a bounded question without supporting a definitive effect claim. No universal sample or power threshold follows.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C05",
+      "statement": "The CONSORT pilot extension distinguishes feasibility objectives from definitive efficacy/effectiveness questions and calls for explaining pilot objectives, sample rationale, progression criteria where applicable, and relevant unintended consequences.",
+      "source_ids": [
+        "EXPER-S05"
+      ],
+      "evidence_class": "Original consensus reporting guideline",
+      "applicability": "Directly applies to randomized pilot/feasibility trials ahead of definitive RCTs; other pilot uses require adaptation.",
+      "limitations": "A reporting checklist does not establish valid conduct, and a clinical-trial extension is not mandatory for a local software prototype.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C06",
+      "statement": "COS preregistration guidance separates planned from unplanned analyses, discusses protected data for testing discoveries, and recommends transparent changes. It also permits valuable exploratory follow-up.",
+      "source_ids": [
+        "EXPER-S06"
+      ],
+      "evidence_class": "Official open-science method guidance",
+      "applicability": "Preserving the status of confirmatory hypotheses and analysis decisions.",
+      "limitations": "Preregistration does not certify sound design or require every exploratory artifact check to use a public registry.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C07",
+      "statement": "NASA-STD-7009B addresses model intended/permissible use, assumptions, verification against design, validation against suitable representations or data, and characterization of uncertainty and limits.",
+      "source_ids": [
+        "EXPER-S07"
+      ],
+      "evidence_class": "Official NASA technical standard, dated 2024-03-05",
+      "applicability": "NASA-scope modeling/simulation; selected reasoning can inform other model-based decisions.",
+      "limitations": "The full NASA process and authority structure are not universal requirements. A model must be assessed for the proposed use; documentation alone supplies no physical validation.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C08",
+      "statement": "Microsoft's pre-experiment guidance ties a hypothesis to measurable outcomes, considers affected-unit statistical power, and discusses stable identity, interference, enterprise assignment, and exposure logging.",
+      "source_ids": [
+        "EXPER-S08"
+      ],
+      "evidence_class": "Primary operating-platform practice guidance",
+      "applicability": "Controlled digital experiments and analogous assignment problems.",
+      "limitations": "The operating details of a large platform do not establish a small team's default traffic, duration, or design.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C09",
+      "statement": "Microsoft's monitoring guidance includes data-quality, overall, diagnostic, and guardrail metrics, handles repeated looks and sample-ratio mismatch, and warns that novelty and unstable segment selection can distort interpretation.",
+      "source_ids": [
+        "EXPER-S09"
+      ],
+      "evidence_class": "Primary operating-platform practice guidance",
+      "applicability": "Monitoring suitable digital experiments while distinguishing inference from defect detection.",
+      "limitations": "Guardrails and statistical methods must fit the study and follow-up; the page's example durations should not be copied as universal rules.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-C10",
+      "statement": "Google's ML engineering guidance recommends testing infrastructure separately from model behavior, checking held-out and later data, and examining discrepancies between training and serving paths. It notes that developers are not typical end users.",
+      "source_ids": [
+        "EXPER-S10"
+      ],
+      "evidence_class": "Primary practitioner guidance",
+      "applicability": "ML software prototypes, evaluation infrastructure, and separation of offline checks from user outcomes.",
+      "limitations": "The source largely concerns predictive ML and includes legacy examples. It is not a complete generative-AI evaluation standard.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "EXPER-R01",
+      "statement": "Recommendation: make the reusable prompt select a test by uncertainty and evidence needed, then preserve separate plan, authorized build/run action, actual execution record, and bounded learning result. Allow a small authorized local check to proceed without unnecessary approval rituals.",
+      "source_ids": [
+        "EXPER-S01",
+        "EXPER-S04",
+        "EXPER-S05",
+        "EXPER-S06",
+        "EXPER-S07"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "All kit domains with proportionate adaptation.",
+      "limitations": "The combined workflow and authority wording are design judgments rather than an externally validated universal process.",
+      "research_item": "experimentation"
+    },
+    {
+      "claim_id": "VAL-C1",
+      "statement": "NASA recommends tailoring verification to project risk/context, tracing results to requirements, recording discrepancies, and reverifying affected work after changes.",
+      "source_ids": [
+        "VAL-S1"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Requirement-oriented verification across engineering and software.",
+      "limitations": "Aerospace formality and qualification/acceptance terminology are context-specific; do not impose flight processes on every task.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C2",
+      "statement": "NASA distinguishes requirement conformance from validation against intended stakeholder use and operational conditions, involving anticipated operators/users where possible.",
+      "source_ids": [
+        "VAL-S2"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Intended-use validation and integrated-system evidence.",
+      "limitations": "Passing validation in examined conditions does not justify unbounded generalization; the handbook's process context remains NASA-specific.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C3",
+      "statement": "NASA transition guidance includes receiving-site readiness, accompanying evidence/documentation, post-installation functional/acceptance checks, and captured acceptance documentation.",
+      "source_ids": [
+        "VAL-S3"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Evidence handoff, integration, and receiving-owner acceptance.",
+      "limitations": "The kit's generic decision-record format is a design recommendation, not a statement of universal contractual acceptance requirements.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C4",
+      "statement": "NASEM defines computational reproducibility using the same data and computational procedures, and replication using studies collecting new data; it acknowledges conflicting terminology across fields.",
+      "source_ids": [
+        "VAL-S4"
+      ],
+      "evidence_class": "National Academies consensus study",
+      "applicability": "Reproduction/replication labels in scientific and analytical work.",
+      "limitations": "Use the stated convention and domain-specific clarification; identical reruns do not alone establish empirical validity.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C5",
+      "statement": "JCGM106 explains that conformity assessment combines measurement with a chosen decision rule, considering measurement uncertainty and the risks of false acceptance and false rejection.",
+      "source_ids": [
+        "VAL-S5"
+      ],
+      "evidence_class": "Joint metrology committee guidance",
+      "applicability": "Engineering/scientific tolerance and conformity decisions.",
+      "limitations": "Foundational 2012 guidance; current contractual/domain requirements and appropriate expertise still govern the actual rule. No universal numerical guard band is inferred.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C6",
+      "statement": "NIST AI RMF1.0 calls for documented test sets/metrics/tools, evaluation in deployment-like conditions, generalization limits, and evaluation of the measurement processes themselves.",
+      "source_ids": [
+        "VAL-S6"
+      ],
+      "evidence_class": "Official voluntary AI risk-management framework",
+      "applicability": "AI evaluation design and bounded claims.",
+      "limitations": "A voluntary framework does not supply one complete test suite, universal metric, or readiness threshold. Record the framework version used.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C7",
+      "statement": "JSON Schema2020-12 validation checks asserted constraints on instance structure; support for format assertion is distinct from format annotation.",
+      "source_ids": [
+        "VAL-S7"
+      ],
+      "evidence_class": "Original technical specification",
+      "applicability": "Understanding exactly what structural validators check.",
+      "limitations": "Specification/dialect and implementation settings matter. The inference that structural conformance does not prove source truth or user benefit is a claim-boundary recommendation.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C8",
+      "statement": "W3C states that evaluation tools cannot check all accessibility aspects automatically and require human judgment; automated results may be misleading.",
+      "source_ids": [
+        "VAL-S8"
+      ],
+      "evidence_class": "Official accessibility guidance",
+      "applicability": "Combining automated checks with appropriate manual/contextual evaluation.",
+      "limitations": "This guidance concerns web accessibility, not a universal numeric estimate of automated coverage or a complete compliance assessment.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C9",
+      "statement": "ASA principles distinguish p-values from hypothesis probabilities, effect size, and practical importance, and reject sole reliance on a threshold for decisions.",
+      "source_ids": [
+        "VAL-S9"
+      ],
+      "evidence_class": "Professional association statement release",
+      "applicability": "Interpreting empirical test evidence and inconclusive results.",
+      "limitations": "The inspected release summarizes principles; it does not provide a full statistical design or prohibit correctly used tests.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-C10",
+      "statement": "The Magenta Book distinguishes process, impact, and value-for-money evaluation and recommends proportionate designs aligned with the question; attribution requires evidence addressing alternative explanations.",
+      "source_ids": [
+        "VAL-S10"
+      ],
+      "evidence_class": "Official evaluation guidance",
+      "applicability": "Business/service outcomes and intervention validation.",
+      "limitations": "Government evaluation guidance; it does not make every business task require all evaluation types or establish a causal design from operational metrics alone.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "VAL-R1",
+      "statement": "Recommendation: maintain separate outcome, evidence-setting, claim-strength, and acceptance-authority records, with explicit not-run and inconclusive states.",
+      "source_ids": [
+        "VAL-S1",
+        "VAL-S2",
+        "VAL-S3",
+        "VAL-S4",
+        "VAL-S7"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from primary guidance",
+      "applicability": "Portable testing/validation prompt and evidence review.",
+      "limitations": "The combined template has not been empirically tested with the team.",
+      "research_item": "validation"
+    },
+    {
+      "claim_id": "IPD-C01",
+      "statement": "USPTO's current multi-step preliminary-search page covers alternate terms, keyword search, detailed reading, CPC expansion, backward/forward citations, foreign patents, nonpatent literature, and search documentation.",
+      "source_ids": [
+        "IPD-S01"
+      ],
+      "evidence_class": "Official patent-office search guidance; desk research.",
+      "applicability": "Preliminary U.S. patent searching and a useful general search structure.",
+      "limitations": "It is preliminary guidance, not a completeness guarantee. Its current page lists six steps; older seven-step material uses legacy tools and should not be copied as current instructions.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C02",
+      "statement": "EPO describes families through priority relationships and distinguishes simple families covering the same technical content from extended families covering similar content. Database family definitions can differ.",
+      "source_ids": [
+        "IPD-S02"
+      ],
+      "evidence_class": "Official patent-data guidance; desk research.",
+      "applicability": "Grouping related search results without treating repeated family publications as independent inventions.",
+      "limitations": "A family grouping is a data relationship and does not itself determine member-specific claims, status, ownership, or legal effect.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C03",
+      "statement": "WIPO's FTO toolkit distinguishes informal technical comparison from country-specific legal analysis by a qualified professional. It emphasizes claims, time/territory, current status, and searching granted patents as well as published applications.",
+      "source_ids": [
+        "IPD-S03"
+      ],
+      "evidence_class": "Official WIPO preliminary-search and review guidance; desk research.",
+      "applicability": "Preparing bounded rights-risk information for defined designs and intended activities.",
+      "limitations": "The toolkit explicitly does not teach or provide a legal FTO opinion. Patent-focused screening also leaves other rights questions outside its scope.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C04",
+      "statement": "WIPO's 2023 drafting manual discusses support/written description, enablement, clarity, and jurisdiction differences; it also contains an example internal invention disclosure. It treats inventorship and ownership as distinct issues.",
+      "source_ids": [
+        "IPD-S04"
+      ],
+      "evidence_class": "Official training manual, selected passages inspected; desk research.",
+      "applicability": "Preparing factual technical material and a support map for professional review.",
+      "limitations": "The manual is not current jurisdiction-specific legal advice or a substitute for a complete application review. Kit templates are original structures, not copies of its form.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C05",
+      "statement": "USPTO describes provisional applications as unexamined and requiring an adequate written description; later claimed subject matter needs support for the earlier filing benefit. Its page warns that a pre-filing public disclosure can affect foreign patenting despite a U.S. grace-period provision.",
+      "source_ids": [
+        "IPD-S05"
+      ],
+      "evidence_class": "Official U.S. procedural guidance; desk research.",
+      "applicability": "Explaining why a thin generated draft, a provisional label, or a U.S. disclosure assumption should not be treated as global protection.",
+      "limitations": "No case-specific filing deadline, restoration route, disclosure exception, or entitlement is determined here. Those require actual facts and current qualified review.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C06",
+      "statement": "EPO's inventor guidance identifies public disclosure, exhibitions, student projects, media, and discussions as contexts in which disclosure decisions can affect protection.",
+      "source_ids": [
+        "IPD-S06"
+      ],
+      "evidence_class": "Official inventor education; desk research.",
+      "applicability": "Asking relevant confidentiality and disclosure-history questions before external use of undisclosed material.",
+      "limitations": "Broad educational language should not become a blanket approval flow for routine documentation or a guarantee that an NDA preserves every right.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C07",
+      "statement": "The USPTO's November 26, 2025 announcement says its revised AI-assisted-invention guidance rescinds the February 2024 guidance. It states that the same U.S. inventorship standard applies and only natural persons may be named as inventors.",
+      "source_ids": [
+        "IPD-S07"
+      ],
+      "evidence_class": "Official U.S. guidance announcement, current page inspected; desk research.",
+      "applicability": "Version-aware preparation of factual human/tool contribution records for U.S. inventorship review.",
+      "limitations": "The announcement is not a determination for any person's contribution or another jurisdiction. Refresh the governing guidance and case-specific analysis when used.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C08",
+      "statement": "CRediT describes research contributions and explicitly says its roles do not define authorship. People can hold multiple roles and roles can have multiple contributors; contributor confirmation is recommended.",
+      "source_ids": [
+        "IPD-S08"
+      ],
+      "evidence_class": "Original taxonomy guidance; desk research.",
+      "applicability": "Transparent factual contribution records for research documentation.",
+      "limitations": "CRediT does not determine authorship entitlement, legal inventorship, ownership, or contractual rights.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C09",
+      "statement": "ICMJE's manuscript guidance emphasizes methods detail for evaluation/reproduction, results and interpretation consistency, appropriate study reporting guidance, and limits on overinterpretation.",
+      "source_ids": [
+        "IPD-S09"
+      ],
+      "evidence_class": "Original biomedical publication guidance; desk research.",
+      "applicability": "Scientific report/manuscript structure and accurate evidence reporting.",
+      "limitations": "Medical-journal context; target venues and nonmedical domains may require other structures. A well-reported study is not automatically valid or reproduced.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C10",
+      "statement": "Diataxis distinguishes tutorials, how-to guides, reference, and explanation by the reader's need and the document's purpose.",
+      "source_ids": [
+        "IPD-S10"
+      ],
+      "evidence_class": "Original documentation-method guidance; desk research.",
+      "applicability": "Choosing a usable technical-document structure rather than mixing every task into one document.",
+      "limitations": "A practitioner framework rather than evidence that every project should use a four-part documentation system.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "IPD-C11",
+      "statement": "Recommendation: use separate routes for ordinary documentation, preliminary related-art search, invention intake, and patent-style review material. Keep technical similarity, claim support, legal conclusions, contribution credit, and action authority separate.",
+      "source_ids": [
+        "IPD-S01",
+        "IPD-S03",
+        "IPD-S04",
+        "IPD-S07",
+        "IPD-S08",
+        "IPD-S09",
+        "IPD-S10"
+      ],
+      "evidence_class": "Kit design synthesis and recommendation.",
+      "applicability": "Portable master prompt and optional skill route.",
+      "limitations": "The combined workflow has not been tested for team usability or legal adequacy.",
+      "research_item": "invention_documentation"
+    },
+    {
+      "claim_id": "TRN-C01",
+      "statement": "NASA's product-transition guidance addresses receiving-site readiness, documentation/configuration and test evidence, enabling resources, training, installation checks, and acceptance records. It includes hardware, software, models, and prototypes.",
+      "source_ids": [
+        "TRN-S01"
+      ],
+      "evidence_class": "Official systems-engineering guidance; desk research.",
+      "applicability": "Transfer beyond a file delivery, especially integrated engineering products.",
+      "limitations": "NASA process guidance is normative and requires tailoring; it does not prove a general AI transfer prompt effective.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C02",
+      "statement": "Google's SRE engagement model combines production-readiness review with training and progressive transfer of responsibilities, while the development team remains available during onboarding. Its review includes dependencies, monitoring, capacity, change management, and response needs.",
+      "source_ids": [
+        "TRN-S02"
+      ],
+      "evidence_class": "First-party operational method guidance; desk research.",
+      "applicability": "Software-to-operations handoffs and explicit ongoing responsibility.",
+      "limitations": "Google's staffing and support model is not a universal requirement for small teams; no fixed support duration follows.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C03",
+      "statement": "WHO's 2022 pharmaceutical transfer guidance distinguishes sending and receiving units, uses gap assessment and agreed criteria, evaluates training, and expects documented evidence that the receiver can perform the transferred process. It calls for recorded deviations and review/closeout.",
+      "source_ids": [
+        "TRN-S03"
+      ],
+      "evidence_class": "Official domain-specific transfer guidance, selected PDF passages inspected; desk research.",
+      "applicability": "Directly relevant to pharmaceutical process transfer; provides a concrete example of recipient capability evidence.",
+      "limitations": "Do not transplant pharmaceutical quality/regulatory requirements into unrelated handoffs. A general kit is not a compliant pharmaceutical transfer protocol.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C04",
+      "statement": "NIH lists separate models for material transfer, confidentiality, collaboration, and different license uses. The existence of such models shows that technical delivery and the relevant institutional agreement are different work products.",
+      "source_ids": [
+        "TRN-S04"
+      ],
+      "evidence_class": "Official institutional agreement index; desk research.",
+      "applicability": "Recognizing actual rights/use inputs for lab, material, and institutional transfer.",
+      "limitations": "Only the index and stated uses were inspected; no model terms, suitability, executed agreement, or permission for a real transfer are established. The final sentence is a workflow inference.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C05",
+      "statement": "GO FAIR's principle reference includes persistent identity, descriptive metadata, provenance, clear usage licenses, relevant community standards, and access protocols that can include authorization.",
+      "source_ids": [
+        "TRN-S05"
+      ],
+      "evidence_class": "Primary FAIR implementation guidance; desk research.",
+      "applicability": "Reusable data and metadata packages with explicit access and provenance.",
+      "limitations": "FAIR principles do not prove a dataset is correct, reproduced, unrestricted, or fit for every recipient.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C06",
+      "statement": "DOE's adoption framework complements technical readiness by addressing value proposition, market acceptance, resources, and nontechnical conditions that can affect deployment.",
+      "source_ids": [
+        "TRN-S06"
+      ],
+      "evidence_class": "Official commercialization framework; desk research.",
+      "applicability": "Separating technical transfer from commercial/adoption conditions.",
+      "limitations": "A framework assessment is not observed market uptake. First-party success accounts are not treated as independent effectiveness evidence.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C07",
+      "statement": "DOE describes its ARL tool as a simple way to identify adoption barriers rather than rigorous quantitative analysis of each dimension, and distinguishes other frameworks such as manufacturing readiness levels.",
+      "source_ids": [
+        "TRN-S07"
+      ],
+      "evidence_class": "Official framework applicability guidance; desk research.",
+      "applicability": "Avoiding a single score for technical, manufacturing, and market readiness.",
+      "limitations": "No specific manufacturing-level definition or required threshold is adopted from this overview.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C08",
+      "statement": "The National Academies' research brief distinguishes computational reproducibility using the same data/code/conditions from replication using new data, and recommends clear reporting of methods, instruments, materials, analysis decisions, generality limits, and uncertainty.",
+      "source_ids": [
+        "TRN-S08"
+      ],
+      "evidence_class": "Official summary of consensus reports; desk research.",
+      "applicability": "Defining what a recipient rerun or new-lab study actually establishes.",
+      "limitations": "The brief summarizes the 2019 report and related reports. Terms differ across fields; a successful rerun does not guarantee a scientific conclusion or intended-use performance.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C09",
+      "statement": "NIST SSDF 1.1 describes secure-development practices and a common vocabulary that purchasers/consumers can use in supplier communication.",
+      "source_ids": [
+        "TRN-S09"
+      ],
+      "evidence_class": "Official software framework summary; desk research.",
+      "applicability": "Relevant software transfer should include actual security responsibilities and supplier/dependency questions suited to the intended use.",
+      "limitations": "The inspected abstract does not establish implementation, compliance, security, or readiness of any software package. This is a named 2022 version, not a claim that no later revision exists.",
+      "research_item": "technology_transfer"
+    },
+    {
+      "claim_id": "TRN-C10",
+      "statement": "Recommendation: use a proportionate sender-recipient contract with versioned artifacts, actual evidence/limits, capability gaps, receiving checks, acceptance owner, support, and reopening triggers. Report prepared, received, reproduced, accepted, rights-settled, operational, and commercial states separately.",
+      "source_ids": [
+        "TRN-S01",
+        "TRN-S02",
+        "TRN-S03",
+        "TRN-S04",
+        "TRN-S05",
+        "TRN-S06",
+        "TRN-S08"
+      ],
+      "evidence_class": "Kit design synthesis and recommendation.",
+      "applicability": "The proposed cross-domain transfer master prompt.",
+      "limitations": "No empirical test of the combined kit, universal contract, support duration, or acceptance threshold is established.",
+      "research_item": "technology_transfer"
+    }
+  ]
+}

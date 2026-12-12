@@ -1,0 +1,98 @@
+{
+ "item_name": "Market and subscription benchmark claims",
+ "decision_supported": "Which subscription-market benchmarks the product-teardown skill may quote, who published each, and with what sample and definitions.",
+ "claims": [
+  {
+   "claim": "Hard paywall vs freemium: 10.7% vs 2.1% download-to-paid by day 35.",
+   "verdict": "verified",
+   "correct_statement": "RevenueCat: hard paywall median 10.7%, freemium median 2.1% (about 5x), download-to-paid at day 35 = share of installs with at least one paid subscription within 35 days of install. Hard paywall top quartile is above 20%. Hard paywall was 12.1% in 2025's report per a secondary summary; freemium unchanged.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (target period 2025)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor data: 115,000+ apps on RevenueCat, $16B+ revenue, medians across apps. Correlation, not a controlled test; apps chose their model. Do not treat as 'hard paywall makes 5x revenue': a hard paywall also changes who installs and stays."
+  },
+  {
+   "claim": "Hard paywall vs freemium: $3.09 vs $0.38 revenue per install at day 60.",
+   "verdict": "verified",
+   "correct_statement": "RevenueCat: D60 median revenue per install is $3.09 for hard paywall vs $0.38 for freemium (about 8x); D14 is $2.32 vs $0.27. RPI = total revenue / total installs.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (target period 2025)",
+   "date_checked": "2026-12-11",
+   "limits": "Medians across apps, vendor data, correlation. Revenue per install ignores that hard-paywall apps may get fewer installs or more paid acquisition."
+  },
+  {
+   "claim": "Year-1 annual retention 27% (hard paywall) vs 28% (freemium).",
+   "verdict": "verified",
+   "correct_statement": "RevenueCat chart: freemium yearly 28% median (range 17-58%), hard paywall yearly 27% median (range 17-54%); takeaway 'no meaningful difference'. This is annual-plan subscriber retention, not all users.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (target period 2025)",
+   "date_checked": "2026-12-11",
+   "limits": "The page excerpt I could read gave no sample size or exact definition for this chart (methodology section not fully read). Annual plans only. Medians, vendor data."
+  },
+  {
+   "claim": "Top 25% of apps grow 80%+ and median grows 5.3%.",
+   "verdict": "corrected",
+   "correct_statement": "RevenueCat: top 25% grew 80% year-over-year MRR (so 'about 80%', not 'more than 80%'), bottom 25% shrank 33%, and 'half of all apps grew MRR by at least 5.3%' YoY (median 5.3%). Top 10% grew 306%+.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (target period 2025)",
+   "date_checked": "2026-12-11",
+   "limits": "Growth is MRR year-over-year among RevenueCat apps; the page does not state the app sample for this chart in the text I read. The Gemini report's 'bottom quartile shrank by more than 33%' is close but RevenueCat says 33%."
+  },
+  {
+   "claim": "7x surge in monthly subscription app launches, 14,700+ per month by Jan 2026.",
+   "verdict": "corrected",
+   "correct_statement": "The figure is real but not RevenueCat's own data: the RevenueCat page says the chart 'New subscription apps launched per month (Feb 2022-Feb 2026)' is sourced from AppFigures. Wording: about 2,000 per month in Jan 2022 and 14,700+ by Jan 2026; '7x since January 2022'. The Gemini attribution of the cause to AI-assisted coding is RevenueCat's 'vibe coding era' framing, not measured.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report (third-party data, Appfigures)",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Appfigures (data vendor) estimate of store launches, published inside the RevenueCat report. Cause (vibe coding) is an interpretation, not tested."
+  },
+  {
+   "claim": "Pre-2020 apps capture 69% of subscription revenue; 2025+ apps 3%.",
+   "verdict": "corrected",
+   "correct_statement": "Published in RevenueCat's report but the data is from AppFigures, not RevenueCat's platform: chart 'Monthly revenue by app launch cohort across all storefronts (Jan 2026)'. Text: apps launched before 2020 generate 69% of all subscription revenue; apps launched 2025 or later account for 3%. It is one month (Jan 2026) of revenue by launch cohort.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report (third-party data, Appfigures)",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Appfigures estimate, single month, store revenue cohorts. 'Subscription revenue' scope depends on Appfigures' definition, which I did not see. 2025+ apps had only 1-13 months to earn."
+  },
+  {
+   "claim": "Median monthly app revenue fell 22% from $627 to $492; 57.7% of new apps never pass $1,000.",
+   "verdict": "corrected",
+   "correct_statement": "Original is Adapty (not RevenueCat) 2026 State of in-app subscriptions report; the article states 31% more new apps launched in 2025 than 2024 and 'true median monthly revenue' fell 22% YoY, $627 to $492. 57.7% is 'never cross $1,000 in TOTAL revenue' (lifetime), not monthly. Same source: top 10% take 94.5% of revenue.",
+   "source_url": "https://adapty.io/blog/app-subscription-revenue-concentration/",
+   "source_type": "vendor_blog_citing_vendor_report",
+   "published": "Updated 2026-03-20 (original date not shown)",
+   "date_checked": "2026-12-11",
+   "limits": "Adapty report: about 16,000 apps, $3B gross revenue in 2025 (via third-party summary). 'True median' and 'new apps' are not defined on the page I read; the full report is gated and I did not open it. Do not mix with RevenueCat numbers (different sample). Mixing 'monthly' and 'total' is an error in the secondary."
+  },
+  {
+   "claim": "AI apps generate 41% higher revenue per payer.",
+   "verdict": "verified",
+   "correct_statement": "RevenueCat page: 'AI-powered apps generate 41% more revenue per payer, but they churn 30% faster.' Prior check (Retention_benchmarks_with_denominators.json): +41% is realized LTV per payer after 1 year, median $30.16 vs $21.37; '36%' is monthly-plan 12-month retained share only. Reused, not redone.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Reused from prior check dated 2026-12-08. AI = apps whose main value uses AI/ML (RevenueCat definition). Medians, correlation. 'Churn 30% faster' is undefined on the page."
+  }
+ ],
+ "contradictions": [
+  "Gemini attributes 7x launches, 69%/3% revenue split and the $627-to-$492 figures to RevenueCat or 'secondary analysis of RevenueCat and Adapty'. The first two are Appfigures data inside RevenueCat's report; the last two are Adapty's. Gemini also says AI apps churn '30%-36% faster'; RevenueCat says 30% and 36% is a monthly-plan retained-share gap.",
+  "Gemini says 57.7% 'never cross $1,000 in lifetime revenue' next to a monthly-revenue median, which is correct only if read as total revenue; the Medium-style summary mixes monthly and total."
+ ],
+ "practical_effect": "The skill may state the hard paywall vs freemium numbers as RevenueCat medians (correlation, 2025 data) and must not claim a hard paywall causes 5x revenue. Market-structure figures must name Appfigures or Adapty. Say 'about 80%' for the top quartile.",
+ "skill_section_affected": "Market context and monetization benchmarks (paywall model choice, 'AI app paradox', market-concentration claims).",
+ "gaps": [
+  "RevenueCat methodology section and sample for the year-1 retention chart not fully read.",
+  "Adapty full report is gated; definition of 'true median' unconfirmed.",
+  "Appfigures' own definition of subscription revenue cohorts not seen."
+ ],
+ "uncertain": []
+}

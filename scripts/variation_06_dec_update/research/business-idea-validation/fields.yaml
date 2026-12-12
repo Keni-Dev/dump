@@ -1,0 +1,12 @@
+fields:
+  research:
+    - name: evidence
+      description: Primary source, date checked, supported claim and limit.
+      detail_level: detailed
+    - name: prompt_change
+      description: Specific instruction supported by this evidence.
+      detail_level: moderate
+    - name: acceptance_case
+      description: Observable result for a concrete input.
+      detail_level: moderate
+uncertain: []

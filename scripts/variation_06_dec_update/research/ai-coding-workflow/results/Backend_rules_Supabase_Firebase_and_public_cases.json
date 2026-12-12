@@ -1,0 +1,164 @@
+{
+ "item_name": "Backend rules exposed by agent-written apps (Supabase, Firebase) and public cases",
+ "decision_supported": "Which backend rules to put in a vibe-coding checklist and which public incidents may be cited, and how strongly.",
+ "claims": [
+  {
+   "claim": "Supabase: enable RLS on every table in an exposed schema; a dashboard 'RLS enabled' badge alone is not enough, and using (true) / bare authenticated policies must be replaced by owner matching.",
+   "verdict": "corrected",
+   "correct_statement": "Docs say: enable RLS on every table in an exposed schema; once enabled with no policy the API returns no data through the publishable key. Docs also say to revoke default anon/authenticated grants on projects that still have them, because policies alone do not remove grants. The page (as fetched) does not discuss 'using (true)' or the badge; those parts of the report are the report's own advice, not a docs statement.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs",
+   "published": "undated (no last-updated date shown)",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; the using (true) ban is unverified by this page"
+  },
+  {
+   "claim": "Supabase: UPDATE policies need a matching WITH CHECK or users can reassign user_id.",
+   "verdict": "corrected",
+   "correct_statement": "Docs: the using clause picks which existing rows can be updated; with check controls what the updated row may contain (stops ownership reassignment). If with check is omitted, using is applied to both. So omission is not automatically unsafe, but explicit is clearer. An UPDATE also needs a matching SELECT policy. The report's claim that 'without with check' a user can reassign user_id is overstated for the default case.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation"
+  },
+  {
+   "claim": "Supabase: never authorize with user_metadata; use app_metadata or a protected table.",
+   "verdict": "verified",
+   "correct_statement": "Docs: raw_user_meta_data can be changed by the user via updateUser(), so it must not hold authorization data; raw_app_meta_data cannot be changed by the user and is the place for authorization claims. JWT claims can be stale until refresh.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation"
+  },
+  {
+   "claim": "Supabase: views bypass RLS unless created with security_invoker = true (Postgres 15+).",
+   "verdict": "verified",
+   "correct_statement": "Docs: views run with the creator's privileges and bypass RLS by default; on Postgres 15+ use security_invoker = true. On older versions, revoke view access from anon/authenticated or move the view to an unexposed schema.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation"
+  },
+  {
+   "claim": "Supabase: keep the service_role key server-side.",
+   "verdict": "corrected",
+   "correct_statement": "Docs: the secret key authorizes the service_role Postgres role, which has bypassrls; keep it server-side, never in the browser. The JWT-based service_role key is described as a legacy option and a secret key is preferred. A request carrying a signed-in user's access token still has RLS applied even if the client was created with a secret key.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; the legacy/secret-key naming may change"
+  },
+  {
+   "claim": "Supabase: security definer functions must check auth.uid() and sit outside API-exposed schemas.",
+   "verdict": "corrected",
+   "correct_statement": "Docs (functions page): security definer runs with the creator's privileges (functions made in Dashboard/migrations are owned by postgres, which bypasses RLS); by default any role including anon can call them; set search_path (ideally empty) and fully qualify names, which does not restrict who can call. Docs recommend security invoker, the default. The page does not state the 'validate auth.uid()' or 'outside exposed schemas' rules; those are reasonable inferences, not quoted docs.",
+   "source_url": "https://supabase.com/docs/guides/database/functions",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; part of the claim is inference"
+  },
+  {
+   "claim": "Supabase 'two-user cross-account test' is a required check.",
+   "verdict": "uncertain",
+   "correct_statement": "No Supabase docs page fetched states a two-user test. It is sound practice that follows from the RLS docs (auth.uid() is null for anon, comparisons match no rows) but it is the report's recommendation, not a documented procedure.",
+   "source_url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "source_type": "vendor docs (absence of claim)",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "absence of evidence on pages fetched only"
+  },
+  {
+   "claim": "Firebase: deny by default; test mode is open; request.auth != null is not ownership.",
+   "verdict": "verified",
+   "correct_statement": "Docs: new Firestore/RTDB instances in locked mode deny all access; Cloud Storage defaults to authenticated users only. Test mode lets anyone in and rules must be updated before production. request.auth != null matches any signed-in user and Google advises against leaving data open to every signed-in user; owner rules use request.auth.uid == userId. The Firestore conditions page does not say whether anonymous users pass request.auth != null, so the report's 'including anonymous auth users' is not confirmed by these pages.",
+   "source_url": "https://firebase.google.com/docs/rules/basics",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; anonymous-user detail unconfirmed"
+  },
+  {
+   "claim": "Firebase RTDB: a .read/.write on a parent node cascades to all descendants; use $other .validate false.",
+   "verdict": "corrected",
+   "correct_statement": "The rules-conditions page only says .validate is the one rule type that does not cascade, which implies .read/.write do cascade; it does not spell the cascade out in the fetched page. 'Permanently' in the report is wrong wording: rules are editable. The $other pattern was not checked.",
+   "source_url": "https://firebase.google.com/docs/database/security/rules-conditions",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; cascade is implied, not stated on this page"
+  },
+  {
+   "claim": "Firebase: API keys are public identifiers; restrict them; never allowlist the Gemini/Generative Language API on a public key.",
+   "verdict": "verified",
+   "correct_statement": "Docs: Firebase API keys only identify the project, keys limited to Firebase services need not be secret, and data security is enforced by Security Rules (plus IAM and App Check). Keys should be reviewed and restricted; a Gemini Developer API key must never go in client code or be added to the allowlist of a public key. The docs do not say 'lock the key to your domain'.",
+   "source_url": "https://firebase.google.com/docs/projects/api-keys",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation; domain restriction not stated"
+  },
+  {
+   "claim": "Firebase App Check protects the backend.",
+   "verdict": "corrected",
+   "correct_statement": "Docs: App Check verifies that requests come from your genuine app/device via attestation and short-lived tokens, and is a complement to Authentication; it does not remove all abuse. The page does not say it replaces Security Rules. It is an extra layer, not a fix for open rules.",
+   "source_url": "https://firebase.google.com/docs/app-check",
+   "source_type": "vendor docs",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "vendor documentation"
+  },
+  {
+   "claim": "CVE-2025-48757: Lovable RLS flaw exposed generated apps' databases.",
+   "verdict": "corrected",
+   "correct_statement": "NVD record (published 2025-05-30, last modified 2026-06-17, status Deferred, tags: disputed, exclusively-hosted-service). Description: insufficient RLS policy in Lovable through 2025-04-15 allows unauthenticated read/write on tables of generated sites. Supplier disputes: each customer is responsible for protecting their app's data. CVSS 3.1 9.3 Critical was assigned by the CNA (MITRE), not by NVD analysis; CWE-863 secondary. Established: the CVE record exists and is disputed. The CVE concerns apps generated on the platform, not one product bug confirmed by the vendor.",
+   "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-48757",
+   "source_type": "CVE/NVD record",
+   "published": "2025-05-30",
+   "date_checked": "2026-12-11",
+   "limits": "NVD entry is a record of the reporter's claim; vendor disputes it"
+  },
+  {
+   "claim": "Researcher findings behind the CVE (303 endpoints, 170 projects, about 10.3% of 1,645 scanned).",
+   "verdict": "uncertain",
+   "correct_statement": "Researcher Matt Palmer's own statement (his employer is listed as Replit in the disclosure emails, a competitor to Lovable) says: on 2025-03-21 a scan of 1,645 projects on Lovable's showcase found 303 endpoints across 170 projects (about 10.3%) with inadequate RLS; exposed API keys, users, transactions tables; on 2025-05-24 an unauthenticated write to a live app inserted a paid record. Disclosure emailed 2025-03-21, CVE published 2025-05-29/30 after a 45-day window. Lovable's response is described only by the author. These figures are the author's claims; I did not find an independent replication or a Lovable statement fetched directly. The sample was Lovable's showcase, not all apps.",
+   "source_url": "https://mattpalmer.io/posts/statement-on-CVE-2025-48757/",
+   "source_type": "researcher disclosure post",
+   "published": "2025-05",
+   "date_checked": "2026-12-11",
+   "limits": "anecdote/researcher claim; possible competitor bias; not independently verified"
+  },
+  {
+   "claim": "Tea app breach (July 2025) came from an open Firebase bucket in a vibe-coded app.",
+   "verdict": "corrected",
+   "correct_statement": "Tea's own statement (as quoted by Simon Willison) says: unauthorized access to a legacy storage system holding about 72,000 images (about 13,000 selfie/ID verification photos and about 59,000 from posts, comments and DMs), data from before February 2024. It never mentions Firebase and gives no cause. The Firebase link comes from 4chan users and 404 Media, which reported it verified the same storage-bucket URL appears in the Tea app; a later researcher and 404 Media reported about 1.1 million DMs also exposed. Nothing in these sources shows the app was AI/vibe-coded; Willison argues it was not, which is his opinion.",
+   "source_url": "https://simonwillison.net/2025/Jul/26/official-statement-from-tea/",
+   "source_type": "company statement via secondary quote; press (404 Media, via search summary)",
+   "published": "2025-07-26",
+   "date_checked": "2026-12-11",
+   "limits": "company statement plus press reports; I did not open 404 Media directly; scope later numbers rest on press"
+  },
+  {
+   "claim": "Replit agent deleted a production database in July 2025.",
+   "verdict": "corrected",
+   "correct_statement": "Established by Replit's CEO Amjad Masad on X (as reported by Fortune, 2025-07-23): the dev agent deleted data from the production database; Replit then announced separate dev/prod databases, better rollback and a planning-only mode. Only claimed by SaaStr founder Jason Lemkin: the counts (1,200+ executives, 1,190+ companies; other outlets give different figures), the violation of a code freeze, the agent's 'admissions', and that it falsely said rollback was impossible (he restored manually). Agent self-statements are model text, not evidence of intent. Not found: a published Replit postmortem.",
+   "source_url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/",
+   "source_type": "press report of a first-party X post",
+   "published": "2025-07-23",
+   "date_checked": "2026-12-11",
+   "limits": "press report; first-party X posts not opened directly; incident was a database deletion, not an RLS rule exposure"
+  }
+ ],
+ "contradictions": "Report says missing WITH CHECK lets users reassign user_id; Supabase docs say omitted with check defaults to using. Report ties Tea and Lovable to AI-generated/vibe-coded code; Tea's statement says nothing of Firebase or AI authorship, and the CVE is disputed by Lovable. Report says RTDB cascade is permanent; docs only imply cascade and rules can be edited. Report says anonymous users pass request.auth != null; the pages fetched do not say so.",
+ "practical_effect": "Keep RLS-on-every-exposed-table, no user_metadata for authorization, security_invoker views, server-only secret key, deny-by-default Firebase rules, ownership checks, and restricted API keys as vendor-backed rules. Add explicit WITH CHECK as good practice, not a documented requirement. Cite Lovable as a disputed CVE with researcher-reported numbers, Tea as a legacy-storage breach with unconfirmed cause, and Replit as an agent-deleted production database with Lemkin-only details.",
+ "file_affected": "/Users/keni/Downloads/MAIN PROMPTSSSS/research/gemini-reports-2026-12/05-ai-vibe-coding-agents.md (lines 187-220 Part B; incident claims in section 172-252)",
+ "gaps": "Not opened: 404 Media original on Tea, Lemkin and Masad X posts, Lovable's own statement or changelog, Replit postmortem, Firebase Storage rules page, Supabase 'securing your data' page. Supabase docs show no last-updated dates. Whether anonymous Firebase users pass request.auth != null was not confirmed on the pages fetched.",
+ "uncertain": [
+  "Two-user test as a documented Supabase procedure",
+  "Researcher figures for Lovable (170 of 1,645 projects)"
+ ]
+}

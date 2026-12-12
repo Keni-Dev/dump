@@ -1,0 +1,149 @@
+{
+ "item_name": "Communities, launches, creators and disclosure law",
+ "decision_supported": "Which launch-channel rules, creator pay figures and disclosure/legal rules the growth skill can state as fact, versus hedge or drop.",
+ "claims": [
+  {
+   "claim": "Product Hunt launches go live at 12:01 AM Pacific; hunters are de-weighted.",
+   "verdict": "corrected",
+   "correct_statement": "PH help says launches go live at 12:01 AM Pacific on the scheduled date (book 1 to 30 days ahead). Who posts (hunter) does not affect ranking and makers should hunt their own product. Ranking is by 'points', not raw upvotes: points depend on featured status, engagement, vote authenticity; upvotes from established active accounts earn more than from new or low-quality accounts; comments and time since launch also count. Formula is undisclosed. 'Hunters de-weighted' is better stated as 'hunter identity is irrelevant'. A different help article says only 'midnight Pacific'.",
+   "source_url": "https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths",
+   "source_type": "primary_policy",
+   "published": "2026 (undated help article)",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Page text read through a fetch summarizer, not verbatim page view. Launch kit's 'PST' is loose: Pacific Time includes daylight saving."
+  },
+  {
+   "claim": "Product Hunt hides vote counts in the first hours and limits the homepage to the top 20.",
+   "verdict": "uncertain",
+   "correct_statement": "Not found in PH's help articles (How homepage is ranked, Launch FAQ and myths, Build product page). Official text says homepage is ranked by points and featuring is an editorial decision made by the team; unfeatured launches stay live and reachable via 'See all of today's products'. No top-20 figure or 4-hour hidden-vote rule is stated. PH has described a one-off Randomized Leaderboard Day in which points were hidden; that is not the standard mechanic. The '4 hours decides ranking' idea comes from maker forum posts and blogs only.",
+   "source_url": "https://help.producthunt.com/en/articles/484938-how-is-the-homepage-ranked",
+   "source_type": "primary_policy",
+   "published": "2026 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Absence from help pages is not proof of absence. Treat as unconfirmed blog folklore; do not hard-code. Evidence kind: platform rule (silent on this point)."
+  },
+  {
+   "claim": "Product Hunt outbound links are nofollow; 90%+ traffic decays after day 1; 1-3% of top-10 visits convert.",
+   "verdict": "uncertain",
+   "correct_statement": "Neither the nofollow status nor the 90% decay nor the 1-3% conversion appears in PH's official help pages I opened. The report cites a third-party blog (setproduct.com) and a Reddit thread. I did not open those or inspect PH link HTML. Treat all three as unverified vendor/blog claims.",
+   "source_url": "https://help.producthunt.com/en/articles/17734646-8-launch-faq-and-myths",
+   "source_type": "primary_policy",
+   "published": "2026 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Founder/blog anecdote, not a benchmark. Nofollow could be checked directly in page source; not done here."
+  },
+  {
+   "claim": "Show HN rules: must be something people can try, titles start with 'Show HN', no asking friends to upvote, ideally no signup barrier.",
+   "verdict": "verified",
+   "correct_statement": "HN's Show HN page says the work must be something people can run or hold; blog posts, sign-up pages and newsletters are off topic; it should be non-trivial and built by the poster who can discuss it; 'ideally without barriers such as signups or emails'; titles must begin with 'Show HN'; 'Please don't ask friends to upvote or comment.' It does not state a '2% reach front page' figure or a 30-minute reply rule (those in the launch kit are unsourced). Signup is discouraged, not banned, so 'no-signup demo required' in the kit is stronger than the rule.",
+   "source_url": "https://news.ycombinator.com/showhn.html",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Page read via summarizer. The '2% hit front page' number was not found at the source."
+  },
+  {
+   "claim": "Reddit self-promotion limits: r/SaaS allows self-promo once every 60 days; 30-day warm-up; r/Entrepreneur needs 10 karma.",
+   "verdict": "uncertain",
+   "correct_statement": "I could not open Reddit's rules or any subreddit rules page (fetch blocked). Reddit rules are set per subreddit by moderators and change; a fixed '60 days' or karma figure is a per-community rule, not a platform rule. 'Warm-up of 30 days' is advice, not a rule.",
+   "source_url": "https://www.reddit.com/r/SaaS/about/rules/",
+   "source_type": "primary_policy",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Could not open. Per-subreddit rule, volatile. Founder/blog advice, not causal evidence. Rule: read the target subreddit's current rules before posting."
+  },
+  {
+   "claim": "GummySearch shut down; shutdown date.",
+   "verdict": "corrected",
+   "correct_statement": "Founder's own page: announced 6 Nov 2025 after failing to get a Reddit commercial API license; no new signups or payments after 30 Nov 2025. The original plan was full shutdown and data deletion on 1 Dec 2026, but a later update dated 29 Nov 2026 says accounts will not be automatically deleted, so the plan changed. Do not state a fixed 'shuts down 1 Dec 2026'.",
+   "source_url": "https://gummysearch.com/final-chapter/",
+   "source_type": "company_blog",
+   "published": "2025-11-06 (updated 2026-11-29)",
+   "date_checked": "2026-12-11",
+   "limits": "Company statement about itself. Dates reflect the page as read on 2026-12-11."
+  },
+  {
+   "claim": "TikTok officially treats '200-view jail' as myth and has no account warm-up requirement.",
+   "verdict": "uncertain",
+   "correct_statement": "I could not open a TikTok support or Newsroom page that states this. Third-party sites say TikTok has not published batch sizes or any warm-up rule and that low views do not mean a rule violation, but those are secondary. The TikTok Newsroom post (30 Jul 2025) cited secondhand for the test-audience process was not opened.",
+   "source_url": "https://www.tiktok.com/support",
+   "source_type": "secondary_summary",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Absence of an official warm-up rule is not directly verifiable. Do not promise reach thresholds; do not tell users warm-up is needed or banned."
+  },
+  {
+   "claim": "Collabstr averages: UGC about $154 and $150-350 per UGC video; 1-2 CPM retainers.",
+   "verdict": "uncertain",
+   "correct_statement": "Collabstr's report and blog returned HTTP 403, so I could not read them. Search snippets of secondary sites say Collabstr's 2026 report put average paid for UGC at about $154 (21,000+ collaborations, 200,000+ creators) and its calculator lists standalone UGC near $195 without usage rights. These are not confirmed from the original, and I found nothing on '1-2 CPM retainers'. Do not merge the $154 and $195 figures.",
+   "source_url": "https://collabstr.com/2026-influencer-marketing-report",
+   "source_type": "original_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor benchmark (marketplace prices), not a target. Could not open the original."
+  },
+  {
+   "claim": "FTC 2024 fake-review rule: what it bans and penalty.",
+   "verdict": "verified",
+   "correct_statement": "16 CFR Part 465, effective 21 Oct 2024. Bans fake or false reviews/testimonials (including AI-generated or from people without real experience), buying reviews that require a sentiment, undisclosed insider reviews, controlled sites posing as independent, review suppression by threats, and buying fake social-media followers or views when the buyer knew or should have known. Courts may impose civil penalties for knowing violations. Current maximum per violation under FTC Act 5(m)(1)(A): $53,088 (effective 17 Jan 2025; I could not confirm a 2026 adjustment). FTC Q&A says no blanket ban on AI avatars; a testimonial from an avatar is unlawful only if the underlying testimonial is fake or false.",
+   "source_url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+   "source_type": "primary_law",
+   "published": "2024-08 (rule); penalty amount from 16 CFR 1.98",
+   "date_checked": "2026-12-11",
+   "limits": "Law. Penalty amount is inflation-adjusted yearly and read from Cornell LII copy of 16 CFR 1.98, not the FTC. Pages read via summarizer."
+  },
+  {
+   "claim": "FTC Endorsement Guides: what counts as disclosure.",
+   "verdict": "verified",
+   "correct_statement": "FTC Disclosures 101: disclosures must be hard to miss, placed with the endorsement itself (not on a profile page or behind 'MORE'), in plain words ('ad', 'sponsored', 'thanks to X for the free product'; not 'sp' or 'collab'), same language as the endorsement; do not assume a platform tool is enough; in video, disclose in the video itself, ideally in audio and visual. Endorsement Guides: not law by themselves, but conflicting practice can bring Section 5 action; 2023 revision added a 'clearly and conspicuously' definition; enforcement mostly targets advertisers and agencies, endorsers can be liable too; free product counts as a material connection.",
+   "source_url": "https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers",
+   "source_type": "primary_policy",
+   "published": "2019; Guides updated 2023",
+   "date_checked": "2026-12-11",
+   "limits": "Regulator guidance. 100,000 of 108,509 characters of the Q&A page read. Did not find a dollar penalty for Guides violations alone."
+  },
+  {
+   "claim": "Instagram paid partnership label and TikTok branded-content toggle are required.",
+   "verdict": "corrected",
+   "correct_statement": "TikTok Branded Content Policy (opened): 'When posting branded content, you must enable the commercial content disclosure toggle', and the creator is responsible for complying with all laws, including extra required disclosures. TikTok's setting labels posts 'Paid partnership' (other brand) or 'Promotional content' (own brand); it cannot be changed after posting (support page snippet only). Instagram: help pages (Branded Content Policies, label help) appeared in search, but their bodies did not load, so the label's exact scope (gifts, affiliate links) is unverified here. Per FTC, a platform toggle alone is not enough.",
+   "source_url": "https://www.tiktok.com/legal/page/global/bc-policy/en",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. TikTok part verified; Instagram part uncertain (page body not read)."
+  },
+  {
+   "claim": "EU AI Act Article 50 applies from 2 Aug 2026 with fines up to EUR 15M or 3%; AI people in ads need labels.",
+   "verdict": "corrected",
+   "correct_statement": "Commission FAQ: Article 50 applies from 2 August 2026; fines up to EUR 15M or 3% of worldwide turnover, whichever is higher (Art. 99(4)), but for SMEs including start-ups the lower of the two applies (Art. 99(6)). Narrow grace to 2 Dec 2026 only for marking/detection duties (Art. 50(2)) of systems already on the market before 2 Aug 2026. Deployer duty (Art. 50(4)) is to disclose deep fakes, defined as realistic content resembling an existing person, object, place or event that would falsely appear authentic. A wholly fictional avatar may fall outside this; a realistic one may not. So 'unlabeled AI avatars violate Article 50' is too broad; it depends on the facts, and artistic or fictional works need only an unobtrusive disclosure.",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+   "source_type": "primary_policy",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Law/regulator. Article text read via artificialintelligenceact.eu (secondary copy, not EUR-Lex). Not legal advice."
+  }
+ ],
+ "contradictions": [
+  "Launch kit 01_launch_strategy.md says 'Tuesday/Wednesday/Thursday 12:01 AM PST' and 'hunters de-weighted'. PH says 12:01 AM Pacific Time on any scheduled date, and says hunter identity does not affect ranking (not 'de-weighted'). The Tue/Wed/Thu and Thursday 'sweet spot' advice has no official source.",
+  "Launch kit says Show HN: '2% of posts hit front page', 'No-signup demo required', 'Reply <30min for first 72 hours'. HN's page says signups are discouraged ('ideally without barriers'), not forbidden, and states none of the other two figures.",
+  "Launch kit says 'r/Entrepreneur needs 10 sub-karma' and a '3-week credibility ramp'. These are per-subreddit or blog rules; I could not verify them. Reddit rules vary by community.",
+  "Launch kit treats GummySearch as gone; the founder's page now says accounts will not be auto-deleted after 1 Dec 2026, so any hard shutdown date is outdated.",
+  "Report says unlabeled AI avatars in EU ads violate Article 50. Commission FAQ says it depends on the deep-fake definition; fully fictional avatars may be outside it."
+ ],
+ "practical_effect": [
+  "When a plan names a Product Hunt launch time, ask for the scheduled date and set it as 12:01 AM Pacific, then check the plan does not claim hunters or day-of-week change ranking.",
+  "When a plan states Product Hunt mechanics (hidden votes, top 20, nofollow, 90% decay, 1-3% conversion), ask for the PH help page or a measured source, or label it unverified, then check no step depends on it.",
+  "When a Show HN post is planned, ask for a try-it link and a plain title starting 'Show HN', and drop upvote requests, then check the post is not a signup page or newsletter.",
+  "When a Reddit post is planned, ask for the target subreddit's current rules page, then check the post respects its self-promotion rule; do not hard-code '60 days' or karma numbers.",
+  "When creator pay is budgeted from Collabstr figures, ask for the original report with sample and year, or mark it a vendor benchmark, then check it is not used as a target.",
+  "When a creator post is paid, gifted, or affiliate, require a clear disclosure in the video itself (audio or on-screen) plus the TikTok commercial content toggle or Instagram paid partnership label, then check the platform label is not the only disclosure.",
+  "When a campaign uses reviews, testimonials or follower counts, ask for proof they come from real customers and real accounts, then check none are fake, AI-invented, paid for a set sentiment, or bought (up to $53,088 per violation).",
+  "When ads show AI-generated people to EU users, ask whether the person resembles a real person or reads as a real customer; if yes, add a clear label at first exposure, then check the label is visible. Start-up fines are capped at the lower of EUR 15M or 3%."
+ ],
+ "skill_section_affected": "Launch channels (Product Hunt, Show HN, Reddit); creator budgets; disclosure and compliance checklist; EU AI-content labelling.",
+ "gaps": [
+  "Could not open Collabstr report (HTTP 403), Reddit pages (blocked), the Instagram help article bodies, or any TikTok support page on low views.",
+  "Product Hunt nofollow status not checked in page source. EUR-Lex text and FTC 2026 penalty adjustment not opened. Report claims on 1-2 CPM retainers and the $150-350 UGC range have no source found."
+ ],
+ "uncertain": []
+}

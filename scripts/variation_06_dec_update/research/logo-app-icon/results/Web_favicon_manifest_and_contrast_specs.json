@@ -1,0 +1,290 @@
+{
+ "item_name": "Web favicon manifest and contrast specs (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "a1",
+   "report_claim": "3-file favicon set: ico sizes=32x32, icon.svg, apple-touch-icon 180, manifest",
+   "verdict": "verified",
+   "corrected_statement": "Evil Martians confirms sizes=\"32x32\" on the ICO link: it fixes the Chrome bug where it picks ICO over SVG. Its set has more files (manifest icons too).",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner source, not a standard. Article URL slug says 2021; report's '2026 architecture' label unverified."
+  },
+  {
+   "claim_id": "a2",
+   "report_claim": "SVG link must be listed AFTER the ICO tag so Chromium picks SVG",
+   "verdict": "corrected",
+   "corrected_statement": "Evil Martians does not describe link order as the fix. Its examples list ICO first, then SVG, but the documented fix is sizes=\"32x32\" on the ICO. Keep both: sizes on ICO, order as in the example.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Order effect not found in any primary source."
+  },
+  {
+   "claim_id": "b1",
+   "report_claim": "SVG favicons supported in Chrome, Edge, Firefox, Safari 26+",
+   "verdict": "verified",
+   "corrected_statement": "caniuse: Chrome 80+, Edge 80+, Firefox 41+ (4-40 partial), Safari 26.0+ (macOS and iOS). Earlier Safari unsupported, so keep ICO/PNG fallback.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "caniuse notes call favicon support complicated."
+  },
+  {
+   "claim_id": "b2",
+   "report_claim": "prefers-color-scheme works inside SVG favicon",
+   "verdict": "uncertain",
+   "corrected_statement": "Evil Martians says SVG favicon CSS can use prefers-color-scheme media queries. caniuse page says nothing on it. Per-browser support (esp. Safari) not verified.",
+   "source_ids": [
+    "S1",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No browser-matrix source found; test in real tabs."
+  },
+  {
+   "claim_id": "c",
+   "report_claim": "rel=mask-icon obsolete since Safari 12",
+   "verdict": "uncertain",
+   "corrected_statement": "Not checked against an Apple or WebKit source in this pass. Google's favicon doc does not list mask-icon. Evil Martians' set omits it.",
+   "source_ids": [
+    "S1",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Needs WebKit release notes for Safari 12 to settle."
+  },
+  {
+   "claim_id": "d",
+   "report_claim": "apple-touch-icon 180x180 opaque with ~18px padding",
+   "verdict": "corrected",
+   "corrected_statement": "180x180 is practitioner/Apple-example size, not a hard Apple rule: Apple's archived doc only uses 180x180 as an example and defers to HIG. No Apple padding rule found. Evil Martians uses ~20px padding (art at 140x140 on 180 canvas) and a background color. 18px is a convention, not a standard.",
+   "source_ids": [
+    "S1",
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Opaque requirement: Apple doc silent; Evil Martians advises a background color."
+  },
+  {
+   "claim_id": "e1",
+   "report_claim": "manifest 192 and 512 PNG, separate 512 maskable",
+   "verdict": "verified",
+   "corrected_statement": "Evil Martians ships 192, 512 (no purpose), and a separate 512 purpose=maskable.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner source; W3C gives no required sizes."
+  },
+  {
+   "claim_id": "e2",
+   "report_claim": "never combine \"any maskable\" in one file",
+   "verdict": "verified",
+   "corrected_statement": "web.dev: it does not recommend multiple purposes; using maskable as any 'adds unnecessary padding'. Note the W3C spec allows space-separated purposes, so it is advice, not a ban.",
+   "source_ids": [
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "f1",
+   "report_claim": "maskable safe zone = circle radius 40% of icon (80% diameter)",
+   "verdict": "verified",
+   "corrected_statement": "web.dev: circle 'with a radius equal to 40% of the icon width'. W3C: radius 2/5 of the smaller dimension. Outer 10% may be cropped. Report's 'MDN' attribution not fetched (MDN URL returned 404 in my fetch of a different page).",
+   "source_ids": [
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "f2",
+   "report_claim": "512 canvas: radius 204.8, diameter 409.6, inscribed square ~289px",
+   "verdict": "verified",
+   "corrected_statement": "Arithmetic correct: 512*0.4=204.8; 409.6/sqrt2=289.6; a 409.6 square has corners at 204.8*sqrt2=289.6 from center (outside the 204.8 circle). Use 289 or lower (floor) so corners stay inside. Evil Martians instead states a 409x409 'safe zone' and scales art to that, which is the circle diameter, not a square-safe size.",
+   "source_ids": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Math is mine; sources give the 40% rule only."
+  },
+  {
+   "claim_id": "g1",
+   "report_claim": "WCAG 1.4.11 needs 3:1 for meaningful graphics",
+   "verdict": "verified",
+   "corrected_statement": "Understanding doc: at least 3:1 against adjacent colors.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "g2",
+   "report_claim": "logo contrast must reach 3:1 (report implies logos are covered)",
+   "verdict": "corrected",
+   "corrected_statement": "Logos are exempt: 'Logos are exempted from contrast requirements.' (the Understanding text names logotypes). The exemption can be lost if the author makes the logo low-contrast on purpose. Report's claim that logos must meet 3:1 is wrong as a WCAG rule; it is a design target only.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Understanding doc is informative, not normative; normative text exempts 'logotypes' under 1.4.11 Note."
+  },
+  {
+   "claim_id": "g3",
+   "report_claim": "unrounded: 2.999 fails",
+   "verdict": "verified",
+   "corrected_statement": "Understanding doc: computed values should not be rounded; 2.999:1 does not meet 3:1.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "g4",
+   "report_claim": "evaluated against least-contrasting gradient stop per G207",
+   "verdict": "corrected",
+   "corrected_statement": "G207 says: if background is a gradient or pattern, 'identify the color with the least contrast'. But the Understanding doc's Gradients section says to use the central color of the area, and its testing principles say test the least-contrasting area. Two instructions differ; least-contrasting is the safer test.",
+   "source_ids": [
+    "S7",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "h",
+   "report_claim": "four-part lockup system, <30 paths, <10 KB",
+   "verdict": "not-found",
+   "corrected_statement": "No standard or primary source. It is practitioner opinion/house rule. Mark as opinion; do not state as spec.",
+   "source_ids": [],
+   "date_checked": "2026-12-08",
+   "limits": "Report cites nothing checkable for the path or KB limits."
+  },
+  {
+   "claim_id": "i",
+   "report_claim": "Google Search favicon size rule (multiple of 48px)",
+   "verdict": "corrected",
+   "corrected_statement": "Current Google doc: square 1:1, at least 8x8, 'larger than 48x48px' recommended; no multiple-of-48 rule found in the current page. Formats: BMP, GIF, ICO, PNG, JPEG, PPM, TIFF; SVG not listed. One favicon per hostname; link rel icon in home page head.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Older doc versions may have used the 48px multiple wording."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "How to Favicon in 2021",
+   "url": "https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs",
+   "publisher": "Evil Martians",
+   "published_or_updated": "updated with 2023 changelog",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "sizes=32x32 on ICO, SVG dark mode CSS, 180 touch icon with ~20px padding, 192/512/maskable manifest",
+   "limitations": "Blog, not a standard; no link-order claim."
+  },
+  {
+   "id": "S2",
+   "title": "Maskable icons",
+   "url": "https://web.dev/articles/maskable-icon",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Safe zone radius 40% of width; do not mix purposes",
+   "limitations": "No recommended sizes."
+  },
+  {
+   "id": "S3",
+   "title": "Web Application Manifest",
+   "url": "https://www.w3.org/TR/appmanifest/",
+   "publisher": "W3C",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "purpose values; safe zone radius 2/5 of icon size",
+   "limitations": "Read first 100k of 261k chars only."
+  },
+  {
+   "id": "S4",
+   "title": "SVG favicons (link-icon-svg)",
+   "url": "https://caniuse.com/link-icon-svg",
+   "publisher": "caniuse",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Browser versions for SVG favicons incl. Safari 26+",
+   "limitations": "No prefers-color-scheme data."
+  },
+  {
+   "id": "S5",
+   "title": "Favicon in Search",
+   "url": "https://developers.google.com/search/docs/appearance/favicon-in-search",
+   "publisher": "Google Search Central",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Favicon format and size rules for Search",
+   "limitations": "No mask-icon or ordering text."
+  },
+  {
+   "id": "S6",
+   "title": "Configuring Web Applications (archive)",
+   "url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html",
+   "publisher": "Apple",
+   "published_or_updated": "archived",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "180x180 appears only as example; defers to HIG",
+   "limitations": "Archived; silent on padding/transparency. HIG app-icons page returned no body."
+  },
+  {
+   "id": "S7",
+   "title": "Understanding 1.4.11 Non-text Contrast (WCAG 2.2)",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+   "publisher": "W3C WAI",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "3:1, logo exemption, no rounding, gradients",
+   "limitations": "Informative document."
+  },
+  {
+   "id": "S8",
+   "title": "Technique G207",
+   "url": "https://www.w3.org/WAI/WCAG21/Techniques/general/G207",
+   "publisher": "W3C WAI",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "3:1 for icons; least-contrasting color for gradient background",
+   "limitations": "Technique is for icons, not logos."
+  }
+ ],
+ "skill_rule_effects": [
+  "Web: When writing the head block, put sizes=\"32x32\" on the favicon.ico link and add the SVG icon link; then check in Chrome that only one icon file is fetched.",
+  "Web: When an SVG favicon uses prefers-color-scheme, ask for real light and dark tab tests incl. Safari; then check fallback ICO. Treat Safari dark-mode support as unverified.",
+  "Web: When making apple-touch-icon, ask for 180x180 opaque PNG with a background color and ~20px padding (convention, not Apple rule); then check on iOS home screen.",
+  "Web: When building a manifest, ask for 192 and 512 purpose any plus a separate 512 maskable; then check the maskable art with every key shape inside a circle of radius 40% of size (204.8px at 512).",
+  "Web: When a square glyph must survive masking, keep its side at or below 289px at 512; then check corners against the circle.",
+  "Web: When checking logo contrast, do not call 3:1 a WCAG requirement for the logo (logos exempt); use 3:1 as a design target and require it for icons or controls next to the logo; then test against the least-contrasting gradient area, unrounded.",
+  "Web: When asked for lockup limits (<30 paths, <10 KB), label them as house guidance, not a standard.",
+  "Web: When targeting Google Search, ask for a square favicon larger than 48x48 in ICO/PNG (SVG not listed by Google); then check the home page head link."
+ ],
+ "conflicts_with_kit": "Not compared with research/asset-creation or master-prompts/v2 04/05/06 in this pass. Kit rules claiming a logo 'must pass WCAG 1.4.11' or a 48px-multiple favicon rule, or fixed link-order trick, should be softened per verdicts g2, i, a2.",
+ "research_gaps": "Not verified: mask-icon obsolescence (need WebKit Safari 12 notes); prefers-color-scheme in SVG favicon per-browser matrix (Safari); Apple HIG page returned no body so touch icon padding/opacity unconfirmed; MDN rel=icon URL returned 404 so MDN not used; W3C manifest read partially; 18px vs 20px padding is convention only.",
+ "uncertain": []
+}

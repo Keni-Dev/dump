@@ -1,0 +1,86 @@
+{
+  "report_claims": [
+    "Dual gate: WCAG 2.2 AA plus APCA Lc thresholds",
+    "APCA is part of WCAG 3 drafts",
+    "#6B7280 on #FFFFFF is 4.83:1 and APCA Lc 73.6",
+    "EN 301 549 v4.1.1 (Sept 2026) moved to WCAG 2.2 AA",
+    "Touch target sizes"
+  ],
+  "verdict": [
+    {
+      "claim": "WCAG 2.2 SC 1.4.3: 4.5:1 normal text, 3:1 large text (18pt or 14pt bold, about 24px / 18.66px); SC 1.4.11: 3:1 for UI components and graphics",
+      "status": "verified",
+      "correction": "Re-read 2026-12-07 on W3C Understanding pages: 1.4.3 (AA) 4.5:1 text, 3:1 large-scale text; large = at least 18pt or 14pt bold, 'approximately 18.5px and 24px'. 1.4.11 (AA) 3:1 against adjacent colours for UI component boundaries/states (inactive components exempt) and graphical objects needed to understand content."
+    },
+    {
+      "claim": "APCA is part of the WCAG 3 draft",
+      "status": "corrected",
+      "correction": "APCA is not in the current WCAG 3 Working Draft. Per Adrian Roselli (Apr 2026) it was marked exploratory in early 2023 and removed from the July 2023 draft; the editor's note says 'The contrast algorithm used in WCAG 3 is yet to be determined.' It is not normative anywhere. Draft dated 2026-03-03 exists; I did not read its contrast section directly."
+    },
+    {
+      "claim": "#6B7280 on white = 4.83:1",
+      "status": "verified",
+      "correction": "Computed with the WCAG relative-luminance formula: 4.8345:1 (passes 4.5:1 AA for normal text)."
+    },
+    {
+      "claim": "#6B7280 on white = APCA Lc 73.6",
+      "status": "verified",
+      "correction": "Computed with APCA-W3 0.0.98G constants: Lc 73.55 (dark text on white; reported as about 73.6). The reversed case (white on #6B7280) was not computed reliably; ignore it."
+    },
+    {
+      "claim": "EN 301 549 v4.1.1 (Sept 2026) adopts WCAG 2.2 AA",
+      "status": "verified",
+      "correction": "Deque: officially published 2 Sept 2026, adopts WCAG 2.2 Level AA. Corrected nuance: it is published but not yet cited in the Official Journal of the EU, so it gives no presumption of conformity yet (Deque expects citation 22 Jan 2027; v3.2.1 remains the legal baseline until then)."
+    },
+    {
+      "claim": "Touch targets 44x44pt (Apple), 48x48dp (Android), WCAG 2.2 SC 2.5.8 24x24 CSS px",
+      "status": "verified (WCAG part only); Apple and Android figures uncertain",
+      "correction": "WCAG 2.2 SC 2.5.8 is Level AA: at least 24 by 24 CSS pixels, with exceptions (Spacing, Equivalent, Inline, User Agent Control, Essential). Apple 44pt and Android 48dp not re-read in this run."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://adrianroselli.com/2026/04/wcag3-contrast-as-of-april-2026.html",
+      "title": "WCAG3 Contrast as of April 2026",
+      "publisher": "Adrian Roselli (secondary, quotes the W3C editor's draft)",
+      "date_checked": "2026-12-07",
+      "supports": "APCA removed from the July 2023 WCAG 3 draft; algorithm 'yet to be determined'."
+    },
+    {
+      "url": "https://www.w3.org/TR/2026/WD-wcag-3.0-20260303/",
+      "title": "W3C Accessibility Guidelines (WCAG) 3.0 Working Draft 2026-03-03",
+      "publisher": "W3C",
+      "date_checked": "2026-12-07",
+      "supports": "Found in search; draft exists. Contrast section not read."
+    },
+    {
+      "url": "https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/",
+      "title": "EN 301 549 v4.1.1 is final",
+      "publisher": "Deque (secondary)",
+      "date_checked": "2026-12-07",
+      "supports": "Published 2 Sept 2026; WCAG 2.2 AA; not yet in the OJEU. ETSI PDF not opened."
+    },
+    {
+      "url": "local computation (scratchpad c.py)",
+      "title": "WCAG 2 ratio and APCA-W3 0.0.98G",
+      "publisher": "self-computed",
+      "date_checked": "2026-12-07",
+      "supports": "WCAG: sRGB linearisation (0.04045 / 12.92, ^2.4), weights 0.2126/0.7152/0.0722, ratio (L1+0.05)/(L2+0.05) = 4.8345. APCA constants: sRGB coefficients 0.2126729/0.7151522/0.0721750, exponent 2.4, blkThrs 0.022, blkClmp 1.414, normBG 0.56, normTXT 0.57, revTXT 0.62, reverse constants not used for the Lc 73.55 case, scale 1.14, offset 0.027 = Lc 73.55."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html; https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html; https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "publisher": "W3C WAI",
+      "date_checked": "2026-12-07",
+      "supports": "WCAG 2.2 thresholds for 1.4.3, 1.4.11 and 2.5.8 (added in a follow-up check)."
+    }
+  ],
+  "limits": "The WCAG 2.2 thresholds and mobile touch-target figures were not re-read from primary pages. The APCA constants were from memory of the 0.0.98G reference, not re-fetched; the matching 73.6 supports them but is not proof. APCA removal comes from a secondary source quoting the draft. EN 301 549 primary ETSI PDF was not opened.",
+  "skill_rule": "When picking text and UI colours for a brand palette, do gate on WCAG 2.2 ratios (4.5:1 normal text, 3:1 large text and UI components) as the pass/fail rule and report APCA Lc only as an advisory number labelled non-normative, then check each foreground/background pair by computing the ratio and listing it in the token output.",
+  "platform_scope": "Applies equally to SwiftUI, React Native/Expo and web. WCAG 2.2 AA is the accepted legal reference (EN 301 549 v4.1.1 pending EU citation). Apple 44pt and Android 48dp touch targets are separate platform guidance (unverified here); SC 2.5.8 24 CSS px applies to web.",
+  "existing_library_conflict": "Confirms 02_emotional_spec.md: WCAG 4.5:1/3:1 only is the correct normative gate, and the report's APCA dual gate would add a non-normative rule. It does not mention 1.4.11 as a separate numeric check beyond 3:1; no contradiction found.",
+  "uncertain": [
+    "verdict",
+    "evidence",
+    "limits"
+  ]
+}

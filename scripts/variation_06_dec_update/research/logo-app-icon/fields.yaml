@@ -1,0 +1,29 @@
+fields:
+  research:
+    - name: item_name
+      description: "Exact item name and date checked (2026-12-08)."
+      detail_level: brief
+    - name: claims_checked
+      description: >-
+        List of records, one per report claim: claim_id, report_claim (short paraphrase), verdict
+        (verified | corrected | uncertain | outdated-in-report | not-found), corrected_statement,
+        source_ids, date_checked, limits.
+      detail_level: detailed
+    - name: sources
+      description: >-
+        List of records: id, title, url, publisher, published_or_updated, accessed_on, evidence_class
+        (official doc | standard | statute-or-regulator | peer-reviewed | practitioner | vendor blog),
+        what_it_supports, limitations. Prefer original sources; mark secondary blogs as such.
+      detail_level: detailed
+    - name: skill_rule_effects
+      description: >-
+        For each verified or corrected claim worth a rule: "When <input or condition>, ask for <evidence>
+        or take <action>, then check <output>." Name the platform (SwiftUI, React Native/Expo, web).
+      detail_level: detailed
+    - name: conflicts_with_kit
+      description: "Where the verified claim agrees or conflicts with research/asset-creation/ results or master-prompts/v2 04/05/06, and which side the evidence supports."
+      detail_level: moderate
+    - name: research_gaps
+      description: "Sources that could not be reached, claims left uncertain, and what would settle them."
+      detail_level: moderate
+uncertain: []

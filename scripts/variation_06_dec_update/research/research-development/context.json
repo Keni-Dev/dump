@@ -1,0 +1,37 @@
+{
+  "topic": "Reusable research and development master prompts",
+  "date": "2026-10-17",
+  "audience": "The user and their team, beginner-friendly, equally broad across software, engineering, scientific, and business R&D",
+  "deliverables": ["Copyable Markdown master prompts following the existing library conventions", "A self-contained reusable skill wrapper", "Saved research outline, field definitions, structured findings, and source records", "Practical start-to-finish instructions and bounded examples"],
+  "user_choices": {
+    "outline": "The user delegated additions, grouping, and field choices to the assistant",
+    "time_range": "Foundational sources from any year plus current guidance through 2026-10-17",
+    "execution": "Up to 3 parallel researchers, 1 topic per researcher; all planned batches approved",
+    "existing_fields": "No external field-definition file supplied; derive an appropriate framework",
+    "format": "Master prompts plus reusable skill wrapper; an HTML application was not requested"
+  },
+  "design_requirements": [
+    "Route to the smallest useful subset rather than forcing every task through all modules",
+    "Support idea, existing project, supplied study/data/artifact, and failed or inconclusive work as entry modes",
+    "Ask at most three material questions per round, skip what the supplied artifacts already answer, and continue independent work",
+    "AI proposes; the person chooses and reviews consequential scope, experimental, and adoption decisions; honor authority already granted",
+    "Teach unfamiliar terms briefly at first use and show what the next output should look like",
+    "Separate sourced fact, direct observation, analysis, hypothesis, recommendation, and human decision",
+    "Label desk research, synthetic/local, connected, real-world/user, and operational evidence according to what actually happened",
+    "Calibrate depth to decision stakes, uncertainty, reversibility, and resources",
+    "Avoid unsupported universal metrics, thresholds, dated compliance claims, or mandatory software stacks",
+    "Keep claims traceable to inspected sources and report contradictions and untested assumptions",
+    "Make all prompts portable without assuming tools, filesystem, browsing, or access that may not exist",
+    "Use the no-ai-slop editorial standard; prefer concrete procedures and examples over inflated personas"
+  ],
+  "research_instructions": {
+    "sources": "Actually browse and read sources. Prefer original studies, official guidance, standards, original method authors, and official tool documentation. Record source dates and limits. Do not cite uninspected sources as verified.",
+    "balance": "Every topic must discuss relevant differences across software, engineering/physical systems, scientific research, and business work. Mark a branch not applicable with a reason rather than forcing it.",
+    "ownership": "Each researcher owns only its assigned results JSON. You are not alone in the workspace; preserve others' edits. Use rtk for all shell commands.",
+    "authority": "Research only. Do not install tools, run live experiments, access private accounts, spend money, publish, contact people, file patents, or change production systems.",
+    "source_limits": "Paraphrase concisely; quote no more than 25 words from a single non-lyrical source. Do not reproduce manuals.",
+    "completion": "Validate complete field coverage with the research skill validator. Return a concise completion notice; the findings belong in the JSON file."
+  },
+  "existing_library": "../../master-prompts",
+  "planned_prompt_library": "../../master-prompts/research-development"
+}

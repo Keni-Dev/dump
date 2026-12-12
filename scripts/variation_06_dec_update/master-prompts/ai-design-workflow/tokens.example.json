@@ -1,0 +1,19 @@
+{
+  "$description": "Illustrative token exchange specimen for this guide. Values are authored teaching material, not a product brand kit or a conformance claim. DTCG 2025.10 format/color shape; tool mappings still require testing.",
+  "color": {
+    "$type": "color",
+    "surface": {"$value":{"colorSpace":"srgb","components":[1,1,1],"alpha":1},"$description":"Main reading surface."},
+    "text": {"$value":{"colorSpace":"srgb","components":[0.090196,0.168627,0.301961],"alpha":1},"$description":"Primary text; rendered combinations need evaluation."},
+    "action": {"$value":{"colorSpace":"srgb","components":[0.090196,0.298039,0.854902],"alpha":1},"$description":"Action/link role chosen for this guide, not a universal brand prescription."},
+    "annotation": {"$value":{"colorSpace":"srgb","components":[0.929412,0.952941,1],"alpha":1},"$description":"Light annotation surface."}
+  },
+  "font": {
+    "body": {"$type":"fontFamily","$value":["system-ui","sans-serif"],"$description":"Offline specimen uses a platform body stack; custom identity choices depend on the product."},
+    "bodySize": {"$type":"dimension","$value":{"value":16,"unit":"px"},"$description":"Example size only; inspect actual text and scaling."}
+  },
+  "space": {
+    "$type":"dimension",
+    "withinGroup": {"$value":{"value":8,"unit":"px"},"$description":"Illustrative spacing within a small related group."},
+    "betweenGroups": {"$value":{"value":24,"unit":"px"},"$description":"Illustrative separation; content and density may need a different scale."}
+  }
+}

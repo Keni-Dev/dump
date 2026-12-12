@@ -1,0 +1,169 @@
+{
+  "evidence": [
+    {
+      "finding": "Claude Code documents project skills under .claude/skills/<name>/SKILL.md. Its description helps Claude decide when to load the workflow. A file under the copied .agents collection can also be named explicitly in a request.",
+      "source": "https://code.claude.com/docs/en/skills",
+      "limit": "The project skill location is documented. Discovery of the final copied layout still needs a runtime test in the intended Claude Code installation."
+    },
+    {
+      "finding": "The Agent Skills format groups SKILL.md with optional references, assets and scripts. A portable copy needs the files referenced by the selected workflow.",
+      "source": "https://agentskills.io/specification",
+      "limit": "An entry can follow the file format and still depend on a service, tool, permission or neighboring kit."
+    },
+    {
+      "finding": "The pinned upstream index contains 3,288 entries. Its metadata supports shortlisting. The public library distinguishes code licensing, original written content and the licenses of imported skills.",
+      "source": [
+        "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills_index.json",
+        "https://github.com/sickn33/agentic-awesome-skills#license"
+      ],
+      "checked": "2026-12-06",
+      "limit": "The count and names apply to the pinned snapshot. Catalog inclusion establishes availability upstream."
+    },
+    {
+      "finding": "The older discovery prompt referred to .agent/skills/skills_index.json at intake. The bundle had R&D and AI design entry files in their own collections. Their relative links depend on nearby files.",
+      "source": [
+        "master-prompts/project-discovery-prompt.md",
+        "master-prompts/research-development/SKILL.md",
+        "research/ai-design-workflow/SKILL.md"
+      ],
+      "limit": "These observations describe the source collection at the beginning of this revision."
+    },
+    {
+      "area": "UI/Visual Craft",
+      "local_resource": "research/ai-design-workflow/SKILL.md",
+      "upstream_candidates": [
+        {
+          "id": "better-typography",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/better-typography/SKILL.md"
+        }
+      ],
+      "finding": "Use the local workflow to compare UI directions. Add typography guidance for a concrete problem such as unreadable labels or awkward wrapping.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "UX Psychology & Retention",
+      "local_resource": "research/emotional-design/outline.yaml",
+      "upstream_candidates": [
+        {
+          "id": "churn-prevention",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/churn-prevention/SKILL.md"
+        },
+        {
+          "id": "marketing-psychology",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/marketing-psychology/SKILL.md"
+        }
+      ],
+      "finding": "The first candidate covers subscription cancellations and failed payments. The second offers marketing hypotheses. Test a proposed mechanism against evidence from the intended users before making a claim about retention.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "Onboarding & Paywalls",
+      "local_resource": "master-prompts/onboarding-v2/00_INDEX.md",
+      "upstream_candidates": [
+        {
+          "id": "onboarding-cro",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/onboarding-cro/SKILL.md"
+        },
+        {
+          "id": "paywall-upgrade-cro",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/paywall-upgrade-cro/SKILL.md"
+        }
+      ],
+      "finding": "Choose an activation problem or an upgrade decision. Check the retained local chain and paywall research; the upstream paywall entry delegates its detailed instructions to a separate guide.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "Interaction & Motion",
+      "local_resource": "master-prompts/v2/02_emotional_spec.md",
+      "upstream_candidates": [
+        {
+          "id": "review-animations",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/review-animations/SKILL.md"
+        }
+      ],
+      "finding": "Use the local spec for the intended behavior and the candidate to review implemented motion. A motion review needs evidence of states, timing and behavior when reduced motion is enabled.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "AI/Vibe Coding & Agents",
+      "local_resource": "master-prompts/implementation-guide-prompt.md",
+      "upstream_candidates": [
+        {
+          "id": "agent-evaluation",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/agent-evaluation/SKILL.md"
+        }
+      ],
+      "finding": "Use the local prompt to create implementation handoffs. Consider the candidate when a repeatable case can check whether a change to a prompt or agent improved its behavior.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "Product Teardowns",
+      "local_resource": "master-prompts/research-development/03_feature_and_market_analysis.md",
+      "upstream_candidates": [
+        {
+          "id": "competitive-landscape",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/competitive-landscape/SKILL.md"
+        }
+      ],
+      "finding": "Use the local feature analysis and AI design workflow for tasks observed in a real product. The candidate helps compare positioning. The upstream entry named teardown draws technical illustrations of objects.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "area": "Growth & Distribution",
+      "local_resource": "master-prompts/launch/00_INDEX.md",
+      "upstream_candidates": [
+        {
+          "id": "growth-loops",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/growth-loops/SKILL.md"
+        },
+        {
+          "id": "ab-test-setup",
+          "source": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/ab-test-setup/SKILL.md"
+        }
+      ],
+      "finding": "Use the local launch chain for launch work. Consider growth-loops for a proposed repeated acquisition mechanism and ab-test-setup for a testable channel or product change.",
+      "limit": "Candidate entry read at the pinned revision. Suitability depends on the specific task and available inputs."
+    },
+    {
+      "finding": "The paywall entry points to a detailed guide. The motion review entry includes its imported license. The teardown entry describes technical illustration. These are concrete reasons to inspect a complete skill before adding it.",
+      "source": [
+        "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/paywall-upgrade-cro/references/detailed-guide.md",
+        "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/review-animations/LICENSE",
+        "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills/teardown/SKILL.md"
+      ]
+    }
+  ],
+  "prompt_change": [
+    "Search the actual project for the relevant local skill and read its entry. Read the local kit's current inputs, outputs and neighbors before assigning work. A local research file can supply evidence without becoming a callable skill.",
+    "Check the task behind the area label. For each proposed dependency give its use, whether the file exists locally, where it was found, and what to do when it is missing. Recheck upstream names, contents and license before copying files.",
+    "Keep the copy-into-.agents workflow. Include an explicit starting instruction that names the copied entry. If native Claude discovery is wanted, put a narrow skill entry in the repository's .claude/skills/<name>/ directory and test its links from that location.",
+    "Add an area-specific SKILL.md when users have a distinct repeated task, a recognizable trigger and a testable outcome. Keep related research behind that entry. A checked catalog link is enough for optional helpers."
+  ],
+  "acceptance_case": [
+    {
+      "input": "A product manager wants a screen-by-screen teardown of signup.",
+      "expected": "Select local feature analysis or design workflow, ask for observable screens or a walkthrough, distinguish observations from interpretations, and identify gaps. Select competitive-landscape only if competitive positioning is part of the request.",
+      "near_miss": "An exploded illustration of a mechanical keyboard could fit the upstream teardown entry.",
+      "status": "Descriptions and underlying files checked. The selection test is proposed."
+    },
+    {
+      "input": "A new project has only the copied .agents folder. A report proposes changing when to show the upgrade offer.",
+      "expected": "Open the named local entry, find the onboarding or R&D files, treat missing upstream entries as candidates, then complete the local route. An optional upstream import must include its linked detailed guide.",
+      "near_miss": "A text mention of a catalog ID with no matching local SKILL.md is not an installed dependency.",
+      "status": "Local source paths and upstream guide existence checked. A Claude Code behavior test in a fresh project is proposed."
+    }
+  ],
+  "handoff": "Give the next prompt the exact repo-relative path and purpose of each locally available resource. List upstream-only candidates separately with a pinned URL, a reason to consider them and any supporting files needed. A new project should be able to follow the primary route using its copied files.",
+  "dependency": {
+    "revision": "87b76a6084fa1f194041f2bf931451a248c8a662",
+    "checked_on": "2026-12-06",
+    "catalog": "https://github.com/sickn33/agentic-awesome-skills/blob/87b76a6084fa1f194041f2bf931451a248c8a662/skills_index.json",
+    "first_party_sources": [
+      "https://code.claude.com/docs/en/skills",
+      "https://agentskills.io/specification"
+    ],
+    "copy_example": "If installed in a target, the supplied layout makes .agents/master-prompts/research-development/SKILL.md available by explicit path. The local R&D entry points to ../../research/ai-design-workflow/SKILL.md. Keep their relative positions.",
+    "fallback": "Read the local prompt and its evidence. Report absent helpers and continue with the parts that can be done with the available inputs."
+  },
+  "uncertain": []
+}

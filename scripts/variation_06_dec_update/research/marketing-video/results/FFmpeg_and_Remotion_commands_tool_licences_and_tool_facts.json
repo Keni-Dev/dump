@@ -1,0 +1,212 @@
+{
+ "item_name": "FFmpeg and Remotion commands, tool licences and tool facts",
+ "decision_supported": "Which Remotion/FFmpeg commands, tool licence terms and tool facts the marketing-video skill may state as fact.",
+ "claims": [
+  {
+   "claim": "Remotion render flags --crf, --x264-preset, --pixel-format, --image-format, --audio-codec, --audio-bitrate, --fps, --width, --height all exist with these exact names (commands 1A, 1B)",
+   "verdict": "verified",
+   "correct_statement": "All exist. --x264-preset (since 4.0.22; presets ultrafast..placebo; default medium; h264/h264-mkv/h264-ts only), --pixel-format (yuv420p valid), --image-format (png/jpeg/none; default jpeg), --audio-codec (since 3.3.42), --audio-bitrate (default 320k), --fps (since 4.0.424 override), --width/--height (since 3.2.40). Note: --fps overrides composition fps; needs Remotion >= 4.0.424.",
+   "source_url": "https://www.remotion.dev/docs/cli/render",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Read via fetch summariser, not raw page; docs page undated. Command 1B omits --image-format, so frames default to jpeg (doc: png is slower but sharper), unlike 1A."
+  },
+  {
+   "claim": "--crf is mutually exclusive with --video-bitrate",
+   "verdict": "verified",
+   "correct_statement": "Docs: \"This option cannot be set if --video-bitrate is set.\" (render page) and \"The videoBitrate option cannot be combined with crf.\" (encoding page).",
+   "source_url": "https://www.remotion.dev/docs/cli/render",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Quote relayed by fetch summariser."
+  },
+  {
+   "claim": "Setting --crf forces software encoding; errors if hardware acceleration is 'required'",
+   "verdict": "corrected",
+   "correct_statement": "Encoding page: with \"if-possible\", setting crf makes Remotion fall back to software encoding; with \"required\", setting crf throws an error. Default hardware-acceleration is disable. Report is right in substance; for hardware encoding the docs say use --video-bitrate instead of crf.",
+   "source_url": "https://www.remotion.dev/docs/encoding",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Marked corrected only for the added nuance (default is disable, so crf is normal path)."
+  },
+  {
+   "claim": "CRF 18 is the H.264 default",
+   "verdict": "verified",
+   "correct_statement": "Encoding page table: 18 (H264), 23 (H265), 9 (VP8), 28 (VP9), 30 (AV1). No explicit default sentence, but the table lists 18 for H.264.",
+   "source_url": "https://www.remotion.dev/docs/encoding",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "bt709 color space improves accuracy and 'becomes Remotion's default in v5.0'",
+   "verdict": "verified",
+   "correct_statement": "Quality page: \"Export your video in bt709 for more accurate colors\" and notes it becomes default in 5.0. Render page: --color-space default is 'default' ('bt709 from Remotion 5.0'); bt709 since 4.0.28. The report's commands 1A/1B do NOT pass --color-space=bt709; they say to put it in remotion.config.ts, which is a CLI flag too (--color-space=bt709).",
+   "source_url": "https://www.remotion.dev/docs/quality",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Consequence: until v5, bt709 is not default; commands as written render with default colour space."
+  },
+  {
+   "claim": "Output Scaling renders at 4K pixel density for crisp text on Retina pages",
+   "verdict": "corrected",
+   "correct_statement": "Quality page: \"Use Output Scaling to render the video with a higher pixel density.\" Flag is --scale (default 1, >0 and <=16) which multiplies output frame size. It is not specifically '4K'; 2x of 1080p gives 3840x2160.",
+   "source_url": "https://www.remotion.dev/docs/cli/render",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "The report's commands do not include --scale; it is only mentioned in a comment."
+  },
+  {
+   "claim": "Command 1C: --codec=prores --prores-profile=4444 --image-format=png --pixel-format=yuva444p10le gives transparent ProRes 4444 alpha",
+   "verdict": "verified",
+   "correct_statement": "ProRes docs: only 4444 and 4444-xq support alpha; \"The video must be rendered with PNG frames and the yuva444p10le pixel format\"; composition must have no opaque background. The docs' own example command is identical in flags.",
+   "source_url": "https://www.remotion.dev/docs/prores",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Default ProRes profile is hq (no alpha). Output should be .mov."
+  },
+  {
+   "claim": "Remotion licence: who must pay",
+   "verdict": "corrected",
+   "correct_statement": "Licence pricing page: Free License \"For individuals and companies of up to 3 people\"; Remotion is \"completely free to use for any individual or small company - no catch.\" Free: \"Create and automate, all features included, unlimited commercial use.\" Company License is \"Required if you do not qualify for the Free License.\" FAQ: eligibility depends on total headcount, \"as long as your total headcount is 3 or less\"; a 20-person company where one person uses Remotion must pay \"unless a Free License exemption applies\"; contractors helping operate Remotion aggregate to 'the 4-person threshold'; agency delivering only a video file does not count the client's headcount. Non-profits qualify regardless of headcount. Prices shown: Automators $0.01 per render in 1000-render ($10) increments, min $100/month; Creators $25/month per seat; Enterprise from $500/month.",
+   "source_url": "https://www.remotion.dev/docs/license/pricing.md",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "The /docs/license page itself is an index only; terms read from /pricing.md and /faq.md. Fetch summariser, not raw page. Prices can change. Report did not state the licence rule in my line range, so this is the fact to put in the skill."
+  },
+  {
+   "claim": "Making videos for the builder's own product counts as allowed use under free tier",
+   "verdict": "verified",
+   "correct_statement": "FAQ: Free License covers an individual \"whether for personal or commercial use\"; commercial use is allowed as long as \"you are not selling Remotion as a product itself.\" A 1-3 person company making trailers for its own product is within the free tier.",
+   "source_url": "https://www.remotion.dev/docs/license/faq.md",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Not legal advice; edge cases (growth to 4+ people, contractors) need the quiz or Remotion."
+  },
+  {
+   "claim": "Remocn exists (github.com/Remocn/remocn); install commands; MIT licence",
+   "verdict": "verified",
+   "correct_statement": "Repo exists (~2.2k stars). README install: /plugin install remocn --marketplace Remocn/remocn; npx skills add Remocn/remocn; MCP https://remocn.dev/mcp; also codex plugin marketplace add Remocn/remocn then codex plugin add remocn@remocn. Licence MIT. /remocn:video runs brief -> storyboard -> install -> compose -> visual check -> hand-off; /remocn:changelog turns git tags/commits/PRs into a video; scene-reviewer renders stills of every beat.",
+   "source_url": "https://github.com/Remocn/remocn",
+   "source_type": "official repo",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Star count is a snapshot. The report's 'Cursor' install not checked separately. I did not check brand-tokens.json."
+  },
+  {
+   "claim": "Remocn craft ban-list has 8 rules",
+   "verdict": "corrected",
+   "correct_statement": "README ban-list has 10 items. All 8 in the report appear (glow halos, gradient-filled text, decorative ALL-CAPS/wide letter-spacing, one accent colour, no simultaneous panel pop-ins, no clipped animations, no lorem/'Scene A', no Math.random()). Two extras: no invented generic dashboards (the report merged this with placeholder copy) and no invented props or durations.",
+   "source_url": "https://raw.githubusercontent.com/Remocn/remocn/main/README.md",
+   "source_type": "official repo",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Wording of the report's items is paraphrased and extended (e.g. the 'seeded randomness' reason and the Playwright composite clause were not confirmed in README text)."
+  },
+  {
+   "claim": "Playwright recordVideo option exists; page.screencast API exists",
+   "verdict": "corrected",
+   "correct_statement": "recordVideo is documented on /docs/videos: browser.newContext({ recordVideo: { dir: 'videos/' } }). A Screencast class exists in the API docs (page.screencast): methods start, stop, showChapter, showOverlay(s), hideOverlays, showActions, hideActions, added v1.59; showActions cursor option v1.61, style v1.64; start fps option v1.64. The /docs/videos page itself does not mention screencast.",
+   "source_url": "https://playwright.dev/docs/api/class-screencast",
+   "source_type": "official docs",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Requires a recent Playwright (1.59+). playwright.dev/agent-cli/commands/video-recording not opened. Do not rely on features by version without checking the installed version."
+  },
+  {
+   "claim": "Screen Studio: macOS 13.1+ only",
+   "verdict": "corrected",
+   "correct_statement": "Site FAQ says macOS Ventura 13.1 or higher is 'recommended', and some features depend on Mac and macOS version; not stated as a hard minimum. Price: $9/month billed yearly or $29/month billed monthly (plans labelled 'Personal'); students/educators 40% off; one-time licences no longer sold to new buyers. Commercial-use terms not stated on the page; Terms of Service not read.",
+   "source_url": "https://screen.studio/",
+   "source_type": "official site",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Prices change; commercial licence is uncertain (Terms not read). Mac-only holds as a practical point."
+  },
+  {
+   "claim": "Jitter exists as a browser-based motion design tool",
+   "verdict": "verified",
+   "correct_statement": "Jitter site: \"A fast and simple motion design tool on the web\"; exports video, GIF, Lottie; free trial, no prices on page.",
+   "source_url": "https://jitter.video",
+   "source_type": "official site",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Whether it is 'invalid for App Previews (Rule 2.3.4)' belongs to the App Store checker; not tested here."
+  },
+  {
+   "claim": "Rive exists; .riv state-machine runtime for web and mobile",
+   "verdict": "verified",
+   "correct_statement": "Rive site: .riv files, open-source runtimes on web, mobile, desktop, consoles; state machines for interactivity.",
+   "source_url": "https://rive.app",
+   "source_type": "official site",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Report's 'canvas accessibility care' limitation not checked."
+  },
+  {
+   "claim": "2A: scale=886:1920:force_original_aspect_ratio=decrease,pad=...,fps=30 chain works",
+   "verdict": "verified",
+   "correct_statement": "Tested locally with ffmpeg 9.0.2 on synthetic 1170x2532@60 input: runs without error, output 886x1920, 30 fps, yuv420p.",
+   "source_url": "local test",
+   "source_type": "local ffmpeg 9.0.2",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Tested locally with ffmpeg 9.0.2. Synthetic input only."
+  },
+  {
+   "claim": "-profile:v high -level:v 4.0 with -b:v 11M -maxrate 12M -bufsize 24M accepted by libx264 at 886x1920",
+   "verdict": "verified",
+   "correct_statement": "Accepted. ffprobe reports profile High, level 40 (= 4.0), bit_rate about 10.5 Mbps on synthetic content (abr, not guaranteed 11M). Colour tags bt709 set.",
+   "source_url": "local test",
+   "source_type": "local ffmpeg 9.0.2",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Tested locally with ffmpeg 9.0.2. Level 4.0 limits are not violated here; whether Apple accepts is a separate checker's item. -t 29.5 and -movflags +faststart ran fine; moov atom precedes mdat in the output (faststart works)."
+  },
+  {
+   "claim": "2B: anullsrc stereo 48k with -map 0:v -map 1:a -shortest gives silent AAC muxed",
+   "verdict": "verified",
+   "correct_statement": "Output has h264 level 40 and AAC stereo 48000 Hz; duration of audio 2.987s vs video 3.000s (AAC priming), so -shortest ends cleanly.",
+   "source_url": "local test",
+   "source_type": "local ffmpeg 9.0.2",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Tested locally with ffmpeg 9.0.2. Without -t, silent audio is endless, so -shortest is required. Report 2B has no -ar/-ac flags but anullsrc already supplies them; no -maxrate in 2B (not needed for the test)."
+  },
+  {
+   "claim": "2C/2D: loudnorm=I=-14:TP=-1.5:LRA=7 then ebur128=peak=true measures result; 'use 2-pass for final masters'",
+   "verdict": "corrected",
+   "correct_statement": "Single pass loudnorm works (prints 'dynamic' normalisation; a 3s test measured I -14.0 LUFS). ebur128=peak=true works and prints Integrated loudness, LRA and True peak. Two-pass is a real mode: pass 1 run loudnorm with print_format=json, pass 2 pass measured_I, measured_LRA, measured_TP, measured_thresh (and offset) from pass 1; these params exist in 9.0.2 (linear defaults true). The report's command 2C is single pass only, so its own comment 'use 2-pass' is not implemented in the command; true peak may not stay under -1.5 in single pass.",
+   "source_url": "local test: ffmpeg -h filter=loudnorm",
+   "source_type": "local ffmpeg 9.0.2",
+   "published": "",
+   "date_checked": "2026-12-11",
+   "limits": "Tested locally with ffmpeg 9.0.2. Synthetic sine, 3s; on this input even the measured-parameter pass fell back to dynamic mode, so real-content behaviour not shown. Loudnorm upsamples internally, so -ar 48000 after it is needed (present)."
+  }
+ ],
+ "contradictions": [
+  "Report says macOS 13.1+ only for Screen Studio; the vendor FAQ says 13.1 or higher is 'recommended' (not a hard minimum).",
+  "Report says the render command 'configures bt709' but the commands do not pass --color-space; bt709 only becomes the default in Remotion 5.0.",
+  "Report's Remocn ban-list has 8 items; the README has 10.",
+  "Report 2C says use 2-pass loudnorm but the command shown is single pass. Could not check library file lines 76-122 / 213-262 of 06_appstore_assets.md; no comparison made."
+ ],
+ "practical_effect": "Remotion flags are all real. Add --color-space=bt709 explicitly and --image-format=png to 1B. Keep --crf with software encoding (default). Licence: free for 1-3 people including commercial use for own product; 4+ people need a paid Company licence. Pass 2 loudnorm needs measured_* values. Playwright screencast exists only in v1.59+. Do not state Screen Studio commercial terms.",
+ "skill_section_affected": "FFmpeg & Remotion export presets; tool table (Remotion/Remocn, Screen Studio, Playwright); licence note; loudness QC.",
+ "gaps": [
+  "Remotion Company licence page wording read via summariser of pricing.md and faq.md, not raw HTML.",
+  "Screen Studio Terms of Service not read, so commercial-use rights unknown.",
+  "Playwright agent-cli video-recording page and the dev.to / flaviocopes practitioner fixes not checked.",
+  "Remotion render --fps minimum version is 4.0.424; installed version unknown.",
+  "Library file 06_appstore_assets.md not compared."
+ ],
+ "uncertain": []
+}

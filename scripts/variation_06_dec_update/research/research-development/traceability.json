@@ -1,0 +1,281 @@
+{
+  "modules": [
+    {
+      "prompt": "02_exploratory_research.md",
+      "research_item": "exploratory",
+      "claim_ids": [
+        "EXP-C01",
+        "EXP-C02",
+        "EXP-C03",
+        "EXP-C04",
+        "EXP-C05",
+        "EXP-C06",
+        "EXP-C07",
+        "EXP-R01"
+      ],
+      "directly_linked_source_ids": [
+        "EXP-S01",
+        "EXP-S02",
+        "EXP-S03",
+        "EXP-S04"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "03_feature_and_market_analysis.md",
+      "research_item": "feature_analysis",
+      "claim_ids": [
+        "ANA-C1",
+        "ANA-C2",
+        "ANA-C3",
+        "ANA-C4",
+        "ANA-C5",
+        "ANA-C6",
+        "ANA-C7",
+        "ANA-C8",
+        "ANA-C9",
+        "ANA-R1"
+      ],
+      "directly_linked_source_ids": [
+        "ANA-S1",
+        "ANA-S5",
+        "ANA-S6",
+        "ANA-S7"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "04_feature_planning.md",
+      "research_item": "feature_planning",
+      "claim_ids": [
+        "PLN-C01",
+        "PLN-C02",
+        "PLN-C03",
+        "PLN-C04",
+        "PLN-C05",
+        "PLN-C06",
+        "PLN-C07",
+        "PLN-C08",
+        "PLN-C09",
+        "PLN-C10",
+        "PLN-C11"
+      ],
+      "directly_linked_source_ids": [
+        "PLN-S01",
+        "PLN-S03",
+        "PLN-S04",
+        "PLN-S08"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "05_paywall_and_pricing.md",
+      "research_item": "monetization",
+      "claim_ids": [
+        "MON-C01",
+        "MON-C02",
+        "MON-C03",
+        "MON-C04",
+        "MON-C05",
+        "MON-C06",
+        "MON-C07",
+        "MON-C08",
+        "MON-C09",
+        "MON-C10",
+        "MON-R01"
+      ],
+      "directly_linked_source_ids": [
+        "MON-S01",
+        "MON-S02",
+        "MON-S05",
+        "MON-S07"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "06_data_analysis.md",
+      "research_item": "data_analysis",
+      "claim_ids": [
+        "DAT-C1",
+        "DAT-C2",
+        "DAT-C3",
+        "DAT-C4",
+        "DAT-C5",
+        "DAT-C6",
+        "DAT-C7",
+        "DAT-C8",
+        "DAT-C9",
+        "DAT-C10",
+        "DAT-R1"
+      ],
+      "directly_linked_source_ids": [
+        "DAT-S1",
+        "DAT-S4",
+        "DAT-S5",
+        "DAT-S6"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "07_problem_solving_and_feasibility.md",
+      "research_item": "feasibility",
+      "claim_ids": [
+        "FEA-C01",
+        "FEA-C02",
+        "FEA-C03",
+        "FEA-C04",
+        "FEA-C05",
+        "FEA-C06",
+        "FEA-C07",
+        "FEA-C08",
+        "FEA-C09",
+        "FEA-C10",
+        "FEA-C11"
+      ],
+      "directly_linked_source_ids": [
+        "FEA-S01",
+        "FEA-S02",
+        "FEA-S05",
+        "FEA-S06"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "08_prototyping_and_experiments.md",
+      "research_item": "experimentation",
+      "claim_ids": [
+        "EXPER-C01",
+        "EXPER-C02",
+        "EXPER-C03",
+        "EXPER-C04",
+        "EXPER-C05",
+        "EXPER-C06",
+        "EXPER-C07",
+        "EXPER-C08",
+        "EXPER-C09",
+        "EXPER-C10",
+        "EXPER-R01"
+      ],
+      "directly_linked_source_ids": [
+        "EXPER-S01",
+        "EXPER-S03",
+        "EXPER-S04",
+        "EXPER-S07"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "09_testing_and_validation.md",
+      "research_item": "validation",
+      "claim_ids": [
+        "VAL-C1",
+        "VAL-C2",
+        "VAL-C3",
+        "VAL-C4",
+        "VAL-C5",
+        "VAL-C6",
+        "VAL-C7",
+        "VAL-C8",
+        "VAL-C9",
+        "VAL-C10",
+        "VAL-R1"
+      ],
+      "directly_linked_source_ids": [
+        "VAL-S2",
+        "VAL-S4",
+        "VAL-S6"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "10_invention_and_documentation.md",
+      "research_item": "invention_documentation",
+      "claim_ids": [
+        "IPD-C01",
+        "IPD-C02",
+        "IPD-C03",
+        "IPD-C04",
+        "IPD-C05",
+        "IPD-C06",
+        "IPD-C07",
+        "IPD-C08",
+        "IPD-C09",
+        "IPD-C10",
+        "IPD-C11"
+      ],
+      "directly_linked_source_ids": [
+        "IPD-S01",
+        "IPD-S03",
+        "IPD-S04",
+        "IPD-S10"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "11_technology_transfer.md",
+      "research_item": "technology_transfer",
+      "claim_ids": [
+        "TRN-C01",
+        "TRN-C02",
+        "TRN-C03",
+        "TRN-C04",
+        "TRN-C05",
+        "TRN-C06",
+        "TRN-C07",
+        "TRN-C08",
+        "TRN-C09",
+        "TRN-C10"
+      ],
+      "directly_linked_source_ids": [
+        "TRN-S01",
+        "TRN-S02",
+        "TRN-S05"
+      ],
+      "scope": "Topic-level research provenance; not sentence-by-sentence factual validation or user-effectiveness evidence"
+    },
+    {
+      "prompt": "01_research_director.md",
+      "research_items": [
+        "exploratory",
+        "feature_planning"
+      ],
+      "source_ids": [
+        "EXP-S01",
+        "EXP-S04",
+        "PLN-S01"
+      ],
+      "claim_ids": [
+        "EXP-C01",
+        "EXP-C04",
+        "EXP-R01",
+        "PLN-C01",
+        "PLN-C11"
+      ],
+      "scope": "Cross-topic kit synthesis and design judgment; not empirical proof of prompt effectiveness"
+    },
+    {
+      "prompt": "12_evidence_review_and_decision.md",
+      "research_items": [
+        "exploratory",
+        "feature_planning",
+        "validation"
+      ],
+      "source_ids": [
+        "EXP-S06",
+        "PLN-S01",
+        "VAL-S1",
+        "VAL-S2"
+      ],
+      "claim_ids": [
+        "EXP-C06",
+        "EXP-R01",
+        "PLN-C01",
+        "PLN-C11",
+        "VAL-C1",
+        "VAL-C2",
+        "VAL-R1"
+      ],
+      "scope": "Cross-topic kit synthesis and design judgment; not empirical proof of prompt effectiveness"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+ "item_name": "Generated-content labels, C2PA and music licensing",
+ "decision_supported": "Whether the marketing-video skill should add an AI-disclosure gate and a music-rights gate per destination (TikTok, Meta, YouTube, paid ads, App Store previews), and which exact rules and prices it may state.",
+ "claims": [
+  {
+   "claim": "TikTok integrated C2PA Content Credentials in January 2025, automatically labeling over 1.3 billion videos",
+   "verdict": "corrected",
+   "correct_statement": "TikTok newsroom (24 Nov 2025) says its labeling efforts 'helped label over 1.3 billion videos to date'. The 'January 2025' start date is not on that page or on the TikTok safety page; TikTok began reading Content Credentials in May 2024 (per secondary coverage; the May 2024 TikTok newsroom post was not opened). A later TikTok post reportedly cites 3 billion+ (not opened, search snippet only). The 1.3B covers all labeling methods, not C2PA alone.",
+   "source_url": "https://newsroom.tiktok.com/more-ways-to-spot-shape-and-understand-ai-generated-content?lang=en-GB",
+   "source_type": "primary_policy",
+   "published": "2025-11-24",
+   "date_checked": "2026-12-11",
+   "limits": "1.3B figure and date are primary. The May 2024 start and the 3B figure are from search-result summaries only. Number is a company claim, point in time, now stale."
+  },
+  {
+   "claim": "TikTok requires the 'AI-generated content' label for realistic synthetic people, places, events or voices on organic, branded and paid ads; workflow AI (script, captions, cleanup, colour) is exempt",
+   "verdict": "uncertain",
+   "correct_statement": "TikTok safety page says creators must label AIGC with realistic-appearing scenes or people; TikTok Ads policy page says significantly edited or AI-generated ads need the AIGC label or your own clear disclaimer/caption/watermark/sticker, else 'rejected or restricted'. Ads page treats lighting, colour, background, denoising as insignificant. The TikTok Support help page (the one with exemptions and removal/FYF consequences) redirected to a JS page that returned no text.",
+   "source_url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Ads rule verified on TikTok's own page. Organic label exemption list and FYF suppression/Shop Account Health penalties not confirmed from TikTok support (page not readable). The report cited seller-us.tiktok.com and storrito.com; storrito is secondary."
+  },
+  {
+   "claim": "Synthetic endorsements of real people without consent, likeness of minors (<18) and AI-exaggerated product performance are banned outright even with a label",
+   "verdict": "uncertain",
+   "correct_statement": "Ads page: public-figure likeness without permission and false endorsements are prohibited; exaggerated product results are banned generally (not AI-specific). Search summary of TikTok Help says AI likeness of anyone under 18 or of private adults without permission is not allowed, but the page itself could not be read. A regional TikTok Shop seller page reportedly bars AI celebrities/medical professionals even when labeled (not opened). 'Banned even with a label' as one blanket rule is not confirmed in one primary page.",
+   "source_url": "https://ads.tiktok.com/help/article/tiktok-ads-policy-misleading-and-false-content",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Policy text; partial. Rules differ by product (organic, ads, Shop) and region."
+  },
+  {
+   "claim": "On 2 December 2026 Meta announced reduced reach for accounts that fail to disclose realistic AI content on Facebook and Instagram",
+   "verdict": "uncertain",
+   "correct_statement": "Date 2 Dec 2026 and the change are reported consistently by Engadget and TechCrunch (both opened). Details: unlabeled realistic AI content becomes ineligible for recommendations to non-followers; repeat offenders' profiles can lose recommendation eligibility; creators can add the label or request review; the label itself does not reduce reach; minor AI edits and clearly stylised work (cartoons, digital art) need no label. Neither article links a Meta page, and I found no Meta newsroom or help page for it (only Meta's older help page, which says images were not covered).",
+   "source_url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+   "source_type": "secondary_summary",
+   "published": "2026-12-02",
+   "date_checked": "2026-12-11",
+   "limits": "Only major-outlet reports (Engadget, TechCrunch). Not verified on Meta's own page. Report line 398 ties it to an AP story on EU DSA scam ads; that link was not checked."
+  },
+  {
+   "claim": "YouTube requires disclosure of realistic synthetic scenes, altered real events, and AI-primary music; reads C2PA to show Made with AI badges",
+   "verdict": "verified",
+   "correct_statement": "Help 14328491: disclose realistic AI/altered content, e.g. a real person appearing to say or do something they did not, altered real events/places, realistic scenes that did not occur, and AI music that is the focus of a video. YouTube may auto-apply a label to content that 'contains C2PA metadata', and creators cannot change those labels. Help 15447836 ('How this content was made') confirms the 'Made with AI' label can come from creator disclosure, YouTube AI tools, or Content Credentials (C2PA 2.1 or higher).",
+   "source_url": "https://support.google.com/youtube/answer/14328491?hl=en",
+   "source_type": "primary_policy",
+   "published": "no date shown (page shows (c)2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": "Both pages fetched through a summariser; wording is quoted briefly, not read raw."
+  },
+  {
+   "claim": "YouTube exempts clearly non-realistic animation, script assistance, captions, upscaling, and cloning one's own voice for voiceovers or dubs",
+   "verdict": "corrected",
+   "correct_statement": "Page lists as not needing disclosure: non-realistic content (fantasy scenes, clearly animated), 'primarily aesthetic' minor edits (beauty/colour filters, background blur, audio or voice repair), 'Cloning one's own voice to create voice overs or dubs', script/outline/thumbnail/title/infographic help, and caption creation. 'Upscaling' was not seen in the summary (likely covered under minor edits; not confirmed). Exemption holds only if it does not mislead viewers about what happened.",
+   "source_url": "https://support.google.com/youtube/answer/14328491?hl=en",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Own-voice cloning exemption confirmed. 'Upscaling' unconfirmed. Exemption is framed as 'minor' edits that are not realistic deception."
+  },
+  {
+   "claim": "TikTok Business Accounts are barred from the general music library and must use the Commercial Music Library",
+   "verdict": "verified",
+   "correct_statement": "TikTok Ads help page: businesses 'cannot use the general music library for commercial usage'; Commercial Music Library applies to commercial activities including video ads. The page does not mention 'trending music' by name; it says to consult legal if using other users' original sounds or other licensed sounds.",
+   "source_url": "https://ads.tiktok.com/help/article/commercial-music-library?lang=en",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "'Trending catalog' wording is the report's paraphrase. Applies to commercial use on TikTok only."
+  },
+  {
+   "claim": "CapCut Commercial Sounds licence covers only CapCut, TikTok and TikTok for Business",
+   "verdict": "verified",
+   "correct_statement": "CapCut Materials License Agreement: content with Commercial sounds 'is currently only licensed for being posted on CapCut, TikTok and TikTok for Business'; commercial/promotional videos 'shall only be distributed, shared and posted to CapCut, TikTok and TikTok for Business'. Mixing with non-commercial tracks limits the project to personal non-commercial use. Report cites metricfixer.com (secondary); the primary agrees.",
+   "source_url": "https://www.capcut.com/material-license-agreement",
+   "source_type": "primary_policy",
+   "published": "Last Updated: July 25, 2023",
+   "date_checked": "2026-12-11",
+   "limits": "Agreement dated July 2023; CapCut may have a newer version elsewhere. Read via redirect to CapCut's CDN-hosted copy."
+  },
+  {
+   "claim": "Epidemic Sound pricing: Creator $9.99/mo, Pro $16.99/mo, Business $30/mo, all billed yearly",
+   "verdict": "uncertain",
+   "correct_statement": "epidemicsound.com/pricing/ rendered with empty plan cards in my fetch (JS-loaded). A search-result summary of that official page gave Creator $9.99 ($119.88/yr), Pro $16.99 ($203.88/yr), Business $30 ($360/yr), but I could not read the prices on the page itself. The our-plans page shows no prices; Business Plus starts at $100/mo billed annually.",
+   "source_url": "https://www.epidemicsound.com/pricing/",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Prices change often; JS page. Treat as unverified until read in a browser."
+  },
+  {
+   "claim": "Epidemic Creator covers personal channels only and excludes paid digital ads; Pro adds digital ads, client work and 3 channels per platform; Business (<$10M revenue) covers ads and influencer marketing",
+   "verdict": "verified",
+   "correct_statement": "Our-plans page: Creator 'can't use our music in digital advertising, marketing, or promotion for a brand or company'; Pro allows online campaign ads and 'up to three channels per platform'; Business covers online campaigns, social, influencer campaigns; eligible for brands under $10M, agencies/publishers under $5M (clients under $50M). Publishers over $5M or companies over $10M go to Enterprise. Not covered on Business: out-of-home, livestream, radio. A search snippet of the pricing page said Creator covers 'sponsored and boosted content'; that conflicts in spirit with the our-plans text and should be read in a browser.",
+   "source_url": "https://www.epidemicsound.com/our-plans/",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Pro's own-account vs revenue limits (not for government or over-threshold companies) exist. The pricing FAQ also says paid ads only on Pro or Enterprise."
+  },
+  {
+   "claim": "Epidemic whitelisting of creator ads is a paid-plan feature (Pro or Business)",
+   "verdict": "corrected",
+   "correct_statement": "Epidemic calls it 'safelisting': add URLs of published videos so creators avoid copyright claims. Pro page describes it; Business admins can safelist one channel per marketing platform (Business Plus up to 10 channels). Report's term 'whitelisting' is not Epidemic's word.",
+   "source_url": "https://www.epidemicsound.com/our-plans/business-plan/",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Whether Pro includes a safelist limit was not read in detail."
+  },
+  {
+   "claim": "After cancellation, videos published during the subscription stay cleared; scheduled posts, re-uploads and recuts published afterwards count as new unlicensed publications",
+   "verdict": "uncertain",
+   "correct_statement": "Epidemic: 'All content published during a trial or active subscription will stay cleared forever.' Pricing FAQ: you can use Epidemic until the plan end date; no prorated refunds. Artlist: Pro projects published during the subscription can stay published even after expiry; Social stays in your own channel only; new projects after expiry not covered. The 'scheduled posts / re-uploads / recuts count as new' part is the report's inference; no vendor page seen states it.",
+   "source_url": "https://www.epidemicsound.com/our-plans/",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Treat the recut/scheduled-post rule as a cautious reading, not vendor text."
+  },
+  {
+   "claim": "Artlist Music & SFX Social covers personal channels only and excludes paid ads; Pro covers paid ads and client work, annual billing only, with channels registered via Clearlist",
+   "verdict": "corrected",
+   "correct_statement": "Artlist licence page: Social 'can't publish your Projects in paid media', one channel per platform, no client work; Pro includes paid and promoted videos, client work, up to 3 channels per platform (5 on Teams); Pro lets you clear channels/YouTube projects in the Clearlist section. Social asks you to register your channel URL or ID instead. 'Annual billing only' not seen on Artlist's pages (pricing page returned 403). Clearlist is the Pro mechanism, not a Social one.",
+   "source_url": "https://help-center.artlist.io/privacy-terms/artlist-license/",
+   "source_type": "primary_policy",
+   "published": "no date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Artlist pricing page blocked (403), so Social/Pro prices and billing terms unchecked."
+  },
+  {
+   "claim": "Apple Guideline 2.3.9 requires rights to music used in previews",
+   "verdict": "corrected",
+   "correct_statement": "Guideline 2.3.9: 'You are responsible for securing the rights to use all materials in your app icons, screenshots, and previews, and you should display fictional account information instead of data from a real person.' It does not name music; it covers all materials, so music in an App Preview is included by implication.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "primary_policy",
+   "published": "no date shown in fetched text",
+   "date_checked": "2026-12-11",
+   "limits": "Full guidelines page read via summariser (first 100k of 114k chars; 2.3.9 was in range)."
+  }
+ ],
+ "contradictions": "Report line 396 says C2PA was integrated in January 2025; TikTok's own pages do not state that date (secondary coverage points to May 2024). The 1.3 billion figure is from Nov 2025 and TikTok has reportedly moved to 3 billion+. Report line 404 lists 'whitelisted creator ads' as excluded from Creator but does not say they need Pro safelisting; a search snippet of Epidemic's pricing page says Creator covers 'sponsored and boosted content', which conflicts with the our-plans text. Report says 'whitelisting'; Epidemic says 'safelisting'. Report line 404 calls Artlist Pro 'annual billing only, registered via Clearlist'; Clearlist is the Pro registration, Social uses channel URL registration. 06_appstore_assets.md lines 76-122 and 213-262 were not opened; no cross-check done.",
+ "practical_effect": "When a video contains a realistic AI face, voice or scene, ask for the platform's own label toggle and log it, then check the export for a visible disclosure; for TikTok ads use the AIGC label or an on-screen disclaimer. When a realistic AI video is posted to Instagram/Facebook, tell the user the reach rule is reported by Engadget and TechCrunch only, and add the label. When a user clones their own voice for dubs on YouTube, no disclosure is needed unless it misleads. When music is for TikTok business or ads, require Commercial Music Library; when music comes from CapCut Commercial Sounds, allow it only on CapCut/TikTok/TikTok for Business; when music will run in paid ads or whitelisted creator ads, require Epidemic Pro/Business (safelist) or Artlist Pro (Clearlist), then check the licence page for that date. For App Store previews, check you hold rights to all music (2.3.9).",
+ "skill_section_affected": "Pre-publish QA gates 11 (music rights) and 12 (AI disclosure); references/platform-policies.md (AI labels per platform); references/music-licensing.md; references/apple-app-preview.md (2.3.9 wording only).",
+ "gaps": "TikTok Support AI-generated-content page (support.tiktok.com / faq_detail 7636670084747893268) redirects to a JS page that returned no text, so organic label exemptions, FYF suppression and Shop Account Health claims are unchecked. TikTok newsroom May 2024 post and 3 billion post not opened. No Meta newsroom or help page found for the 2 Dec 2026 announcement (only Engadget and TechCrunch; Meta's older help page may be outdated). Epidemic pricing page shows prices only via JS; Artlist pricing page returned 403, so Artlist prices and annual-only billing unverified. Google Ads and Meta ad synthetic-media policies not checked. 06_appstore_assets.md not compared.",
+ "uncertain": []
+}

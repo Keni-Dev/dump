@@ -1,0 +1,56 @@
+topic: Building an app safely with coding agents - verification of rule-forming claims (report 05, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/05-ai-vibe-coding-agents.md that would change a rule for
+  taking approved implementation prompts to a shipped app with a coding agent: the project instruction file, one step per
+  session, parallel helpers, review and test gates, secrets and permission safety, long sessions, recovery when the agent
+  goes wrong. Sections of the report about building AI features INSIDE an app (evals, inference cost, on-device models,
+  OWASP for LLM apps) are out of scope except where they are also a coding-agent safety rule.
+freshness: "Today is 2026-12-11. A tool fact (file name, command, limit, setting) is usable only if the vendor's own documentation page states it; record the page URL and the date opened. Tool facts change fast: every one gets a 'recheck after' of 90 days."
+platforms: "iPhone apps (SwiftUI), React Native/Expo, websites. Owner builds with coding agents. Tools to cover now: Claude Code, Codex, Cursor (owner's tool list is still an open question, so check all three but keep tool facts apart from tool-neutral rules)."
+prior_work: >
+  Nothing in master-prompts/ mentions CLAUDE.md, AGENTS.md, subagents, hooks, /clear, compaction or session handling
+  (searched 2026-12-11). implementation-guide-prompt.md writes the prompts/ folder; project-workflow stage 5 says run the
+  files in order and check each phase checklist. Do not redo secrets-in-env basics already in those prompts.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Project instruction files and skills folders
+    priority: 1
+    description: >
+      CLAUDE.md "under 200 lines" and what belongs in it; /init; CLAUDE.local.md; /doctor and "/doctor prompt-audit";
+      AGENTS.md as a cross-tool standard and whether Codex, Cursor and Claude Code read it; Cursor rules files; skill folder
+      locations (~/.claude/skills, .claude/skills); SKILL.md frontmatter limits (name 64 chars, lowercase, reserved words);
+      progressive disclosure (~100 tokens per skill); "skills over MCP" 2026-11-24 and SHA-256 manifests.
+  - name: Sessions, context, compaction and subagents
+    priority: 1
+    description: >
+      "Interview me ... write SPEC.md" prompt from Claude Code best practices; "/clear between tasks"; /compact; "/context";
+      auto-compaction; "context rot" and its stated causes (n-squared attention) in Anthropic's context-engineering post;
+      subagents return 1,000-2,000 token summaries and cost extra tokens; plan mode; Claude Agent SDK rename 2025-09-29 and
+      its defaults; deferred MCP tool loading; Codex and Cursor equivalents (new thread, multi-agent, background agents).
+  - name: Hooks, permissions, sandbox, secrets and agent-safety incidents
+    priority: 1
+    description: >
+      Claude Code Stop hooks and deny rules; OS sandbox (Seatbelt, bubblewrap); Codex sandbox and approval modes; Cursor
+      auto-run and allowlist; gitleaks; claude-code-security-review Action warning about prompt injection and external
+      contributors; GitHub Copilot CVE-2025-53773; Simon Willison "lethal trifecta"; NVIDIA AI Red Team Jan 2026 sandbox
+      guidance; MCP server pinning; any named incident of an agent deleting data or leaking a key.
+  - name: Adoption, productivity and code-quality statistics
+    priority: 1
+    description: >
+      Microsoft Research SWE-bench: 11% unneeded patch code units, 89% change behavior; "termination lag" arXiv study;
+      Harvard working paper 655 firms +35.7% PRs and +1.99 days to merge (via CodeRabbit); LangChain State of Agent
+      Engineering 57.3% / 1,300 respondents; Gartner 40% of agentic projects cancelled by 2027; plus the best independent
+      measurements found by search: METR randomized trial of developer productivity, and studies of security flaws in
+      AI-written code (state sample, language, who measured).
+  - name: Backend rules exposed by agent-written apps (Supabase, Firebase) and public cases
+    priority: 1
+    description: >
+      Supabase RLS: enabling RLS, using (true), WITH CHECK on update, user_metadata must not authorize, security_invoker on
+      views, service_role key server-side, two-user test; Firebase rules: deny by default, request.auth != null is not
+      ownership, RTDB cascade, App Check, restricting public API key; named incidents tied to generated apps (for example the
+      Lovable RLS CVE-2025-48757, the Tea app breach, the Replit database deletion of July 2025): find the primary report
+      for each and state exactly what happened and what is only claimed.

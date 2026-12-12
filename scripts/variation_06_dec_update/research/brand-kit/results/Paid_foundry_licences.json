@@ -1,0 +1,65 @@
+{
+  "report_claims": [
+    "Pangram Pangram trial fonts are non-commercial",
+    "A SaaS web app needs an App licence, not a Web licence",
+    "Atipo desktop licence forbids webfont conversion",
+    "Atipo app embedding is excluded from desktop and web licences"
+  ],
+  "verdict": [
+    {
+      "claim": "Pangram Pangram trial fonts are non-commercial",
+      "status": "verified",
+      "correction": "FAQ: 'All of our fonts are free to try for personal use as long as it is not used in a commercial project.' Commercial projects need a paid licence."
+    },
+    {
+      "claim": "SaaS web app needs an App licence, not Web",
+      "status": "verified",
+      "correction": "FAQ: Web licence covers websites, microsites, subdomains where the font is embedded (priced by monthly pageviews); App licence covers any mobile or desktop application and software where the font is embedded (priced by monthly active users); and 'The WebApps fall under the regular App licenses'. The word SaaS does not appear. Marketing site = Web; logged-in product = App."
+    },
+    {
+      "claim": "Atipo desktop licence forbids webfont conversion",
+      "status": "verified",
+      "correction": "Atipo licence page: desktop 'not allowed' list includes 'you may not convert to webfont formats.' A separate Web licence exists (one website, no desktop installation)."
+    },
+    {
+      "claim": "Atipo app embedding is excluded from desktop and web licences",
+      "status": "uncertain",
+      "correction": "The page does not state this. 'App, game, broadcasting, enterprise, educational, etc.' appear only under 'Other licenses' (contact info@atipo.es), which implies apps need separate terms but the page does not say desktop/web exclude them. Treat apps as needing a written licence."
+    },
+    {
+      "claim": "Existing library: Cabinet Grotesk via Pangram Pangram",
+      "status": "corrected",
+      "correction": "Cabinet Grotesk is by Indian Type Foundry on Fontshare (see Fontshare_ITF_licence). Pangram Pangram FAQ page does not mention Cabinet Grotesk. Pangram's own families are PP-prefixed (PP Editorial New belongs there; not verified in this run)."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://pangrampangram.com/pages/faq",
+      "title": "Pangram Pangram Foundry FAQ",
+      "publisher": "Pangram Pangram Foundry",
+      "date_checked": "2026-12-07",
+      "supports": "Trial fonts non-commercial; Print/Web/App licence definitions; 'WebApps fall under the regular App licenses'."
+    },
+    {
+      "url": "https://www.atipofoundry.com/license",
+      "title": "Atipo Foundry licences",
+      "publisher": "Atipo Foundry",
+      "date_checked": "2026-12-07",
+      "supports": "Desktop: may not convert to webfont formats; Web licence: one website, no desktop installation; other licences (app, game, broadcasting...) by contact."
+    },
+    {
+      "url": "https://www.fontshare.com/fonts/cabinet-grotesk",
+      "title": "Cabinet Grotesk",
+      "publisher": "Fontshare",
+      "date_checked": "2026-12-07",
+      "supports": "Designed By Indian Type Foundry."
+    }
+  ],
+  "limits": "Only the FAQ and licence overview pages were read, not the full EULA PDFs; Pangram's pricing tiers, MAU thresholds and per-font exceptions were not checked. Atipo page shows no date or version. Neither page was checked for Expo/React Native specifics beyond 'mobile application'. Paid font choice for this skill is a budget decision, not a rule.",
+  "skill_rule": "When a brand kit names a paid foundry font (Pangram Pangram, Atipo, Klim, Grilli etc.), do record the licence type needed per surface (Web for marketing site, App for mobile app and logged-in web app, plus desktop for design files) and the user count tier, then check the licence receipt exists before the font file is added to the repo, and treat trial or personal-use files as placeholders only.",
+  "platform_scope": "SwiftUI and Expo/RN: app licence (MAU-based at Pangram Pangram; Atipo by request). Web: Web licence for marketing site only; a web app needs App licence at Pangram. Atipo desktop licence does not allow webfont use; Web licence needed.",
+  "existing_library_conflict": "02_emotional_spec.md lines 82-117 and 387-415 recommend Söhne, PP Editorial New, GT America, Migra without noting that they are paid and that apps and web need different licence types; and 'Cabinet Grotesk via Pangram Pangram' is wrong (ITF/Fontshare, free). Foundry attributions for Söhne, GT America and Migra were not verified here.",
+  "uncertain": [
+    "verdict"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+ "item_name": "Datasets, benchmarks, store conversion and named teardowns",
+ "decision_supported": "Which numbers (organic app UGC volume, pacing, hook rate, Spark Ads, store preview lift) the marketing-video skill may state, and how it must label or avoid them.",
+ "claims": [
+  {
+   "claim": "viral.app: ~399,000 posts (296,000 TikTok + 103,000 Reels), Oct 2025-Aug 2026; median TikTok account 44 followers; 83% under 1,000; 20-39 posts/month sweet spot; 37% reach 60 posts; 44.1% of those hit 100K+",
+   "verdict": "verified",
+   "correct_statement": "Page states ~296,000 TikToks and ~103,000 Reels (sum ~399,000, so no conflict) posted 1 Oct 2025-31 Aug 2026; ~5,500 TikTok and ~2,200 Instagram accounts tracked, ~4,500 and ~1,700 posted in the period. Median TikTok followers 44; 83% under 1,000. 20-39 posts/month: 28.2% of account-months had a 100K post vs 7.1% at 1-4 posts. 37% of new accounts reached 60 posts (23% reached 100); 44.1% had a 100K+ post within first 60 posts. Best post = median 53% of views in breakout months. August 2026 median team: 13 accounts, 190 posts.",
+   "source_url": "https://viral.app/blog/insights/canvas-ugc-organic-acquisition-apps",
+   "source_type": "vendor_blog",
+   "published": "Published 2026-06-24, modified 2026-10-02 (report says 'updated October 2, 2026': correct)",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM (viral.app, a UGC marketplace/tool seller). Observational, correlation only; posts Oct 2025-Aug 2026, views as of 1 Oct 2026. Survivorship: accounts that kept posting do better. Sample is app-category accounts tracked by the vendor, not all apps. Not a target. Read via fetch summary of the page, not raw HTML."
+  },
+  {
+   "claim": "Videos on TikTok reach 7% of 30-day views in first 24h (1M+ videos) and 63% by day 7",
+   "verdict": "corrected",
+   "correct_statement": "Page: TikToks that passed 1M views had a median 7% of 30-day views after one day and 63% after a week (day 7). Report says 'by Day 78' which is a footnote-marker artifact; real figure is day 7 (a week).",
+   "source_url": "https://viral.app/blog/insights/canvas-ugc-organic-acquisition-apps",
+   "source_type": "vendor_blog",
+   "published": "2026-10-02 (modified)",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM. Only applies to videos that already passed 1M views (selected on outcome), so it does not say how fast a typical post gets its views."
+  },
+  {
+   "claim": "Creator payouts: $15/video ($12-20), $500/month base ($380-630), $1.00 CPM ($1.00-1.40)",
+   "verdict": "verified",
+   "correct_statement": "Page lists median rates as of 2026-10-02: $15 per video (range $12-$20), $500 monthly base ($380-$630), $1 per 1,000 views ($1-$1.40); also a $250 per-video top bonus.",
+   "source_url": "https://viral.app/blog/insights/canvas-ugc-organic-acquisition-apps",
+   "source_type": "vendor_blog",
+   "published": "2026-10-02",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM about marketplace rates seen by viral.app; not a market-wide price list."
+  },
+  {
+   "claim": "Blossom: beat-synced fast cuts reach 8.44x account's usual views; step-by-step, before/after, numbered chapters cut views 22% to 63%; beat-landing cuts 6.22x",
+   "verdict": "corrected",
+   "correct_statement": "8.44x is fast cuts + beat sync (3,324 videos) vs fast cutting alone 3.15x (8,067). Beat-landing cuts alone 6.22x (12,994 videos) vs typical 2.36x. Drops are vs fast-cut videos overall (3.15x): step-by-step 2.46x (-22%), before/after 1.54x (-51%), numbered chapters 1.15x (-63%). Report wording is accurate, but 'before-and-after reveals' and 'chapters' lowering views is correlation: those formats are also different content. Page's shot lengths (demo 2-4s with one long hold, tutorial 3-6s) are labelled starting points, not measured; page gives NO hook shot length, so the report's 'hooks 1.5-3s' cited to Blossom is unsupported.",
+   "source_url": "https://blossai.com/blog/cuts-per-second-editing-pace",
+   "source_type": "vendor_blog",
+   "published": "Data pulled 2026-11-15, last 180 days",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM (Blossom, an editing/video-tool vendor). Medians, >=30 videos per side, library of TikTok+Instagram videos across all niches (not app demos). Multiplier is relative to each account's own usual views. Correlation, not causal. Never a target."
+  },
+  {
+   "claim": "Viibeo: 54 viral Shorts; 87% cut at least once; median first visual change 1.9s; 12.0s for AI video scenes",
+   "verdict": "corrected",
+   "correct_statement": "54 viral YouTube Shorts measured frame by frame; 47 of 54 (87%) cut at least once; median first visual change ~1.9s. The AI comparison is '12 seconds' (not 12.0) and refers to the publisher's own AI-made videos, with no cuts, not a sample.",
+   "source_url": "https://www.viibeo.com/research/viral-shorts-pacing",
+   "source_type": "vendor_blog",
+   "published": "2026-10-15",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM (Viibeo, AI video tool). n=54, YouTube Shorts only, selection = 'viral' (survivorship, no non-viral control). Do not use as a rule for TikTok/Meta or app previews. The 12s AI figure is anecdotal."
+  },
+  {
+   "claim": "Billo: Meta hook rate avg 25.44% (H1 2026, 88,329 ads); <21% below every industry average; >=30% above every average; hold-rate target 25%+",
+   "verdict": "corrected",
+   "correct_statement": "Billo: 88,329 sales-objective Meta video ads, H1 2026, avg hook rate 25.44% (24.42% H2 2025). <21% = lower than every industry average; ~25% = cross-industry average; >=30% = above every industry average. Formulas match the report (Meta 3s plays/impressions; ThruPlays/3s plays; TikTok 2s views/impressions; 6s/2s). Billo does NOT set a 25% hold-rate target: it uses '<25% hold' only as a diagnostic flag when hook is high, and recommends beating your own account median.",
+   "source_url": "https://billo.app/blog/hook-rate-to-hold-rate/",
+   "source_type": "vendor_blog",
+   "published": "H1 2026 data",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM (Billo sells UGC creator ads). Meta only, sales objective only, not app-install specific. Benchmarks, not targets. Biddyco, Benly, Kaive, Uplifted and Dream Aspect figures in the report were NOT opened (secondary relays)."
+  },
+  {
+   "claim": "DataAlly: UGC hook rate 21.5% vs studio 15.0% (14,219 ads); hold 22.8% vs 23.4%; link CTR 1.02% UGC video vs 0.64% static, 1.13% studio",
+   "verdict": "verified",
+   "correct_statement": "14,219 Meta (Facebook+Instagram) ads from 49 ad accounts (45 brands), Nov 2025-Oct 2026. UGC median hook 21.5% vs studio/motion-graphics 15.0%; hold 22.8% vs 23.4% ('about level'); link CTR UGC video 1.02% vs static images 0.64% (same brands), studio video 1.13% (slightly higher than UGC). Report's CTR row is accurate.",
+   "source_url": "https://www.dataally.ai/blog/ugc-ad-benchmarks",
+   "source_type": "vendor_blog",
+   "published": "Data Nov 2025-Oct 2026",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM (DataAlly). Meta only, medians, 49 accounts, correlation. Report's gloss '+59% clicks' is arithmetic on the vendor numbers, not stated by me from the page."
+  },
+  {
+   "claim": "TikTok's own Spark Ads 101: +134% completion and +157% 6-second view-through vs standard in-feed ads",
+   "verdict": "corrected",
+   "correct_statement": "TikTok for Business blog 'Spark Ads 101' says verbatim that Spark Ads have a 134% higher completion rate and 157% higher 6-second view-through rate than standard In-Feed Ads. Footnote: '2022 Spark Ads Internal AB Test Result Data - Brand Auction'. So it is TikTok's own claim, but from 2022 data on brand-auction campaigns, no sample size. Other TikTok pages (Spark Ads Creative Playbook, help page) give different, much smaller numbers: Completion Rate +30%, Engagement +142%, CVR +43%, CPM -4% (found via search snippet; the Playbook page itself returned HTTP 500 to me).",
+   "source_url": "https://ads.tiktok.com/business/en-US/blog/spark-ads-101-make-tiktoks-into-ads",
+   "source_type": "vendor_blog",
+   "published": "No date on page (footer 2026); data from 2022",
+   "date_checked": "2026-12-11",
+   "limits": "COMPANY CLAIM, 2022 internal A/B test, brand auction, no sample. Not app-install specific. Digital Applied Q1 2026 composite (Spark CTR 2.4% vs 1.0%, CVR 2.6% vs 1.8%) and enrichlabs/neverframe were NOT opened: uncertain. Do not cite as a current benchmark."
+  },
+  {
+   "claim": "Adapty/AppTweak: avg store conversion ~25% iOS, 27.3% Google Play; Business 66.7%; preview video lift +15-25%",
+   "verdict": "corrected",
+   "correct_statement": "Adapty (updated 2026-01-02) says US App Store avg 25% and Google Play 27.3%, attributing both to AppTweak H1 2024; Business 66.7% (same source). Adapty's 'Video preview +15-25% CVR' sits in a factors table with NO source or method. AppTweak's own article (updated 2026-01-21) repeats ~25% and ~27.3% with no date, sample or method, and makes NO claim about preview-video lift (only recommends testing). So the lift number traces to no primary data. The report's other lift figures (SplitMetrics ~25%, Demoscope 30-40%) were not opened; a search snippet shows SplitMetrics ~16% average and a 2016 StoreMaven 20% iOS/35% Android, so they conflict.",
+   "source_url": "https://adapty.io/blog/app-store-conversion-rate/",
+   "source_type": "secondary_summary",
+   "published": "Adapty 2026-01-02; AppTweak 2026-01-21; underlying data H1 2024",
+   "date_checked": "2026-12-11",
+   "limits": "VENDOR CLAIM. Store-wide averages are skewed by category and by 'conversion' definition (page view to install, US). Preview lift is unsourced. Underlying AppTweak H1 2024 report not opened."
+  },
+  {
+   "claim": "NP Digital 13-app study (April 2025): 18.1% conversion rate after adding previews",
+   "verdict": "uncertain",
+   "correct_statement": "Could not open the Neil Patel page (HTTP 403). A search snippet of that page says: NP Digital study dated April 2025, 13 apps, 18.1% conversion for listings with a video preview, apps without previews as baseline, baseline not given, no method. So the 18.1% is a post-adoption level, not a lift, and cannot show a preview effect. Original NP Digital report not found.",
+   "source_url": "https://neilpatel.com/marketing-stats/app-video-previews-conversion-rates/",
+   "source_type": "secondary_summary",
+   "published": "April 2025 (per search snippet)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor/agency claim, n=13, no control, no method. Not opened directly. Do not use as evidence of lift."
+  },
+  {
+   "claim": "KEY: Apple's Product Page Optimization documentation documents a 12-day experiment by Simply Piano where adding an app preview video as the first asset underperformed",
+   "verdict": "verified",
+   "correct_statement": "Apple's PPO page names two developer stories. Simply Piano: hypothesis 'Adding an app preview video as the first asset on the product page will result in higher conversion compared to only screenshots'; Duration 12 days; Assets tested: App preview video; 1 treatment; Result: 'The original product page without an app preview video outperformed the treatment, contrary to the developer's hypothesis.' The page also shows a '+3%' treatment badge with '100% confidence' that contradicts the written result and is unexplained. No magnitude is given for the loss. The second story, Peak Brain Training (44 days, icons) is unrelated. The Apple App Store Connect help page for PPO does not mention Simply Piano.",
+   "source_url": "https://developer.apple.com/app-store/product-page-optimization/",
+   "source_type": "primary_doc",
+   "published": "Page undated (footer 2026)",
+   "date_checked": "2026-12-11",
+   "limits": "Primary source, but one app, one test, one treatment, 12 days, no effect size, and a contradictory +3% badge. It shows a preview CAN lose; it does not show previews generally lower conversion. Read via fetch summarizer; the +3% badge ambiguity should be eyeballed in a browser before quoting."
+  },
+  {
+   "claim": "Apple lets previews be tested in PPO (up to three treatments)",
+   "verdict": "verified",
+   "correct_statement": "Apple PPO page: 'test different elements ... including app icons, screenshots, and app preview videos'; up to three treatments, each localizable. App Store Connect help overview: 'testing up to three different app icons, screenshots, and previews'. Treatments shown on iOS/iPadOS 15+; PPO not available for custom product pages, Apple Watch or iMessage pages. Test-duration limits not stated on the help overview.",
+   "source_url": "https://developer.apple.com/app-store/product-page-optimization/",
+   "source_type": "primary_doc",
+   "published": "Undated; help page URL used: developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/",
+   "date_checked": "2026-12-11",
+   "limits": "Primary doc. The report's '12-14 day minimum' is the report's own advice, not an Apple rule."
+  },
+  {
+   "claim": "Google Play Store Listing Experiments can be used to test a preview/promo video (report implies Treatment A: video + screenshots vs screenshots only)",
+   "verdict": "corrected",
+   "correct_statement": "Google's Play Console help pages (answer/6227309 and answer/12053285) list testable assets as app icon, feature graphic and screenshots (default graphics experiments) and descriptions (localized, up to 5 languages). Neither page mentions promo video or YouTube video. A search summary claimed one page lists promo video, but two direct fetches did not show it. Treat video testing on Google Play as NOT documented; confirm in the Play Console asset picker. Experiments stop automatically after 6 months; no minimum duration is stated.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/6227309",
+   "source_type": "primary_doc",
+   "published": "No date shown",
+   "date_checked": "2026-12-11",
+   "limits": "Primary doc read via fetch summarizer (two fetches agree; one search snippet disagrees). Console UI may differ from the help text. Rule: do not tell the user a Play video A/B test exists unless they see it in their console."
+  },
+  {
+   "claim": "Previews can lower conversion (practitioner mechanisms: displaces Slot 1 screenshot, poster frame, landscape/portrait friction, pre-install filter)",
+   "verdict": "uncertain",
+   "correct_statement": "Only primary evidence found: Apple's single Simply Piano test (control beat the preview treatment, no effect size). No Apple or Google page says previews lower conversion in general, and none explain the four mechanisms. They are practitioner opinion (report cites sources 6, 14, 80, not opened here). Opposing practitioner claims of +15-35% lifts are also unsourced or old.",
+   "source_url": "https://developer.apple.com/app-store/product-page-optimization/",
+   "source_type": "primary_doc",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Mark as practitioner opinion plus one anecdote. Safe rule: test, do not assume either direction."
+  },
+  {
+   "claim": "No primary teardown of Linear, Raycast, Arc or Vercel launch videos exists",
+   "verdict": "uncertain",
+   "correct_statement": "Search found only listicles and secondhand summaries (e.g., moonb.io, arcade.software, a blog on Linear Asks and Linear Initiatives), no frame-level teardown of Raycast, Vercel or Arc and none of Linear's official film. Absence is not proven; limited search only. The report's own wording ('not found in reviewed literature') is a fair statement.",
+   "source_url": "https://www.moonb.io/blog/product-launch-video",
+   "source_type": "secondary_summary",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Absence claim; one search round. Pages not opened. Do not invent shot timings for these brands."
+  },
+  {
+   "claim": "Remocn's 8-scene 35s 60fps React launch template (Pain, Reveal, Tagline, Positioning, Montage, Value, Install, Outro) with anti-slop ban-list",
+   "verdict": "corrected",
+   "correct_statement": "Remocn exists: github.com/Remocn/remocn, MIT, ~2.2k stars, Claude Code plugin/skill/MCP for Remotion, 935 components, README has 'Craft rules: what we ban' (glow halos, gradient text, decorative all-caps, more than one accent colour, simultaneous panel entrances, Math.random()). The 8 beats and 35 seconds are in a dev.to post by Remocn ('How to start with Remocn', Jul 22, year not shown): Pain, Reveal, Tagline, Positioning, Montage (six cuts), Value, Install, Outro in that order. But the suggested prompt there specifies 1920x1080 at 30 fps, NOT 60 fps, and gives no per-beat timings. The GitHub README does not describe the 8-scene template.",
+   "source_url": "https://dev.to/remocn/how-to-start-with-remocn-4dbn",
+   "source_type": "vendor_blog",
+   "published": "Jul 22 (year not shown)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor/tool-author blueprint, not performance evidence. The 60 fps figure is wrong per the source. Component count differs between sources (935 on GitHub, 234 in a search snippet)."
+  },
+  {
+   "claim": "DrillUp's 12s 'motion with calm' micro-demo plan (0-2s hook, 2-4s problem, 4-9s solution, 9-12s logo)",
+   "verdict": "uncertain",
+   "correct_statement": "Two searches found no DrillUp 12-second plan or 'motion with calm' source. Only unrelated hits (a netlify 'Drilup App Demo' page about a sports training app). Existence not confirmed.",
+   "source_url": "https://the-trainer-app.netlify.app",
+   "source_type": "secondary_summary",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Not found. Either mis-named or from a source the search tool cannot reach. Do not cite until the report's author supplies the URL."
+  }
+ ],
+ "contradictions": "1) Report line 7 vs 124: 399,000 vs 296,000+103,000 are consistent (sum), not a conflict. 2) Report line 128 'by Day 78' is a footnote artifact; source says day 7. 3) Report says Billo gives a 25%+ hold target; Billo does not. 4) Report says 60 fps for Remocn; source prompt says 30 fps. 5) Report says Google Play Listing Experiments is the Android test surface for video; Google's help text lists only icon, feature graphic, screenshots, descriptions. 6) TikTok's own Spark Ads Playbook shows +30% completion vs the blog's +134%. 7) Apple's PPO page shows both a control-wins text and a '+3%' treatment badge. 8) Library file /master-prompts/v2/06_appstore_assets.md (lines 76-122, 213-262): states preview poster frame must be a frame from the video and previews are 'high-leverage' with no test-first guidance; the report's 'previews can lower CVR, test first' adds nuance, not a hard contradiction. The library says Google Play promo video is a YouTube link only (consistent). Library says 3 previews per device; Apple PPO allows up to three treatments (different thing).",
+ "practical_effect": "When the skill quotes any hook-rate, pacing, volume, or Spark number, label it 'vendor claim, sample, date' and never use it as a target. When recommending a store preview, say 'test it with Apple PPO against screenshots-only (Apple's own Simply Piano example lost), then check downstream trial/retention'; for Google Play say video testing is not documented and the user should check the console. When asked for hook shot length, do not cite Blossom for hooks (it gives none). When citing Remocn, use 8 beats / 35 s / 1080p 30 fps from the author's post and treat it as a tool template, not evidence. Do not cite DrillUp or any Linear/Raycast/Arc/Vercel teardown.",
+ "skill_section_affected": "references/store-conversion-and-preview-testing.md; references/benchmarks-and-vendor-claims.md (labelled table); references/pacing.md; paid-creative-testing section (Spark Ads); developer-tool trailer blueprint section.",
+ "gaps": "Not opened: Neil Patel page (HTTP 403, only a search snippet), TikTok Spark Ads Creative Playbook (HTTP 500), Biddyco/Benly/Kaive/Uplifted/Dream Aspect, Digital Applied, enrichlabs, neverframe, SplitMetrics/Storemaven/Demoscope, original AppTweak H1 2024 report, Remocn site docs and the 'Launch video' guide beyond the dev.to post, DrillUp source. All pages read via a fetch summarizer, not raw HTML; Apple '+3%' badge needs a browser look. Teardown search was one round only.",
+ "uncertain": []
+}

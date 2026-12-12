@@ -1,0 +1,225 @@
+{
+  "item_name": "Personal Voice Calibration",
+  "question_and_scope": "How can a Taglish script skill learn Kenny’s phrasing and preserve his agency, then test whether that learning helps? The first test is a platform-independent spoken passage for a named audience and purpose. This report combines public evidence from code-mixing, authorship measurement, and writing personalization with a proposed workflow. Acoustic voice cloning and personality inference are outside the task.",
+  "evidence_findings": [
+    {
+      "claim_id": "VOC-C1",
+      "source_ids": [
+        "VOC-S1"
+      ],
+      "type": "Empirical result",
+      "claim": "Examples can help models approximate an author, but informal styles remained difficult and increasing the number of examples had limited returns in these experiments. Selecting examples for narrow topic similarity reduced attribution performance, especially in three of the four datasets.",
+      "context": "Four English-language genres, over 400 authors, several LLMs and computational evaluators. Section 6 varies example count, topic similarity, and other prompting choices.",
+      "limit": "Within-genre written English with no large-scale human evaluation. The result cannot identify a useful sample count or predict performance on spoken Taglish."
+    },
+    {
+      "claim_id": "VOC-C2",
+      "source_ids": [
+        "VOC-S2"
+      ],
+      "type": "Empirical result",
+      "claim": "A style sheet that traces inferred traits to examples is worth testing. In the published story experiment, human annotators chose the sheet-conditioned result over the baseline in 56% versus 27% of pairs, with ties making up the remainder.",
+      "context": "Sections 3 and 7 and Table 7. Three annotators reviewed 45 author stories across the human comparison, and agreement was fair. Reviewers of the sheet’s claim-evidence pairs judged support rather than completeness.",
+      "limit": "Written fiction from five sources. The annotators were not the authors. The outcomes and proportions do not transfer to Kenny’s speech."
+    },
+    {
+      "claim_id": "VOC-C3",
+      "source_ids": [
+        "VOC-S3"
+      ],
+      "type": "Empirical result",
+      "claim": "Post-editing increased both perceived authenticity and measured similarity to unassisted writing, yet edited text retained model-like stylistic characteristics. The author’s sense of fit and an embedding score answer different questions.",
+      "context": "Preregistered online study of 81 English-fluent participants. Participants supplied details for draft generation and edited the resulting text, with separate unassisted reference writing.",
+      "limit": "Self-perceived style in writing tasks, without the intended audience’s perspective. Text embeddings and this workflow do not establish how a bilingual script sounds when spoken."
+    },
+    {
+      "claim_id": "VOC-C4",
+      "source_ids": [
+        "VOC-S4"
+      ],
+      "type": "Empirical method",
+      "claim": "A study that included Tagalog asked bilingual annotators to distinguish unnatural lines, lines another speaker might say, and lines the annotator could see themselves saying. This supports separating community plausibility from personal fit in the local test.",
+      "context": "Native-speaker AI researchers rated generated code-mixed text. The authors explicitly discuss social background and variation as limits on naturalness judgments.",
+      "limit": "Judgments of written model output by a specific group. No test of personal voice from samples or of live delivery."
+    },
+    {
+      "claim_id": "VOC-C5",
+      "source_ids": [
+        "VOC-S5",
+        "VOC-S6"
+      ],
+      "type": "Empirical result and inference",
+      "claim": "Shared subject matter can inflate or mislead authorship and style comparisons. A new topic can test transfer while matched facts across both drafts help isolate the personalized wording.",
+      "context": "The authorship experiment changes author-topic associations between training and test. The multilingual embedding study benchmarks same style against same content and uses synthetic paraphrases.",
+      "limit": "Attribution and text embedding tasks are indirect evidence for local test design. The multilingual study’s training languages do not include Tagalog. Neither result validates an automated spoken Taglish likeness threshold."
+    },
+    {
+      "claim_id": "VOC-C6",
+      "source_ids": [
+        "VOC-S7",
+        "VOC-S8"
+      ],
+      "type": "Descriptive evidence and inference",
+      "claim": "Record the speaking context when extracting traits. The same broadcast host’s exchanges with contestants and announcements to the audience offer different Taglish examples, and elicited story retellings provide a third type of source.",
+      "context": "Bugayong contrasted discourse settings within a Philippine Idol episode. CEnTaCS separately collects bilingual retellings and questionnaire data in Metro Manila.",
+      "limit": "One produced television episode and a corpus elicitation protocol are different settings. Neither provides a representative sample of Kenny’s speech or establishes why a given switch occurred."
+    }
+  ],
+  "sources": [
+    {
+      "id": "VOC-S1",
+      "title": "Catch Me If You Can? Not Yet: LLMs Still Struggle to Imitate the Implicit Writing Styles of Everyday Authors",
+      "url": "https://aclanthology.org/2025.findings-emnlp.532/",
+      "author_or_institution": "Zhengxiang Wang et al.",
+      "year": 2025,
+      "inspected_location": "Proceedings PDF abstract, Section 6.2 and Figures 5–6, Limitations",
+      "limit": "English, within genre, computational metrics."
+    },
+    {
+      "id": "VOC-S2",
+      "title": "Whose story is it? Personalizing story generation by inferring author styles",
+      "url": "https://aclanthology.org/2025.ijcnlp-long.82/",
+      "author_or_institution": "Nischal Ashok Kumar, Chau Minh Pham, Mohit Iyyer, and Andrew Lan",
+      "year": 2025,
+      "inspected_location": "Proceedings PDF Sections 3, 7, 10 and Table 7",
+      "limit": "Written fiction, fair agreement in a limited human evaluation."
+    },
+    {
+      "id": "VOC-S3",
+      "title": "Can You Make It Sound Like You? Post-Editing LLM-Generated Text for Personal Style",
+      "url": "https://aclanthology.org/2026.acl-long.2030/",
+      "author_or_institution": "Connor Baumler et al.",
+      "year": 2026,
+      "inspected_location": "Published abstract and PDF introduction and Appendix A.1, authors’ PDF Sections 6–8",
+      "limit": "English-fluent participants, written tasks, perceived authenticity from authors rather than recipients."
+    },
+    {
+      "id": "VOC-S4",
+      "title": "Prompting Multilingual Large Language Models to Generate Code-Mixed Texts: The Case of South East Asian Languages",
+      "url": "https://aclanthology.org/2023.calcs-1.5/",
+      "author_or_institution": "Zheng-Xin Yong et al.",
+      "year": 2023,
+      "inspected_location": "Proceedings PDF naturalness and accurateness annotation criteria, fourth PDF page",
+      "limit": "Written generations and a particular group of bilingual annotators."
+    },
+    {
+      "id": "VOC-S5",
+      "title": "The Topic Confusion Task: A Novel Evaluation Scenario for Authorship Attribution",
+      "url": "https://aclanthology.org/2021.findings-emnlp.359/",
+      "author_or_institution": "Malik H. Altakrori, Jackie Chi Kit Cheung, and Benjamin C. M. Fung",
+      "year": 2021,
+      "inspected_location": "Proceedings PDF abstract and discussion of same-group and cross-group errors",
+      "limit": "Authorship classification, distinct from scriptwriting or speaker preference."
+    },
+    {
+      "id": "VOC-S6",
+      "title": "mStyleDistance: Multilingual Style Embeddings and their Evaluation",
+      "url": "https://aclanthology.org/2025.findings-acl.869/",
+      "author_or_institution": "Justin Qiu et al.",
+      "year": 2025,
+      "inspected_location": "Proceedings PDF abstract, introduction, and Section 2 training languages",
+      "limit": "Benchmarks for style representations from written text, with no Tagalog among the nine synthetic training languages."
+    },
+    {
+      "id": "VOC-S7",
+      "title": "Taglish and the Social Role of Code Switching in the Philippines",
+      "url": "https://www.pjl-phil.com/_files/ugd/afc4df_0e77780f3ec647cbb02514b621063df1.pdf",
+      "author_or_institution": "Lenny Kaye Bugayong",
+      "year": 2011,
+      "inspected_location": "Philippine Journal of Linguistics 42, casual and prepared speech, extracts 1–6 on pp. 12–14",
+      "limit": "Descriptive analysis of one produced television program and its participants."
+    },
+    {
+      "id": "VOC-S8",
+      "title": "The Corpus of English–Tagalog Code-switching: an integrative corpus of linguistic contact effects",
+      "url": "https://biblio.ugent.be/publication/01M2Q84HJNZEB0D6FGJN876JCH",
+      "author_or_institution": "Aaron Santa Maria and Renata Enghels",
+      "year": 2026,
+      "inspected_location": "University repository publication record, abstract and source metadata",
+      "limit": "Elicited retellings collected in Metro Manila in 2025. The primary publisher page was inaccessible through the browser during this research. The repository abstract was used for the collection design."
+    }
+  ],
+  "search_log": {
+    "date": "2026-11-07",
+    "service": "Web search and document inspection through web.run",
+    "queries": [
+      "LLM emulate personal writing style everyday authors 400 informal Wang Catch Me If You Can few demonstrations style imitation authorship 2509.14543",
+      "author style sheet style matching \"Whose Story Is It\" personalized stories LLM Ashok Kumar 2025 annotations",
+      "LLM writing assistant personal style human evaluation preferences authenticity post-editing Baumler \"Can You Make It Sound Like You\" 2026",
+      "Tagalog code mixing naturalness could hear bilingual would say myself Yong 2023 annotators code mixed Southeast Asian",
+      "cross topic authorship attribution content style confound topic shift benchmark primary research topic confusion task ACL",
+      "writing stylometric model human judgments author language style personalized generation benchmark style vs content style matching LLM primary 2024 2025",
+      "“Cheap and Effective Personalization” Imitating a User’s Writing Style paper retrieval human evaluation private data",
+      "personalized writing personal voice qualitative co-writing studies LLM preserving autonomy first-person personal experiences assistance authors 2025 evidence",
+      "\"Can You Make It Sound Like You\" 2026 ACL anthology Baumler",
+      "\"StyleDistance\" style embeddings eight languages code switching Patel topic 2025 NAACL ACL anthology",
+      "Taglish personalized speech script writing idiolect individual speaker code-switching intra-speaker variation bilingual audience Tagalog Santa Maria Enghels corpus",
+      "code switching individual variability same bilingual speaker changes interlocutor experimentally bilingual speech audience design interlocutor experiment Kootstra 2020"
+    ],
+    "inspection_notes": "Used the published ACL Anthology versions where available. Earlier preprints of the style-sheet and post-editing studies were treated as versions of the same study. Publisher redirect for CEnTaCS failed, so the university repository was used. Searches covered public research only."
+  },
+  "applicability_and_gaps": "[uncertain] Kenny’s natural switch points, word choices, spoken pace, humor, formality, and rhythm have yet to be observed in approved samples. Published results support trying a small evidence-linked profile and a human review loop. No inspected study establishes a successful personalization method or sample duration for one speaker’s format-neutral Taglish script. Treat public material as a source of candidate practices and contrasts. Any audience shift, such as friend-to-colleague, warrants rechecking relevant traits.",
+  "skill_rules": [
+    {
+      "rule": "Start from a voice note or transcript approved for this purpose. As a low-friction starting point, request one or two minutes explaining something familiar to one intended listener. Ask for a short prepared sample only if the user wants that register. Leave a new, independent take out of all profile-building and generation inputs.",
+      "reason": "Spontaneous and prepared samples answer different questions. The suggested duration starts calibration and is no validity threshold."
+    },
+    {
+      "rule": "Make a short voice card with each candidate trait, example and time or line reference, audience and speech setting, likely function, counterexample if available, and status: user-stated, observed in sample, tentative inference, or confirmed for this context.",
+      "reason": "Evidence-linked statements are easier for Kenny to correct. Store only excerpts needed for the approved use, with raw recordings separate. If the source is a transcript, mark timing and emphasis unknown unless the user supplied them."
+    },
+    {
+      "rule": "Favor evidence from a similar speaking relationship and purpose. Within that context, use examples from different subjects if available. Learn the way a joke, hedge, or contrast works and how often it appears, then create wording for the new brief.",
+      "reason": "Genre conventions and recurring subject matter can masquerade as personal traits. A reusable manner of delivery travels better than an anecdote."
+    },
+    {
+      "rule": "Maintain a separate approved fact list for first-person experiences, opinions, results, promises, and attributed speech. Use examples for phrasing only unless the user also approves the facts for this script. Preserve uncertainty and substantive detail.",
+      "reason": "A personal manner of speech does not establish biographical truth. Omit or flag a missing detail when it would change the message."
+    },
+    {
+      "rule": "When samples are absent, write a neutral Taglish draft using task facts and explicit directions. Invite Kenny to give the line he would actually say and revise that line first. Mark single edits as context-specific until he confirms a standing preference or they recur across appropriate samples.",
+      "reason": "A transparent fallback gives the user a usable starting draft and collects real choices without inventing a voice profile."
+    }
+  ],
+  "failure_modes": [
+    {
+      "symptom": "Every line uses the same tag, joke, or Tagalog-English mix.",
+      "likely_cause": "The draft converted one salient choice into a universal template.",
+      "fix": "Limit the rule to the evidenced setting, use a nearby counterexample, and ask which line Kenny would keep."
+    },
+    {
+      "symptom": "The personalized draft tells a story or claims an opinion missing from the brief.",
+      "likely_cause": "Voice examples leaked subject matter or first-person details.",
+      "fix": "Remove those details, compare both drafts against the fact list, and ask for the missing fact only if needed."
+    },
+    {
+      "symptom": "The wording seems polished in text but Kenny changes several phrases on the first read.",
+      "likely_cause": "A written register or model convention was mistaken for his delivery.",
+      "fix": "Save the replacement lines, note whether he changed rhythm, idiom, or stance, and retest on a new topic with the revised voice card."
+    },
+    {
+      "symptom": "A high style score hides an awkward switch or language the audience will miss.",
+      "likely_cause": "One proxy measure was used to answer several questions.",
+      "fix": "Review personal fit, naturalness, clarity, delivery, and factual fidelity separately."
+    }
+  ],
+  "personalization_boundary": {
+    "public_guidance": "Plausible switching and speech-ready wording supply general drafting principles.",
+    "user_stated": "Kenny wants natural Taglish with his own personality and chose a format-neutral first test.",
+    "observed": "No approved spoken sample has been supplied. Written requests in this chat document preferences for the task.",
+    "unsupported": "[uncertain] Kenny’s actual recurring particles, switch density, comedic timing, accent, intimacy, emotional style, and register-specific speech habits. Use approved speech or explicit preferences to resolve them."
+  },
+  "validation_checks": {
+    "status": "Proposed pilot. Owner read-aloud, audience comprehension, and voice fit await testing.",
+    "prepare": "Choose a fresh topic with a named listener and concrete purpose. Reserve any independent take on that topic for review. Freeze the voice card, source permissions, content facts, length target, and task brief before generating. Use a new topic even when the listener and speech setting stay comparable.",
+    "generate": "Create draft A from general Taglish and spoken-script guidance and draft B from the same inputs plus the voice card and any approved style-only excerpts. Use the same model and presentation for both. Generate in separate contexts so the baseline cannot inherit the profile. Compare facts and framing before review, and record deviations. Hide method labels and vary presentation order if adding a second brief.",
+    "review": "Kenny reads both aloud at his own pace and marks where he pauses, stumbles, or spontaneously substitutes words. Ask separately which line sounds like something a bilingual speaker in the intended setting could say, which line sounds like Kenny, and which wording he would change. A willing listener of the intended audience can paraphrase the point after one hearing. Record a tie or neither if appropriate.",
+    "leakage_check": "Check both drafts for distinctive multiword overlap, reused anecdotes, and unapproved first-person claims. Evaluate the held-out take only after the draft pair is fixed. Compare patterns such as where an explanation becomes more casual. Keep proper names and factual terms that the shared brief requires.",
+    "decision": "Accept the current voice card for the tested setting if Kenny can point to lines that sound closer to him while clarity, ease of delivery, and the approved facts are preserved. Treat one pair as a local pilot. If A wins or neither works, log the reason and revise the smallest relevant rule. If both work equally well, keep the lighter workflow for that setting.",
+    "record": "Save draft version, profile version, context, line before and after, reason, approved scope, and whether to reuse or test a rule again. Structural verification covers traceability and factual checks. The read-aloud and user preference establish bounded fit. Audience understanding requires listener evidence."
+  },
+  "uncertain": [
+    "applicability_and_gaps",
+    "personalization_boundary"
+  ]
+}

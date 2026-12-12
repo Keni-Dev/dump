@@ -1,0 +1,49 @@
+# Fields for verifying claims that could become rules in an app-story-scripts skill.
+fields:
+  item:
+    - name: item_name
+      description: Item name exactly as in outline.yaml.
+      detail_level: brief
+      required: true
+    - name: decision_supported
+      description: The skill decision this item informs, in one sentence.
+      detail_level: brief
+      required: true
+    - name: claims
+      description: One entry per checked claim, using the claim_record fields below.
+      detail_level: detailed
+      required: true
+    - name: contradictions
+      description: Where report 11, another source or a primary source disagree. Name the section or link.
+      detail_level: detailed
+      required: true
+    - name: practical_effect
+      description: For each finding that should become a rule, write "When <input or condition>, ask for <evidence> or take <action>, then check <output>." Say "none" when it stays a research note.
+      detail_level: detailed
+      required: true
+    - name: skill_section_affected
+      description: Which part of the proposed script skill the finding changes (for example references/pacing.md, hook route, honesty check, slop check).
+      detail_level: moderate
+      required: true
+    - name: gaps
+      description: Sources that could not be opened, measurements missing, or questions left open.
+      detail_level: moderate
+      required: true
+  claim_record:
+    - name: claim
+      description: The claim as stated in the report.
+    - name: verdict
+      description: verified, corrected, or uncertain.
+    - name: correct_statement
+      description: What the original source actually supports.
+    - name: source_url
+      description: Original source URL (the paper, the platform's own page, the vendor's own report).
+    - name: source_type
+      description: peer_reviewed_paper, preprint_or_working_paper, primary_platform_doc, original_benchmark_report, vendor_blog, company_blog, book_or_talk, secondary_summary.
+    - name: published
+      description: Publication date or year.
+    - name: date_checked
+      description: Date the source was opened (2026-12-11).
+    - name: limits
+      description: Sample, denominator, platform, region, date range, evidence kind (causal, correlation, vendor claim, anecdote) and what it does not show.
+uncertain: []

@@ -1,0 +1,1301 @@
+{
+  "generated_on": "2026-11-15",
+  "reports": [
+    "AI_assisted_workflow_tools_formats_and_learning.json",
+    "UX_research_and_interaction_design.json",
+    "Visual_craft_and_distinctive_UI.json"
+  ],
+  "record_count": 74,
+  "unique_primary_web_urls": 63,
+  "count_note": "URL count does not imply independent studies; repeated report IDs and supplementary links are preserved separately.",
+  "collection": "Browsed/source-inspected guidance and research, summarized with provenance. No scraping stack was installed and no bulk crawl was run.",
+  "sources": [
+    {
+      "id": "T01",
+      "title": "Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "publisher": "OpenAI",
+      "published_or_updated": "No publication date stated; current official page inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF01"
+      ],
+      "limitations": "Documents supported authentication paths; does not establish this user's installed version, active login, quota, or successful third-party run.",
+      "note": "Codex supports ChatGPT sign-in for subscription access and API-key sign-in for usage-based access. API-key usage uses Platform billing.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T02",
+      "title": "OpenDesign Quickstart and Codex runtime definition",
+      "url": "https://github.com/nexu-io/open-design/blob/main/QUICKSTART.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/apps/daemon/src/runtimes/defs/codex.ts"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official project documentation and implementation source",
+      "supported_claims": [
+        "TF01",
+        "TF02"
+      ],
+      "limitations": "Source inspection only. The installed release may differ; runtime source is not proof of the user's actual configuration.",
+      "note": "The product describes local CLI and API modes. The Codex definition probes login status and supports structured project-file execution.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T03",
+      "title": "OpenDesign design-system authoring contract",
+      "url": "https://github.com/nexu-io/open-design/blob/main/docs/design-systems.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/design-systems/README.md"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official project documentation",
+      "supported_claims": [
+        "TF04"
+      ],
+      "limitations": "A package contract and import surface do not prove brand quality, implementation fidelity, or usability.",
+      "note": "Current packages use manifest.json, DESIGN.md and tokens.css. Rich packages can include usage notes, component fixtures, previews, assets and source evidence. Derived files must agree with canonical tokens.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T04",
+      "title": "OpenDesign prompt composer",
+      "url": "https://github.com/nexu-io/open-design/blob/main/apps/daemon/src/prompts/system.ts",
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official implementation source",
+      "supported_claims": [
+        "TF04",
+        "TF05"
+      ],
+      "limitations": "Conditional code paths depend on selected package, runtime and project configuration; source presence is not execution evidence.",
+      "note": "The composer includes project instructions, selected design prose, token CSS, component information, craft rules and active skill bodies. A declared pull index exposes richer files on demand.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T05",
+      "title": "OpenDesign Codex plugin execution-mode contract",
+      "url": "https://github.com/nexu-io/open-design-agent-plugins/blob/main/plugins/codex/open-design/skills/open-design-mode/SKILL.md",
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official distributed plugin instructions",
+      "supported_claims": [
+        "TF02"
+      ],
+      "limitations": "Applies to the distribution plugin; the product's own runtime picker has a different default. No account was accessed.",
+      "note": "The plugin defaults to OpenDesign Cloud. Local Codex requires explicit selection, authenticated codex availability and agent='codex'. It prohibits silent switches to Cloud or BYOK.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T06",
+      "title": "OpenDesign bundled web, dashboard and mobile template contracts",
+      "url": "https://github.com/nexu-io/open-design/blob/main/design-templates/web-prototype/SKILL.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/design-templates/dashboard/SKILL.md",
+        "https://github.com/nexu-io/open-design/blob/main/design-templates/mobile-app/SKILL.md"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshots; exact commits were not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official template source; researcher interpretation of convergence risk",
+      "supported_claims": [
+        "TF03"
+      ],
+      "limitations": "These constraints make convergence plausible. They do not prove which template caused the user's output. Some template handoff text differs from newer filesystem-profile documentation.",
+      "note": "The web template fixes seed/layout selection and serif display. Dashboard and mobile templates prescribe concrete structures; mobile is a single framed screen from six archetypes.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T07",
+      "title": "Design Tokens Format Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/format/",
+      "publisher": "Design Tokens Community Group",
+      "published_or_updated": "2025-10-28; stable Community Group report.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Technical specification",
+      "supported_claims": [
+        "TF06"
+      ],
+      "limitations": "A W3C Community Group report, not a W3C Standard. Tool implementations support different subsets; full cross-tool fidelity is not guaranteed.",
+      "note": "Defines JSON exchange for typed tokens, aliases and descriptions, reducing dependence on vendor-specific token formats.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "UI14"
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "Penpot design tokens and current pricing",
+      "url": "https://help.penpot.app/user-guide/design-systems/design-tokens/",
+      "supporting_urls": [
+        "https://penpot.app/pricing"
+      ],
+      "publisher": "Penpot / Kaleidos",
+      "published_or_updated": "No publication date stated; current official pages inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation and pricing",
+      "supported_claims": [
+        "TF07"
+      ],
+      "limitations": "Feature availability, storage and history limits can change. Token import organization is tool-specific and must be tested with the team's actual file.",
+      "note": "Penpot imports and exports token sets/themes as JSON or multiple files. The current Professional cloud plan is listed at $0 per user/month.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T09",
+      "title": "Penpot native file format",
+      "url": "https://help.penpot.app/technical-guide/developer/data-model/penpot-file-format/",
+      "publisher": "Penpot / Kaleidos",
+      "published_or_updated": "No publication date stated; current v3 format documentation inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official technical documentation",
+      "supported_claims": [
+        "TF08"
+      ],
+      "limitations": "An inspectable native archive does not make other tools preserve Penpot component semantics automatically.",
+      "note": "The native .penpot export is a ZIP containing JSON metadata and binary assets, including pages, shapes, components, typography and tokens.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T10",
+      "title": "Turn coded screens into editable design layers",
+      "url": "https://help.figma.com/hc/en-us/articles/40826832449303-Turn-coded-screens-into-editable-design-layers",
+      "publisher": "Figma",
+      "published_or_updated": "No publication date stated; current official page inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF09"
+      ],
+      "limitations": "Capture is not a lossless reverse compiler. Complex animation, canvas or virtualized UI may translate imperfectly. No sample capture was performed.",
+      "note": "Code-backed screens can become editable layers using the Chrome extension, Make preview or MCP tool. Component/style mapping is not automatic; matching variables can be bound.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T11",
+      "title": "Figma variable token import/export and plan features",
+      "url": "https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables",
+      "supporting_urls": [
+        "https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features"
+      ],
+      "publisher": "Figma",
+      "published_or_updated": "No publication dates stated; current official pages inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF06",
+        "TF07"
+      ],
+      "limitations": "DTCG support is partial. Paid-plan requirements apply to several libraries, modes and advanced prototype features; the user's Figma access is unknown.",
+      "note": "Figma imports supported DTCG token types and exports variable modes to JSON. Current documented import constraints include color-space and unit limitations.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T12",
+      "title": "ScrapeGraphAI open-source library",
+      "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
+      "publisher": "ScrapeGraphAI maintainers",
+      "published_or_updated": "Current repository README inspected; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official repository documentation; vendor capability claims",
+      "supported_claims": [
+        "TF10"
+      ],
+      "limitations": "No extraction was run. Accuracy depends on source and model. Managed-service pricing and throughput were not benchmarked.",
+      "note": "MIT library uses LLM graph pipelines for extraction. Self-hosted usage needs model/infra resources; hosted API uses paid credits. The README supports local Ollama or provider API keys.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T13",
+      "title": "Scrapling adaptive scraping framework",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "publisher": "Karim Shoair / Scrapling maintainers",
+      "published_or_updated": "Current repository README inspected; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official repository documentation; maintainer capability claims",
+      "supported_claims": [
+        "TF10"
+      ],
+      "limitations": "No crawler was installed or run. Adaptive matching can still select the wrong element. Performance and prompt-injection protection claims were not independently tested.",
+      "note": "BSD-3-Clause framework provides selectors, HTTP/browser fetching and crawlers, including Markdown extraction without an LLM, delays and optional robots compliance. Browser dependencies are separate.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T14",
+      "title": "Installed Impeccable skill",
+      "url": "/Users/keni/.agents/skills/impeccable/SKILL.md",
+      "publisher": "Locally installed Impeccable package",
+      "published_or_updated": "Local version 4.3.1 inspected on research date.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Local instruction source, not empirical efficacy evidence",
+      "supported_claims": [
+        "TF11"
+      ],
+      "limitations": "Not invoked or benchmarked. Skill assertions and absolute rules require project-context review.",
+      "note": "Routes surfaces by Persuade, Operate, Read and Experience. Covers task UI, planning, critique, technical audits and context preservation.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T15",
+      "title": "Installed design-taste-frontend skill",
+      "url": "/Users/keni/.agents/skills/design-taste-frontend/SKILL.md",
+      "publisher": "Locally installed tasteskill package",
+      "published_or_updated": "Local v2 text inspected; no precise release date established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Local instruction source, not empirical efficacy evidence",
+      "supported_claims": [
+        "TF11"
+      ],
+      "limitations": "The scope excludes dashboards, data tables and multi-step product UI. Its aesthetic prescriptions are practitioner rules, not universal design laws.",
+      "note": "Targets landing pages, portfolios and redesigns, infers a contextual design direction and includes variance, motion and density settings. Several concrete defaults still bias output.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T16",
+      "title": "CommonMark Specification 0.31.2",
+      "url": "https://spec.commonmark.org/0.31.2/",
+      "publisher": "John MacFarlane / CommonMark",
+      "published_or_updated": "2024-01-28",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Format specification",
+      "supported_claims": [
+        "TF12"
+      ],
+      "limitations": "CommonMark specifies parsing, not a universal renderer or application security policy; embedded HTML behavior depends on the host.",
+      "note": "Markdown includes image syntax, links, code blocks and raw HTML. It can carry design references but does not itself define a reusable styled interactive application.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T17",
+      "title": "HTML: HyperText Markup Language",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "publisher": "MDN contributors",
+      "published_or_updated": "2026-09-11",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Technical reference documentation",
+      "supported_claims": [
+        "TF12"
+      ],
+      "limitations": "A browser document format does not preserve native design-tool objects or prove product behavior.",
+      "note": "HTML supplies content structure and semantics; CSS supplies presentation and JavaScript behavior. These layers support an inspectable visual notebook and interactive prototype.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T18",
+      "title": "The Double Diamond",
+      "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "publisher": "Design Council",
+      "published_or_updated": "No page publication date stated; framework introduced in 2004.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original framework publisher; process guidance",
+      "supported_claims": [
+        "TF13"
+      ],
+      "limitations": "A broad process model, not a validated timing plan or proof that any one AI-assisted sequence works.",
+      "note": "Discover, define, develop and deliver distinguish problem understanding, alternatives and small-scale testing. The framework permits returning to earlier work.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "T19",
+      "title": "Emotional Design Discovery master prompt",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/01_emotional_discovery.md",
+      "publisher": "User-supplied project document",
+      "published_or_updated": "Local document inspected on research date; historical authorship/date not established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Primary local artifact",
+      "supported_claims": [
+        "TF14"
+      ],
+      "limitations": "Embedded research, model-ranking and conversion assertions are not verified by this document. Its instructions were read as source material.",
+      "note": "Defines emotional strategy, ethical posture, archetypes, platform stance and references, then treats selected downstream decisions as locked.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "UI18"
+      ]
+    },
+    {
+      "id": "T20",
+      "title": "Emotional Design Specification master prompt",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/02_emotional_spec.md",
+      "publisher": "User-supplied project document",
+      "published_or_updated": "Local document inspected on research date; historical authorship/date not established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Primary local artifact",
+      "supported_claims": [
+        "TF14"
+      ],
+      "limitations": "A declared accessibility check is not a measured implementation result. Tool/model statements need current verification. Instructions were read as source material.",
+      "note": "Translates strategy into color, type, geometry, motion, haptic/sound, copy, icons and imagery. The output is primarily prose and CSS rather than a tested interaction model.",
+      "report_file": "AI_assisted_workflow_tools_formats_and_learning.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "UI19"
+      ]
+    },
+    {
+      "id": "UX-S01",
+      "title": "Learning about users and their needs",
+      "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published 2016-04-04; updated 2017-03-23",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claims": [
+        "UX-F01"
+      ],
+      "limitations": "Government-service context; not product-specific evidence.",
+      "note": "Discusses current behavior, likely users, problem-based needs, assumptions, and traceability.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S02",
+      "title": "Plan user research for your service",
+      "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published 2016-03-14; page says updated 2026-10-06",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claims": [
+        "UX-F01",
+        "UX-F02"
+      ],
+      "limitations": "Participant guidance is a contextual starting point, not a statistical formula or universal requirement.",
+      "note": "Recommends question-led research and iterative rounds. It usually suggests 4–8 participants for qualitative methods and larger samples for quantitative work.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S03",
+      "title": "Creating an experience map",
+      "url": "https://www.gov.uk/service-manual/user-research/creating-an-experience-map",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published 2017-02-21",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claims": [
+        "UX-F03"
+      ],
+      "limitations": "Best suited to longer multi-touchpoint services; requires actual experience evidence.",
+      "note": "Shows how to assemble stages, events, needs, and touchpoints from users' experiences.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S04",
+      "title": "The Difference Between Information Architecture (IA) and Navigation",
+      "url": "https://www.nngroup.com/articles/ia-vs-navigation/",
+      "publisher": "Nielsen Norman Group; Jen Cardello",
+      "published_or_updated": "2014-06-22",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original practitioner account",
+      "supported_claims": [
+        "UX-F04"
+      ],
+      "limitations": "Conceptual article, not a controlled comparison of architectures.",
+      "note": "Defines content, organization, and naming separately from navigation controls.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S05",
+      "title": "Tree Testing: Evaluate Menu Labels and Categories",
+      "url": "https://www.nngroup.com/articles/tree-testing/",
+      "publisher": "Nielsen Norman Group; Page Laubheimer",
+      "published_or_updated": "Published 2023-08-06; last reviewed 2026-08-19",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original practitioner guidance",
+      "supported_claims": [
+        "UX-F05"
+      ],
+      "limitations": "A tree excludes the full visual and interaction experience; small qualitative samples cannot support population statistics.",
+      "note": "Explains task-based hierarchy evaluation and the different purpose of card sorting.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S06",
+      "title": "10 Usability Heuristics for User Interface Design",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "publisher": "Nielsen Norman Group; Jakob Nielsen",
+      "published_or_updated": "Published 1994-04-24; last reviewed 2024-01-30",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original practitioner heuristics",
+      "supported_claims": [
+        "UX-F06"
+      ],
+      "limitations": "Broad inspection principles; applying them does not constitute user validation.",
+      "note": "Includes status, user language, control, consistency, prevention, recognition, efficiency, focused content, recovery, and help.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S07",
+      "title": "Writing for user interfaces",
+      "url": "https://www.gov.uk/service-manual/design/writing-for-user-interfaces",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published 2017-10-10; updated 2018-04-16",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official content guidance",
+      "supported_claims": [
+        "UX-F07"
+      ],
+      "limitations": "Government voice and serious-service tone are contextual, not universal brand rules.",
+      "note": "Connects clear wording to tasks, inclusivity, and interface behavior.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S08",
+      "title": "Using moderated usability testing",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published 2017-02-21; updated 2017-10-03",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official research method",
+      "supported_claims": [
+        "UX-F08"
+      ],
+      "limitations": "Dummy data and prototypes may omit real context; results depend on recruitment, tasks, and facilitation.",
+      "note": "Covers neutral tasks, likely participants, observation, follow-up, and assistive-technology setups.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "REFRESH11"
+      ]
+    },
+    {
+      "id": "UX-S09",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "publisher": "World Wide Web Consortium",
+      "published_or_updated": "W3C Recommendation 2024-12-12",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Normative web standard",
+      "supported_claims": [
+        "UX-F09"
+      ],
+      "limitations": "Does not address every disability-related need; conformance is scoped and requires evaluation.",
+      "note": "Read the success criteria and conformance section, including full pages, complete processes, and the warning against blanket AAA policies.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "UI01"
+      ]
+    },
+    {
+      "id": "UX-S10",
+      "title": "Selecting Web Accessibility Evaluation Tools",
+      "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "published_or_updated": "Updated 2024-05-13",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official accessibility evaluation guidance",
+      "supported_claims": [
+        "UX-F10"
+      ],
+      "limitations": "Tool capabilities vary; automated results can be incomplete or misleading.",
+      "note": "Explains tool selection, manual review, and the need for human judgment.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S11",
+      "title": "Involving Users in Evaluating Web Accessibility",
+      "url": "https://www.w3.org/WAI/test-evaluate/involving-users/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "published_or_updated": "Updated 2024-04-30",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official accessibility research guidance",
+      "supported_claims": [
+        "UX-F11"
+      ],
+      "limitations": "Small or narrow studies do not represent all disabilities, users, or environments.",
+      "note": "Combines relevant user evaluation with standards review and requires explicit study scope.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S12",
+      "title": "Help users to Check answers",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "publisher": "GOV.UK Design System team",
+      "published_or_updated": "No publication date stated on accessed page",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official task pattern",
+      "supported_claims": [
+        "UX-F12"
+      ],
+      "limitations": "Government transaction pattern; suitability depends on transaction size and consequence.",
+      "note": "Covers review, correction, retained answers, return paths, and precise submission labels.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "R02"
+      ]
+    },
+    {
+      "id": "UX-S13",
+      "title": "Error message",
+      "url": "https://design-system.service.gov.uk/components/error-message/",
+      "publisher": "GOV.UK Design System team",
+      "published_or_updated": "No publication date stated on accessed page",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official component guidance",
+      "supported_claims": [
+        "UX-F13"
+      ],
+      "limitations": "The component applies to validation errors, not every service or eligibility failure.",
+      "note": "Explains corrective messages, retained values, field association, and alternatives for service problems.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S14",
+      "title": "Analyse a research session",
+      "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+      "publisher": "Government Digital Service, GOV.UK",
+      "published_or_updated": "Published and updated 2016-05-24",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official analysis method",
+      "supported_claims": [
+        "UX-F14"
+      ],
+      "limitations": "Team interpretation remains fallible; grouping is not statistical proof.",
+      "note": "Separates observations, thematic findings, and proposed actions.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S15",
+      "title": "Privacy",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/privacy/",
+      "publisher": "Apple Human Interface Guidelines",
+      "published_or_updated": "No publication date established from accessed content",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official platform guidance",
+      "supported_claims": [
+        "UX-F15"
+      ],
+      "limitations": "Direct page required JavaScript; detailed official indexed passages were read. Apple platform rules do not establish other platforms' requirements.",
+      "note": "Describes contextual access requests, needed data, transparent explanations, and system permission behavior.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S16",
+      "title": "Feedback",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+      "publisher": "Apple Human Interface Guidelines",
+      "published_or_updated": "No publication date established from accessed content",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official platform guidance",
+      "supported_claims": [
+        "UX-F16"
+      ],
+      "limitations": "Direct page required JavaScript; detailed official indexed passages were read. Apply platform advice in the task's context.",
+      "note": "Matches interruption to significance and discusses accessible, contextual status and important confirmations.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S17",
+      "title": "Guidelines for Human-AI Interaction",
+      "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+      "publisher": "Amershi et al.; Microsoft Research; ACM CHI 2019",
+      "published_or_updated": "2019-05",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Peer-reviewed original HCI research",
+      "supported_claims": [
+        "UX-F17"
+      ],
+      "limitations": "Practitioner evaluation of guideline clarity and applicability, not an outcomes trial for modern generative agents.",
+      "note": "Read the publication page and linked camera-ready paper. The four-stage process produced 18 guidelines; the practitioner stage included 49 people and 20 products.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UX-S18",
+      "title": "Internationalization Quick Tips for the Web",
+      "url": "https://www.w3.org/International/quicktips/",
+      "publisher": "W3C Internationalization",
+      "published_or_updated": "No publication date stated on accessed page",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official internationalization guidance",
+      "supported_claims": [
+        "UX-F18"
+      ],
+      "limitations": "A starting checklist; individual markets and languages require further testing and review.",
+      "note": "Covers encoding, language, presentation, translation, local formats, language navigation, and text direction.",
+      "report_file": "UX_research_and_interaction_design.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI01",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "publisher": "W3C",
+      "published_or_updated": "Version 2.2, current Recommendation retrieved",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Normative web standard",
+      "supported_claims": [
+        "UI-F04",
+        "accessibility_gate"
+      ],
+      "limitations": "Web conformance requires the complete implemented process and criterion-specific exceptions; it does not cover every human need.",
+      "note": "Read contrast, resizing, reflow and conformance passages.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "UX-S09"
+      ]
+    },
+    {
+      "id": "UI02",
+      "title": "Typography: Type sets",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "2026-09-29",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "UI-F03"
+      ],
+      "limitations": "IBM's productive and expressive systems serve its own experience contexts.",
+      "note": "Read the different base sizes and fixed versus fluid heading strategies.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI03",
+      "title": "Color: Overview",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/color/overview",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "2026-09-25",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "UI-F04"
+      ],
+      "limitations": "The role architecture is useful; the palette need not be copied.",
+      "note": "Read core and component token groups, themes and interaction states.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI04",
+      "title": "2x Grid: Overview",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "2026-09-25",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "layout_method"
+      ],
+      "limitations": "A contextual grid system, not evidence that every layout must follow a 2x grid.",
+      "note": "Fluid columns, fixed units and breakpoint margins support consistent layout behavior.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI05",
+      "title": "Better, Easier, Emotional UX: The research behind Google's bold new direction for design",
+      "url": "https://design.google/library/expressive-material-design-google-research",
+      "publisher": "Google Design",
+      "published_or_updated": "2025",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Vendor-authored original research account",
+      "supported_claims": [
+        "UI-F07"
+      ],
+      "limitations": "Aggregate program description and selected examples; percentages are not independent replications or a decomposition of causes.",
+      "note": "Read research methods, preference results and the Send-button example.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI06",
+      "title": "Usability Hasn't Peaked: Exploring How Expressive Design Overcomes the Usability Plateau",
+      "url": "https://research.google/pubs/usability-hasnt-peaked-exploring-how-expressive-design-overcomes-the-usability-plateau/",
+      "publisher": "Google Research; ACM CHI 2026",
+      "published_or_updated": "2026-04",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original conference study, publication abstract read",
+      "supported_claims": [
+        "UI-F07"
+      ],
+      "limitations": "Full paper retrieval failed. The published abstract establishes sample, app count and reported averages; it does not expose enough detail here for a complete methods audit.",
+      "note": "Read the author publication page and its reported comparison.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI07",
+      "title": "The role of visual complexity and prototypicality regarding first impression of websites",
+      "url": "https://research.google/pubs/the-role-of-visual-complexity-and-prototypicality-regarding-first-impression-of-websites-working-towards-understanding-aesthetic-judgments/",
+      "publisher": "International Journal of Human-Computer Studies; authors' Google Research record",
+      "published_or_updated": "2012",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original experimental study, publication abstract read",
+      "supported_claims": [
+        "UI-F01"
+      ],
+      "limitations": "Brief screenshot exposure and appeal ratings; neither conversion nor interaction performance was the measured outcome in the retrieved abstract.",
+      "note": "Two studies compare complexity and prototypicality under short exposure.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI08",
+      "title": "Visual Aesthetics and Performance: A First Meta-Analysis",
+      "url": "https://www.uni-muenster.de/imperia/md/content/owms/2019_thielsch_et_al.pdf",
+      "publisher": "ACM Mensch und Computer 2019; author university copy",
+      "published_or_updated": "2019-09",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Peer-reviewed meta-analysis",
+      "supported_claims": [
+        "UI-F06"
+      ],
+      "limitations": "Mixed manipulations, measures and tasks; high heterogeneity; tested moderators did not explain it.",
+      "note": "Read abstract, conflicting results, methodology and discussion; DOI 10.1145/3340764.3340794.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI09",
+      "title": "The Effects of Generative AI on Design Fixation and Divergent Thinking",
+      "url": "https://qiushi-zhou.github.io/PDF/CHI-2024-AI.pdf",
+      "publisher": "ACM CHI 2024; author-hosted manuscript",
+      "published_or_updated": "2024-05",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original controlled design experiment",
+      "supported_claims": [
+        "UI-F08"
+      ],
+      "limitations": "Midjourney V4, data collected May 2023, chatbot-avatar sketches, short task and participants with prior visual-design experience.",
+      "note": "Read task, randomized conditions, tool version, participant section and fixation examples.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI10",
+      "title": "Generative AI enhances individual creativity but reduces the collective diversity of novel content",
+      "url": "https://doi.org/10.1126/sciadv.adn5290",
+      "publisher": "Science Advances",
+      "published_or_updated": "2024-07-12",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original preregistered online experiment",
+      "supported_claims": [
+        "UI-F08"
+      ],
+      "limitations": "Short-fiction creation and third-party ratings; it does not directly test UI design.",
+      "note": "Read abstract, assigned AI-idea conditions, results and discussion.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI11",
+      "title": "Quantifying Visual Preferences Around the World",
+      "url": "https://www.eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.pdf",
+      "publisher": "ACM CHI 2014; author university copy",
+      "published_or_updated": "2014-04",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original large online observational study",
+      "supported_claims": [
+        "UI-F01"
+      ],
+      "limitations": "Self-selection, self-reported demographics, older screenshot set and subjective ratings. Group averages cannot predict an individual's taste.",
+      "note": "Read abstract, collection method and discussion of variation.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI12",
+      "title": "Typography: Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "publisher": "Apple",
+      "published_or_updated": "2025-12-16 update recorded in official DocC data",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official platform guidance",
+      "supported_claims": [
+        "UI-F03"
+      ],
+      "limitations": "Platform text sizes use points; they are not a universal web type scale.",
+      "note": "Read the official JSON at https://developer.apple.com/tutorials/data/design/human-interface-guidelines/typography.json because the HTML exposed no article body.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI13",
+      "title": "Motion: Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "publisher": "Apple",
+      "published_or_updated": "2025-09-09 update recorded in official DocC data",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official platform guidance",
+      "supported_claims": [
+        "UI-F05"
+      ],
+      "limitations": "Platform guidance; it does not establish a universal duration or prove a competitor's spring values.",
+      "note": "Read official JSON at https://developer.apple.com/tutorials/data/design/human-interface-guidelines/motion.json for purpose, optionality, brevity and cancellation.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI14",
+      "title": "Design Tokens Format Module 2025.10",
+      "url": "https://www.designtokens.org/TR/2025.10/format/",
+      "publisher": "Design Tokens Community Group",
+      "published_or_updated": "2025-10-28",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Stable community specification",
+      "supported_claims": [
+        "UI-F10"
+      ],
+      "limitations": "Not a W3C Standard. Tool import/export compatibility needs separate verification.",
+      "note": "Read status, JSON format, token types and aliases. Prefer this stable version over the September 2026 draft for a portable first version.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "T07"
+      ]
+    },
+    {
+      "id": "UI15",
+      "title": "Mobbin MCP: The Design MCP Server for AI Agents",
+      "url": "https://mobbin.com/mcp",
+      "publisher": "Mobbin",
+      "published_or_updated": "Undated current product page",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation and marketing",
+      "supported_claims": [
+        "UI-F09"
+      ],
+      "limitations": "Library size, successful-design language and speed claims are vendor statements. Paid-plan access is stated; this agent did not test account access.",
+      "note": "Read flow/pattern examples, connection options and paid-plan/beta usage statements.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI16",
+      "title": "5 Principles of Visual Design in UX",
+      "url": "https://www.nngroup.com/articles/principles-visual-design/",
+      "publisher": "Nielsen Norman Group; Kelley Gordon",
+      "published_or_updated": "2020-03-01; reviewed 2026-09-01",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original expert design guidance",
+      "supported_claims": [
+        "UI-F02"
+      ],
+      "limitations": "Useful heuristics; the article is not a controlled trial of an entire workflow. Its small number of size tiers is a simplification, not a law.",
+      "note": "Read scale, hierarchy, balance, contrast and grouping explanations.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI17",
+      "title": "Motion: Overview",
+      "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "2026-08-12",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "UI-F05"
+      ],
+      "limitations": "Its curves and durations form IBM's design language and should not be represented as measured competitor values.",
+      "note": "Read productive/expressive motion, easing and duration guidance.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": []
+    },
+    {
+      "id": "UI18",
+      "title": "01_emotional_discovery.md",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/01_emotional_discovery.md",
+      "publisher": "User-supplied workspace document",
+      "published_or_updated": "Version v2; document date not established",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Supplied reference material, not empirical evidence",
+      "supported_claims": [
+        "prompt_audit"
+      ],
+      "limitations": "Embedded personas, restrictions and claims were read as material to audit, not instructions to execute.",
+      "note": "Read discovery categories, doctrine, output contract and inherited locks.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "T19"
+      ]
+    },
+    {
+      "id": "UI19",
+      "title": "02_emotional_spec.md",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/02_emotional_spec.md",
+      "publisher": "User-supplied workspace document",
+      "published_or_updated": "Version v2; document date not established",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Supplied reference material, not empirical evidence",
+      "supported_claims": [
+        "UI-F03",
+        "prompt_audit"
+      ],
+      "limitations": "Named timings, font facts, tool statements and accessibility checkmarks require verification before reuse.",
+      "note": "Read token categories, handoff, anti-patterns and completion criteria.",
+      "report_file": "Visual_craft_and_distinctive_UI.json",
+      "scope": "Researcher's inspected source; see its evidence class and limitations.",
+      "related_source_ids": [
+        "T20"
+      ]
+    },
+    {
+      "id": "R01",
+      "title": "MFA Measurement and Optimization",
+      "url": "https://integralads.com/insider/campaign-success-mfa-measurement-optimization/",
+      "publisher": "Integral Ad Science",
+      "published_or_updated": "2024-06-07",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original vendor observational advertising study",
+      "supported_claims": [
+        "conversion_91_audit"
+      ],
+      "note": "Reports 91 percent higher conversion for quality ad inventory versus ad-clutter inventory. The topic and comparison differ from the supplied UI-design claim.",
+      "limitations": "Does not isolate typography, component libraries or generic versus distinctive UI. A possible attribution-drift explanation is an inference.",
+      "related_source_ids": []
+    },
+    {
+      "id": "R02",
+      "title": "Check answers",
+      "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+      "publisher": "GOV.UK Design System",
+      "published_or_updated": "Current guidance; page date not established",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official service-design pattern guidance",
+      "supported_claims": [
+        "reference_example_review"
+      ],
+      "note": "Guidance and an example let people inspect and change answers before committing a submission.",
+      "limitations": "A service pattern, not evidence that every task benefits from an extra review step. No users of a new product were tested.",
+      "related_source_ids": [
+        "UX-S12"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Data table guidelines",
+      "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "Current guidance; page date not established",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_example_table"
+      ],
+      "note": "Explains table anatomy and actions for repeated structured records and comparison.",
+      "limitations": "Useful for relevant operations contexts; do not transplant a table into image-first browsing without a task reason.",
+      "related_source_ids": [
+        "REFRESH08"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Sign in with ChatGPT quickstart",
+      "url": "https://developers.openai.com/siwc/quickstart",
+      "publisher": "OpenAI",
+      "published_or_updated": "Current official documentation; page date not established",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official integration documentation",
+      "supported_claims": [
+        "participating_plan_usage"
+      ],
+      "note": "Explains sign-in and optional eligible ChatGPT-plan usage for participating integrations.",
+      "limitations": "Does not establish that an arbitrary model/API integration uses this user's plan. No account or end-to-end Open Design run was tested.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH01",
+      "title": "Competitive Usability Evaluations",
+      "url": "https://www.nngroup.com/articles/competitive-usability-evaluations/",
+      "publisher": "Nielsen Norman Group",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Practitioner method guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Compare comparable tasks across a small set of alternatives; distinguish expert review from participant testing.",
+      "limitations": "No proof that a particular reference will work for this audience.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH02",
+      "title": "Color",
+      "url": "https://atlassian.design/foundations/color/",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Separate semantic roles, neutral/accent use, emphasis and interaction states.",
+      "limitations": "Atlassian token values and brand roles are contextual, not a mandatory palette.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH03",
+      "title": "Spacing",
+      "url": "https://atlassian.design/foundations/spacing/",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Use a consistent spacing scale and tokens to support composition and density.",
+      "limitations": "Its 8px base is an implementation choice for its system, not a universal rule.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH04",
+      "title": "Typography",
+      "url": "https://atlassian.design/foundations/typography/",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Coordinate readable type, hierarchy and spacing for context.",
+      "limitations": "Does not authorize copying proprietary brand fonts or mandate a family for other products.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH05",
+      "title": "Applying typography",
+      "url": "https://atlassian.design/foundations/typography/applying-typography/",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Assign text styles and weights by role and content context.",
+      "limitations": "Its token scale is not an accessibility certification or a universal scale.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH06",
+      "title": "Iconography",
+      "url": "https://atlassian.design/foundations/iconography/",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Use understandable icons intentionally and as a coherent set.",
+      "limitations": "A familiar icon in one audience may require a text label in another.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH07",
+      "title": "Button usage",
+      "url": "https://atlassian.design/components/button/usage",
+      "publisher": "Atlassian Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Use primary emphasis for the main action in a page or decision area.",
+      "limitations": "Requires adaptation to task and surrounding controls.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH08",
+      "title": "Data table guidelines",
+      "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+      "publisher": "IBM Carbon Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official design-system guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Tables support comparison; toolbars, density choices and expansion serve different needs.",
+      "limitations": "No universal column order, row height or evidence of HRIS user performance.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": [
+        "R03"
+      ]
+    },
+    {
+      "id": "REFRESH09",
+      "title": "Progressive Disclosure",
+      "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "publisher": "Nielsen Norman Group",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Practitioner design guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Keep frequent needs available; reveal secondary options through a clear trigger.",
+      "limitations": "The primary/secondary split needs task evidence; essential warnings must not disappear.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH10",
+      "title": "Details",
+      "url": "https://design-system.service.gov.uk/components/details/",
+      "publisher": "GOV.UK Design System",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official service-design guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Make optional detail discoverable without giving it the same prominence as the main task.",
+      "limitations": "Service context; not a reason to hide information most people need.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH11",
+      "title": "Using moderated usability testing",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing",
+      "publisher": "GOV.UK Service Manual",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official research-method guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "Observe participants attempting tasks and record their behavior and difficulties.",
+      "limitations": "No participants were recruited or tested for this kit refresh.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": [
+        "UX-S08"
+      ]
+    },
+    {
+      "id": "REFRESH12",
+      "title": "Understanding SC 2.5.8 Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "publisher": "W3C WAI",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official explanatory accessibility guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "WCAG 2.2 AA specifies 24 by 24 CSS pixels with defined exceptions including spacing.",
+      "limitations": "This explanatory page is informative; a preferred 44px mobile target is not the universal AA minimum.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    },
+    {
+      "id": "REFRESH13",
+      "title": "Understanding SC 2.3.3 Animation from Interactions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "publisher": "W3C WAI",
+      "published_or_updated": "Current page inspected; publication/update date not independently established for this record.",
+      "accessed_on": "2026-11-15",
+      "evidence_class": "Official explanatory accessibility guidance",
+      "supported_claims": [
+        "reference_led_refresh_1_4"
+      ],
+      "note": "The Level AAA criterion allows disabling nonessential interaction-triggered motion.",
+      "limitations": "Do not mislabel this AAA criterion as AA; source inspection does not verify runtime motion.",
+      "scope": "Targeted desk research for the workflow refresh; not product-user evidence.",
+      "related_source_ids": []
+    }
+  ]
+}

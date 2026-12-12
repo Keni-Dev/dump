@@ -1,0 +1,179 @@
+topic: "A reusable beginner-friendly Research and Development master-prompt library across software, engineering, scientific, and business work"
+generated: "2026-10-17"
+status: "complete"
+completion:
+  items_completed: 10
+  items_total: 10
+  required_fields_per_item: 18
+  source_records: 95
+  distinct_source_urls: 85
+  traceable_findings: 105
+  field_validation: "10 of 10 reports passed with 18 of 18 fields"
+  provenance_validation: "Expected files, source/claim references, module routes, and portable local links passed"
+  evidence_scope: "Desk research, inspected source passages, and labeled workflow recommendations. Team usability, scientific/legal validity, and operational acceptance are not established by this research."
+purpose: "Create a modular Markdown prompt library and self-contained skill wrapper grounded in inspected sources, with concrete outputs and human review."
+time_range: "Foundational sources from any year plus current guidance through 2026-10-17"
+scope_confirmation: "On 2026-10-17 the user chose equal breadth across four domains, master prompts plus skill wrapper, delegated final outline/field design, and approved up to three parallel researchers with one topic each and all planned batches."
+context_file: "context.json"
+fields_file: "fields.yaml"
+items:
+  - id: exploratory
+    name: "Exploratory research and problem framing"
+    category: "Discovery and evidence synthesis"
+    description: >-
+      Research decision framing, exploratory versus confirmatory inquiry, literature and
+      evidence searches, research questions, search logs, synthesis, gaps, source appraisal,
+      competing explanations, and updating beliefs without fake confidence scores. Include
+      qualitative discovery and problem framing for scientific, engineering, software, and
+      business settings. Explain formal R&D versus adjacent innovation analysis without
+      restricting the user's broader kit. Prefer original method sources, official research
+      guidance, and primary sources. Use source prefix EXP. Own only
+      results/Exploratory_research_and_problem_framing.json. Read context.json beside
+      fields.yaml. You are not alone in the workspace; preserve others' edits. Use rtk for
+      shell commands. Research only; save findings to the JSON and return a concise notice.
+  - id: feature_analysis
+    name: "User market competitor and feature analysis"
+    category: "Needs and alternatives"
+    description: >-
+      Research how to analyze needs, actual tasks, markets, competing alternatives, existing
+      features and capabilities, qualitative interviews/observation, support and review data,
+      segmentation, customer versus noncustomer perspectives, sampling, and comparative
+      matrices without inventing evidence. Include scientific and engineering stakeholder
+      requirements and alternatives as well as product/business cases. Separate observed
+      feature existence from performance, inferred intent, vendor claims, demand, and causal
+      conclusions. Explain how to inspect sources and collect counterevidence. Use source
+      prefix ANA. Own only results/User_market_competitor_and_feature_analysis.json.
+      Read context.json beside fields.yaml. You are not alone in the workspace; preserve
+      others' edits. Use rtk for shell commands. Research only; concise completion notice.
+  - id: feature_planning
+    name: "Feature planning and prioritization"
+    category: "Decisions and requirements"
+    description: >-
+      Research outcome-based planning, requirements, feature/capability alternatives,
+      scope, constraints, sequencing, dependency mapping, prioritization with uncertain
+      estimates, decision records, resource limits, stakeholder tradeoffs, and acceptance
+      criteria. Cover planning scientific investigations and engineering capabilities as
+      well as software/product features and business changes. Explain when weighted
+      scoring or roadmap methods help and when they create false precision. Distinguish
+      recommendation, human choice, plan, and actual authorization to build. Include a
+      do-nothing or smaller alternative and evidence that reopens a choice. Use source
+      prefix PLN. Own only results/Feature_planning_and_prioritization.json. Read
+      context.json beside fields.yaml. You are not alone; preserve others' edits. Use rtk
+      for shell commands. Research only; return a concise completion notice.
+  - id: monetization
+    name: "Paywall pricing and monetization analysis"
+    category: "Commercial research"
+    description: >-
+      Research paywall and subscription offer analysis, willingness-to-pay methods,
+      pricing and packaging, funnel/cohort definitions, unit economics, retention,
+      cancellations/refunds, fair comparisons, and experiment guardrails. Include software,
+      digital services, engineering products, scientific commercialization, and B2B
+      transfer or licensing where applicable. Verify current official platform guidance
+      and any legal claims with jurisdiction/date; distinguish disclosure checks from
+      legal determinations. Avoid universal conversion benchmarks and claims that a
+      screenshot predicts revenue. Include low-traffic limits and honest no-data outputs.
+      Use source prefix MON. Own only results/Paywall_pricing_and_monetization_analysis.json.
+      Read context.json beside fields.yaml. You are not alone; preserve others' edits.
+      Use rtk for shell commands. Research only; return a concise completion notice.
+  - id: data_analysis
+    name: "Quantitative and qualitative data analysis"
+    category: "Measurement and inference"
+    description: >-
+      Research the analysis lifecycle: question/estimand, data dictionary, provenance,
+      consent/access, quality/missingness, units and denominators, exploratory analysis,
+      distributions, uncertainty, qualitative coding/reflexivity, triangulation,
+      observational confounding, causal claim levels, multiple comparisons, sensitivity,
+      reproducibility, and communication. Cover experimental/scientific measurements,
+      engineering telemetry, product funnels, and business operations. Explain how to
+      operate when no actual dataset is supplied and how to report an honest inconclusive
+      result. Provide concrete analysis artifact templates without forcing a statistical
+      test on every task. Use source prefix DAT. Own only
+      results/Quantitative_and_qualitative_data_analysis.json. Read context.json beside
+      fields.yaml. You are not alone; preserve others' edits. Use rtk for shell commands.
+      Research only; return a concise completion notice.
+  - id: feasibility
+    name: "Technical problem solving and feasibility studies"
+    category: "Constraints and feasibility"
+    description: >-
+      Research engineering/scientific problem solving, causal diagnosis, constraint
+      analysis, first-principles calculations with units, models and assumptions,
+      build/buy/adapt/do-nothing comparisons, technical/economic/operational feasibility,
+      risk registers, uncertain cost estimates, maturity by dimension, and escalation
+      for hazardous or regulated work. Include software architecture and integration,
+      physical systems, scientific mechanisms, and business process feasibility. Avoid
+      equating a calculation, local demo, or TRL score with intended-use readiness.
+      Define bounded investigations that remove the largest uncertainty. Use source
+      prefix FEA. Own only results/Technical_problem_solving_and_feasibility_studies.json.
+      Read context.json beside fields.yaml. You are not alone; preserve others' edits.
+      Use rtk for shell commands. Research only; return a concise completion notice.
+  - id: experimentation
+    name: "Prototyping and experiment design"
+    category: "Learning through experiments"
+    description: >-
+      Research prototype fidelity choices, discriminating hypotheses, experiments and
+      controls, randomization/unit of assignment, power and minimum effect planning,
+      low-sample alternatives, simulation validity, pilot/bench/usability/commercial
+      tests, instrumentation, preregistration where useful, stop rules, and failed tests.
+      Cover scientific experiments, physical prototypes, software/AI evals, and business
+      discovery. Separate an experiment plan from authorization and actual execution;
+      synthetic participants and model critique are not human or field evidence.
+      Include safety, participant review, and costs only as applicable. Use source prefix
+      EXPER. Own only results/Prototyping_and_experiment_design.json. Read context.json
+      beside fields.yaml. You are not alone; preserve others' edits. Use rtk for shell
+      commands. Research only; return a concise completion notice.
+  - id: validation
+    name: "Testing validation and reproducibility"
+    category: "Evidence and acceptance"
+    description: >-
+      Research verification versus validation versus receiving-owner acceptance,
+      testability, traceability to requirements/claims, test design, measurement
+      uncertainty, reproducibility versus replication, independent review, negative
+      results, statistical versus practical significance, inconclusive findings,
+      acceptance evidence, and retest triggers. Cover software/AI tests, engineering
+      performance, scientific replication, and business outcomes. Keep test scope
+      proportionate; distinguish structural validation from factual validity or
+      demonstrated usefulness. Do not prescribe unsupported universal pass rates.
+      Use source prefix VAL. Own only results/Testing_validation_and_reproducibility.json.
+      Read context.json beside fields.yaml. You are not alone; preserve others' edits.
+      Use rtk for shell commands. Research only; return a concise completion notice.
+  - id: invention_documentation
+    name: "Prior art invention records and technical documentation"
+    category: "Knowledge and intellectual property"
+    description: >-
+      Research prior-art search methods (keywords/classifications/citations/families),
+      patent and nonpatent literature, search coverage limits, dated invention records,
+      contribution records, invention disclosure templates, claim-feature evidence maps,
+      patent-style technical drafts and claim-support maps for qualified review,
+      technical reports/manuscripts/protocols, and living documentation. Verify official
+      patent-office guidance and jurisdiction/date. Separate literature similarity,
+      novelty/patentability analysis, freedom to operate, inventorship/ownership, and
+      filing strategy; research cannot establish legal clearance. Include confidentiality
+      and disclosure questions without asking users to publish their inventions. Cover
+      all four domains with appropriate branches. Use source prefix IPD. Own only
+      results/Prior_art_invention_records_and_technical_documentation.json. Read
+      context.json beside fields.yaml. You are not alone; preserve others' edits. Use
+      rtk for shell commands. Research only; return a concise completion notice.
+  - id: technology_transfer
+    name: "Technology transfer and implementation handoff"
+    category: "Adoption and transfer"
+    description: >-
+      Research knowledge/technology transfer, technology versus manufacturing/commercial
+      readiness, reproducible packages, versions/configuration, datasets/materials,
+      calibration, limitations, rights/license and dependency inputs, ownership,
+      recipient training, independent recipient acceptance, support, and monitoring.
+      Include lab-to-lab, lab-to-industry, engineering prototype-to-operations,
+      software research-to-production, and business-process adoption. Distinguish
+      prepared transfer documents from successful recipient reproduction, legal
+      agreement, operational readiness, and market uptake. Provide proportionate
+      handoff contracts and reopening triggers. Use source prefix TRN. Own only
+      results/Technology_transfer_and_implementation_handoff.json. Read context.json
+      beside fields.yaml. You are not alone; preserve others' edits. Use rtk for shell
+      commands. Research only; return a concise completion notice.
+execution:
+  batch_size: 3
+  items_per_agent: 1
+  output_dir: "./results"
+  planned_batches: 4
+  authorized_batches: "All planned batches approved by the user on 2026-10-17"
+  task_output: "Save findings to assigned JSON files; concise completion notices only"
+  resume: "Skip only completed files that pass field validation and source/claim checks"

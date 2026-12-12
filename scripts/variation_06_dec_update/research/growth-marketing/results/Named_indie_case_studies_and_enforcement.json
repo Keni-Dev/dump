@@ -1,0 +1,131 @@
+{
+ "item_name": "Named indie case studies and enforcement figures",
+ "decision_supported": "Which named revenue cases and Apple enforcement figures a growth skill may cite, and how to label them so they are not read as targets.",
+ "claims": [
+  {
+   "claim": "Apple 2025 fraud report: 193,000 developer accounts terminated, 2,093,244 rejected submissions, $2.2B fraud stopped.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's newsroom post (updated 2026-05-20, year measured 2025) says: over $2.2 billion in potentially fraudulent transactions stopped in 2025 ($11.2B over six years); 193,000 developer accounts terminated over fraud concerns; more than 138,000 developer enrollments rejected; more than 9.1 million submissions evaluated and over 2 million rejected (over 1.2M new apps, nearly 800K updates). The post gives rounded numbers only. The exact 2,093,244 and the 23% rate are not on this page; they are a third-party (Superapp) computation or figure from the longer transparency report and were not confirmed here. The $2.2B is attempted fraudulent transactions stopped (payments), not fraud losses and not about developer accounts.",
+   "source_url": "https://www.apple.com/newsroom/2026/05/the-app-store-stopped-over-2-point-2-billion-usd-in-fraudulent-transactions-in-2025/",
+   "source_type": "primary_policy",
+   "published": "2026-05-20 (update)",
+   "date_checked": "2026-12-11",
+   "limits": "Platform/company statistic, global App Store, calendar 2025. Platform report, not a causal finding; it does not say how many accounts were growth-tactic violators (fake reviews, bait-and-switch) versus other fraud. Related figures on the same page: nearly 59,000 apps removed for bait-and-switch, about 195 million fraudulent ratings and reviews blocked. The 2,093,244 figure is uncertain."
+  },
+  {
+   "claim": "Cal AI is a $40M ARR business (report also says $60M/yr).",
+   "verdict": "corrected",
+   "correct_statement": "No primary source found for $40M ARR or $60M/yr. MyFitnessPal told TechCrunch (2026-03-02) that Cal AI passed 15 million downloads and over $30 million in annual revenue in under two years. The founder's own April 2025 post listed a $30M ARR. $40M traces to Dealroom/Latka (Yahoo Finance citation, not opened). A Latka interview (May 2025) said $35M. Starter Story's $24M/yr was an estimate from public sources.",
+   "source_url": "https://techcrunch.com/2026/03/02/myfitnesspal-has-acquired-cal-ai-the-viral-calorie-app-built-by-teens",
+   "source_type": "secondary_summary",
+   "published": "2026-03-02",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story: one viral winner among many calorie and AI apps; figure is the acquirer's statement relayed by TechCrunch, unaudited, 'annual revenue' not clearly ARR. The founder's own X post was not opened (could not fetch X). Not a target or promise."
+  },
+  {
+   "claim": "Cal AI used 200+ creators.",
+   "verdict": "uncertain",
+   "correct_statement": "Sources found say about 250 influencers on retainer (Latka interview, May 2025, founder-sourced but relayed by an aggregator) and 'a small army of influencers' (TechCrunch). No source with exactly 200+ found. Count varies by date.",
+   "source_url": "https://getlatka.com/interviews/cal-ai-zach-yadegari-2025",
+   "source_type": "secondary_summary",
+   "published": "2025-05-15",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Aggregator interview, not opened as founder's own post; creator count is a snapshot at one date and does not show what share of the revenue came from creators."
+  },
+  {
+   "claim": "Cal AI exit to MyFitnessPal in Mar 2026.",
+   "verdict": "verified",
+   "correct_statement": "Announced 2026-03-02. TechCrunch says the deal closed in December 2025; terms undisclosed; 7-person team retained. 'Exit Mar 2026' is the announcement date, not the closing date.",
+   "source_url": "https://techcrunch.com/2026/03/02/myfitnesspal-has-acquired-cal-ai-the-viral-calorie-app-built-by-teens",
+   "source_type": "secondary_summary",
+   "published": "2026-03-02",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Press report of a company announcement; the MyFitnessPal press release itself was not opened."
+  },
+  {
+   "claim": "Apple removed Cal AI from the App Store in Apr 2026 under guideline 5.4.",
+   "verdict": "corrected",
+   "correct_statement": "TechCrunch (2026-04-21) says Apple briefly removed Cal AI the previous week and cited Guidelines 3.1.1 (bypassing in-app purchase with an external flow), 3.1.2(c) (misleading subscription paywall) and 5.6 (developer code of conduct, manipulative tactics). Guideline 5.4 is not mentioned. The app returned after the developer fixed the issues. So the case is a billing and paywall enforcement case, not a metadata or AI-health case.",
+   "source_url": "https://techcrunch.com/2026/04/21/apples-cal-ai-crackdown-signals-its-still-policing-the-app-store/",
+   "source_type": "secondary_summary",
+   "published": "2026-04-21",
+   "date_checked": "2026-12-11",
+   "limits": "Press report quoting Apple's statement; Apple's own statement or the App Review rejection text not opened. Single enforcement example; it does not show how often Apple does this."
+  },
+  {
+   "claim": "Pushscroll makes $30K/mo.",
+   "verdict": "corrected",
+   "correct_statement": "Superwall's recap of its podcast interview (2025-10-21) says $30,000 in monthly PROFIT with zero ad spend, from the founders (Alejandro and Mario); the recap quotes no direct statement. The name is spelled Pushcroll in the recap. It is not revenue. Starter Story summaries differ on revenue vs profit.",
+   "source_url": "https://superwall.com/blog/our-app-makes-usd30k-month-profit-using-this-simple-strategy-copy-us",
+   "source_type": "vendor_blog",
+   "published": "2025-10-21",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Self-reported by founders through a vendor (Superwall) with a commercial interest; unaudited; one point in time. One video near 16M views shows how skewed outcomes are. Not a target."
+  },
+  {
+   "claim": "Marc Lou ShipFast made $6K in 48 hours (Product Hunt); Maker of the Year.",
+   "verdict": "corrected",
+   "correct_statement": "Marc Lou's own newsletter (2023-09-02) is titled '$6,000 of profit in 48 hours'; the body lists '7 days on ShipFast: $6,000'. It does not say Product Hunt ranking. He already had an audience. Maker of the Year: only secondary posts say 2023 or 2024; one source says 2026 (looks like a typo). I could not open Product Hunt's hall of fame (page too large), so the award and year are unconfirmed.",
+   "source_url": "https://marclou.beehiiv.com/p/usd6000-of-profit-in-48-hours",
+   "source_type": "founder_post",
+   "published": "2023-09-02",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Founder claim about one product with an existing audience; 'profit' vs 'revenue' wording differs between sources; the 48-hour versus 7-day window is ambiguous. Maker of the Year is uncertain."
+  },
+  {
+   "claim": "Pieter Levels Photo AI $132K MRR.",
+   "verdict": "corrected",
+   "correct_statement": "Levels' own site lists a 2026-03-06 post: 'Photoai.com ... making 105,000/mo revenue and 80,000/mo profit'. Earlier own post (2023-07-03): $61,808 per month. $132K appears only in Indie Hackers and aggregator write-ups (the Indie Hackers page returned 403). Levels has said elsewhere that his figure is monthly revenue, not MRR, because of annual plans (reported by a search summary, not opened). Only about 40% of the latter 2026 text of levels.io was read.",
+   "source_url": "https://levels.io",
+   "source_type": "founder_post",
+   "published": "2026-03-06",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Founder self-reported, unaudited; monthly revenue (annual plans make it not MRR); figures swing by date; the $132K figure is third-party and not confirmed. A well-known solo founder with a large audience; not typical."
+  },
+  {
+   "claim": "Adam Lyttle $1.19M and 'June 2025 ASO nerf'.",
+   "verdict": "uncertain",
+   "correct_statement": "No source found with $1.19M. Starter Story (2025-03-09) estimates $50K/month and $600K/year, 'estimated from public sources', not Adam's statement; its title says $1M App Empire. No Lyttle post about a 'June 2025 ASO nerf' found. What exists: Phiture's ASO Monthly reports an AppTweak-detected algorithm shift on 2025-06-06 to 06-08 (US, UK, South Africa most affected), which is not from Lyttle. His Substack was not opened.",
+   "source_url": "https://www.starterstory.com/adam-lyttle-apps-breakdown",
+   "source_type": "secondary_summary",
+   "published": "2025-03-09",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story with only third-party estimates. The algorithm shift is vendor-observed (AppTweak), not an Apple statement."
+  },
+  {
+   "claim": "Mau Baron INR 17 lakh/mo.",
+   "verdict": "corrected",
+   "correct_statement": "No INR figure found. In a Starter Story interview he says he closed Dec 2025 at about $21,000 in sales (Nov about $15K, Oct about $10K), with about $9K ad spend in December; January 40K is a forecast. Sales are revenue-type, not profit. 17 lakh INR is roughly $19-20K at 85-90 INR/USD, so the report likely converted a dollar figure; that conversion is my inference.",
+   "source_url": "https://www.starterstory.com/mou",
+   "source_type": "secondary_summary",
+   "published": "2026-01 (approx, page date not shown)",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Founder's interview statements shown without dashboard proof; unaudited; revenue not profit; one app, one month."
+  },
+  {
+   "claim": "Halo AI $300K MRR in 45 days with 85 creators.",
+   "verdict": "uncertain",
+   "correct_statement": "Superwall podcast notes (2026-04-04) say Dillion Verma bootstrapped his first consumer app to $300K MRR in 45 days, with 85 creators posting about 300 videos a day and 1.2 billion views in 120 days. These are show notes; the page does not tie the 85 creators to the 45-day window. A $100K personal loan is reported by Stormy AI (vendor content, not opened).",
+   "source_url": "https://www.buzzsprout.com/2522779/episodes/18958462-dillion-verma-0-to-300k-mo-in-45-days-with-my-ai-app-just-copy-me",
+   "source_type": "vendor_blog",
+   "published": "2026-04-04",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor story. Founder claim relayed by a vendor podcast (Superwall); no founder post or dashboard seen; 'MRR' not proven; 45-day window ambiguous. Not a target."
+  },
+  {
+   "claim": "JenniAI $750K/mo via 150 creators; StudyFetch $10M ARR across 2B views.",
+   "verdict": "corrected",
+   "correct_statement": "StudyFetch: Superwall podcast (2026-05-26) with CMO Kiran Desai says seven-figure MRR, 7M users, over 2 billion views, no paid ads, $11.5M Series A. A StudyFetch LinkedIn snippet says 2B+ views, 7M+ students and $10M+ ARR in three years (snippet only, not opened). Jenni: no source found for $750K/mo or 150 creators; Sacra estimates $7.0M ARR as of July 2025 and a Jenni internal figure over $10M in early 2025 per press; these conflict.",
+   "source_url": "https://www.buzzsprout.com/2522779/episodes/19245476-kiran-desai-the-exact-system-to-go-from-0-10m-with-your-app",
+   "source_type": "vendor_blog",
+   "published": "2026-05-26",
+   "date_checked": "2026-12-11",
+   "limits": "Survivor stories. StudyFetch is a company claim relayed by a vendor podcast; Jenni figures are third-party estimates with conflicting numbers. Neither shows what a typical creator campaign returns."
+  }
+ ],
+ "contradictions": "Launch kit /master-prompts/launch/01_launch_strategy.md and 00_INDEX.draft.md state: Cal AI '$40M ARR' (MyFitnessPal's own statement is over $30M annual revenue; $40M is from Dealroom/Latka); 'Cal AI April 2026 section 5.4 crackdown for AI-health apps' (Apple cited 3.1.1, 3.1.2(c) and 5.6, billing and paywall, not 5.4); 'Pushscroll $30K/mo' (profit, per Superwall); 'ShipFast $6K-in-48hr' and 'Maker of the Year 2026' (founder newsletter says $6,000 of profit in 48 hours; award year unconfirmed); 'Mau Baron $20K/mo' vs report 'INR 17 lakh' (source says about $21K sales in Dec 2025); Photo AI $132K MRR (Levels' own site says 105,000/mo revenue and 80,000/mo profit in Mar 2026). Report 07-indie-growth.md: 2,093,244 rejected submissions and 23% are not on Apple's page (it says over 2 million of more than 9.1 million).",
+ "practical_effect": "When a launch or growth plan cites a named revenue case, ask for the founder's or company's own post and check that it states date, currency, and whether the figure is revenue, profit, MRR or ARR, then label it 'founder claim (survivor story)' and never use it as a target. When a source says a figure came from press or an aggregator only, mark it uncertain. When a draft cites Apple enforcement numbers, ask for the Apple newsroom page and use only its rounded figures (193,000 developer accounts, 138,000 enrollments rejected, over 2 million of 9.1 million submissions rejected, over $2.2B fraudulent transactions stopped, 2025), then check that none are described as the odds of being penalised. When citing the Cal AI removal, ask for Apple's cited guidelines and write 3.1.1, 3.1.2(c) and 5.6 (billing and paywall), then check that 5.4 is not named.",
+ "skill_section_affected": "Launch kit case studies and compliance sections (01_launch_strategy.md, 00_INDEX.draft.md items 58-60); any 'proof' or benchmark reference in the growth skill.",
+ "gaps": "Founder posts on X (Yadegari, Lyttle, Marc Lou, Levels) could not be opened; Indie Hackers and Product Hunt pages returned 403 or were too large. Not found: Cal AI 200+ creators and $60M/yr; Lyttle $1.19M and his own 'June 2025 ASO' post; Mau Baron INR figure; Jenni $750K/mo and 150 creators; Marc Lou Maker of the Year year; Apple's full transparency report (2,093,244). Only the first ~100K characters of levels.io were fully read for Photo AI.",
+ "uncertain": []
+}

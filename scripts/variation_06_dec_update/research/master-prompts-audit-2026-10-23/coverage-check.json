@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-23",
+  "status": "complete",
+  "markdown_files": 71,
+  "prompt_files": 59,
+  "supporting_markdown_files": 12,
+  "unique_markdown_lines": 22938,
+  "uiux_json_prompt_records": 9,
+  "groups": {
+    "launch": 6,
+    "onboarding": 8,
+    "onboarding-v2": 10,
+    "research-development": 16,
+    "top-level": 16,
+    "v2": 8,
+    "validating-app-ideas": 7
+  },
+  "manifest_matches_current_inventory": true,
+  "every_source_hash_matches": true,
+  "complete_read_ranges_recorded": true,
+  "errors": [],
+  "meaning": "This checks source inventory, report fields, recorded read coverage and unchanged source hashes. It does not verify factual claims or workflow effectiveness."
+}

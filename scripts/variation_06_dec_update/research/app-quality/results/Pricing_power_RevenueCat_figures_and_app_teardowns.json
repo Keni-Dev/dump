@@ -1,0 +1,191 @@
+{
+ "item_name": "Pricing power, RevenueCat figures and app teardowns",
+ "decision_supported": "Which pricing, paywall and teardown numbers from report 13 the app-quality skill can state as facts, and which must be cut or reworded.",
+ "claims": [
+  {
+   "claim": "Craft earns '2x-5x pricing power' / '2x-5x higher price anchors'.",
+   "verdict": "uncertain",
+   "correct_statement": "No source found for a 2x-5x figure. Do not use it. Safe wording: design quality is associated with higher willingness to pay in lab studies, but no source gives a 2x-5x multiple for apps.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2025",
+   "source_type": "other",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Searched: '2x 5x pricing power design', design aesthetics willingness-to-pay premium studies (wearables, art-infused products, app aesthetics theses), RevenueCat 2025 and 2026 report text. Found only unquantified or product-specific premiums. Absence of evidence, not proof it is false. Report footnotes 1/2 do not carry a 2-5x number in the RevenueCat page."
+  },
+  {
+   "claim": "Rao & Monroe 1989 (JMR 26(3)): price-perceived quality r = 0.341.",
+   "verdict": "uncertain",
+   "correct_statement": "Rao & Monroe 1989 is a real meta-analysis (J Marketing Research 26, 351-357, August 1989; 36 studies). The MSI summary says price effect on perceived quality is 'moderately large and statistically significant' but gives no r. A later review says Rao & Monroe used 54 price-quality effects (33 in a reduced set). r = 0.341 could not be confirmed; safe wording: 'meta-analyses find a moderate positive price-perceived quality link'.",
+   "source_url": "https://www.msi.org/working-papers/the-effect-of-price-brand-name-and-store-name-on-buyers-perceptions-of-product-quality-an-integrative-review/",
+   "source_type": "peer_reviewed_paper_summary",
+   "published": "1989",
+   "date_checked": "2026-12-11",
+   "limits": "Full text PDF (carlsonschool.umn.edu) returned 403 and a saved copy was HTML only, so the r value was not seen. Effect-size index in the paper may be variance explained, not r. Evidence kind: correlation (meta-analysis of mostly lab studies, low-priced goods)."
+  },
+  {
+   "claim": "Update 1989-2006: weighted mean 0.286 +/- 0.032, p<0.001, 71 effects.",
+   "verdict": "uncertain",
+   "correct_statement": "The update is Voeckner & Hofmann 2007, Marketing Letters 18(3) 181-196, covering studies 1989-2006. Abstract-level facts confirmed: the price effect on perceived quality has decreased over time; stronger in within-subjects designs, higher-priced products, European samples; weaker for services, durables, familiar products. 0.286, +/-0.032 and 71 effects could not be confirmed. Safe wording: 'a 2007 meta-analysis found the price-quality link weakened after 1989'.",
+   "source_url": "https://ideas.repec.org/a/kap/mktlet/v18y2007i3p181-196.html",
+   "source_type": "peer_reviewed_paper_record",
+   "published": "2007",
+   "date_checked": "2026-12-11",
+   "limits": "Springer full text paywalled/blocked; HAL copy blocked by bot check. Only bibliographic record and abstract-level findings seen via search. Report says 'strongest for higher-priced and less familiar offerings': the 'less familiar' part matches, but 'weighted mean' numbers are unverified. Correlation evidence."
+  },
+  {
+   "claim": "Wadhwa & Zhang 2015 (J Consumer Research 41(5) 1172-1185) found 9-ending prices signal bargains and round prices signal quality for feeling-driven choices.",
+   "verdict": "corrected",
+   "correct_statement": "Wadhwa & Zhang 2015 (JCR 41(5), 1172-1185) found that rounded prices (e.g. $100.00) feel right and are preferred when the purchase is feelings-driven, while non-rounded prices (e.g. $98.76) are preferred when the choice is cognition-driven. Five studies; mediated by 'feeling right' and processing fluency. It compared rounded vs non-rounded prices; it did not test 9-endings vs 0-endings or claim round prices signal 'quality'. The 9-ending bargain signal comes from other work (Schindler).",
+   "source_url": "https://econpapers.repec.org/RePEc:oup:jconrs:doi:10.1086/678484",
+   "source_type": "peer_reviewed_paper_record",
+   "published": "2015",
+   "date_checked": "2026-12-11",
+   "limits": "Seen via the EconPapers/IDEAS record and university press release summaries; the full paper was not opened. Experimental (causal in lab); consumer products, not apps. Do not apply directly to subscription prices."
+  },
+  {
+   "claim": "RevenueCat 2026: 115,000+ apps and $16B revenue tracked; apps launched 2025+ capture 3% of revenue, pre-2020 apps 69%; launches rose from ~2,000/month (Jan 2022) to 14,700+ (Jan 2026).",
+   "verdict": "verified",
+   "correct_statement": "As stated: over 115,000 apps, more than $16 billion; pre-2020 apps 69% of subscription revenue, 2025-or-later apps 3%; ~2,000 launches/month in Jan 2022, 14,700+ by Jan 2026. The report's 'sevenfold' is arithmetic (7.35x) not a RevenueCat phrase.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "source_type": "vendor_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Company/vendor data from apps using RevenueCat; not all subscription apps. Descriptive, not causal. 'Vibe-coding era' label is the report's, not RevenueCat's. Page fetched via text extraction; first half of a long page read."
+  },
+  {
+   "claim": "RevenueCat 2026: median YoY MRR growth 5.3%, 90th percentile >306%; top quartile +80%, bottom quartile -33%.",
+   "verdict": "verified",
+   "correct_statement": "Half of apps grew MRR at least 5.3% YoY; top 10% grew 306%+; top 25% grew 80%, bottom 25% shrank 33%.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "source_type": "vendor_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor data, correlation only. The report's inference that commodity interfaces 'lose pricing power' is not stated by RevenueCat."
+  },
+  {
+   "claim": "RevenueCat 2026: top-decile hard-paywall apps 38.7% day-35 download-to-paid vs 2.1% freemium median.",
+   "verdict": "corrected",
+   "correct_statement": "Top 10% of hard-paywall apps reach 38.7% day-35 download-to-paid; the freemium MEDIAN is 2.1%; the hard-paywall median is 10.7%. The report compares a top-decile figure with a median, which overstates the gap. Fair comparison: hard-paywall median 10.7% vs freemium median 2.1%.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "source_type": "vendor_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor data. Hard paywalls also lose installs before the paywall, so day-35 download-to-paid does not show total revenue."
+  },
+  {
+   "claim": "RevenueCat 2026 plan-duration shares: Health & Fitness 68% annual; Productivity 77% monthly; Gaming 82% weekly. One in four apps offers Lifetime.",
+   "verdict": "corrected",
+   "correct_statement": "Numbers match the page: H&F annual 68%, Productivity monthly 77%, Gaming weekly 82%. 'One in four apps offer a lifetime plan' appears in a commentary quote on the page (Thomas Petit), not as a measured report chart; treat as commentary. The '$125-$299 lifetime' price range for Gentler Streak, Endel, Flighty is not from RevenueCat.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps",
+   "source_type": "vendor_benchmark_report",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Shares are of plans by category, vendor data. Page had 100k more characters not read, so a separate lifetime-share chart may exist."
+  },
+  {
+   "claim": "RevenueCat 2025: higher-priced apps 9.8% download-to-trial vs 4.3% low-priced; report says this shows price acts as quality signal/intent filter.",
+   "verdict": "corrected",
+   "correct_statement": "RevenueCat 2025 states median download-to-trial 9.8% for high-priced apps vs 4.3% for low-priced apps, and suggests buyers of expensive apps may be 'more intent-driven'. The page does not define high/low price. It is correlation across different apps and audiences: it does not show that raising your price raises conversion.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2025",
+   "source_type": "vendor_benchmark_report",
+   "published": "2025",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor correlation; selection effects (different categories). Do not use as 'raise price to convert more'."
+  },
+  {
+   "claim": "55% of trial cancellations occur on Day 0 (report line 335); billing-error figures.",
+   "verdict": "corrected",
+   "correct_statement": "Reuse earlier research: 55.4% of 3-DAY trial cancellations happen on Day 0 (7-day 39.8%, 14-day 35.7%, 30-day 31.1%). It is not 55% across all trials. Earlier research also found the billing-error figures are 32.2% vs 15.2% (not 31%/14%); not re-opened here.",
+   "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "source_type": "vendor_benchmark_report (earlier research file)",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Taken from /Users/keni/Downloads/MAIN PROMPTSSSS/research/ux-retention/results/Retention_benchmarks_with_denominators.json (checked 2026-12-08); not re-fetched today. Vendor data."
+  },
+  {
+   "claim": "Blinkist trial timeline: +23% trial starts, -55% billing complaints; Mojo annual share 60% -> 80% via 'See all plans' (Otter Growth / Botsi YouTube).",
+   "verdict": "uncertain",
+   "correct_statement": "Blinkist: a secondary newsletter (B2B Growth Insights) repeats +23% trial sign-ups and 55% fewer complaints, so numbers circulate, but the original test is not located. Mojo 60%->80%: no source found. Do not cite either as proven; treat as practitioner anecdotes.",
+   "source_url": "https://b2bgrowthinsights.beehiiv.com/p/4-min-read-how-blinkists-new-paywall",
+   "source_type": "secondary_newsletter",
+   "published": "unknown",
+   "date_checked": "2026-12-11",
+   "limits": "YouTube video/transcript not opened. Search showed a different number (100% trial opt-in) from a conference summary, so reports conflict. Company/practitioner claim; no sample size."
+  },
+  {
+   "claim": "Flighty: Pro free on first flight (no card, no account); Pro $59.99/yr, Family $119, Lifetime $299/$449; Apple Design Award 2023 Interaction; 15 flight phases.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's newsroom confirms Flighty is a 2023 Apple Design Award winner for Interaction. flighty.com/pricing says 'Free on your first flight' and lists $59.99 billed annually; it says nothing about no credit card or no account. Family annual $119 and Lifetime $299 come from search summaries; Flighty's help center says Family Lifetime ($449) is no longer sold. '15 flight phases' not found on the pricing page.",
+   "source_url": "https://flighty.com/pricing",
+   "source_type": "vendor_documentation",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "Pricing page opened; Family/Lifetime prices not on the fetched text, taken from search results of third-party trackers and help center (unopened). Pricing in a famous app shows what it does, not what raises revenue. Apple ADA: https://www.apple.com/newsroom/2023/06/apple-announces-winners-of-the-2023-apple-design-awards"
+  },
+  {
+   "claim": "Superhuman: Van Westendorp survey gave $29, Vohra rounded to $30 for prestige.",
+   "verdict": "uncertain",
+   "correct_statement": "Van Westendorp use is supported by secondary sources (Lenny's Newsletter, a podcast transcript). The First Round Review article does NOT mention pricing, Van Westendorp or rounding. A Schematic interview says the price was $29 and an intern rounded it to $30, with unclear attribution. 'Rounded to signal prestige' is the report's inference, not a stated reason.",
+   "source_url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+   "source_type": "secondary_interviews",
+   "published": "2019-2024",
+   "date_checked": "2026-12-11",
+   "limits": "Original interview/podcast not opened; secondary summaries only. Founder anecdote."
+  },
+  {
+   "claim": "Opal reached $10M ARR in two years (Speedinvest); users save 1h 23m/day.",
+   "verdict": "corrected",
+   "correct_statement": "Speedinvest page headline: 'How Opal Built a $10M ARR Business in Just 2 Years'; body says it grew to $10 million ARR with 11 people. The page has no 1h 23m/day claim; that figure (App Store copy) was not verified.",
+   "source_url": "https://www.speedinvest.com/knowledge/scaling-smart-how-opal-built-a-10m-arr-business-in-just-2-years",
+   "source_type": "investor_case_study",
+   "published": "unknown",
+   "date_checked": "2026-12-11",
+   "limits": "Investor marketing page; company-reported. App Store listing not opened."
+  },
+  {
+   "claim": "Endel: pricing page 404 in late 2026; US annual tiers $34.99-$119.99.",
+   "verdict": "uncertain",
+   "correct_statement": "endel.io/pricing returned HTTP 404 on 2026-12-11 (confirmed). Annual price range $34.99-$119.99 and paywall details were not checked.",
+   "source_url": "https://endel.io/pricing",
+   "source_type": "vendor_website",
+   "published": "2026",
+   "date_checked": "2026-12-11",
+   "limits": "A 404 may be temporary or fetch-specific. Price range comes only from third-party reviews, not opened."
+  },
+  {
+   "claim": "Arc to Dia: May 2025 letter, Forstall saxophone vs piano quote, Dia dropping SwiftUI and TCA.",
+   "verdict": "verified",
+   "correct_statement": "Letter to Arc members (May 26, 2025): Forstall said Arc felt like 'a saxophone — powerful but hard to learn' and urged making it a piano. The letter says the team is 'sunsetting our use of TCA and SwiftUI to make Dia lightweight, snappy, and responsive.' Note: the letter is by CEO Josh Miller; the report's 'dropped' is accurate for Dia's Mac app.",
+   "source_url": "https://browsercompany.substack.com/p/letter-to-arc-members-2025",
+   "source_type": "company_letter (primary)",
+   "published": "2025-05-26",
+   "date_checked": "2026-12-11",
+   "limits": "Company statement of reasons, not an outcome test."
+  },
+  {
+   "claim": "Raycast 2.0 (May 2026): cross-platform rewrite; memory ~200-300 MB (v1) vs ~350-450 MB (v2).",
+   "verdict": "verified",
+   "correct_statement": "Raycast blog (May 14, 2026): v1 'around 200-300 MB after some usage'; v2 'around 350-450 MB in a similar scenario'. Stack: Swift/AppKit macOS host, C#/WPF Windows host, shared React+TypeScript WebView UI, Node backend, Rust core.",
+   "source_url": "https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+   "source_type": "company_blog (primary)",
+   "published": "2026-05-14",
+   "date_checked": "2026-12-11",
+   "limits": "Company's own measurement, no method given. Reddit backlash and iOS review claims in the report not checked."
+  },
+  {
+   "claim": "Gentler Streak: Apple Watch App of the Year 2022; ADA 2023 finalist; $129.99 lifetime. Not Boring Camera: Apple 2026 iPhone App of the Year.",
+   "verdict": "corrected",
+   "correct_statement": "Gentler Streak: Apple Design Awards 2023 newsroom lists it as a finalist in Visuals and Graphics (opened). Watch App of the Year 2022 appears in Apple's 2022 App Store Awards listing (seen in search only). Lifetime price: BGR (Jan 2023) said $139.99, an App Store tier shows $125.99/$179.99; $129.99 not found. Not Boring Camera iPhone App of the Year 2026: reported on Dec 3, 2026 by several outlets, but Apple's own page and the Mac Observer page were not opened (403). 12 click audio files per button not checked.",
+   "source_url": "https://www.apple.com/newsroom/2023/06/apple-announces-winners-of-the-2023-apple-design-awards",
+   "source_type": "vendor_documentation_and_press",
+   "published": "2022-2026",
+   "date_checked": "2026-12-11",
+   "limits": "Not Boring Camera win: press reports only, treat as probable. Awards show critical acclaim, not revenue effect."
+  }
+ ],
+ "contradictions": "Report 13 (lines 5-9, 296-303, 324-343) vs sources: (1) the 2x-5x figure has no source; (2) 38.7% top-decile hard paywall is compared with a freemium median (2.1%), which is not like-for-like (hard-paywall median is 10.7%); (3) Wadhwa & Zhang tested rounded vs non-rounded prices, not 9-endings; (4) 55% Day-0 applies only to 3-day trials (earlier research file); billing errors 32.2% vs 15.2%, not 31%/14%; (5) Flighty page says nothing about no card/no account; Family Lifetime ($449) no longer sold; (6) Superhuman's First Round Review piece does not discuss price; (7) Gentler Streak lifetime $129.99 not found ($139.99 in Jan 2023).",
+ "practical_effect": "When a rule cites pricing power from craft, ask for a source before writing a multiple; use 'design is associated with higher willingness to pay' and no 2x-5x, then check the output contains no unsourced multiplier. When a rule cites RevenueCat conversion figures, ask for the same-statistic comparison (median vs median) and the plan/trial length, then check the denominator is written beside the number. When citing price-quality or rounding research, state it as 'lab evidence on consumer goods', not app proof. Teardown pricing (Flighty, Gentler Streak, Endel) should be marked 'checked date and region'.",
+ "skill_section_affected": "references/pricing-and-paywall-evidence.md (or equivalent); any rule using RevenueCat benchmarks, round-number pricing, trial timelines or teardown examples.",
+ "gaps": "Not opened: Rao & Monroe full text, Voeckner & Hofmann full text, Wadhwa & Zhang full paper, Otter Growth/Botsi video, Superhuman original interview, Apple 2026 App Store Awards page, Flighty Family/Lifetime page, Opal App Store copy. Not checked: Not Boring Camera 12 click audio files, Flighty 15 flight phases, Endel annual price range, Raycast backlash claims, Craft Docs pricing. Billing-error figures cited from earlier research, not re-fetched.",
+ "uncertain": []
+}

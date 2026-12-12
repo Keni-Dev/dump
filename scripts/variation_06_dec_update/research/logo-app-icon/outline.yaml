@@ -1,0 +1,38 @@
+topic: "Logo and app icon skill: verify rule-worthy claims from the Gemini logo/icon report"
+generated: "2026-12-08"
+status: "complete"
+decision: >-
+  Decide whether a new standalone logo and app-icon skill should exist (reading brand-tokens.json),
+  and which licence, legal and platform-spec facts it may state as rules.
+input_report: "research/gemini-reports-2026-12/09-logo-app-icon.md (450 lines, read in full 2026-12-08)"
+prior_investigation: >-
+  research/asset-creation/results (Oct 2026): App_Icon_Splash_Launch, AI_Vector_Generation,
+  Icon_System_Selection, Free_AI_Image_Tools, Paid_AI_Tools_Comparison. Scope inspected; they list
+  tools and generic icon formats, with several fields marked uncertain. They did not verify licence terms,
+  Icon Composer facts or Android/Play/web specs. Not redone where already stated; re-checked where they conflict.
+platforms: "iPhone apps in SwiftUI; React Native/Expo (iOS and Android); websites. Flutter out of scope."
+boundary: "Fonts and colors come from brand-tokens.json (brand-kit session). Store screenshots belong to ui-visual-craft. Brand-board images belong to the global brandkit skill."
+time_range: "Platform, licence and legal facts: current as of 2026-12-08. Studies: any year."
+execution:
+  batch_size: 6
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Image model existence and commercial terms
+    file: Image_model_existence_and_commercial_terms.json
+    description: "Do GPT Image 2/2.5/2.6 (Sunburst/Flare), gpt-image-1 shutdown dates, Nano Banana 2/2.1/Pro, Recraft V4.1, Ideogram 4.5/4.6/Vector, Claude Design exist as named? Commercial-use and ownership terms from each vendor's own terms; Recraft free-plan ownership; SynthID."
+  - name: Vectorizer tools and licences
+    file: Vectorizer_tools_and_licences.json
+    description: "Potrace licence (GPL: output implications), VTracer licence and flags, Vectorizer.AI terms and output ownership, SVGO, PerfectVector benchmark independence, Illustrator Image Trace."
+  - name: Apple icon specs and Icon Composer
+    file: Apple_icon_specs_and_Icon_Composer.json
+    description: "1024 px sizes, .icon format, appearances (Default/Dark/Clear/Tinted), group limit, Mono, 65% glyph claim, text outlining, Xcode integration, actool/Assets.car, alternate icon sizes, macOS Tahoe icon jail, iOS 27 claims, HIG transparency/mask rules."
+  - name: Android adaptive and Play icon specs
+    file: Android_adaptive_and_Play_icon_specs.json
+    description: "108dp layers, 72dp viewport, 66dp safe zone, monochrome layer, Android 16 forced theming and Play policy dates, roundIcon rule, Play 512 px icon rules (alpha, size, corner radius, shadow)."
+  - name: Web favicon manifest and contrast specs
+    file: Web_favicon_manifest_and_contrast_specs.json
+    description: "Favicon file set, SVG dark-mode CSS, ICO sizes order, apple-touch-icon 180 px, maskable safe zone 40% radius, 'any maskable' advice, WCAG 1.4.11 non-text contrast and G207, brand-logo exemption."
+  - name: Copyright trademark and recognition research
+    file: Copyright_trademark_and_recognition_research.json
+    description: "USCO Jan 2025 Part 2 report; trademark search tools (USPTO, EUIPO eSearch plus, TMview, WIPO), Vienna 10th edition date, design codes; Henderson and Cote, Luffarelli x2, Janiszewski and Meyvis, Jiang; ASO icon conversion figures; Flarup pillars."

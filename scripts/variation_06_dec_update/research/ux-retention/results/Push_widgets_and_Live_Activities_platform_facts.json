@@ -1,0 +1,233 @@
+{
+ "item_name": "Push, widgets and Live Activities platform facts",
+ "decision_supported": "What the app may do with push permission prompts, quiet delivery, widgets and Live Activities on iOS and Android under platform rules, and which vendor push statistics may be quoted in the retention skill.",
+ "claims": [
+  {
+   "claim": "Apple App Review Guideline 4.5.4: push not required for the app to function; no promotions/direct marketing without explicit opt-in in the app UI and an in-app opt-out.",
+   "verdict": "verified",
+   "correct_statement": "Verbatim: 'Push Notifications must not be required for the app to function, and should not be used to send sensitive personal or confidential information. Push Notifications should not be used for promotions or direct marketing purposes unless customers have explicitly opted in to receive them via consent language displayed in your app's UI, and you provide a method in your app for a user to opt out from receiving such messages. Abuse of these services may result in revocation of your privileges.' Related: 2.5.16 widgets/extensions/notifications must relate to the app's content and functionality; 2.5.18 ads limited to the main app binary and must not appear in extensions, widgets or notifications.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "Apple primary doc",
+   "published": "live page (current at check)",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule (policy). Fetched first ~100k of 114k chars; 4.5.4 and 2.5.x were within that range."
+  },
+  {
+   "claim": "iOS: the system permission prompt shows only once; later requests do not prompt.",
+   "verdict": "verified",
+   "correct_statement": "Apple: 'The first time your app makes this authorization request, the system prompts the person to grant or deny the request and records that response. Subsequent authorization requests don't prompt the person.' People can change settings any time. Apple advises requesting in context (e.g. after the person schedules a first task) rather than automatically on first launch.",
+   "source_url": "https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. Page has no denial-recovery flow; opening the app's Settings page is common practice, not stated on that page."
+  },
+  {
+   "claim": "iOS provisional authorization delivers notifications quietly without a prompt.",
+   "verdict": "verified",
+   "correct_statement": "Pass .provisional to requestAuthorization: no permission dialog; the first call grants authorization automatically. Provisional notifications appear only in Notification Center history (no sound, banner or lock screen) and carry Keep / Turn Off buttons. If the person taps Keep they choose Deliver Immediately (still quiet by default: no alerts, sounds or badges unless they change settings) or Deliver in Scheduled Summary. Apple: you can request provisional authorization at first launch because the person is asked only when they actually receive a notification. The report's 'iOS 12+' is correct but not stated on the page I read.",
+   "source_url": "https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. Quiet delivery means low visibility; no data here on provisional-to-keep rates."
+  },
+  {
+   "claim": "iOS interruption levels (passive, active, time-sensitive, critical) and Focus/Scheduled Summary are officially documented.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's UNNotificationInterruptionLevel page defines: passive = added to the list without lighting the screen or sound; active = immediate, lights screen, may play sound; timeSensitive = as active and 'breaks through system notification controls'; critical = also bypasses the mute switch. The same docs list filterCriteria (Focus filtering) and relevanceScore (which notification is featured in the Scheduled Summary). The page I fetched does not describe how Scheduled Summary works, so I cannot quote an Apple statement on 'bypassing' it. Time-sensitive needs the Time Sensitive Notifications capability (from memory, not confirmed on page).",
+   "source_url": "https://developer.apple.com/documentation/usernotifications/unnotificationinterruptionlevel",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. Scheduled Summary behaviour detail not verified from Apple text. Report's claim that Duolingo 'exaggerated urgency to bypass Scheduled Summaries' is not supported by any doc here."
+  },
+  {
+   "claim": "Live Activity lifespan: 'up to 8 hours' active.",
+   "verdict": "corrected",
+   "correct_statement": "ActivityKit docs: 'A Live Activity can be active for up to eight hours unless its app or a person ends it before this limit. After the eight-hour limit, the system automatically ends the Live Activity, and immediately removes it from the Dynamic Island. However, the Live Activity remains on the Lock Screen until a person removes it or for up to four additional hours... a Live Activity remains on the Lock Screen for a maximum of 12 hours.' So max 8h active plus up to 4h lingering on Lock Screen (12h visible). HIG: 'work best for tracking short to medium duration activities that don't exceed eight hours'; ended activity removed at once from Dynamic Island/CarPlay, stays up to 4h on Lock Screen, Mac menu bar, watchOS Smart Stack. The report's '<=8h' is a design guideline plus a hard cap; it omits the 4h lingering.",
+   "source_url": "https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. HIG says 'defined beginning and end'. The 8h figure is both a system cap and a design guideline."
+  },
+  {
+   "claim": "HIG forbids ads/promotions in Live Activities and says avoid sensitive info.",
+   "verdict": "verified",
+   "correct_statement": "HIG: 'Don't use a Live Activity to display ads or promotions.' and 'Avoid displaying sensitive information. Live Activities are prominently visible and could be viewed by casual observers... display an innocuous summary and let people tap the Live Activity to view the sensitive information in your app.' Also: 'Update a Live Activity only when new content is available' and 'don't use push notifications alongside Live Activities for the same updates.'",
+   "source_url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Design guidance (HIG), not an App Review rule; App Review 2.5.16/2.5.18 separately restrict ads in widgets and notifications. Read via Apple's JSON mirror of the HIG page."
+  },
+  {
+   "claim": "Live Activity update budget/limits.",
+   "verdict": "uncertain",
+   "correct_statement": "The ActivityKit page I could read (first 100k of 137k chars) states a 4 KB combined limit for static + dynamic data and does not mention an update-frequency budget. Frequent-update opt-in key NSSupportsLiveActivitiesFrequentUpdates exists (listed in See Also). Exact push-update budget lives on the push-notifications ActivityKit page, which I did not open.",
+   "source_url": "https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Gap: open starting-and-updating-live-activities-with-activitykit-push-notifications for the budget wording."
+  },
+  {
+   "claim": "Android 13+ POST_NOTIFICATIONS runtime permission; notifications off by default for new installs.",
+   "verdict": "verified",
+   "correct_statement": "Android 13 (API 33)+ has a runtime permission POST_NOTIFICATIONS. 'If a user installs your app on a device that runs Android 13 or higher, your app's notifications are off by default.' Targeting 33+: the app controls when the dialog shows. Don't allow = all channels blocked (except exemptions such as media sessions and self-managed call apps). Foreground-service notices still appear in Task Manager. Swiping away the dialog leaves state unchanged. Google recommends waiting until the user has seen the app and asking in context.",
+   "source_url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule."
+  },
+  {
+   "claim": "Apps targeting API 32 or lower on Android 13+.",
+   "verdict": "verified",
+   "correct_statement": "The system shows the dialog automatically: the first time the app starts an activity after creating a notification channel (usually app startup; in single-activity apps when MainActivity starts). Caution: if the user taps Don't allow even once, they are not prompted again until reinstall or until the app targets 33+. Existing apps upgraded to Android 13 are pre-granted if they already had a channel and the user had not disabled notifications; a prior denial persists.",
+   "source_url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "So the 'timing control' benefit requires targeting API 33+ (Play Store now requires recent targets, so most new apps do)."
+  },
+  {
+   "claim": "How Android 14-16 treat the notification permission.",
+   "verdict": "uncertain",
+   "correct_statement": "Google's permission page (current version) describes no separate Android 14/15/16 change to POST_NOTIFICATIONS itself. The only Android 16-specific item on the page: for Live Updates also check NotificationManager.canPostPromotedNotifications. I did not find an official doc stating other changes (e.g. notification cooldown/auto-grouping on 15/16), so I make no claim.",
+   "source_url": "https://developer.android.com/develop/ui/views/notifications/notification-permission",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Gap: check Android 14/15/16 behavior-change pages if the skill needs more."
+  },
+  {
+   "claim": "Android notification channels are mandatory and user-controlled.",
+   "verdict": "verified",
+   "correct_statement": "From API 26, all notifications must be assigned to a channel; when targeting 26+, a notification posted without a valid channel 'doesn't appear and the system logs an error'. After creation you can't change importance or sound/vibration; only name and description. The user has final control per channel in system settings (shown as 'categories'). Deleted-channel count is shown in settings as spam prevention. Practical effect: split promo vs transactional vs streak reminders into separate channels so users can mute one type without blocking all.",
+   "source_url": "https://developer.android.com/develop/ui/views/notifications/channels",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule."
+  },
+  {
+   "claim": "Android 16 Live Updates (promoted ongoing notifications).",
+   "verdict": "verified",
+   "correct_statement": "Android 16 (API 36)+ promoted notifications: need POST_PROMOTED_NOTIFICATIONS (normal permission), setRequestPromotedOngoing, ongoing, a content title, a supported style (standard, BigText, Call, Progress, Metric), no custom RemoteViews, not colorized, channel not IMPORTANCE_MIN. Use for ongoing, user-initiated, time-sensitive activities. Appropriate: navigation, calls, rideshare, food delivery. Inappropriate: 'Ads, promotions, chat messages, alerts, upcoming calendar events, and quick access to app features.' Not for package tracking. Users can disable per app; don't repost dismissed ones. OEMs may add criteria.",
+   "source_url": "https://developer.android.com/develop/ui/views/notifications/live-update",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. A habit/streak reminder does not qualify. Both iOS and Android forbid promo use."
+  },
+  {
+   "claim": "iOS: an app cannot prompt the user to add its Home Screen widget.",
+   "verdict": "uncertain",
+   "correct_statement": "I did not open an Apple page that states this; I found no Apple API or guideline for an in-app 'add widget' prompt, which is consistent with the report. Treat as 'no documented API' rather than 'proven impossible'. Apple App Review 2.5.16 requires widgets to relate to app content; 2.5.18 bars ads in widgets.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "Apple primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Absence of evidence. Not verified against WidgetKit docs."
+  },
+  {
+   "claim": "Android: an app can ask the launcher to pin a widget.",
+   "verdict": "verified",
+   "correct_statement": "AppWidgetManager.requestPinAppWidget(ComponentName provider, Bundle extras, PendingIntent successCallback): 'Request to pin an app widget on the current launcher. It's up to the launcher to accept this request (optionally showing a user confirmation).' isRequestPinAppWidgetSupported() returns true if the default launcher supports it (false if launcher doesn't, or App Lock is on); re-query in onResume before showing the option. API level not captured in my read (I recall API 26).",
+   "source_url": "https://developer.android.com/reference/android/appwidget/AppWidgetManager",
+   "source_type": "Android primary doc",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Platform rule. Launcher decides; users still confirm."
+  },
+  {
+   "claim": "Expo: expo-notifications permission API supports iOS provisional and Android 13 prompt.",
+   "verdict": "verified",
+   "correct_statement": "requestPermissionsAsync() asks for alert, badge and sound; pass an ios object to customize; ios.allowProvisional = 'The ability to post noninterrupting notifications provisionally to the Notification Center' with status PROVISIONAL. Android: the permission prompt 'will not appear until at least one notification channel is created' (call setNotificationChannelAsync first, also before getting a push token). Remote push is unavailable in Expo Go on Android from SDK 53; needs a development build.",
+   "source_url": "https://docs.expo.dev/versions/latest/sdk/notifications/",
+   "source_type": "Expo docs (library primary doc)",
+   "published": "live page",
+   "date_checked": "2026-12-08",
+   "limits": "Fetched first 100k of 124k chars; page does not name POST_NOTIFICATIONS itself."
+  },
+  {
+   "claim": "Airship 2025 median push opt-in: 48.85% iOS, 53.3% Android.",
+   "verdict": "uncertain",
+   "correct_statement": "Could not open the gated 2026 Airship report (airship.com page shows no values), so the numbers are not confirmed at the source. A search summary says Airship's median Android rate went 71.3% (2023) -> 59.5% (2024) -> 53.3% (2025) with iOS about flat; the 2025 Airship PDF (2024 data) chart is consistent with 71.3 -> 59.5 for Android but I could not read iOS cleanly. Source definition (2025 PDF): opt-in = 'percentage of an app's audience that has opted in', monthly rates averaged over 12 months; apps with >=1,000 active users and >=1,000 cumulative pushes in a month; Jan-Dec 2024 data; >9 billion app users, thousands of apps, 13 verticals, Airship customer apps only. The 2026 blog says 681 billion pushes to 3 billion+ users, 15 verticals, 'near parity' for iOS/Android, no percentages. Do not use 81% Android (legacy). The report's 'down from 59.5% a year earlier' fits the chain above.",
+   "source_url": "https://www.airship.com/resources/mobile-app-push-notification-benchmarks-2026/",
+   "source_type": "Vendor report (Airship; gated)",
+   "published": "2026-03-31 (blog); 2025 report dated 2025-03",
+   "date_checked": "2026-12-08",
+   "limits": "Company/vendor claim, own customers only (not market-wide), medians across apps, not RCT. Denominator = audience of each app (includes installed users, not only active). Use as rough context: roughly half of users opt in; do not quote decimals."
+  },
+  {
+   "claim": "'71% of app uninstalls are triggered by a push notification' (Reteno 2026).",
+   "verdict": "uncertain",
+   "correct_statement": "Newly's guide attributes it to 'Reteno's 2026 guide', but Reteno's own 'Push Notification Best Practices: Ultimate Guide for 2026' does not contain the statistic (I searched the page: absent). No original study, sample or method found. Do not use.",
+   "source_url": "https://reteno.com/blog/push-notification-best-practices-ultimate-guide-for-2026",
+   "source_type": "Vendor blog (secondhand via newly.app)",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Company/vendor claim, original not found; likely a recycled marketing stat. Also logically odd: uninstalls cannot be 'triggered by a push' for users who disabled push."
+  },
+  {
+   "claim": "'6+ pushes/week = 3.4x uninstall risk' and '2-5 weekly pushes = 46% opt-outs'.",
+   "verdict": "uncertain",
+   "correct_statement": "Neither figure appears in Newly's guide or Reteno's guide (checked both), nor in a web search. No original found. Do not use as a number; the direction (more frequent pushes raise opt-outs) is generally claimed by vendors but is not proven here.",
+   "source_url": "https://newly.app/guides/push-notifications",
+   "source_type": "Vendor blog",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Company/vendor claim; no source located; not causal."
+  },
+  {
+   "claim": "Copy <=7 words = +94% engagement; 1-2 emojis = +91% opens (3+ = +17%).",
+   "verdict": "uncertain",
+   "correct_statement": "Not found in Reteno or Newly guides (Newly says only that <=10 words get the best CTR, no 94%) and not found by search. Report cites Amra & Elma/Newly compilations; the originals were not located.",
+   "source_url": "https://newly.app/guides/push-notifications",
+   "source_type": "Vendor blog compilation",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Company/vendor claim; aggregated, no sample or method; not causal. Do not use the numbers."
+  },
+  {
+   "claim": "Duolingo widget blog: half of learners with the widget have a 6-month streak.",
+   "verdict": "corrected",
+   "correct_statement": "Original wording (blog post 2023-08-29, Mansur and Shuttleworth): 'Fun fact: half of the learners with the widget installed have a streak of at least 6 months!' The post also says widget users had 'far better retention on Duolingo, even when controlling for the fact that learners who add the widget tend to be more committed to begin with.' So the 50% is a descriptive fact, and the authors themselves acknowledge self-selection; the controlled retention claim has no effect size in the quote I got. Report's 'blog reports' is accurate; calling widgets better than push is not in the source.",
+   "source_url": "https://blog.duolingo.com/widget-feature/",
+   "source_type": "Company blog (first-party)",
+   "published": "2023-08-29",
+   "date_checked": "2026-12-08",
+   "limits": "Correlation / company claim. Self-selected committed users; 'controlling' method and size not given in what I read. Not an experiment."
+  },
+  {
+   "claim": "Duolingo accused of using Live Activities for Dynamic Island ads / bypassing Scheduled Summary (Reddit).",
+   "verdict": "uncertain",
+   "correct_statement": "Only a Reddit thread (r/apple, 2026) was cited; my tools could not open Reddit and I found no statement from Duolingo or Apple. Treat as an unverified user rumor. Note Apple HIG and App Review rules would prohibit promo Live Activities regardless.",
+   "source_url": "https://www.reddit.com/r/apple/comments/1q298ib/duolingo_accused_of_using_ios_live_activities_for/",
+   "source_type": "Social media post (unopened)",
+   "published": "2026",
+   "date_checked": "2026-12-08",
+   "limits": "Unverified rumor; not usable as evidence of backlash size or of what Duolingo did."
+  }
+ ],
+ "contradictions": [
+  "Report says Live Activities last '<=8 hours' only; Apple adds up to 4 more hours on the Lock Screen (12h max visible).",
+  "Report cites Duolingo's widget stat as supporting 'widgets outperform push'; the source only gives a descriptive stat and itself notes self-selection. No source compares widgets to push.",
+  "Report cites 71% / 3.4x / +94% / +91% to Reteno, Amra & Elma and Newly; none of these appear in Reteno's own guide or in Newly's guide.",
+  "Airship's 2025 PDF says apps targeting Android 13+ must obtain consent; apps targeting lower API levels still get an automatic dialog at first channel creation, so 'Android 13+ enforced explicit dialogs' is only partly right."
+ ],
+ "practical_effect": "Ask for push permission in context after first value (Apple and Google both advise this); on iOS consider provisional authorization to send quiet notifications first, since the system asks only once. Create separate Android channels (promo, reminders, transactional) because users can mute each. Target API 33+. Keep push optional (4.5.4) and no promotions without in-app consent and opt-out. Live Activities only for real events with a start and end, no promos or private data. Android Live Updates have the same limits and do not fit streak reminders. Widget: Android can request pinning (launcher confirms); iOS has no documented prompt, so teach via in-app guidance. Do not quote the 71%, 3.4x, 94% or 91% figures; use Airship opt-in only as 'about half'.",
+ "skill_section_affected": "Push notification, widget and Live Activity engineering (report lines 90-110) and platform-limits table rows for Live Activities/widgets.",
+ "gaps": [
+  "Airship 2026 report is gated; 48.85/53.3 not confirmed at source.",
+  "ActivityKit push update budget not read.",
+  "Apple text on Scheduled Summary not read; Time Sensitive entitlement not confirmed.",
+  "No Apple doc found on iOS widget prompting; not checked WidgetKit docs.",
+  "Android 14-16 notification-permission behavior changes not found beyond Live Updates.",
+  "Reddit thread and originals of 71%, 3.4x, 94%, 91% not found."
+ ],
+ "uncertain": []
+}

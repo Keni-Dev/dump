@@ -1,0 +1,86 @@
+{
+ "report_claims": "Section 'Mobile': custom iOS fonts must use relativeTo: so Dynamic Type works up to AX5; Android should be tested at font scale 2.0; React Native/Expo font scaling (allowFontScaling, maxFontSizeMultiplier, expo-font).",
+ "verdict": [
+  {
+   "claim": "SwiftUI Font.custom(_:size:relativeTo:) makes a custom font scale with Dynamic Type",
+   "status": "verified",
+   "correction": "Apple doc: 'Create a custom font with the given name and size that scales relative to the given textStyle.' Available iOS 14+. Plain Font.custom(_:size:) is also scaled by default in modern SwiftUI, but I did not verify that; relativeTo: is the documented explicit route. Apple HIG says custom fonts must implement the same Dynamic Type behaviour as system fonts."
+  },
+  {
+   "claim": "Dynamic Type reaches AX5; default Body is 17pt",
+   "status": "verified",
+   "correction": "HIG tables: iOS default size 17pt (minimum 11pt); Body is 14 (xSmall) up to 23 (xxxLarge) and 28/33/40/47/53pt at AX1-AX5. So AX5 Body is about 3.1x the default. HIG: system text styles support Dynamic Type and larger accessibility sizes where available."
+  },
+  {
+   "claim": "React Native Text: allowFontScaling and maxFontSizeMultiplier",
+   "status": "verified",
+   "correction": "allowFontScaling: boolean, default true. maxFontSizeMultiplier: default undefined, inherits from parent or global default; 0 = no max; >=1 sets cap when allowFontScaling is on."
+  },
+  {
+   "claim": "Expo loads custom fonts with useFonts or the expo-font config plugin",
+   "status": "verified",
+   "correction": "expo docs: useFonts loads async at runtime (works in Expo Go, web); config plugin embeds fonts at build time (ttf/otf on iOS and Android, woff/woff2 iOS only), needs a development build, not Expo Go, native only. Use SplashScreen.preventAutoHideAsync/hideAsync or return null until loaded. Docs do not cover font scaling."
+  },
+  {
+   "claim": "Android should be tested at font scale 2.0 (200%)",
+   "status": "verified",
+   "correction": "Android developer docs (Android 14 features): system supports font scaling up to 200% with a nonlinear curve; large text grows less than small text; test at 200%; use sp for text and line height; scaledDensity deprecated in API 34. Compose-specific advice ignored."
+  },
+  {
+   "claim": "Web: text must work at 200% (WCAG 1.4.4)",
+   "status": "verified",
+   "correction": "WCAG 2.2 SC 1.4.4 (AA): text resizable up to 200% without assistive technology, no loss of content or function; full-page zoom is a sufficient technique. The page lists em/percent techniques and does not mention rem; rem is a sensible practice, not a WCAG requirement."
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:)",
+   "title": "custom(_:size:relativeTo:)",
+   "publisher": "Apple Developer Documentation",
+   "date_checked": "2026-12-07",
+   "supports": "Method scales relative to the given text style; iOS 14+."
+  },
+  {
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "title": "Typography",
+   "publisher": "Apple Human Interface Guidelines",
+   "date_checked": "2026-12-07",
+   "supports": "Default 17pt, minimum 11pt on iOS; Dynamic Type Body size table xSmall to AX5 (53pt); custom fonts must support Dynamic Type; test larger accessibility sizes."
+  },
+  {
+   "url": "https://reactnative.dev/docs/text",
+   "title": "Text",
+   "publisher": "React Native docs",
+   "date_checked": "2026-12-07",
+   "supports": "allowFontScaling default true; maxFontSizeMultiplier semantics."
+  },
+  {
+   "url": "https://docs.expo.dev/develop/user-interface/fonts/",
+   "title": "Fonts",
+   "publisher": "Expo docs",
+   "date_checked": "2026-12-07",
+   "supports": "useFonts runtime loading; expo-font config plugin embedding; splash screen pattern."
+  },
+  {
+   "url": "https://developer.android.com/about/versions/14/features",
+   "title": "Android 14 features and APIs",
+   "publisher": "Android Developers (via search summary, page not opened in full)",
+   "date_checked": "2026-12-07",
+   "supports": "Font scaling up to 200%, nonlinear scaling curve, test at 200%, sp for lineHeight."
+  },
+  {
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+   "title": "Understanding SC 1.4.4 Resize Text",
+   "publisher": "W3C WAI",
+   "date_checked": "2026-12-07",
+   "supports": "200% requirement, zoom as sufficient technique."
+  }
+ ],
+ "limits": "Android claim read from a search summary of the official page, not the page itself (two direct fetches 404). Apple HIG Dynamic Type values are for iOS/iPadOS; the HIG fetched page text is the markdown rendering. Did not test on device. React Native iOS uses its own multiplier behaviour per platform; Android system font scale beyond 200% via Display settings is not covered. Expo variable-font and SDK-specific details change by SDK version.",
+ "skill_rule": "When a design specifies type sizes for a phone app, do define each role as a text style with a base size (SwiftUI: Font.custom(name,size:,relativeTo:) or system styles; RN: allowFontScaling on with a maxFontSizeMultiplier cap only where layout truly breaks; web: rem units) rather than fixed px, then check the layout at iOS AX5, Android font scale 200% and browser 200% zoom for clipping, truncation and overlap. When loading custom fonts in Expo, do embed them through the expo-font config plugin (or useFonts with splash screen held), then check that no first frame renders in a fallback font.",
+ "platform_scope": "SwiftUI: relativeTo + text styles, test up to AX5. React Native/Expo: allowFontScaling (default true), maxFontSizeMultiplier, expo-font plugin or useFonts; Android scaling up to 200% applies to RN on Android. Web: rem/em and WCAG 1.4.4 at 200% zoom. Flutter/Compose ignored.",
+ "existing_library_conflict": "Conflict: 02_emotional_spec.md lines 99-108 and 395-415 give fixed px sizes (mobile Body 15px, Small 13px, Caption 11px) with no Dynamic Type or font-scale guidance, and its font-loading section covers only web woff2/font-display. Apple's default iOS Body is 17pt (the spec's mobile Body L is 17 but Body is 15), and Apple's minimum is 11pt, matching visual-craft.md's 11px review floor only as a floor at default size; at scaled sizes the floor should be checked after scaling. Spec needs a note that sizes are base sizes at default scale.",
+ "uncertain": [
+  "limits"
+ ]
+}

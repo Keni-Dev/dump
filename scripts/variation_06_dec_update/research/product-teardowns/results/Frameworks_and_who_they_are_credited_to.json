@@ -1,0 +1,113 @@
+{
+  "item_name": "Frameworks and who they are credited to",
+  "decision_supported": "Which named frameworks the product-teardown skill may cite, how to word each credit, and which supporting numbers and examples are safe to keep.",
+  "claims": [
+    {
+      "claim": "Superhuman PMF engine: 40% 'very disappointed' threshold from Sean Ellis; score raised from 22% to 58%; four questions; 50/50 roadmap split; ~30 responses per segment; PMF 'within a year'; 'dipping toward ~47%' when expanding to new personas.",
+      "verdict": "corrected",
+      "correct_statement": "Author is Rahul Vohra (Superhuman CEO), First Round Review, 12 Nov 2018. He credits Sean Ellis: after benchmarking nearly a hundred startups Ellis 'found that the magic number was 40%'. Score was 22% when work began (summer 2017) and 'within just three quarters' nearly doubled to 58% (33% after first segmentation step). Survey has four questions (Q1 'How would you feel if you could no longer use Superhuman?' very/somewhat/not disappointed; Q2 who benefits most; Q3 main benefit; Q4 how to improve). Half-and-half roadmap split is stated. The article does NOT say '30 responses per segment' (it says results become 'directionally correct around 40 respondents', with only 100-200 users polled), does NOT mention 47%, and says three quarters not 'a year' / '56%-58%'. 'After 2-3 weeks and 20+ core actions' was not checked here.",
+      "source_url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+      "source_type": "company post by the framework's author (founder essay)",
+      "published": "2018-11-12",
+      "date_checked": "2026-12-11",
+      "limits": "Self-reported by Superhuman's CEO, unaudited; 22%->58% is a before/after on one company's own survey (no control group; the score changed while the surveyed population and product also changed), so it shows a method was used, not that the method caused the rise. Sample size for the 22% result not given. The 47% and 30-response figures came via a secondary source (Gavel) in the report and were not found in the author's text."
+    },
+    {
+      "claim": "Sequoia Arc PMF framework has three archetypes Hair on Fire / Hard Fact / Future Vision; examples in report: Zoom, Rippling (Hair on Fire), Notion, mymind (Hard Fact), iPhone, Apple Vision Pro (Future Vision).",
+      "verdict": "corrected",
+      "correct_statement": "The three archetype names and one-line definitions are correct (Hair on Fire: clear, urgent need; Hard Fact: pain universally accepted as a hard fact of life; Future Vision: enable a new reality through visionary innovation). Sequoia's own examples differ: Hair on Fire = Wiz and Rippling; Hard Fact = Square (Block), HubSpot, Uber, Salesforce; Future Vision = Nvidia and OpenAI (Apple and Google Glass also discussed). Zoom, Notion, mymind, iPhone and Apple Vision Pro were not found in the Sequoia text fetched; only Rippling matches. The report's examples are not Sequoia's (likely from the Scribd/techflowpost secondary sources it cites).",
+      "source_url": "https://www.sequoiacap.com/article/pmf-framework/",
+      "source_type": "company article by the framework's author (Team Sequoia)",
+      "published": "2024-04-09 (byline; the page metadata showed 2026-12-11, conflicting)",
+      "date_checked": "2026-12-11",
+      "limits": "Fetched text was a summarised reading of the page, not a full manual read. Page metadata date conflicts with the byline date. Examples are Sequoia's choices, not evidence the framework predicts anything."
+    },
+    {
+      "claim": "Sequoia 'Four Terrifying Questions': (1) What is my company's right to exist? (2) Do people care enough? (3) Does my product actually change behavior? (4) Will customers pay enough to build a real business?",
+      "verdict": "verified",
+      "correct_statement": "Part 2 article 'The PMF Terrifying Questions Framework' (Team Sequoia) headings: 'What is my company's right to exist?', 'Do people care enough?' (body: '...about the problem you're solving?'), 'Does my product actually change behavior?', 'Will customers pay enough to build a business?' (body: 'Will people pay enough for it to build a real business?'). The report's wording is a close paraphrase. Part 2 examples are Nubank, DoorDash, Dropbox, Block/Square, Robinhood; it does not tie the questions to the three archetypes. The report says founders must answer them 'across all three paths'; that linkage was not found in Part 2. Report's use of 'sequentially' also not confirmed.",
+      "source_url": "https://www.sequoiacap.com/article/pmf-framework-2/",
+      "source_type": "company article by the framework's author (Team Sequoia)",
+      "published": "2024 (page metadata showed 2026-12-11; original date not confirmed)",
+      "date_checked": "2026-12-11",
+      "limits": "Publication date unconfirmed (metadata unreliable). Question wording in the report is a merge of heading and body text."
+    },
+    {
+      "claim": "Nielsen Norman Group 10 usability heuristics (exact list, year) and the 0-4 severity scale.",
+      "verdict": "corrected",
+      "correct_statement": "NN/g page lists: 1 Visibility of System Status; 2 Match Between the System and the Real World; 3 User Control and Freedom; 4 Consistency and Standards; 5 Error Prevention; 6 Recognition Rather than Recall; 7 Flexibility and Efficiency of Use; 8 Aesthetic and Minimalist Design; 9 Help Users Recognize, Diagnose, and Recover from Errors; 10 Help and Documentation. The report's #9 'Error recovery' and #10 'Contextual help' are paraphrases, not NN/g names (#10 is 'Help and Documentation'; contextual tooltips is the report's own adaptation). Dates: Nielsen developed them with Rolf Molich in 1990; NN/g page dated 24 Apr 1994, last reviewed 30 Jan 2024 (names/descriptions updated by Kate Moran and Feifei Liu). Severity scale (Nielsen, 'Severity Ratings for Usability Problems', 1 Nov 1994): 0 not a usability problem; 1 cosmetic only; 2 minor, low priority; 3 major, high priority; 4 usability catastrophe, must fix before release. Report's labels ('Catastrophe, Major, Minor, Cosmetic, None') match in substance. Note the original scale is for rating findings and NN/g pairs it with frequency/impact/persistence.",
+      "source_url": "https://www.nngroup.com/articles/ten-usability-heuristics/ ; https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+      "source_type": "company/author's own text (NN/g)",
+      "published": "1994-04-24 (heuristics page; last reviewed 2024-01-30); severity article 1994-11-01",
+      "date_checked": "2026-12-11",
+      "limits": "Severity page was read via a summarising fetch; the 1990 Molich-Nielsen origin comes from the NN/g page. The report cites Fleck AI and Medium as sources; those were not used."
+    },
+    {
+      "claim": "Kano model: original author Noriaki Kano, year; categories Must-Be, Performance, Attractive, Indifferent, Reverse.",
+      "verdict": "corrected",
+      "correct_statement": "Original paper: Kano N., Seraku N., Takahashi F., Tsuji S. (1984), 'Attractive Quality and Must-Be Quality' (Japanese: 魅力的品質と当り前品質), Journal of the Japanese Society for Quality Control, vol. 14 no. 2, pp. 147-156. It was co-authored by four people, so 'Noriaki Kano' alone is incomplete; the work was presented in October 1982 per a secondary note. The abstract names attractive, must-be and one-dimensional categories 'and so on'. 'Performance' is the common later label for one-dimensional; 'Indifferent' and 'Reverse' appear in later practitioner versions and were not confirmed in the abstract. The report cites vibe.us (a blog) for the model; the 1984 abstract is the proper source. 'Delighter decay into Must-Be' is not in the abstract.",
+      "source_url": "https://www.jstage.jst.go.jp/article/quality/14/2/14_KJ00002952366/_article/-char/en",
+      "source_type": "journal abstract (J-STAGE), original paper",
+      "published": "1984",
+      "date_checked": "2026-12-11",
+      "limits": "Only the abstract was read; full text is restricted. Page numbers on Wikipedia differ (39-48); J-STAGE/CiNii say 147-156. Category names beyond the abstract, and decay over time, not verified in the original."
+    },
+    {
+      "claim": "Jobs-to-be-Done 'Four Forces' (Push, Pull, Anxiety, Habit) credited to Bob Moesta / Chris Spiek; formula Push + Pull > Anxiety + Habit.",
+      "verdict": "verified",
+      "correct_statement": "jobstobedone.org, a site run by Bob Moesta and Chris Spiek ('Taught by Bob Moesta & Chris Spiek'), says they developed the four-forces model as part of the Jobs-to-be-Done interviewing (switch interview) method, notes it is often misattributed, and states 'Push + Pull > Anxiety + Habit -> the switch happens'. Definitions: Push = problem with current situation; Pull = magnetism of the new solution; Anxiety = fear about the unproven choice; Habit = comfort of what they know. The site describes the broader theory as growing out of Moesta's and Clayton Christensen's work in the 1990s; Christensen is not credited with the diagram itself. The report's mapping of Anxiety/Habit fixes (undo, importers) is the report's own design advice, not from the source. Re-Wired Group site timed out; not checked directly.",
+      "source_url": "https://jobstobedone.org/the-four-forces/",
+      "source_type": "framework authors' own site",
+      "published": "undated (footer 2026)",
+      "date_checked": "2026-12-11",
+      "limits": "The authors' own site is not independent. No page date. The Switch interview timeline credit and Re-Wired Group linkage rest on the same site plus a search summary. Diagram origin date not found."
+    },
+    {
+      "claim": "'100ms rule' credited to Paul Buchheit; Superhuman tightened to under 50ms and renderer under 32ms.",
+      "verdict": "corrected",
+      "correct_statement": "Superhuman's blog (author Christina Marfice, 28 Jun 2022) credits Paul Buchheit ('Gmail creator') with the 100ms threshold where interactions 'feel instantaneous', but its source is a 19 Oct 2019 tweet by Karan Ganesan quoting Buchheit, not Buchheit's own text. Blog says Superhuman 'treats the 100ms rule as the maximum' and 'aims for latency less than 50ms whenever possible'. The under-32ms (1-2 Chrome frames) claim is from Rahul Vohra's 14 Aug 2019 tweet about a new renderer. So 50ms is a stated goal, and 32ms is a founder tweet about one renderer, not a measured guarantee. The report says Superhuman 'formalized' Buchheit's rule: closer to 'adopted and tightened'.",
+      "source_url": "https://blog.superhuman.com/superhuman-is-built-for-speed/",
+      "source_type": "company blog (Superhuman)",
+      "published": "2022-06-28",
+      "date_checked": "2026-12-11",
+      "limits": "Credit to Buchheit is second-hand (company blog citing a tweet quoting him); Buchheit's own original statement was not located. Latency figures are company claims, not independent measurements."
+    },
+    {
+      "claim": "'Screenshot Test' credited to Figma CPO Yuhki Yamashita; Dev Mode deliberately abandoned the infinite canvas.",
+      "verdict": "corrected",
+      "correct_statement": "First Round Review interview with Yamashita quotes him: 'What's the one screenshot that's completely self-explanatory?' and summarises it as a litmus test of whether a product's value can be shown in one self-evident screenshot. So the credit is right, but the report's definition (any observer instantly parses the mental model and focal action) is broader than his text. The article says Yamashita expected new products to use an infinite canvas and 'developers found a blank canvas really hard to navigate'; it does not say the team abandoned the canvas for Dev Mode. The report's '3-Second Clarity' rule is not part of this test. Page showed no byline or date.",
+      "source_url": "https://review.firstround.com/lessons-in-product-scaling-and-storytelling-from-figmas-cpo/",
+      "source_type": "interview published by First Round Review",
+      "published": "undated on page",
+      "date_checked": "2026-12-11",
+      "limits": "No publication date found on the fetched page. The Dev Mode canvas change may be documented elsewhere (Figma) but was not in this source."
+    },
+    {
+      "claim": "Superhuman 'Single Decisive Reason' (SDR) method; rejecting 'blended reasoning'.",
+      "verdict": "corrected",
+      "correct_statement": "Superhuman's blog post (Rahul Vohra, 6 May 2021) credits the idea to Reid Hoffman ('Reid Hoffman's Single Decisive Reason (SDR) principle', linking an HBR piece by Hoffman) and uses 'blended reasoning' to mean deciding with multiple justifications, linking it to Taleb's Antifragile. Superhuman popularised and applied it, but it is not Superhuman's invention. The method as written: group your reasons, ask which category matters most; that is the SDR. The report's 'scope features via SDR' and 'Linear adversarial check' pairing is the report's own recommendation.",
+      "source_url": "https://blog.superhuman.com/single-decisive-reason-decision-making-for-fast-scaling-startups/",
+      "source_type": "company blog (Superhuman)",
+      "published": "2021-05-06",
+      "date_checked": "2026-12-11",
+      "limits": "Hoffman's own HBR text was not opened, so the Hoffman attribution rests on Superhuman's post only."
+    }
+  ],
+  "contradictions": [
+    "Report says Superhuman PMF rose 22% to 56%-58% 'within a year'; the author's article says 22% to 58% in 'three quarters'.",
+    "Report gives Sequoia archetype examples (Zoom, Notion, mymind, iPhone, Vision Pro) that do not match Sequoia's own (Wiz, Rippling; Square, HubSpot, Uber, Salesforce; Nvidia, OpenAI).",
+    "Report credits SDR to Superhuman; Superhuman's own post credits Reid Hoffman.",
+    "Report says Dev Mode 'deliberately abandoned' the infinite canvas; the First Round interview only says developers found a blank canvas hard to navigate."
+  ],
+  "practical_effect": "Keep all framework names. Fix credits: SDR to Reid Hoffman (popularised by Superhuman); Kano to Kano and co-authors 1984; Four Forces to Moesta and Spiek; NN/g heuristics use NN/g's exact names (#9, #10) and note 1990/1994 origin and Jan 2024 review. Use Sequoia's own archetype examples. Drop the '30 responses per segment' and '~47%' as framework facts (not in Vohra's text; he says about 40 respondents is directionally useful). Treat 22% to 58% as a self-reported before/after, not proof of cause.",
+  "skill_section_affected": "Idea selection and PMF heuristics (Sequoia archetypes, Superhuman 40% engine); UX audit rubric items 3, 4 and 10 (Four Forces, Nielsen heuristics, Kano, severity); craft section (100ms rule, Screenshot Test); scoping rule 7 (SDR); source list.",
+  "gaps": [
+    "Paul Buchheit's own statement of the 100ms threshold not found; credit is second-hand.",
+    "Kano full 1984 text restricted; Indifferent/Reverse categories and delighter decay not verified in the original.",
+    "Superhuman '2-3 weeks and 20+ core actions' and Gavel/refiner secondary sources not checked.",
+    "Sequoia part 2 publication date unclear; page metadata unreliable.",
+    "Reid Hoffman's HBR piece not opened.",
+    "Re-Wired Group site did not load."
+  ],
+  "uncertain": []
+}

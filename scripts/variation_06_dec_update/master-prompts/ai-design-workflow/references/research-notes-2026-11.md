@@ -1,0 +1,21 @@
+# Research notes for the November 2026 refresh
+
+Checked 15 November 2026. These are targeted source summaries and proposed transfers. Historical research reports remain unchanged. Current page text was inspected; no new Mercury runtime measurements or participant study were performed. Mercury examples are reused from the HRIS screenshots and recorded prior inspection. Company spending and hidden usability results are not established.
+
+| Source | What it contributes | Limit |
+| --- | --- | --- |
+| [Competitive Usability Evaluations](https://www.nngroup.com/articles/competitive-usability-evaluations/) (REFRESH01) | Compare comparable tasks across a small set of alternatives; distinguish expert review from participant testing. | No proof that a particular reference will work for this audience. |
+| [Color](https://atlassian.design/foundations/color/) (REFRESH02) | Separate semantic roles, neutral/accent use, emphasis and interaction states. | Atlassian token values and brand roles are contextual, not a mandatory palette. |
+| [Spacing](https://atlassian.design/foundations/spacing/) (REFRESH03) | Use a consistent spacing scale and tokens to support composition and density. | Its 8px base is an implementation choice for its system, not a universal rule. |
+| [Typography](https://atlassian.design/foundations/typography/) (REFRESH04) | Coordinate readable type, hierarchy and spacing for context. | Does not authorize copying proprietary brand fonts or mandate a family for other products. |
+| [Applying typography](https://atlassian.design/foundations/typography/applying-typography/) (REFRESH05) | Assign text styles and weights by role and content context. | Its token scale is not an accessibility certification or a universal scale. |
+| [Iconography](https://atlassian.design/foundations/iconography/) (REFRESH06) | Use understandable icons intentionally and as a coherent set. | A familiar icon in one audience may require a text label in another. |
+| [Button usage](https://atlassian.design/components/button/usage) (REFRESH07) | Use primary emphasis for the main action in a page or decision area. | Requires adaptation to task and surrounding controls. |
+| [Data table guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines) (REFRESH08) | Tables support comparison; toolbars, density choices and expansion serve different needs. | No universal column order, row height or evidence of HRIS user performance. |
+| [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/) (REFRESH09) | Keep frequent needs available; reveal secondary options through a clear trigger. | The primary/secondary split needs task evidence; essential warnings must not disappear. |
+| [Details](https://design-system.service.gov.uk/components/details/) (REFRESH10) | Make optional detail discoverable without giving it the same prominence as the main task. | Service context; not a reason to hide information most people need. |
+| [Using moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) (REFRESH11) | Observe participants attempting tasks and record their behavior and difficulties. | No participants were recruited or tested for this kit refresh. |
+| [Understanding SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) (REFRESH12) | WCAG 2.2 AA specifies 24 by 24 CSS pixels with defined exceptions including spacing. | This explanatory page is informative; a preferred 44px mobile target is not the universal AA minimum. |
+| [Understanding SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) (REFRESH13) | The Level AAA criterion allows disabling nonessential interaction-triggered motion. | Do not mislabel this AAA criterion as AA; source inspection does not verify runtime motion. |
+
+The proposed workflow adds explicit evidence requirements and rendered checks around existing research, reference-choice and usability stages. It does not claim that this combination has been tested with beginners. Exact visual measurements from HRIS remain project examples, not universal token defaults.

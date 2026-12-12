@@ -1,0 +1,21 @@
+# Can we deliver an acceptable listing reel at this price?
+
+Use this worksheet when the cost or accuracy of generated media could change the decision. A studio asking for a reel establishes a lead. Ask how it fulfilled the last order, who approved it, what they paid and which edits they sent back. A buyer may value faster approval or reliable property details more than a new visual effect.
+
+## Define one accepted delivery
+
+Agree on length, source footage, rights, destination and the buyer's acceptance criteria. Compare output with the original views for doors, dimensions, finishes, fixtures and visible defects. Check transitions for invented rooms or impossible camera paths. Record rejected clips, correction minutes and whether the buyer actually approved the delivery. A visually convincing sample alone cannot verify dimensions. Where scale matters, compare with independent measurements.
+
+Identify the location, advertiser and listing service before deciding which rules apply. For example, California's real estate advertising law covers specific actors and digitally altered images. CRMLS has its own rules for labeling altered listing photos and placing originals. Check how the intended service treats the actual video format, and record unresolved questions before publishing. Keep originals and a record of edits. [California DRE, §10140.8](https://www.dre.ca.gov/files/pdf/relaw/2026/relaw.pdf) · [CRMLS guidance](https://kb.crmls.org/knowledgebase/digitally-altered-image-guidance-faqs/)
+
+## Compare costs on the same job
+
+- **Manual delivery or interactive notebook.** Include editor time and check permission for the intended use. Confirm account access, credits and resource availability. Google's terms distinguish managed interactive use from hosting other web services. A subscription by itself cannot establish suitability for a production service. [Colab FAQ](https://research.google.com/colaboratory/faq.html)
+- **Hosted generation API.** Count billable clip durations, resolution, audio, paid retries and unused seconds cut in editing. Divide the full cost of all attempts by accepted deliveries. Record price source, date, currency, region and model. Measure acceptance on representative jobs. [Google video model specifications](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate?hl=en)
+- **Self-hosted model.** Compare serverless and reserved capacity only when volume makes this decision relevant. Include billed startup, running and idle time, storage, transfers, review and maintenance. Verify licenses for the exact weights, adapters and intended territories, along with input and output rights. Permission to use outputs may differ from permission to operate the model as a service. [Runpod billing](https://docs.runpod.io/serverless/pricing) · [Example model license](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md)
+
+**Illustration using assumptions from the source report.** Suppose a $39 plan includes ten reels and customers use all ten. If each accepted reel requires 60 billable seconds before retakes, attempts average 1.8 per accepted clip, and the rate is $0.10 per generated second, generation costs $10.80 per accepted reel. Revenue is $3.90 per reel. That leaves a $6.90 loss per reel before editing, storage and fees. If the provider bills twelve six-second clips to make twelve five-second cuts, substitute 72 seconds: the same assumptions yield $12.96. Replace each assumption with an observed value or dated provider quote before pricing a real offer.
+
+For equal-quality routes, subtract the new variable cost per accepted job from the old one. Divide additional monthly fixed cost by those savings and round up for the first whole-job volume at which the new route costs no more. With hypothetical monthly overhead of $615 and per-job costs of $12.10 and $1.25, that is 57 accepted jobs. With zero or negative savings and positive additional overhead, volume alone cannot pay for switching. This crossover compares two delivery routes. Check profitability separately using revenue, actual usage and all delivery costs. Recalculate for high retakes, low volume and review time before recommending a switch.
+
+The source links were checked on December 10, 2026. Reopen the relevant terms for the next decision.

@@ -1,0 +1,71 @@
+{
+  "item_name": "Arithmetic checks (local, no web)",
+  "decision_supported": "Whether the report's fee break-even, AI margin and sample-size numbers can be reused as worked examples, and which inputs the skill must ask for instead of hard-coding.",
+  "claims": [
+    {
+      "claim": "Section 2.5: moving from US standard IAP (70% net) to web checkout (95% net after 5% PSP) tolerates up to a 26.3% conversion drop and gives +24.9% net proceeds at an 8% drop.",
+      "verdict": "verified",
+      "correct_statement": "Arithmetic is right: 1 - 0.70/0.95 = 26.3%; 0.92 x 0.95 / 0.70 - 1 = +24.9%. It holds only if the 0% US link-out commission still applies and fees are the only cost difference.",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Ignores sales tax/VAT handling (Apple remits tax; a plain PSP does not), refunds, chargebacks, failed-card renewals and support cost. Depends on the US commission status checked in Apple_US_external_link_status.json."
+    },
+    {
+      "claim": "Omitted by the report: the same move for a US Small Business Program app (85% net on IAP).",
+      "verdict": "corrected",
+      "correct_statement": "For an app paying 15% on IAP, the tolerable conversion drop is only 1 - 0.85/0.95 = 10.5%, and an 8% drop leaves just +2.8% net. Most indie apps are in this group, so the report's headline +24.9% overstates the gain for them.",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Same limits as above."
+    },
+    {
+      "claim": "Section 2.5: EU Small Business Program apps gain nothing from link-out (15% IAP vs 10% link-out + ~5% PSP): 0% cushion, -8% net at an 8% drop; EU standard link-out -0.5% at an 8% drop; EU pre-install web funnel +18.1%.",
+      "verdict": "verified",
+      "correct_statement": "Arithmetic is right given the stated rates (0.92 x 0.85/0.85 - 1 = -8.0%; 0.92 x 0.80/0.74 - 1 = -0.5%; 0.92 x 0.95/0.74 - 1 = +18.1%). Rates themselves are checked in Apple_EU_business_terms_Oct_2026.json.",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Assumes a flat 5% PSP; merchant-of-record services commonly cost more. The 7-day link-out attribution window (if verified) would make some web funnel sales liable to the link-out commission."
+    },
+    {
+      "claim": "08b: Google Play alternative billing through a 6-7% merchant of record (10% service fee + MoR) costs more than Play Billing at 15%.",
+      "verdict": "verified",
+      "correct_statement": "10% + 7% = 17% versus 15%: Play Billing is cheaper unless processing costs under 5%. Depends on the 10% service fee applying to alternative billing (see Google_Play_fees_and_billing_2026.json).",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Rate premise must be confirmed from Play Console Help."
+    },
+    {
+      "claim": "Section 2.4 AI margin table ($9.99/month, COGS $0.25 to $6.00, nets $6.99/$8.49/$9.49).",
+      "verdict": "verified",
+      "correct_statement": "Numbers reproduce, but 'gross margin' is computed as (net proceeds - AI cost) / list price, which mixes bases. AI cost as % of net proceeds reproduces exactly. The 15-20% 'danger' threshold has no traced source.",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Illustrative only; real AI cost per paying user must come from the app's own usage logs. Threshold claims attributed to RevenueCat were not opened in this run."
+    },
+    {
+      "claim": "Section 3.3: at a 3.5% baseline, detecting a +15% relative lift needs 20,622 paywall views per variant (two-sided alpha 0.05, power 0.8), about 138 days at 300 views/day.",
+      "verdict": "verified",
+      "correct_statement": "Standard two-proportion formula gives 20,621 per arm; 41,242 total / 300 per day = 137.5 days.",
+      "source_url": "local calculation (python3, 2026-12-07)",
+      "source_type": "secondary_summary",
+      "published": "n/a",
+      "date_checked": "2026-12-07",
+      "limits": "Formula check only. The 28% false-positive figure for daily peeking (PaywallLab) was not reproduced; the general point that repeated looks inflate false positives is standard."
+    }
+  ],
+  "contradictions": "Chain 05_telemetry.md Batch 4 gives 2-4 week test windows and '+5% trial_started' success criteria without any traffic check; at typical indie traffic these tests cannot detect such lifts. research-development/05_paywall_and_pricing.md <low_traffic_and_experiments> already handles this correctly in general terms. Report 03 headline web-checkout gain (+24.9%) applies to 30% payers only.",
+  "practical_effect": "When a user asks whether to move checkout to the web, ask for their current commission tier (standard vs small business / year-2), storefronts, payment processor fee and expected conversion change, then compute the break-even drop with the formula 1 - (IAP net share / web net share) and check the result is labeled conditional on current rates. When a user proposes an A/B test, ask for weekly eligible paywall views and baseline conversion, compute required sample per arm, and if it exceeds about 8 weeks of traffic, recommend a bolder change or a qualitative check instead, then check the plan states the minimum detectable effect. When an AI app is priced, ask for AI cost per paying user per month from logs and show cost as a share of net proceeds by payment path; do not apply a fixed danger threshold.",
+  "chain_section_affected": "06_monetization_compliance.md Batch 2 (web checkout question) and Batch 3a (plan structure); 05_telemetry.md Batch 4 (experiment slate) and Batch 7 (solo-dev calibration). The economics logic can reuse research-development/05_paywall_and_pricing.md <economics> and <low_traffic_and_experiments>.",
+  "gaps": "Tax/VAT and merchant-of-record pricing not modeled. AI cost threshold and PaywallLab peeking simulation not traced.",
+  "uncertain": ["gaps"]
+}

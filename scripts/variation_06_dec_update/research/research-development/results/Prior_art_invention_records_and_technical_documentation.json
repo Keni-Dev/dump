@@ -1,0 +1,684 @@
+{
+  "item_name": {
+    "name": "Prior art invention records and technical documentation",
+    "researched_on": "2026-10-17",
+    "scope": "Preliminary patent/nonpatent search, feature and claim-support maps, dated invention/contribution records, internal disclosures, patent-style drafts for qualified review, research reports/protocols, and maintained technical documentation. Desk research only."
+  },
+  "decision_scope": {
+    "supported_work": [
+      "Identify related technical disclosures and gaps in a bounded patent and nonpatent search.",
+      "Prepare a factual invention record or internal disclosure for the relevant institutional or professional reviewer.",
+      "Draft a technical description and proposed claim concepts with explicit support and missing-information maps.",
+      "Write or maintain a technical report, manuscript, protocol, reference, procedure, tutorial, or explanation from actual evidence.",
+      "Prepare evidence and questions for a patent professional or receiving team without asserting legal clearance."
+    ],
+    "separate_questions": {
+      "literature_similarity": "Which inspected sources describe similar features, mechanisms, uses, or results? This is a technical comparison within recorded coverage.",
+      "novelty_and_patentability": "Whether subject matter meets the relevant jurisdiction's legal requirements. A preliminary search informs review and cannot establish the conclusion by itself.",
+      "freedom_to_operate": "Whether a defined activity/design can proceed without infringing relevant rights in specified territories and periods. Technical similarity screening is preliminary; qualified legal analysis and current status are separate work.",
+      "inventorship": "Who satisfies the relevant legal criteria for the claimed subject matter. Preserve factual contributions rather than assign legal status from job titles, authorship, effort, or an AI transcript.",
+      "ownership": "Who owns or may control rights under relevant agreements and law. It is a distinct inquiry from inventorship and contribution credit.",
+      "filing_and_disclosure_strategy": "Which protection or publication path to pursue, where, and when. This requires context, actual authority, current rules, and appropriate professional review."
+    },
+    "modes": {
+      "exploratory_search": "Map terminology, classifications, related sources, and candidate distinctions. Report search limits and unresolved legal questions.",
+      "specified_search_question": "Search against a defined feature set, relevant dates, jurisdictions, and purpose using a reproducible plan. Describe the work as preliminary unless a qualified formal method and scope justify another label.",
+      "documentation": "Explain what exists, was done, was observed, or is proposed, with accurate status and evidence.",
+      "failed_or_inconclusive_work": "Preserve negative results, deviations, unsupported claims, and superseded drafts. Document what changed and what remains unresolved."
+    },
+    "prerequisites": "Identify the intended artifact and audience, actual evidence, confidentiality/access boundary, relevant dates and jurisdictions when rights questions matter, and the person who reviews the output.",
+    "smallest_adequate_path": "For ordinary documentation, write the requested artifact from supplied evidence with version, scope, known limitations, and a reviewer. For a small related-work question, produce a bounded search log and comparison. Do not force an IP investigation into every research report.",
+    "cannot_establish": "No results found does not prove novelty, patentability, noninfringement, enforceability, ownership, or freedom to operate. A dated notebook or generated disclosure is not a filing or a determination of priority. A complete-looking draft is not a reviewed application, reproducibility demonstration, or authorization to publish or file."
+  },
+  "domain_adaptations": {
+    "software_and_products": {
+      "search_and_records": "Describe the technical mechanism, system/data flow, platform/version, implementation boundary, and alternatives. Search patent literature plus papers, standards, public source repositories and release histories, documentation, and technical product records where relevant.",
+      "documentation": "Separate architecture rationale, interface/reference details, task procedures, and learning examples. Record dependencies, versions, environments, known limitations, and whether a code example was executed.",
+      "rights_limits": "Do not infer software patent eligibility, license compatibility, ownership, or FTO from source availability or a similarity search. Record licenses and agreements actually inspected and route consequential interpretation to the relevant owner/reviewer."
+    },
+    "engineering_and_physical_systems": {
+      "search_and_records": "Map components, functional relationships, geometry, materials, processes, operating conditions, and alternative embodiments. Search patents and nonpatent sources such as technical catalogs, manuals, standards, conference records, and papers.",
+      "documentation": "Use traceable drawing identifiers, units, tolerances, interfaces, calibration, test setup, manufacturing or assembly conditions, and maintenance limits relevant to the artifact. Distinguish a proposed embodiment from a built or tested one.",
+      "rights_limits": "A patent illustration does not establish that a design works or may be practiced. Component and system rights/status require their own scoped review."
+    },
+    "scientific_inquiry": {
+      "search_and_records": "Record mechanisms, materials, preparation, study methods, dates, raw-data links, and actual contributions. Search patent literature where relevant alongside articles, preprints, theses, methods/protocols, conference records, and available datasets.",
+      "documentation": "Separate protocol/planned analysis, actual methods and deviations, results, interpretation, limitations, and supporting artifacts. Use the target venue's current reporting guidance when applicable. Preserve exploratory status and null/inconclusive findings.",
+      "rights_limits": "Publication credit, legal inventorship, ownership, and permission to disclose can differ. Materials, datasets, funder/institution terms, participant information, and pending disclosures may affect the authorized destination; inspect the actual context."
+    },
+    "business_and_process_work": {
+      "search_and_records": "Describe the process, technical implementation if any, operational evidence, agreements, contributors, and disclosure history. Search relevant technical and commercial documentation without assuming that a business idea itself meets patentability requirements.",
+      "documentation": "Write decision records, process procedures, operating guidance, reports, or transfer documents for the intended reader. Record who owns updates, what process/version applies, and who accepts a handoff.",
+      "rights_limits": "Marketing claims, commercial demand, patentability, trade-secret treatment, ownership, and licensing are separate questions. Do not assign a standard royalty, claim market exclusivity, or infer rights from an internal record."
+    },
+    "tailoring": "Use relevant branches. Scale search and documentation effort to the decision, intended audience, stakes, resources, and disclosure constraints. Support routine development documentation without declaring every task formal R&D."
+  },
+  "input_requirements": {
+    "required": [
+      "Requested artifact or search question, intended audience/use, scope, and reviewing owner.",
+      "Available source material, actual evidence/status, existing format or institutional template when supplied, and authorized destination.",
+      "For invention/IP work: relevant jurisdictions and dates if known, disclosure/confidentiality boundary, contribution records, and known institutional/agreement constraints."
+    ],
+    "optional": [
+      "Feature descriptions, diagrams, source versions, experiment records, alternative embodiments, prior publications, related patents, funding/employment/collaboration agreements, and planned public events.",
+      "Target venue instructions, reporting checklist, style conventions, document-control scheme, repository structure, prior reviews, and maintenance ownership."
+    ],
+    "inspect_before_asking": "Read authorized supplied drafts, templates, records, source metadata, timeline, instructions, and prior decisions. Identify which requested facts are already present and which are disputed. Do not request a full proprietary disclosure when an abstracted description can support the immediate task.",
+    "maximum_three_intake_questions": [
+      "What artifact or search decision is needed, for which reader/use, and who will review it?",
+      "What material may be used or disclosed, and are there relevant jurisdictions, prior disclosures, planned releases, or institutional constraints?",
+      "Which actual technical/evidence/contribution records and existing format should the draft preserve?"
+    ],
+    "missing_data": "Use marked gaps, questions for the owner, or a bounded draft. Do not invent results, test dates, contributors, drawings, embodiments attributed to the team, citations, claim support, agreements, legal status, or filing deadlines.",
+    "confidentiality_and_tools": "Work within the user's authorized environment and existing tool permissions. Clarify a consequential external disclosure before submitting undisclosed technical details to a public search field, external service, repository, or recipient. Use generic terms or supplied public material when sufficient. Do not imply that a chat, NDA, repository label, or tool is automatically privileged or legally confidential.",
+    "proportionality": "Skip irrelevant IP questions for a routine documentation task. Honor authority already supplied and complete unaffected drafting/research while a material dependent question remains unresolved."
+  },
+  "method_selection": [
+    {
+      "method": "Bounded technical related-work search",
+      "when": "The user needs context, terminology, candidate similar mechanisms, or material for an early invention review.",
+      "procedure": "Describe functions/features, generate keyword synonyms and technical terms, inspect seed records, expand through classifications and citations, and include appropriate nonpatent literature.",
+      "tradeoff": "Accessible orientation; recall is limited by terminology, dates, languages, database coverage, indexing, and inaccessible or unpublished material.",
+      "avoid_or_escalate": "Do not describe a bounded search as exhaustive or a legal clearance opinion.",
+      "basis": "IPD-C01 and IPD-C02; workflow tailoring is a kit recommendation."
+    },
+    {
+      "method": "Prior-art feature map",
+      "when": "Several sources must be compared against a defined technical concept or feature set.",
+      "procedure": "Map each feature to an exact inspected passage/figure in each source; distinguish explicit disclosure, inference, missing detail, and unresolved interpretation. Preserve dates and document identity.",
+      "tradeoff": "Makes technical comparison reviewable; semantic similarity does not determine legal anticipation, inventive step, claim scope, or infringement.",
+      "avoid_or_escalate": "Do not merge details from several documents and announce a novelty verdict. Qualified jurisdiction-specific review determines the relevant legal analysis.",
+      "basis": "Kit design recommendation informed by IPD-C01 and IPD-C04."
+    },
+    {
+      "method": "Preliminary rights-risk information gathering",
+      "when": "The user's defined design/activity and markets raise a question about third-party patent rights.",
+      "procedure": "Keep the activity, design/version, countries, period, candidate claim records, and current-status evidence visible for a qualified FTO reviewer.",
+      "tradeoff": "Can organize information early; current status, pending claims, coverage gaps, and legal interpretation remain material.",
+      "avoid_or_escalate": "Do not provide a legal clearance conclusion or infer that an expired single patent settles all relevant rights.",
+      "basis": "IPD-C03."
+    },
+    {
+      "method": "Dated factual invention/contribution record",
+      "when": "The team needs to preserve what was conceived, implemented, observed, or contributed and when.",
+      "procedure": "Record actual dates, people, technical contributions, links to immutable/versioned artifacts, experiments, alternatives, tool/AI assistance, and known disclosure events. Preserve uncertainty and later corrections.",
+      "tradeoff": "Supports review and institutional intake; it does not itself decide legal inventorship, ownership, priority, or patentability.",
+      "avoid_or_escalate": "Never backdate, fabricate witnesses, or assign legal inventorship from authorship or employment. Keep personal data to what the immediate authorized artifact requires.",
+      "basis": "Kit design recommendation informed by IPD-C04, IPD-C07, and IPD-C08."
+    },
+    {
+      "method": "Internal invention disclosure and patent-style technical draft",
+      "when": "The user requests an invention record or technical application-style material for professional/institutional review.",
+      "procedure": "Describe the problem, mechanism, relevant alternatives, actual embodiments, figures, evidence, and unresolved details. If claim concepts are requested, map each limitation to the supplied description/drawings and mark support gaps.",
+      "tradeoff": "Can prepare concrete review material; formal sufficiency, eligible subject matter, legal scope, inventorship, ownership, and filing choices remain jurisdiction-specific.",
+      "avoid_or_escalate": "Do not call the draft filing-ready or fill gaps with invented implementation/results. New candidate variants may be proposed only as clearly labeled ideas for the team's review.",
+      "basis": "IPD-C04 and IPD-C05; the proposed output structure is original kit design."
+    },
+    {
+      "method": "Technical report, manuscript, or protocol",
+      "when": "The user needs an account of actual research or a plan for future work.",
+      "procedure": "Select a structure fitting the artifact/venue. Keep planned methods separate from performed methods, deviations, results, and interpretation; link decisive claims to actual evidence.",
+      "tradeoff": "Makes reasoning and reproduction possible; a reporting checklist does not validate the underlying study.",
+      "avoid_or_escalate": "Do not generate plausible results, references, ethics approvals, registration, or contributor agreement. Use domain/venue review where required.",
+      "basis": "IPD-C08 and IPD-C09."
+    },
+    {
+      "method": "Maintained user/technical documentation",
+      "when": "Readers need to learn, perform a task, look up details, or understand a system.",
+      "procedure": "Choose tutorial, how-to, reference, or explanation as appropriate; identify version, audience, prerequisites, checks, owner, and update triggers.",
+      "tradeoff": "Improves fit to reader need; a large reorganized documentation system is unnecessary for a small correction.",
+      "avoid_or_escalate": "Do not claim a procedure or example was verified unless the relevant check occurred.",
+      "basis": "IPD-C10; version and maintenance records are kit design recommendations."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Task, audience, supplied material, existing authority, and confidentiality constraints.",
+      "action": "Select the actual work product and distinguish technical documentation, related-art research, invention intake, legal-review preparation, and filing/publication action. Ask only material missing questions.",
+      "output": "Short brief with artifact, scope, destination, reviewer, relevant jurisdictions/dates, and unresolved constraints.",
+      "owner": "AI drafts; user or institutional owner confirms consequential scope/disclosure choices.",
+      "dependency": "Accessible supplied context.",
+      "review_checkpoint": "Does the selected route address the user's request without implying a legal conclusion?",
+      "reopen_when": "Audience, destination, protection purpose, disclosure conditions, or jurisdiction changes."
+    },
+    {
+      "step": 2,
+      "input": "Actual technical and research records.",
+      "action": "Inventory artifacts and versions; distinguish proposed, implemented, tested, measured, and interpreted content. Preserve dated contributions, known releases/disclosures, negative results, and missing information without inventing legal status.",
+      "output": "Evidence/record inventory and source-of-truth links.",
+      "owner": "AI organizes; technical contributors confirm their factual records when needed.",
+      "dependency": "Step 1 and authorized access.",
+      "review_checkpoint": "Can every consequential technical statement be traced to an actual record or clearly labeled proposal?",
+      "reopen_when": "A record is corrected, a date is disputed, or a contribution/support gap is found."
+    },
+    {
+      "step": 3,
+      "input": "Search purpose and concept/features, if search is needed.",
+      "action": "Plan and execute the authorized bounded search using synonyms, functions/mechanisms, classifications, patent/nonpatent sources, and citation expansion. Record exact queries, fields, dates, limits, and actual retrievals.",
+      "output": "Search log and candidate source set; skip this step when the documentation task needs no search.",
+      "owner": "AI searches; specialist search or patent reviewer handles a formal legal-purpose scope when needed.",
+      "dependency": "Steps 1 and 2; confidential details are not sent externally without applicable authority.",
+      "review_checkpoint": "Which source types, languages, date ranges, and publication gaps could alter the finding?",
+      "reopen_when": "New terminology, classification, reference, jurisdiction, or an important inaccessible source appears."
+    },
+    {
+      "step": 4,
+      "input": "Candidate publications and actual technical records.",
+      "action": "Read original text and figures, confirm identifiers/dates, group patent families while retaining relevant members, and map features to exact locations. Keep technical similarity separate from legal assessment and current rights status.",
+      "output": "Traceable related-art map and explicit coverage/interpretation limits.",
+      "owner": "AI extracts; technical reviewer checks decisive comparisons; legal reviewer interprets legal consequences.",
+      "dependency": "Step 3 for searched material.",
+      "review_checkpoint": "Did abstract-only reading, a translation, a family grouping, or missing claim text affect the interpretation?",
+      "reopen_when": "Full text, a different family member, corrected date, status update, or contrary disclosure changes the map."
+    },
+    {
+      "step": 5,
+      "input": "Artifact brief, evidence inventory, and any related-art findings.",
+      "action": "Draft the requested artifact in the supplied format where applicable. Use actual detail and honest gaps; distinguish plan, result, interpretation, and recommendation. For requested claim concepts, build a separate limitation-to-description/drawing support map.",
+      "output": "Concrete draft plus material questions/support gaps for review.",
+      "owner": "AI drafts; technical/domain owner checks factual accuracy; qualified patent reviewer handles application/claim legal questions.",
+      "dependency": "Step 2 and search findings only where relevant.",
+      "review_checkpoint": "Has the draft added any unsupported technical matter, result, novelty assertion, or legal status?",
+      "reopen_when": "A technical change, new result, missing embodiment detail, or reviewer concern changes the document."
+    },
+    {
+      "step": 6,
+      "input": "Draft, sources, maps, and target requirements.",
+      "action": "Check identifiers, dates, units, references, figures, cross-references, claim support, status labels, and internal consistency. Verify examples/procedures only within actual authority and report what ran. Request the appropriate technical, contributor, institutional, or professional review.",
+      "output": "Reviewed corrections, unresolved issues, and a record of actual checks.",
+      "owner": "AI checks routine consistency; relevant humans accept factual and consequential judgments.",
+      "dependency": "Step 5.",
+      "review_checkpoint": "Can the intended reader use or evaluate the document, and are remaining limits explicit?",
+      "reopen_when": "A check fails, a source is corrected/retracted, or the reader cannot follow a required procedure."
+    },
+    {
+      "step": 7,
+      "input": "Accepted draft and unresolved conditions.",
+      "action": "Hand off the versioned document, provenance, review status, maintenance owner, and update/reopening triggers. Record any actual approval separately from permission to publish, file, license, or disclose externally.",
+      "output": "Reviewable handoff package; publication/filing remains a separate action unless actually authorized and performed.",
+      "owner": "Receiving document/institutional owner accepts; authorized human decides external action.",
+      "dependency": "Step 6 and settled destination/authority for the intended handoff.",
+      "review_checkpoint": "Is this an internal draft, accepted technical record, legal-review material, or actual external submission?",
+      "reopen_when": "Implementation/evidence, legal guidance/status, disclosure timeline, audience, or accepted use changes."
+    }
+  ],
+  "quality_checks": {
+    "search": [
+      "Separate concept, feature, synonym, classification, assignee/inventor, and citation routes. Record actual coverage rather than claim completeness from one search.",
+      "Search relevant patent and nonpatent literature. Preserve source/publication dates separately from application, priority, grant, and access dates.",
+      "Inspect full relevant text, claims, and figures where available; mark abstract-only or translated material and material access gaps.",
+      "Group families to avoid duplicate evidence counts but retain member-specific text, jurisdiction, dates, and status where those matter.",
+      "No result found means no result within this recorded search. It cannot exclude unpublished, unindexed, inaccessible, foreign-language, or differently described material."
+    ],
+    "invention_and_claim_records": [
+      "Preserve actual chronology and artifact versions; do not backdate or turn a reconstruction into a contemporaneous record.",
+      "Keep technical contribution evidence separate from suggested authorship, legal inventorship, ownership, and contractual rights.",
+      "Use one map for related-art feature comparison and a separate map for proposed claim limitation support in the team's description/drawings.",
+      "Mark explicit disclosure, inference, absence, and unknown separately. Do not invent embodiments, results, dimensions, test histories, or support to fill a claim gap.",
+      "Have the proper jurisdiction-specific reviewer assess legal sufficiency and scope; a complete map is a review aid."
+    ],
+    "technical_reporting": [
+      "Check that abstract/summary, methods, results, figures, tables, and conclusions describe the same actual work.",
+      "Keep protocol/planned analysis and actual methods/deviations distinct; preserve exploratory interpretations and null/inconclusive results.",
+      "Record data/code/material versions, environment, units, methods, exclusions, uncertainty, and access constraints sufficient for the intended reviewer to evaluate the work.",
+      "Use the target venue's current reporting requirements without implying that following a checklist proves validity or reproducibility.",
+      "Confirm actual contributors and approvals rather than assigning them from seniority, funding, AI assistance, or assumed institutional rules."
+    ],
+    "living_documentation": "Name audience, task, applicable system/process version, prerequisites, supported environment, known limits, owner, last verified date, and update trigger. Keep examples tied to an actual check or label them unverified/illustrative. Version corrections and preserve superseded rationale when needed.",
+    "verification_validation_acceptance": {
+      "verification": "Are extraction, citations, identifiers, dates, calculations, cross-references, and artifact contents accurate against actual sources?",
+      "validation": "Does the document support the intended reader's task or the stated research question within its context? A reproducible-looking methods section alone does not demonstrate reproduction.",
+      "acceptance": "Has the named technical, institutional, contributor, or professional reviewer accepted the specific version and use? Record unresolved conditions."
+    },
+    "stopping_and_adoption": "Finish when the scoped artifact is usable and material gaps are explicit. Expand search when a gap could change the decision and resources permit. Stop a dependent external disclosure, filing, or legal-clearance assertion when needed authority or review is absent; continue unaffected drafting and evidence organization.",
+    "status": "These checks are kit design recommendations. Actual legal, institutional, and publication requirements depend on jurisdiction, contracts, venue, and date."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Declare an invention novel because a keyword search found nothing.",
+      "symptom": "The report says no patents exist after a single phrase search.",
+      "consequence": "Missed terminology, classes, nonpatent material, families, or unpublished records are hidden.",
+      "prevention": "Record search scope and expand through functions, synonyms, classifications, citations, and appropriate source types.",
+      "recovery": "Narrow the finding to recorded coverage and pass unresolved patentability questions for review."
+    },
+    {
+      "mistake": "Treat patentability, ownership, and FTO as one question.",
+      "symptom": "A related-art distinction is described as permission to sell or use the technology.",
+      "consequence": "The team mistakes a technical comparison for legal rights or clearance.",
+      "prevention": "State the separate question, design/activity, territories, dates, and review owner.",
+      "recovery": "Relabel the result as preliminary technical information and identify the missing rights/status review."
+    },
+    {
+      "mistake": "Use a family record as if every member had identical claims and status.",
+      "symptom": "One expired or abandoned member is used to dismiss all related documents.",
+      "consequence": "Relevant jurisdiction-specific or pending records may be overlooked.",
+      "prevention": "Retain member identifiers and inspect relevant official status and claim records.",
+      "recovery": "Reopen the member-level comparison and preserve the original mistaken scope."
+    },
+    {
+      "mistake": "Invent technical matter or evidence to complete a patent-style draft.",
+      "symptom": "The draft contains unprovided test results, implementation details, drawings, or embodiments presented as the team's work.",
+      "consequence": "The factual record and support map become unreliable.",
+      "prevention": "Use explicit gaps and label new suggestions as proposals requiring technical review.",
+      "recovery": "Remove unsupported assertions, restore provenance, and ask only the questions needed for the missing support."
+    },
+    {
+      "mistake": "Infer legal inventorship from a contributor list or AI usage.",
+      "symptom": "Every author, manager, funder, or prompt author is automatically named an inventor.",
+      "consequence": "Different credit, legal, and ownership concepts are conflated.",
+      "prevention": "Record factual contributions and actual agreements; use current jurisdiction-specific review for legal determinations.",
+      "recovery": "Separate contribution records from tentative legal labels and update the review questions."
+    },
+    {
+      "mistake": "Apply a universal disclosure grace period or outdated AI guidance.",
+      "symptom": "The prompt tells all users they can disclose first or relies on the rescinded USPTO February 2024 AI guidance.",
+      "consequence": "The advice can misstate current rules and affect later rights.",
+      "prevention": "Identify jurisdiction, actual dates, current primary guidance, and qualified review before deadline-sensitive advice.",
+      "recovery": "Correct the source version and preserve a factual timeline for prompt review; do not announce that rights are necessarily lost or safe."
+    },
+    {
+      "mistake": "Publish or externally search confidential detail as a routine research step.",
+      "symptom": "Undisclosed technical text is copied to a public query or repository without considering the authorized disclosure boundary.",
+      "consequence": "Material may leave the intended environment or create a disclosure concern.",
+      "prevention": "Use generic terms or supplied public material where adequate and clarify only consequential missing external-disclosure authority.",
+      "recovery": "Stop further affected disclosure and record exactly what action occurred for the owner; continue authorized local drafting."
+    },
+    {
+      "mistake": "Write results or approvals that never occurred.",
+      "symptom": "A polished report claims validation, reproduction, ethics approval, submission, or contributor agreement without a record.",
+      "consequence": "Readers cannot distinguish evidence from planned or invented activity.",
+      "prevention": "Use status and provenance labels and verify decisive claims against actual artifacts.",
+      "recovery": "Correct the claim, preserve the real result including negative/inconclusive findings, and list the missing check."
+    },
+    {
+      "mistake": "Create documentation bureaucracy for a small correction.",
+      "symptom": "A minor procedure edit generates an invention disclosure, full search program, and many unused templates.",
+      "consequence": "The user spends effort maintaining irrelevant artifacts.",
+      "prevention": "Select the actual document job and smallest useful record.",
+      "recovery": "Deliver the requested artifact and keep only the provenance and review details that matter."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "IPD-C01",
+      "statement": "USPTO's current multi-step preliminary-search page covers alternate terms, keyword search, detailed reading, CPC expansion, backward/forward citations, foreign patents, nonpatent literature, and search documentation.",
+      "source_ids": ["IPD-S01"],
+      "evidence_class": "Official patent-office search guidance; desk research.",
+      "applicability": "Preliminary U.S. patent searching and a useful general search structure.",
+      "limitations": "It is preliminary guidance, not a completeness guarantee. Its current page lists six steps; older seven-step material uses legacy tools and should not be copied as current instructions."
+    },
+    {
+      "claim_id": "IPD-C02",
+      "statement": "EPO describes families through priority relationships and distinguishes simple families covering the same technical content from extended families covering similar content. Database family definitions can differ.",
+      "source_ids": ["IPD-S02"],
+      "evidence_class": "Official patent-data guidance; desk research.",
+      "applicability": "Grouping related search results without treating repeated family publications as independent inventions.",
+      "limitations": "A family grouping is a data relationship and does not itself determine member-specific claims, status, ownership, or legal effect."
+    },
+    {
+      "claim_id": "IPD-C03",
+      "statement": "WIPO's FTO toolkit distinguishes informal technical comparison from country-specific legal analysis by a qualified professional. It emphasizes claims, time/territory, current status, and searching granted patents as well as published applications.",
+      "source_ids": ["IPD-S03"],
+      "evidence_class": "Official WIPO preliminary-search and review guidance; desk research.",
+      "applicability": "Preparing bounded rights-risk information for defined designs and intended activities.",
+      "limitations": "The toolkit explicitly does not teach or provide a legal FTO opinion. Patent-focused screening also leaves other rights questions outside its scope."
+    },
+    {
+      "claim_id": "IPD-C04",
+      "statement": "WIPO's 2023 drafting manual discusses support/written description, enablement, clarity, and jurisdiction differences; it also contains an example internal invention disclosure. It treats inventorship and ownership as distinct issues.",
+      "source_ids": ["IPD-S04"],
+      "evidence_class": "Official training manual, selected passages inspected; desk research.",
+      "applicability": "Preparing factual technical material and a support map for professional review.",
+      "limitations": "The manual is not current jurisdiction-specific legal advice or a substitute for a complete application review. Kit templates are original structures, not copies of its form."
+    },
+    {
+      "claim_id": "IPD-C05",
+      "statement": "USPTO describes provisional applications as unexamined and requiring an adequate written description; later claimed subject matter needs support for the earlier filing benefit. Its page warns that a pre-filing public disclosure can affect foreign patenting despite a U.S. grace-period provision.",
+      "source_ids": ["IPD-S05"],
+      "evidence_class": "Official U.S. procedural guidance; desk research.",
+      "applicability": "Explaining why a thin generated draft, a provisional label, or a U.S. disclosure assumption should not be treated as global protection.",
+      "limitations": "No case-specific filing deadline, restoration route, disclosure exception, or entitlement is determined here. Those require actual facts and current qualified review."
+    },
+    {
+      "claim_id": "IPD-C06",
+      "statement": "EPO's inventor guidance identifies public disclosure, exhibitions, student projects, media, and discussions as contexts in which disclosure decisions can affect protection.",
+      "source_ids": ["IPD-S06"],
+      "evidence_class": "Official inventor education; desk research.",
+      "applicability": "Asking relevant confidentiality and disclosure-history questions before external use of undisclosed material.",
+      "limitations": "Broad educational language should not become a blanket approval flow for routine documentation or a guarantee that an NDA preserves every right."
+    },
+    {
+      "claim_id": "IPD-C07",
+      "statement": "The USPTO's November 26, 2025 announcement says its revised AI-assisted-invention guidance rescinds the February 2024 guidance. It states that the same U.S. inventorship standard applies and only natural persons may be named as inventors.",
+      "source_ids": ["IPD-S07"],
+      "evidence_class": "Official U.S. guidance announcement, current page inspected; desk research.",
+      "applicability": "Version-aware preparation of factual human/tool contribution records for U.S. inventorship review.",
+      "limitations": "The announcement is not a determination for any person's contribution or another jurisdiction. Refresh the governing guidance and case-specific analysis when used."
+    },
+    {
+      "claim_id": "IPD-C08",
+      "statement": "CRediT describes research contributions and explicitly says its roles do not define authorship. People can hold multiple roles and roles can have multiple contributors; contributor confirmation is recommended.",
+      "source_ids": ["IPD-S08"],
+      "evidence_class": "Original taxonomy guidance; desk research.",
+      "applicability": "Transparent factual contribution records for research documentation.",
+      "limitations": "CRediT does not determine authorship entitlement, legal inventorship, ownership, or contractual rights."
+    },
+    {
+      "claim_id": "IPD-C09",
+      "statement": "ICMJE's manuscript guidance emphasizes methods detail for evaluation/reproduction, results and interpretation consistency, appropriate study reporting guidance, and limits on overinterpretation.",
+      "source_ids": ["IPD-S09"],
+      "evidence_class": "Original biomedical publication guidance; desk research.",
+      "applicability": "Scientific report/manuscript structure and accurate evidence reporting.",
+      "limitations": "Medical-journal context; target venues and nonmedical domains may require other structures. A well-reported study is not automatically valid or reproduced."
+    },
+    {
+      "claim_id": "IPD-C10",
+      "statement": "Diataxis distinguishes tutorials, how-to guides, reference, and explanation by the reader's need and the document's purpose.",
+      "source_ids": ["IPD-S10"],
+      "evidence_class": "Original documentation-method guidance; desk research.",
+      "applicability": "Choosing a usable technical-document structure rather than mixing every task into one document.",
+      "limitations": "A practitioner framework rather than evidence that every project should use a four-part documentation system."
+    },
+    {
+      "claim_id": "IPD-C11",
+      "statement": "Recommendation: use separate routes for ordinary documentation, preliminary related-art search, invention intake, and patent-style review material. Keep technical similarity, claim support, legal conclusions, contribution credit, and action authority separate.",
+      "source_ids": ["IPD-S01", "IPD-S03", "IPD-S04", "IPD-S07", "IPD-S08", "IPD-S09", "IPD-S10"],
+      "evidence_class": "Kit design synthesis and recommendation.",
+      "applicability": "Portable master prompt and optional skill route.",
+      "limitations": "The combined workflow has not been tested for team usability or legal adequacy."
+    }
+  ],
+  "sources": [
+    {
+      "id": "IPD-S01",
+      "title": "Multi-Step U.S. Patent Search Strategy",
+      "url": "https://www.uspto.gov/patents/search/patent-search-strategy",
+      "publisher": "USPTO",
+      "published_or_updated": "2024-05-07, as shown by page/search metadata",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official search guidance, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C01", "IPD-C11"],
+      "limitations": "Preliminary U.S. search context; verify current tool syntax rather than reuse legacy seven-step PDFs.",
+      "note": "Read the current six-step sequence and search-documentation instructions."
+    },
+    {
+      "id": "IPD-S02",
+      "title": "Patent families",
+      "url": "https://www.epo.org/en/searching-for-patents/helpful-resources/first-time-here/patent-families",
+      "publisher": "European Patent Office",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official patent-data explanation, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C02"],
+      "limitations": "Describes EPO family definitions, which can differ from another database's grouping.",
+      "note": "Read priority relationship, simple/extended families, and cross-database definition warning."
+    },
+    {
+      "id": "IPD-S03",
+      "title": "Using Inventions in the Public Domain Toolkit, Tool 5: Freedom to Operate",
+      "url": "https://www.wipo.int/documents/d/tisc/docs-en-tisc-toolkit-freedom-to-operate-description.pdf",
+      "publisher": "WIPO",
+      "published_or_updated": "2024, WIPO Reference RN2024-29EN",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official toolkit, selected PDF passages directly inspected.",
+      "supported_claim_ids": ["IPD-C03", "IPD-C11"],
+      "limitations": "Preliminary technical tool; not a legal FTO opinion or a full assessment of all IP types.",
+      "note": "Read country/time/claim/status scope and the explicit distinction between informal technical screening and qualified legal analysis."
+    },
+    {
+      "id": "IPD-S04",
+      "title": "WIPO Patent Drafting Manual, Second edition",
+      "url": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-867-23-en-wipo-patent-drafting-manual.pdf",
+      "publisher": "WIPO",
+      "published_or_updated": "2023",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official training manual, selected PDF passages directly inspected.",
+      "supported_claim_ids": ["IPD-C04", "IPD-C11"],
+      "limitations": "Selected chapters/annex only, not a complete professional training or current national-law review. The kit does not reproduce its form.",
+      "note": "Inspected disclosure/support, invention intake, inventorship/ownership, and example-form sections."
+    },
+    {
+      "id": "IPD-S05",
+      "title": "Provisional Application for Patent",
+      "url": "https://www.uspto.gov/patents/basics/apply/provisional-application",
+      "publisher": "USPTO",
+      "published_or_updated": "unknown; current page inspected",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official U.S. procedural guidance, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C05"],
+      "limitations": "General information, not a fact-specific deadline or rights opinion. Do not generalize U.S. grace-period provisions to other jurisdictions.",
+      "note": "Read unexamined status, written-description/support requirements, and disclosure/foreign-rights caution."
+    },
+    {
+      "id": "IPD-S06",
+      "title": "Inventors' handbook: Disclosure and confidentiality",
+      "url": "https://www.epo.org/en/learning/learning-resources-profile/business-and-ip-managers/inventors-handbook/disclosure-and-confidentiality",
+      "publisher": "European Patent Office",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official inventor education, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C06"],
+      "limitations": "Broad education; does not decide the effect of a particular disclosure or NDA.",
+      "note": "Read public/private disclosure contexts and examples involving exhibitions, student projects, and publicity."
+    },
+    {
+      "id": "IPD-S07",
+      "title": "Revised inventorship guidance for AI-assisted inventions",
+      "url": "https://www.uspto.gov/subscription-center/2025/revised-inventorship-guidance-ai-assisted-inventions",
+      "publisher": "USPTO",
+      "published_or_updated": "Published 2025-11-26; updated 2025-11-27",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guidance announcement, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C07", "IPD-C11"],
+      "limitations": "Announcement rather than case-specific legal analysis; verify underlying current guidance when inventorship is material.",
+      "note": "Confirms rescission of February 2024 guidance and the stated U.S. natural-person inventorship standard."
+    },
+    {
+      "id": "IPD-S08",
+      "title": "Contributor Roles",
+      "url": "https://credit.niso.org/contributor-roles/",
+      "publisher": "CRediT / NISO",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original taxonomy guidance, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C08", "IPD-C11"],
+      "limitations": "Contribution descriptions do not define authorship or legal inventorship/ownership.",
+      "note": "Read multi-role assignments, contributor confirmation, and explicit non-authorship-definition statement."
+    },
+    {
+      "id": "IPD-S09",
+      "title": "Preparing a Manuscript for Submission to a Medical Journal",
+      "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+      "publisher": "International Committee of Medical Journal Editors",
+      "published_or_updated": "unknown; current HTML guidance inspected",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original publication guidance, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C09", "IPD-C11"],
+      "limitations": "Medical-journal focus; use appropriate study/venue requirements in other domains.",
+      "note": "Read general structure, reporting guidance, abstract consistency, methods detail, and interpretation limits."
+    },
+    {
+      "id": "IPD-S10",
+      "title": "Start here: Diataxis in five minutes",
+      "url": "https://diataxis.fr/start-here/",
+      "publisher": "Diataxis documentation framework",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original practitioner method, directly inspected HTML.",
+      "supported_claim_ids": ["IPD-C10", "IPD-C11"],
+      "limitations": "Framework guidance; no universal mandate to create four document sets.",
+      "note": "Read distinct learning, task, reference, and understanding purposes."
+    }
+  ],
+  "source_url": "https://www.uspto.gov/patents/search/patent-search-strategy",
+  "research_gaps": [
+    "[uncertain] No actual invention, target jurisdiction, disclosure timeline, claim set, agreement, or ownership record was supplied; no real patentability, FTO, inventorship, ownership, deadline, or filing conclusion is established.",
+    "[uncertain] Search completeness cannot be established by this preliminary workflow. Unpublished applications, language/indexing limits, inaccessible records, changing claims/status, and nonpatent material remain potential gaps.",
+    "[uncertain] The combined prompt's usefulness for this team's technical and institutional review has not been tested. Trial it with a nonconfidential example and a routine documentation task before claiming effectiveness.",
+    "Official U.S., EPO, and WIPO material was inspected. No Philippines-specific or other national-law conclusion is made; obtain the relevant jurisdiction and current primary authority for an actual case.",
+    "The 2025 USPTO announcement was inspected; the full underlying guidance and case law were not analyzed. The kit must refresh and route a material inventorship question for qualified review.",
+    "Source guidance is current only to inspection on 2026-10-17. Database syntax, coverage, legal status, laws, fees, filing procedures, institutional policies, and venue instructions may change."
+  ],
+  "artifact_templates": {
+    "search_brief_and_log": "Search ID/version/date:\nPurpose: technical context / preliminary related art / information for legal reviewer:\nConcept, feature IDs, intended use, relevant dates/jurisdictions:\nAuthorized material/disclosure boundary:\nDatabases/source families, languages, date limits, inclusion/exclusion rules:\nExact queries/fields/classifications/citation routes, run dates, actual retrievals:\nSelected records, family grouping rule, material exclusions/access gaps:\nCoverage limits, update trigger, reviewer and next decision:",
+    "prior_art_feature_map": "Source/publication ID and kind | publication/application/priority dates as separately verified | family/member/jurisdiction | feature ID | exact passage/figure/claim | explicit/inferred/not found/unknown | technical comparison | limitation/reviewer question",
+    "invention_record": {
+      "record": "ID/version/date, author of the record, actual event dates, reconstructed versus contemporaneous status, and authorized access/destination.",
+      "technical_content": "Problem, mechanism, feature relationships, supplied diagrams/artifacts, actual implementations and observations, known alternatives, and unanswered details.",
+      "evidence": "Versioned records, code/drawings/data/test IDs, actual results and limits, including failures.",
+      "contributions": "Person, dated factual technical contribution, supporting artifact, confirmation status, and relevant tool/AI assistance. Legal inventorship remains for review.",
+      "disclosure_and_rights_questions": "Known public/private disclosures and planned events with dates/evidence; relevant institutional/funding/agreement records actually available; unresolved ownership/use questions.",
+      "review": "Technical and institutional/professional reviewer, material gaps, next action, authority, and update trigger."
+    },
+    "patent_style_technical_draft": "Working title and draft/review status; field and technical problem; related-art account with sources; proposed technical mechanism; supplied embodiments/alternatives with actual support; figures and consistent labels; implementation detail and conditions; actual evidence distinguished from proposals; proposed claim concepts if requested; abstract; limitation-to-description/drawing support map; missing information and jurisdiction-specific reviewer questions. This is technical preparation for review, not a filing-ready application.",
+    "claim_support_map": "Proposed claim/concept ID | limitation | exact supporting description paragraph/figure/artifact version | explicit/inferred/unsupported | technical clarification needed | author/reviewer/status",
+    "technical_report_or_protocol": "Artifact ID/version/date; purpose/question and audience; context/prior work; planned or performed status; methods and deviations; data/material/code versions; actual results or explicit not run; analysis/interpretation; limitations/negative findings; contributions and disclosures actually known; sources; review/acceptance and next use. Follow the supplied venue/institution format.",
+    "living_documentation_record": "Document type/audience/task | applicable system/process version | prerequisites | procedure/reference/explanation | example/check status and environment | known limits | owner/reviewer | last verified date | change history/update trigger",
+    "proportionality": "Produce only requested/useful artifacts: documentation.md or the project's filename, prior_art_search.md with search_log.md when search is material, invention_record.md or the actual institutional template, and an optional patent_style_draft.md/support map when requested. Return inline if files cannot be written."
+  },
+  "worked_examples": [
+    {
+      "domain": "Software/product",
+      "label": "Illustrative only; no search, invention, rights review, or legal conclusion is claimed.",
+      "weak_input": "Nobody has our AI workflow; write a patent and say we are protected.",
+      "useful_output_fragment": "Start with an authorized abstracted description of the technical mechanism and feature relationships. Prepare a preliminary search brief covering patent and nonpatent sources and map each found feature to an actual passage. Separately prepare an internal technical record with code/version and factual human/tool contributions. If claim concepts are requested, label unsupported limitations instead of inventing implementation detail.",
+      "remains_unproven": "Novelty, eligibility, inventive step, legal inventorship/ownership, FTO, filing strategy, and protection.",
+      "reopen_trigger": "A relevant disclosure, claim/support gap, public release date, or jurisdiction changes the review."
+    },
+    {
+      "domain": "Engineering/physical system",
+      "label": "Illustrative only; no physical embodiment or test result is asserted.",
+      "weak_input": "The new sensor housing is better; draft broad claims for every sensor.",
+      "useful_output_fragment": "Record the actual geometry, material, interface, intended conditions, drawing version, and mechanism of the proposed improvement. A support row links a proposed housing feature to a supplied drawing/description, with test performance labeled unmeasured unless actual records exist. Broader variants remain questions or clearly labeled proposals for technical/professional review.",
+      "remains_unproven": "Performance, support for broader subject matter, patentability, clearance, and safe intended use.",
+      "reopen_trigger": "Drawing, mechanism, operating conditions, or related-art evidence changes."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "label": "Illustrative only; no study, result, ethics approval, or contributor agreement is claimed.",
+      "weak_input": "Turn our pilot notes into a publishable paper and fill in missing results.",
+      "useful_output_fragment": "Draft the supplied venue's structure from the actual records. Separate planned procedure, actual deviations, observations, and interpretation. Leave missing results explicitly unavailable and link figures to actual data versions. Preserve null/inconclusive findings. Prepare factual contribution statements for contributor confirmation and identify any relevant institutional disclosure decision before external submission.",
+      "remains_unproven": "Study validity, reproducibility, manuscript acceptance, contributor approval, and publication authority.",
+      "reopen_trigger": "Corrected data, added analysis, a changed venue requirement, or a disclosure/ownership concern changes the draft."
+    },
+    {
+      "domain": "Business/process",
+      "label": "Illustrative documentation case; no actual workflow inspection or rights analysis has occurred.",
+      "weak_input": "Document our approval process and make it sound innovative.",
+      "useful_output_fragment": "Write a how-to for the intended operator using supplied process steps, prerequisites, exception paths, responsible owners, and version. State which steps were checked and what remains unverified. Add a short explanation only where the operator needs the rationale. No patent search or invention form is needed unless the actual task raises a protection question.",
+      "remains_unproven": "Operational effectiveness, process adoption, technical novelty, and any IP claim.",
+      "reopen_trigger": "Roles, process rules, software behavior, or exception handling changes."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Search authorized sources, extract exact support, organize chronology and contributions, draft the requested artifacts, identify contradictions/gaps, and check consistency. Do not invent legal status, technical evidence, people, approvals, or public disclosure authority.",
+    "technical_contributors": "Confirm their actual contributions, mechanisms, embodiments, evidence, dates, and limitations; identify missing or misleading detail.",
+    "document_or_study_owner": "Choose the audience, accepted format, source of truth, technical review, maintenance responsibility, and accepted use.",
+    "institutional_or_rights_owner": "Apply actual employment, funding, collaboration, confidentiality, and release rules within their authority; confirm what may be disclosed externally.",
+    "qualified_patent_or_legal_reviewer": "Evaluate jurisdiction-specific novelty/patentability, claim sufficiency/scope, legal inventorship/ownership, FTO, deadlines, and filing strategy as applicable.",
+    "authority": "Honor existing permission for research and drafting. A requested review artifact does not itself authorize publication, filing, licensing, external invention disclosure, payments, or outreach. Prepare concrete work first and ask only about the genuinely missing dependent action.",
+    "stop_conditions": "Pause only an affected external action or unsupported legal assertion when material facts, authority, or qualified review are missing; continue useful authorized local research and documentation."
+  },
+  "handoffs": {
+    "upstream": [
+      "Exploratory/feature research supplies terminology, source IDs, related work, uncertainty, and the actual question.",
+      "Planning/feasibility supplies intended use, technical boundaries, chosen alternatives, assumptions, and unresolved constraints.",
+      "Experiments/data analysis/validation supply actual methods, versions, observations, results, deviations, uncertainty, and evidence level."
+    ],
+    "downstream": [
+      {
+        "receiver": "Technical/institutional invention reviewer",
+        "contract": "Dated technical record, factual contributions, support gaps, source/version links, disclosure timeline, known agreements, and unresolved ownership questions.",
+        "acceptance": "Reviewer confirms sufficient factual detail for the next review and identifies any missing information; no legal conclusion is implied."
+      },
+      {
+        "receiver": "Qualified patent/FTO reviewer",
+        "contract": "Defined question, concept/design/activity version, relevant jurisdictions/dates, actual search log, publication/family/member IDs, passage-level feature maps, and current-status evidence where actually checked.",
+        "acceptance": "Reviewer accepts scope and information quality or requests additional search/facts before a legal analysis."
+      },
+      {
+        "receiver": "Research/technical document owner",
+        "contract": "Draft with sources, real results, limitations, actual check status, contribution confirmation status, and target format requirements.",
+        "acceptance": "Owner accepts the specific version for the intended internal use or further review; publication permission remains separate."
+      },
+      {
+        "receiver": "Technology transfer or operational team",
+        "contract": "Accepted technical documentation, versioned evidence, procedures/references, known use limits, unresolved rights/disclosure conditions, and maintenance owner.",
+        "acceptance": "Receiving owner confirms the package supports the intended task and knows remaining conditions and update responsibilities."
+      }
+    ],
+    "provenance": "Pass artifact IDs/versions/dates, original records, source passage locations, access and confidentiality boundaries, review status, and superseded changes. Preserve contributor confirmation and uncertainty rather than overwrite them.",
+    "reopen_triggers": "New source or family member, changed claim/status, technical revision, corrected result, added contribution evidence, newly identified disclosure, changed jurisdiction or agreement, venue policy change, or a receiving-reader failure."
+  },
+  "prompt_design": {
+    "standalone_goal": "Help the user search related technical work, preserve invention/research records, or write usable documentation while keeping factual drafting and legal determinations separate.",
+    "entry_modes": ["Idea or mechanism", "Existing invention/project", "Supplied literature/data/draft/protocol", "Failed or inconclusive work", "Narrow documentation correction"],
+    "minimum_rules": [
+      "Select the artifact and intended reader before applying an IP route.",
+      "Inspect supplied material; ask at most three material questions per round.",
+      "Check consequential confidentiality/disclosure boundaries without asking the user to publish invention details.",
+      "Search keywords, functions, classifications, citations, families, and appropriate nonpatent literature when needed; record actual scope and gaps.",
+      "Separate similarity, patentability, FTO, inventorship, ownership, and filing strategy.",
+      "Map sources and proposed claims to exact support; never manufacture technical matter or observed results.",
+      "Preserve actual dates, versions, contributions, tool assistance, negative findings, deviations, and honest status.",
+      "Complete the requested draft and authorized research; hand off review questions and any genuinely missing external-action authority."
+    ],
+    "depth": {
+      "quick": "Requested document/correction or short related-work note with provenance, gaps, and reviewer.",
+      "standard": "Add a reproducible search log, feature/support maps, factual record, and versioned review handoff where relevant.",
+      "deep": "Expand terminology/languages/source families, inspect decisive full texts and member records, and obtain appropriate technical/professional review. Depth alone does not establish legal adequacy or search completeness."
+    },
+    "tools_available": "Read authorized actual files and original sources, preserve unrelated work, use exact document/source identifiers, and verify current facts from primary offices/venues. Use permitted record formats and do not infer external disclosure authority from tool availability.",
+    "no_tools": "Draft from supplied material, label external claims/search/status unverified, provide a concrete search plan or source request, and return inline artifacts. Do not imply searches, filings, tests, or source access occurred.",
+    "output_checklist": [
+      "Artifact/search purpose, audience, owner, jurisdiction/date where relevant, and access boundary.",
+      "Actual evidence inventory, dates/versions, contribution and disclosure facts.",
+      "Scoped search and feature comparisons when requested, with coverage limits.",
+      "Concrete document, disclosure, or patent-style technical draft appropriate to the requested use.",
+      "Support maps and material gaps without invented facts.",
+      "Actual checks, review status, receiving owner, next action, authority, and update triggers.",
+      "Sources and references with direct inspected links or actual record locations."
+    ],
+    "beginner_coaching": "Define a term at first use, such as a patent family being related applications grouped through priority claims. Show one map row or factual record fragment. Explain which missing detail changes the artifact or next decision instead of giving a broad legal warning.",
+    "skill_route": "Route ordinary writing directly to documentation. Route technical related-art research here; send unresolved mechanism/evidence questions to feasibility/experiments, actual data claims to analysis/validation, and adoption/rights handoffs to transfer or qualified review. Do not recursively invoke research orchestration."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Separate ordinary documentation from invention/IP routes while allowing shared evidence records.",
+      "reason": "Most technical writing needs a usable artifact and provenance; it does not need a patent program.",
+      "grounding": ["IPD-C09", "IPD-C10", "IPD-C11"],
+      "status": "Kit design recommendation."
+    },
+    {
+      "priority": 2,
+      "recommendation": "Make search scope and exact support visible, and preserve legal-question boundaries.",
+      "reason": "A preliminary technical comparison can help review without supporting a novelty or clearance guarantee.",
+      "grounding": ["IPD-C01", "IPD-C02", "IPD-C03", "IPD-C04"],
+      "status": "Kit design synthesis; obtain the actual jurisdiction and reviewer for a consequential legal question."
+    },
+    {
+      "priority": 3,
+      "recommendation": "Preserve chronology, factual contributions, and separate claim-support maps.",
+      "reason": "Later reviewers need to know what was supplied, by whom, when, and where a proposed statement is supported.",
+      "grounding": ["IPD-C04", "IPD-C05", "IPD-C07", "IPD-C08"],
+      "status": "Kit design recommendation; records do not themselves decide legal inventorship, ownership, or priority."
+    },
+    {
+      "priority": 4,
+      "recommendation": "Treat disclosure and current guidance as contextual decisions.",
+      "reason": "Relevant rights and policy questions vary by territory, date, actual disclosures, agreements, and intended action; the USPTO AI-guidance revision shows why older summaries can mislead.",
+      "grounding": ["IPD-C05", "IPD-C06", "IPD-C07"],
+      "status": "Kit design recommendation; avoid a universal grace-period rule or unnecessary approval question for routine internal drafting."
+    },
+    {
+      "priority": 5,
+      "recommendation": "Make technical documentation verifiable and maintainable for its reader.",
+      "reason": "A version, actual check status, evidence links, owner, and update trigger help prevent polished but stale or unsupported instructions.",
+      "grounding": ["IPD-C09", "IPD-C10"],
+      "status": "Kit design judgment; test with intended readers and preserve the target institution or venue's format."
+    }
+  ],
+  "uncertain": ["research_gaps"]
+}

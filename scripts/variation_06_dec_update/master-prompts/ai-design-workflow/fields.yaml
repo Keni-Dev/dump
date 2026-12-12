@@ -1,0 +1,71 @@
+topic: "Reusable AI assisted UI and UX design"
+generated: "2026-10-14"
+research_rules:
+  output_shape: "Flat JSON object with all field names below at the top level, plus uncertain. Lists and nested records inside field values are welcome."
+  evidence: "Browse and actually read source passages. Map each material finding to source IDs. Prefer original research, official documentation, standards and original practitioner accounts. Label opinions, vendor claims, preprints and workflow recommendations. Record contrary evidence and study applicability."
+  source_records: "Each sources entry must have id, title, url, publisher, published_or_updated, accessed_on, evidence_class, supported_claims, limitations and a brief paraphrased note. Use 2026-10-14 for access date. No fabricated sources or observations. Respect source word limits; paraphrase concisely and quote at most 25 words per non-lyrical source."
+  uncertainty: "Mark uncertain field values with [uncertain] and include their field names in uncertain. Product-specific inputs and untested tools remain unknown. Do not turn an expert review into user validation."
+  quality: "Detailed means practical steps with concrete examples and decision criteria, not repetitive prose. Use clear English and the no-ai-slop editorial standard. Read the context file identified by the item."
+fields:
+  identity:
+    - name: item_name
+      description: "Exact item name and research date."
+      detail_level: brief
+    - name: scope_and_questions
+      description: "Questions covered, scope boundaries and definitions a beginner needs."
+      detail_level: moderate
+    - name: applicable_contexts
+      description: "Platform, task frequency, user expertise, density, language, connectivity and consequence contexts."
+      detail_level: moderate
+    - name: input_requirements
+      description: "PRD, user evidence, brand assets, emotional artifacts, constraints and missing inputs; distinguish required from optional."
+      detail_level: moderate
+  evidence:
+    - name: main_findings
+      description: "Detailed findings with claim ID, statement, source IDs, evidence class, application and limitations. Include disconfirming cases."
+      detail_level: detailed
+    - name: evidence_map
+      description: "Observation or source claim to interpretation to proposed decision; study method, population and limitations where relevant."
+      detail_level: detailed
+    - name: sources
+      description: "Verified source records using research_rules.source_records; primary sources first."
+      detail_level: detailed
+    - name: source_url
+      description: "The most directly useful primary source URL for this item."
+      detail_level: brief
+    - name: research_gaps
+      description: "Unresolved questions, account/version caveats, absent user evidence and a proportionate way to resolve them."
+      detail_level: moderate
+  practical_method:
+    - name: step_by_step_method
+      description: "Actionable sequence with inputs, actions, output artifact, checkpoint, owner, dependencies and reopening conditions. Include loops and context branches."
+      detail_level: detailed
+    - name: human_agent_roles
+      description: "What the UX owner, UI owner, engineer, reviewer and AI each do; identify human choices and solo adaptations."
+      detail_level: moderate
+    - name: deliverables_and_templates
+      description: "Reusable artifact schemas or copyable templates and worked examples, including content and states."
+      detail_level: detailed
+    - name: evaluation_and_gates
+      description: "Separate task usability, accessibility, visual craft, fidelity and evidence checks. Describe actual methods and calibrated acceptance criteria."
+      detail_level: detailed
+    - name: failure_modes_and_recovery
+      description: "Contextual generic-output symptoms, false certainty, novelty harms, misuse of references, incomplete states and how to recover."
+      detail_level: detailed
+    - name: adaptation_branches
+      description: "Specific changes for different platforms and categories; include AI features and consequences of mistakes."
+      detail_level: detailed
+  integration:
+    - name: integration_with_existing_prompts
+      description: "Where 01 emotional discovery and 02 emotional spec fit; strengths, precise weaknesses, corrections and conditions to reopen prior decisions."
+      detail_level: detailed
+    - name: tool_and_format_choices
+      description: "Verified capabilities and contextual recommendations; compare formats, structured tokens, visuals, editability, cost and portability. Mark not-applicable subtopics explicitly."
+      detail_level: detailed
+    - name: beginner_exercises
+      description: "Small exercises, concrete completion demonstrations and critique practice; distinguish suggested practice from empirically proven training."
+      detail_level: detailed
+    - name: recommendations
+      description: "Prioritized recommendations for this reusable guided workflow, with reasons, tradeoffs and a minimum viable path."
+      detail_level: detailed
+uncertain: []

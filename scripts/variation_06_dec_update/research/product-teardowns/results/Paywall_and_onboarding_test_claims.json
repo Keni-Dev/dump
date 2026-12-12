@@ -1,0 +1,103 @@
+{
+"item_name": "Paywall and onboarding test claims",
+"decision_supported": "Which paywall and onboarding test numbers can be cited in the teardown skill as evidence, and how strongly (controlled test vs before/after vs vendor marketing).",
+"claims": [
+{
+"claim": "Superwall's Cal AI case study: 123 tests, 424 variants, 46 triggers.",
+"verdict": "verified",
+"correct_statement": "Superwall's page says 123 A/B experiments (iOS), 160 unique paywall designs, 424 total variants, 46 trigger points, 61 experiments on the onboarding paywall, about 5 experiments per month. Page date April 15, 2026, no author byline (Superwall's own marketing case study, with quotes from Cal AI's co-founder, a growth agency lead and a Superwall manager).",
+"source_url": "https://superwall.com/case-studies/cal-ai",
+"source_type": "vendor case study (Superwall, the paywall tool vendor)",
+"published": "2026-04-15",
+"date_checked": "2026-12-11",
+"limits": "Vendor-written, self-reported by Superwall/Cal AI, not audited. Counts are program totals; they say nothing about which test caused what. Revenue figures on the page (about $40M annual within 18 months, 15M+ downloads, $1M MRR within 6 months) are SELF-REPORTED/vendor claims."
+},
+{
+"claim": "Cal AI revenue per download rose from ~$1 to ~$4 over 14 months (attributed to the Superwall tests).",
+"verdict": "corrected",
+"correct_statement": "The Superwall page does not state revenue per download and does not say 14 months. It says monthly revenue grew more than 3x in 10 months and trial-to-paid conversion improved 31% (relative) over 12 months. The $1 to $4 figure and 14 months are not in the cited source. Do not use.",
+"source_url": "https://superwall.com/case-studies/cal-ai",
+"source_type": "vendor case study (Superwall)",
+"published": "2026-04-15",
+"date_checked": "2026-12-11",
+"limits": "A search found only a rough Adapty newsletter datapoint (about $2M revenue / 800K downloads in one unspecified month, a THIRD-PARTY ESTIMATE, not checked at source); this is a different measure and must not be merged with Superwall's numbers. Even the 10-month 3x growth is before/after and vendor-reported, not proof the tests caused it."
+},
+{
+"claim": "Blinkist trial-timeline paywall lifted trials +23%.",
+"verdict": "corrected",
+"correct_statement": "Growth.Design's page credits designer Jaycee Day and says the paywall variant with a transparent trial timeline raised trial signups by 23%, described as one winning variant of an A/B test. Purchasely's later post (Nicolas Tissier, Nov 26) calls it a before/after-style result ('conversion to trial') with no control group, sample size or significance, and only cites other blogs. Treat as: reported A/B winner from a design case study, 2021-era, no sample or significance published. It is not a Purchasely or Blinkist-published result.",
+"source_url": "https://growth.design/case-studies/trial-paywall-challenge",
+"source_type": "design agency case study (Growth.Design) and secondary vendor blog (Purchasely)",
+"published": "Growth.Design page undated (cited sources are 2021); Purchasely post 2026-11-26",
+"date_checked": "2026-12-11",
+"limits": "Original experiment write-up is Jaycee Day's 'Solving Trial Conversions' (UX Planet, 2021); I read it only through Growth.Design and Purchasely, not directly. Some sources call the 23% 'conversion' instead of trial signups. Evidence type: reported A/B test, unaudited, no numbers on sample. A developer replication (Slopes) reportedly got strong reminder opt-in but no matching conversion lift (anecdote, not opened at source)."
+},
+{
+"claim": "Blinkist push-notification opt-in went from 6% to 74%.",
+"verdict": "corrected",
+"correct_statement": "Growth.Design reports opt-in rising from 6% to 74% and calls it a '1,200% increase' (6 to 74 is about +1,133%). It is the opt-in to a trial-end reminder in the redesigned flow, same single designer experiment; Purchasely only repeats it and says the source is UX Planet. No sample size or period is given. One search source wrongly credited it to Duolingo.",
+"source_url": "https://growth.design/case-studies/trial-paywall-challenge",
+"source_type": "design agency case study (Growth.Design)",
+"published": "undated (2021-era sources)",
+"date_checked": "2026-12-11",
+"limits": "No denominator, period or test design given for the opt-in figure; the underlying Jaycee Day article was not opened. Evidence type: reported result from a case study, not independently confirmed. Not a controlled test as presented."
+},
+{
+"claim": "Masterly: +28% trials from a dated trial timeline and +14% from a default-on reminder.",
+"verdict": "corrected",
+"correct_statement": "Masterly's own post (author Vlad Hrynchuk, 2026-10-19) says a 'How your trial works' block with real calendar dates gave +28% trial starts in an A/B test against the control, and a default-on 'Remind me before my trial ends' toggle gave +14%. It says it does not publish sample sizes, baselines or durations, only the tooltip test reported significance, and that the default-on reminder was NOT tested on its own. So +14% is not a clean effect of the default.",
+"source_url": "https://www.themasterly.com/blog/paywall-design",
+"source_type": "company blog (Masterly, a SaaS consultancy/product)",
+"published": "2026-10-19",
+"date_checked": "2026-12-11",
+"limits": "Relative lifts, one product, SELF-REPORTED, no baselines or significance for these two tests. The report's wording ('Masterly paywall tests' as an app) may mislead: this is a SaaS paywall design post. Evidence type: reported A/B tests, unaudited."
+},
+{
+"claim": "Adapty: JTBD positive-friction onboarding gave 35-72% conversion gains and up to 300% ARPU.",
+"verdict": "corrected",
+"correct_statement": "Adapty's post (author Lea Samrani, updated 2025-11-25) gives three separate anecdotes from unnamed 'partner apps': one app +72% conversion, another 300% higher ARPU, a third +35% conversion to payer. It does not say they were A/B tests and gives no method, sample or control. '35-72% gains' merges two different apps into a range; 300% ARPU is a third app.",
+"source_url": "https://adapty.io/blog/how-friction-can-grow-your-apps-revenue/",
+"source_type": "vendor blog (Adapty)",
+"published": "2025-11-25 (updated)",
+"date_checked": "2026-12-11",
+"limits": "Apps unnamed, vendor marketing, unverifiable. Evidence type: anecdote. Do not present as a typical or expected effect."
+},
+{
+"claim": "Opt-in vs opt-out default effect: 42% to 82%.",
+"verdict": "corrected",
+"correct_statement": "The figures come from Johnson & Goldstein's organ-donation experiment (Science 2003, 'Do Defaults Save Lives?'; the 2004 Transplantation paper 'Defaults and Donation Decisions' describes it): an online hypothetical with 161 respondents across three conditions, told to assume they moved to a new state. Opt-out gave about twice the donor rate of opt-in, and the opt-out did not differ from a neutral forced-choice condition (79% donors). Secondary sources give about 42% (opt-in) and 82% (opt-out). It is not a product consent or reminder toggle test, and it did not come from Awesomic or Growth.Design.",
+"source_url": "https://www.dangoldstein.com/papers/JohnsonGoldstein_Defaults_Transplantation2004.pdf",
+"source_type": "peer-reviewed paper (author's PDF of the Transplantation paper); 42/82 values via Yu-kai Chou's blog summary",
+"published": "2004 (Transplantation); original Science 2003",
+"date_checked": "2026-12-11",
+"limits": "I read the paper text: n=161, 'about twice as high', neutral 79%; the exact 42 and 82 appear in its Figure 1 which I did not see, so those two numbers come from a secondary summary. Hypothetical stated choice, small sample. The same paper notes real donation rates differ far less than consent rates. Also: opt-out defaults in a paywall context are a different setting (see Masterly entry, default not tested alone)."
+},
+{
+"claim": "Cal AI onboarding is 29 screens with 16 questions (ASOitis), about 2.25 minutes.",
+"verdict": "verified",
+"correct_statement": "ASOitis (author Ahmed Gagan, founder of ASOitis, published 2026-10-06) says 29 screens separate 'Get Started' from the paywall: 16 questions, 3 iOS permission prompts (Apple Health, notifications, tracking), and other explain/reassure/social-proof screens (10 by subtraction). App version 26.39.0 (released 2026-09-29), recorded Oct 6, 2026, one tester about 2 minutes 15 seconds. The report's '2 reassurance screens' is not in the source.",
+"source_url": "https://asoitis.com/case-studies/cal-ai",
+"source_type": "ASO consultancy teardown (third-party observation)",
+"published": "2026-10-06",
+"date_checked": "2026-12-11",
+"limits": "Counting rules not defined (multi-field screens, loaders, account screens). Single run, one fresh install, US store. Other trackers count differently: Mobbin 37 screens, Lazyweb 31 (from search results, not opened at source), so screen counts are not comparable between sources and change with app versions."
+}
+],
+"contradictions": [
+"Report says revenue per download ~$1 to ~$4 over 14 months and cites Superwall; the Superwall page has neither (it says 3x+ monthly revenue in 10 months).",
+"Report says Cal AI onboarding has '2 reassurance screens'; ASOitis only says the remaining ~10 screens explain, reassure or show social proof.",
+"Report credits the 42% to 82% default effect to Awesomic/Growth.Design as if a product-consent result; the source is a 2003 hypothetical organ-donation study.",
+"Report says '35%-72% conversion gains' as one range; Adapty gives three different anecdotes (72% conversion, 300% ARPU, 35% conversion to payer) from unnamed apps.",
+"Report implies Masterly's +14% proves default-on reminders; Masterly says it did not test the default alone.",
+"Blinkist 23% is called 'trials' in some sources and 'conversion' in others; Growth.Design says trial signups."
+],
+"practical_effect": "Use these only as directional examples labelled by evidence type. Safe to cite: Superwall's test counts (vendor-reported); Masterly's +28% timeline test as an unaudited A/B result; ASOitis's 29/16 as one dated recording. Do not cite the $1 to $4 revenue per download, the 35-72% as a range, the 42 to 82% as a UI default result, or +14% as the effect of a default. Blinkist numbers are a single designer's reported test with no sample.",
+"skill_section_affected": "Paywall and onboarding heuristics (trial timeline, reminder opt-in, defaults, onboarding length) in the product-teardowns skill.",
+"gaps": [
+"Original Blinkist article (Jaycee Day, UX Planet 2021) not opened; Blinkist's own data not available.",
+"Figure 1 values (42%, 82%) of the Johnson & Goldstein paper not seen directly; the Science 2003 paper was not opened.",
+"Where '$1 to $4 revenue per download' originated was not found.",
+"ASOitis and Superwall screen/test counting methods not defined."
+],
+"uncertain": []
+}

@@ -1,0 +1,57 @@
+topic: UX psychology and retention skill - verification of rule-forming claims (report 02, Dec 2026)
+generated: "2026-12-08"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/02-ux-psychology-retention.md that would become a rule
+  in a retention skill (cancel flows, save offers, win-back, failed-payment messages, notifications, streaks, habit
+  mechanics). Psychology forms a hypothesis; a retention claim needs cohort or cancellation evidence
+  (master-prompts/SKILL-MAP.md). Famous-app patterns show what an app does, not that it raises retention.
+freshness: "Sources current to 2026-12-08. Benchmarks need the original report, sample, year and denominator. Do not combine numbers from different sources."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android), websites and web apps. Flutter out of scope."
+prior_work: >
+  Already verified, reuse and do not redo: research/onboarding-paywalls/results/ (US_auto_renewal_law_2026,
+  EU_and_UK_subscription_law_2026, Apple_and_Google_billing_recovery_states; checked 2026-12-07). Includes: FTC rule
+  vacated 2025-07-08; CA AB 2863 save offer needs a continuously displayed cancel button; NY GBL 527-a; NYC 6 RCNY 5-110
+  effective 2026-10-01 with fines 525/1050/3500 and restitution after first cancel attempt; EU Art. 11a withdrawal button
+  (only in the 14-day withdrawal period); DFA is a proposal of 2026-11-11; UK DMCCA target 2027-01-01; Apple grace
+  3/16/28 days and billing retry 60 days; Play account hold. research/emotional-design/results/ (May 2026) holds
+  concept-level notes on Fogg/Hooked, SDT, dark patterns, ethical persuasion, peak-end; its Duolingo figures came from
+  secondary pages and were not traced to the original, so this run traces them.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Retention benchmarks with denominators
+    priority: 1
+    description: >
+      Report table claims: D1/D7/D30 by category (UXCam/AppsFlyer/Adjust), iOS vs Android gap, GenAI D30 0.9%,
+      Amplitude P50/P75/P90 and the 7% rule, RevenueCat first-renewal rates by category, trial-length conversion,
+      cancellations on day 0, Year-1 annual cancellations 56% to 72%, AI apps +41% LTV and -36% M12, Duolingo CURR/DAU/churn
+      numbers, SaaS churn tiers. Find each original report, sample, year, denominator.
+  - name: Push, widgets and Live Activities platform facts
+    priority: 1
+    description: >
+      iOS and Android rules and facts: permission model, provisional authorization, Android 13 POST_NOTIFICATIONS,
+      Apple guideline 4.5.4 on push, Live Activity rules (8 hours, no ads, sensitive data), widgets, notification
+      channels, opt-in benchmarks (Airship 48.85% iOS, 53.3% Android), push frequency and copy-length numbers, 71% uninstall
+      claim, Duolingo widget 50% streak claim, Expo/React Native support.
+  - name: Streaks, gamification and habit science
+    priority: 1
+    description: >
+      Peer-reviewed claims: Nunes and Dreze 19% to 34%; Kivetz goal gradient; Deci Koestner Ryan 1999 (128 studies) and
+      its conditions; loss aversion lambda and its limits; endowment effect; IKEA effect; Masicampo and Baumeister;
+      Fogg B=MAP; Duolingo leagues +17%/tripled, streak freeze, CURR 21%; novelty decay 6 to 12 weeks; any field study of streaks.
+      Separate causal findings from correlation and company claims.
+  - name: Cancel flow, save offers, pause, win-back and Apple Retention Messaging
+    priority: 1
+    description: >
+      Churnkey claims (54% pause resume vs 22% discount retention, 53% vs 19% acceptance, budget cuts 33%, 30% off 3 months,
+      pause 1 to 3 months, save-rate formula), win-back decay curve and phases (WinBackEngine, Sequenzy), Apple Retention
+      Messaging API facts (formats, character limits, availability: by request vs open to all), Google Play equivalents
+      (pause, win-back offers, resubscribe), Mobbin 393 cancel flows.
+  - name: Failed-payment recovery numbers and message compliance gaps
+    priority: 1
+    description: >
+      Involuntary churn shares, Play 31% vs Apple 14% billing errors (RevenueCat), Baremetrics 29.4% and 17% pre-email,
+      Recurly 47.6%, dunning stack claims; plus compliance not already covered: Colorado SB25-145, consent rules for
+      win-back email, SMS and push (CAN-SPAM, TCPA, ePrivacy/GDPR), child-directed streak and notification rules, EU DSA Art. 25.

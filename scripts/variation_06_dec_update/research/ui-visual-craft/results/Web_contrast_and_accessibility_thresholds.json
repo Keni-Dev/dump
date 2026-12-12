@@ -1,0 +1,369 @@
+{
+ "item_name": "Web contrast and accessibility thresholds (checked 2026-12-07)",
+ "claims_checked": [
+  {
+   "claim_id": "C1",
+   "report_claim": "1.4.3: 4.5:1 normal text, 3:1 large text, AA",
+   "verdict": "verified",
+   "corrected_statement": "1.4.3 is Level AA. Normal text needs 4.5:1. Large-scale text needs 3:1; large means at least 18 point, or 14 point bold.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only first 100k chars of WCAG 2.2 page read; 1.4.3 normative text and large-text definition were in range. 18pt=24 CSS px, 14pt=18.67px by CSS convention (not fetched)."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "1.4.11: 3:1 for UI component boundaries and graphics, AA",
+   "verdict": "corrected",
+   "corrected_statement": "1.4.11 is AA. 3:1 applies to visual information needed to identify a control, see its state, and to graphic parts needed to understand content, plus focus indicators. It does not require every control border to have 3:1 if the control is identifiable another way (e.g. by text). Inactive components are exempt; 2.999:1 fails.",
+   "source_ids": [
+    "S1",
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Report wording 'boundaries' is shorter than the criterion; nuance taken from the Understanding doc."
+  },
+  {
+   "claim_id": "C3",
+   "report_claim": "1.4.12 text spacing: 1.5x line height, 2x paragraph, 0.12x letter, 0.16x word, AA",
+   "verdict": "verified",
+   "corrected_statement": "1.4.12 is AA. Content must survive with no loss when a user sets line height at least 1.5, paragraph spacing at least 2, letter spacing at least 0.12, word spacing at least 0.16 times font size. It is a tolerance test for content, not a style the designer must apply.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Report's 'WCAG 2.2 user text-spacing overrides' is really 1.4.12 introduced in WCAG 2.1."
+  },
+  {
+   "claim_id": "C4a",
+   "report_claim": "2.4.11 Focus Not Obscured (Minimum) is AA",
+   "verdict": "verified",
+   "corrected_statement": "AA. 2.4.12 (Enhanced) is AAA.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C4b",
+   "report_claim": "2.5.7 Dragging Movements is AA",
+   "verdict": "verified",
+   "corrected_statement": "AA.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C4c",
+   "report_claim": "3.3.7 Redundant Entry is A; 3.3.8 Accessible Authentication (Minimum) is AA",
+   "verdict": "verified",
+   "corrected_statement": "3.3.7 is Level A. 3.3.8 is Level AA.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C5a",
+   "report_claim": "WCAG 3.0 remains an evolving draft; APCA inclusion undetermined",
+   "verdict": "verified",
+   "corrected_statement": "WCAG 3.0 is a W3C Working Draft, latest seen dated 10 September 2026 (report said April 2026, which is older). The draft says the contrast algorithm for WCAG 3 is yet to be determined. APCA's own page calls itself a candidate method, not adopted.",
+   "source_ids": [
+    "S3",
+    "S4"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only the first 100k of 373k characters of the WCAG 3 draft was read; absence of APCA elsewhere in it not proven."
+  },
+  {
+   "claim_id": "C5b",
+   "report_claim": "APCA Lc 75 body / 90 small / 45 headlines",
+   "verdict": "corrected",
+   "corrected_statement": "APCA page: Lc 90 preferred for body and fluent text, Lc 75 minimum for body columns, Lc 60 minimum for other content text, Lc 45 minimum for larger heavier text. Small fonts: no maximum, 90 suggested. Non-text: Lc 15 absolute minimum, Lc 30 solid icons, Lc 45 fine pictograms. So '75 body floor, 90 preferred' is right; '90 small' is a suggestion not a hard rule; the Lc 60 tier is missing from the report. APCA basic levels roughly match WCAG 2 AA by APCA's own claim; it is not a legal standard.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Page is an APCA project doc and an advocacy source; lookup table by font size/weight not read. Treat as guidance, not a requirement."
+  },
+  {
+   "claim_id": "C5c",
+   "report_claim": "Mid-gray barely passing 4.5:1 scores Lc 71.6; #6e6e6e gives 5.10:1 and Lc 75",
+   "verdict": "verified",
+   "corrected_statement": "Computed by me. #6e6e6e on #ffffff: WCAG ratio 5.099 (rounds 5.10). #767676 on white: 4.54:1 (barely passes AA) and APCA Lc 71.57. #6e6e6e: Lc 75.2 using APCA 0.0.98G-4g constants as I recalled them. The report's pairing is consistent, but the Lc values come from my own code, not a fetched official table.",
+   "source_ids": [
+    "C-LOCAL"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "APCA Lc computed with my recalled constants (exponents 0.56/0.57 and 0.65/0.62, scale 1.14, offset 0.027, soft clamp 0.022^1.414); results match the report, which supports them, but not independently checked against the official APCA calculator. Marked uncertain for Lc only."
+  },
+  {
+   "claim_id": "C5d",
+   "report_claim": "APCA range Lc 0 to +106 / -108",
+   "verdict": "uncertain",
+   "corrected_statement": "Not checked against the APCA site.",
+   "source_ids": [],
+   "date_checked": "2026-12-07",
+   "limits": "Could not verify; do not put in a skill."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "WCAG 2.2 AA is mandatory for legal compliance incl. European Accessibility Act",
+   "verdict": "corrected",
+   "corrected_statement": "The EAA (Directive 2019/882, applying since 28 June 2025) does not itself name WCAG. Presumption of conformity comes through the harmonised standard EN 301 549. As of 7 Dec 2026, v3.2.1 (WCAG 2.1 AA) is still the one in force. EN 301 549 v4.1.1 (published 2 Sept 2026) moves web content to WCAG 2.2 AA and adds an EAA mapping annex, but its Official Journal citation was not confirmed; sources give 16 Dec 2026 (NDA) or 22 Jan 2027 (Deque). Designing to WCAG 2.2 AA is the safe target, but it is not literally 'mandatory' yet.",
+   "source_ids": [
+    "S5",
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Directive text itself and ETSI document not fetched; relied on NDA (Irish national body) and search snippets of Deque. Citation date conflicting."
+  },
+  {
+   "claim_id": "C7a",
+   "report_claim": "OKLCH widely supported",
+   "verdict": "verified",
+   "corrected_statement": "MDN: oklch() is Baseline Widely available, since May 2023.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C7b",
+   "report_claim": "CSS Color 5 relative color syntax usable",
+   "verdict": "uncertain",
+   "corrected_statement": "web-features explorer snippet: Baseline Newly available since 2024-09-16, widely available expected March 2027. Chrome version reference conflicts (119 vs 125). Use with a fallback or @supports.",
+   "source_ids": [
+    "S8"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only a search snippet of the web-features entry; not fetched in full."
+  },
+  {
+   "claim_id": "C7c",
+   "report_claim": "@media (color-gamut: p3) addresses P3",
+   "verdict": "verified",
+   "corrected_statement": "MDN: color-gamut is Baseline Widely available since Feb 2023; p3 matches when the device supports roughly Display P3 or more.",
+   "source_ids": [
+    "S9"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C7d",
+   "report_claim": "color-scheme: dark on html makes scrollbars and form controls dark",
+   "verdict": "verified",
+   "corrected_statement": "MDN: color-scheme is Baseline Widely available since Jan 2022; it changes canvas, form controls and scrollbars defaults but does not restyle author content (use prefers-color-scheme or light-dark()).",
+   "source_ids": [
+    "S10"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C8",
+   "report_claim": "HSL gives same L=50% to yellow and blue though perceived brightness differs; P3 about 25-30% more colors",
+   "verdict": "corrected",
+   "corrected_statement": "Evil Martians says HSL lightness differs by hue in real lightness, using blue vs purple as the example, not yellow vs blue. It says P3 adds about 30% more colors than sRGB. The yellow/blue example is widely known but not found in this source.",
+   "source_ids": [
+    "S11"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Yellow/blue example not confirmed from a fetched source; CSS Color 4 spec not fetched."
+  },
+  {
+   "claim_id": "C9",
+   "report_claim": "WCAG applies to native apps via WCAG2ICT",
+   "verdict": "verified",
+   "corrected_statement": "WCAG2ICT is a W3C Group Note (informative), current version dated 11 Dec 2025 per search result, giving guidance on applying WCAG 2.x A/AA to non-web ICT. It is not a Recommendation and is not a legal standard by itself.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only search snippets; mobile app coverage not explicit."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "publisher": "W3C",
+   "published_or_updated": "Recommendation (2.2, updated edition)",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "standard",
+   "what_it_supports": "Levels of 1.4.3, 1.4.11, 1.4.12, 2.4.11/12, 2.5.7, 3.3.7, 3.3.8; 1.4.12 values; large text definition",
+   "limitations": "Fetched via summarising tool; first 100k of 270k chars"
+  },
+  {
+   "id": "S2",
+   "title": "Understanding SC 1.4.11 Non-text Contrast",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "3:1 for UI components, graphics, focus indicators; exemptions",
+   "limitations": "Informative, not normative"
+  },
+  {
+   "id": "S3",
+   "title": "WCAG 3.0 Working Draft",
+   "url": "https://www.w3.org/TR/wcag-3.0/",
+   "publisher": "W3C",
+   "published_or_updated": "10 September 2026 (WD-wcag-3.0-20260910)",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "standard",
+   "what_it_supports": "WCAG 3.0 is still a Working Draft; contrast algorithm yet to be determined",
+   "limitations": "Only first 100k of 373k chars read"
+  },
+  {
+   "id": "S4",
+   "title": "APCA in a Nutshell",
+   "url": "https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html",
+   "publisher": "APCA project (Inclusive Reading Technologies / Myndex)",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Lc 90/75/60/45 guidance; APCA as candidate for WCAG 3",
+   "limitations": "Advocacy source; not a W3C standard"
+  },
+  {
+   "id": "S5",
+   "title": "EN 301 549 published (v4.1.1)",
+   "url": "https://nda.ie/news/en301549-published",
+   "publisher": "National Disability Authority (Ireland)",
+   "published_or_updated": "Sept 2026",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "v4.1.1 references WCAG 2.2 AA; v3.2.1 still in force until cited; expected citation 16 Dec 2026",
+   "limitations": "National body summary, not ETSI or Official Journal"
+  },
+  {
+   "id": "S6",
+   "title": "EN 301 549 v4.1.1 is final (Deque) and DWT update",
+   "url": "https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/",
+   "publisher": "Deque",
+   "published_or_updated": "2026",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Conflicting citation date (Jan 22, 2027)",
+   "limitations": "Seen only via search summary; vendor blog"
+  },
+  {
+   "id": "S7",
+   "title": "MDN oklch()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch",
+   "publisher": "MDN",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline Widely available since May 2023",
+   "limitations": "Scraped text only"
+  },
+  {
+   "id": "S8",
+   "title": "Relative colors (web-features explorer) and MDN",
+   "url": "https://web-platform-dx.github.io/web-features-explorer/features/relative-color",
+   "publisher": "web-platform-dx",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline Newly available 2024-09-16",
+   "limitations": "Search snippet only"
+  },
+  {
+   "id": "S9",
+   "title": "MDN color-gamut",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/color-gamut",
+   "publisher": "MDN",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline Widely available since Feb 2023",
+   "limitations": "Scraped text only"
+  },
+  {
+   "id": "S10",
+   "title": "MDN color-scheme",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme",
+   "publisher": "MDN",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline Widely available since Jan 2022; scope of effect",
+   "limitations": "Scraped text only"
+  },
+  {
+   "id": "S11",
+   "title": "OKLCH in CSS: why quit RGB and HSL",
+   "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
+   "publisher": "Evil Martians",
+   "published_or_updated": "not stated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "HSL lightness inconsistent across hues; P3 about 30% more colors",
+   "limitations": "Blue/purple example, not yellow/blue"
+  },
+  {
+   "id": "S12",
+   "title": "WCAG2ICT Group Note",
+   "url": "https://www.w3.org/TR/wcag2ict",
+   "publisher": "W3C",
+   "published_or_updated": "Note, 11 Dec 2025 per search result",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "standard",
+   "what_it_supports": "Guidance for applying WCAG 2.x to non-web ICT",
+   "limitations": "Informative; snippets only"
+  },
+  {
+   "id": "C-LOCAL",
+   "title": "Own computation (WCAG 2 relative luminance; APCA 0.0.98G-4g)",
+   "url": "local python run 2026-12-07",
+   "publisher": "n/a",
+   "published_or_updated": "2026-12-07",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "#6e6e6e vs #fff = 5.099:1, Lc 75.2; #767676 = 4.542:1, Lc 71.57",
+   "limitations": "APCA constants recalled from memory"
+  }
+ ],
+ "skill_rule_effects": [
+  "When a web text/background pair is chosen, ask for the actual hex values and compute the WCAG 2.2 ratio with the relative-luminance formula, then check 4.5:1 for normal text and 3:1 only if text is at least 18pt (24px) or 14pt bold (18.67px) (web, WCAG 1.4.3).",
+  "When a form field, icon button, chart mark or focus ring carries meaning, ask for its colour against the adjacent colour and check 3:1 (web, 1.4.11); do not apply 3:1 to inactive controls or to controls that are identifiable by text.",
+  "When text containers are styled, ask whether content survives line height 1.5, paragraph gap 2x, letter 0.12em, word 0.16em without clipping, then check no overflow or hidden text (web, 1.4.12).",
+  "When sticky headers, footers or cookie banners exist, check that a focused element is not fully hidden (2.4.11 AA), drag interactions have a single-pointer alternative (2.5.7 AA), repeated form data is auto-filled (3.3.7 A), and login does not rely on a cognitive test alone (3.3.8 AA).",
+  "When APCA is mentioned, state it as extra guidance, not a pass/fail standard: Lc 75 minimum for body, 90 preferred, 60 other content, 45 large heavy text. Never replace the WCAG 2.2 ratio with it. If reporting an Lc value, say it was computed and name the tool.",
+  "When asked about legal compliance (EAA), target WCAG 2.2 AA but say the EAA names no WCAG version; EN 301 549 v3.2.1 (WCAG 2.1) is still the cited standard as of 2026-12-07 and v4.1.1 (WCAG 2.2) awaits citation; check the Official Journal.",
+  "When writing CSS colour, oklch() and color-gamut: p3 may be used without fallback concern; relative colour syntax needs an @supports fallback; set color-scheme: light dark so form controls and scrollbars match, and still style content yourself.",
+  "When a report says an evaluation passed, require the measured numbers; do not write a pass mark for contrast that was not computed. For native iOS or Android apps, WCAG2ICT is guidance, so cite platform rules separately.",
+  "When claiming HSL is non-uniform, cite that HSL lightness differs by hue (Evil Martians), not a specific yellow/blue number."
+ ],
+ "conflicts_with_kit": [
+  "Agrees with the kit: measure real pairs and keep normal text (4.5:1), large text (3:1) and non-text (3:1) separate; the report's dual-gate wording must not turn APCA into a required gate. Evidence supports the kit.",
+  "Older prompts with '4.5:1 body, 3:1 large' are correct but incomplete: they omit the large-text definition (18pt / 14pt bold) and 1.4.11 non-text 3:1 plus focus-indicator contrast. Add these.",
+  "Report says WCAG 2.2 AA is 'mandatory' for EAA: evidence supports a softer line (WCAG 2.1 via EN 301 549 v3.2.1 now; 2.2 via v4.1.1 once cited). Kit should say 'target WCAG 2.2 AA' and not claim a legal guarantee.",
+  "Report's checkmark-style 'must pass APCA' conflicts with the kit rule against unperformed evaluations unless Lc is computed; require stated values."
+ ],
+ "research_gaps": [
+  "Official Journal citation date of EN 301 549 v4.1.1 unconfirmed (16 Dec 2026 vs 22 Jan 2027). Settle with the Official Journal / ETSI page.",
+  "Directive (EU) 2019/882 text not fetched; the statement that it names no WCAG version is from background knowledge plus the NDA summary, not a fetched quote.",
+  "APCA Lc range (+106 / -108) and the font-size-by-weight lookup table not checked.",
+  "APCA Lc numbers for #6e6e6e and #767676 are my own computation; confirm with the official APCA calculator (apcacontrast.com).",
+  "Relative color syntax Baseline: only a search snippet; Chrome 119 vs 125 conflict. Check web.dev or MDN compatibility table.",
+  "Yellow vs blue HSL example not found in Evil Martians; CSS Color 4 spec not fetched.",
+  "WCAG 3.0 draft and WCAG 2.2 pages only partly read (first 100k chars); WCAG2ICT mobile coverage not confirmed.",
+  "The report's 87%/60% dark-mode text opacity and 1.4.1 claims were not checked."
+ ],
+ "uncertain": [
+  "claims_checked",
+  "research_gaps"
+ ]
+}

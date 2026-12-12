@@ -1,0 +1,843 @@
+{
+  "item_name": {
+    "name": "Quantitative and qualitative data analysis",
+    "as_of": "2026-10-17",
+    "scope": "Turn actual quantitative or qualitative records into bounded, reproducible findings; supply a plan when data are absent."
+  },
+  "decision_scope": {
+    "supports": [
+      "Describe a dataset or corpus; compare defined groups or conditions.",
+      "Estimate a clearly defined quantity, assess a prediction, interpret qualitative patterns, or investigate a causal question using an appropriate design.",
+      "Determine whether evidence supports a next action, a narrower conclusion, more collection, or an inconclusive result."
+    ],
+    "question_first": "Define the target quantity, often called the estimand, before choosing a model: population or units, outcome, relevant condition or comparison, time window, and summary. For qualitative work, define the interpretive question, context, and analytic orientation instead of forcing a numeric estimand.",
+    "exploratory": "Discover structure, anomalies, candidate explanations, and questions. Record discoveries made after seeing outcomes as exploratory.",
+    "confirmatory": "Evaluate a specified claim using a suitable analysis plan established before inspecting the relevant outcomes; disclose prior exposure and deviations.",
+    "claim_levels": [
+      "Description reports what was observed under a defined collection procedure.",
+      "Prediction evaluates how well inputs map to outcomes in a specified validation setting.",
+      "Causal inference compares outcomes under interventions and needs justified design and causal assumptions.",
+      "Qualitative interpretation develops a context-dependent account of meaning or experience under the chosen method."
+    ],
+    "cannot_establish": [
+      "A cleaned dataset does not prove a valid measurement or representative sample.",
+      "A predictive model, correlation, regression adjustment, or before/after difference alone does not establish causality.",
+      "A small p-value does not establish practical importance; a large p-value does not establish equivalence or no effect.",
+      "Re-running the same code establishes computational repeatability only; it does not independently replicate a finding with new data.",
+      "Synthetic records and simulated interviews do not establish real-world/user behavior."
+    ],
+    "prerequisites": [
+      "An intended decision or learning aim.",
+      "Actual accessible data/corpus and definitions, or explicit plan-only mode.",
+      "Authority for the intended processing and disclosure; relevant domain/statistical expertise for consequential claims."
+    ],
+    "smallest_adequate_path": "For a small descriptive question, define unit and denominator, inspect source records and missingness, compute a justified summary, check it independently, and report a concise finding with limits. Do not add hypothesis tests or models that do not serve the question.",
+    "rd_boundary": "Routine reporting or operational analysis can support innovation without itself establishing formal R&D. Classify the actual work and uncertainty resolved when that distinction matters."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Product/software funnels",
+      "adaptation": "Define users, accounts, devices, sessions, exposures, and events separately. Specify eligible population, sequence, attribution window, timezone, identity joins, duplicates, bots/internal traffic, plan/version, and instrumentation changes. Keep numerator and denominator in the same cohort and window. Local fixtures prove calculations; connected event inspection and real users establish different facts."
+    },
+    {
+      "domain": "Engineering telemetry and experiments",
+      "adaptation": "Record physical quantity, units, sensor/device identifiers, calibration, sampling rate, time synchronization, operating state, loads/environment, instrument limits, and uncertainty components. Repeated readings from one device are not independent devices. Separate measurement noise, drift, failed acquisition, physical excursions, and simulated results."
+    },
+    {
+      "domain": "Scientific measurements",
+      "adaptation": "Identify experimental unit, biological/material unit versus technical replicate, allocation, controls, batch, measurement method, calibration, sample handling, exclusions, protocol deviations, and provenance. Analyze dependence and the design used; avoid pseudoreplication. A causal claim and a mechanistic explanation are different goals. Use required institutional/domain review."
+    },
+    {
+      "domain": "Business operations",
+      "adaptation": "Define transaction/customer/order/invoice units, currency and exchange date, revenue recognition period, refunds, taxes, costs, exposure/opportunity denominators, seasonality, reporting revisions, and segment changes. Reconcile summaries to source totals. Descriptive business data can support a decision without a statistical test."
+    },
+    {
+      "domain": "Qualitative and mixed work across domains",
+      "adaptation": "Keep transcripts, observation notes, documents, or support cases traceable to context and permitted use. Choose a coherent qualitative method; record researcher role and assumptions. Integrate qualitative and quantitative strands deliberately when both answer the question, without making one erase conflicts in the other."
+    },
+    {
+      "domain": "Stakes and maturity",
+      "adaptation": "Scale checks to error consequences, uncertainty, reversibility, and data maturity. A low-stakes summary may need a short audit; a safety, scientific, or financial decision may require specialist analysis and independent review before adoption."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Decision or learning aim and intended audience.",
+      "Actual files/tables/corpus, access details within existing authority, or explicit absence of data.",
+      "Known units, time coverage, data origin, and variables or records relevant to the question."
+    ],
+    "inspect_before_questions": [
+      "Supplied brief, protocol, schema, dictionary, collection instrument, analysis plan, previous scripts, extraction query, raw records, source totals, and prior findings.",
+      "Existing consent/use restrictions, available environments, anonymization, data sensitivity, domain requirements, and decisions already made."
+    ],
+    "optional": [
+      "Target population, comparison, meaningful effect/precision requirements, current hypotheses, deadline, resources, prior data exposure, desired output, and acceptable uncertainty."
+    ],
+    "questions": [
+      "What decision or learning aim should the analysis support, and what quantity or interpretation matters?",
+      "What actual data and definitions can we inspect, including origin, units, collection period, and permitted use?",
+      "Which constraints or prior choices could change the method: design, prior exposure, domain review, deadline, or consequences of error?"
+    ],
+    "no_dataset": "State plan-only status. Produce a data request, dictionary draft, analysis specification, and code/pseudocode only if useful. Leave empirical result fields uncomputed. A clearly labeled toy example may demonstrate a formula; it cannot answer the actual question.",
+    "access_and_consent": "Use only already authorized records and processing. Minimize personal data in outputs and honor applicable consent, access, retention, and sharing constraints. Do not upload sensitive records to a new service, deanonymize people, recruit, or publish under a generic analysis request. Continue independent work while genuinely missing authority is resolved.",
+    "missing_definitions": "Infer only provisional definitions from inspected schema and records. Ask when a definition changes the denominator, measure, interpretation, or access decision; never silently guess."
+  },
+  "method_selection": [
+    {
+      "method": "Descriptive audit and exploratory analysis",
+      "when": "Understand structure, distributions, quality, timing, groups, and anomalies.",
+      "procedure": "Inspect schema, examples, counts, types, ranges, duplicates, missingness, joins, and collection changes. Plot relevant distributions and time order before summarizing; report spread and tails when they matter.",
+      "tradeoffs": "Often sufficient for a bounded descriptive decision; discovered patterns remain exploratory and reflect coverage/measurement limits.",
+      "escalation": "Investigate suspicious values rather than deleting them automatically. Use a domain owner to distinguish errors from real extremes."
+    },
+    {
+      "method": "Estimation or planned hypothesis test",
+      "when": "A defined population quantity, contrast, precision, or formal hypothesis serves the decision.",
+      "procedure": "Choose methods compatible with unit, design, dependence, distribution, sample selection, and missingness. State effect size and uncertainty, practical meaning, and relevant model assumptions.",
+      "tradeoffs": "Intervals and tests summarize specified uncertainties, not every bias or measurement problem.",
+      "escalation": "Avoid automatic test selection from a column type alone. Small samples, complex surveys, repeated measures, or consequential inference need suitable expertise."
+    },
+    {
+      "method": "Prediction",
+      "when": "Estimate future or unseen outcomes from available inputs.",
+      "procedure": "Define target, prediction time, evaluation population, loss/metric, and holdout strategy; preserve time and group boundaries to avoid leakage. Compare a meaningful baseline and evaluate subgroup/condition limits.",
+      "tradeoffs": "Accurate prediction in one setting can fail after distribution or instrumentation changes; prediction alone does not identify an intervention effect.",
+      "escalation": "Do not tune on the final holdout and report it as untouched validation. Escalate deployment decisions beyond offline analysis."
+    },
+    {
+      "method": "Causal analysis",
+      "when": "The question asks what would happen under a different action or intervention.",
+      "procedure": "Specify intervention, comparator, outcome, target units, time zero, and follow-up. Use the actual assignment/design; for observational work explain plausible confounders, selection, timing, and identification assumptions with a domain expert.",
+      "tradeoffs": "A causal interpretation relies on assumptions that cannot all be established from fit metrics.",
+      "escalation": "Do not automatically adjust for every available variable. If the design cannot identify the requested effect, report an association and the missing design/evidence."
+    },
+    {
+      "method": "Qualitative content, framework, or thematic analysis",
+      "when": "Meaning, experience, process, context, or language is the question.",
+      "procedure": "Choose and name the analytic approach. Read the corpus, preserve excerpt locators, develop codes/interpretations, compare cases and contradictions, write analytic memos, and make researcher assumptions visible. Use codebook definitions for a codebook method; allow evolving codes and reflexive interpretation for reflexive thematic analysis.",
+      "tradeoffs": "Methodological traditions differ; topic frequency is not the same as importance, and a theme is not automatically a population estimate.",
+      "escalation": "Do not require intercoder reliability, consensus, or saturation as universal criteria. In reflexive thematic analysis, collaborative discussion should deepen interpretation rather than certify one correct code."
+    },
+    {
+      "method": "Mixed methods and triangulation",
+      "when": "Quantitative magnitude and qualitative context jointly answer a question better than one strand alone.",
+      "procedure": "Specify timing, sampling links, integration point, and owner. Use a joint display to show which question each strand answers and where findings agree, complement, or conflict.",
+      "tradeoffs": "Integration adds time and expertise; two parallel summaries alone do not demonstrate integrated mixed-method research.",
+      "escalation": "Do not settle disagreement by majority vote across dependent sources. Examine context, measurement, and selection differences or report unresolved tension."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Brief, protocol, accessible records",
+      "action": "Define question, claim type, target units/population, outcome or interpretive aim, timeframe, comparison, intended decision, and meaningful decision criteria. Record prior exposure to data.",
+      "output": "Analysis specification with exploratory/confirmatory status",
+      "owner": "AI drafts; analyst/domain and decision owners review",
+      "dependency": "Existing scope and authority",
+      "review_checkpoint": "The target quantity or interpretive question is clear enough to choose data and method.",
+      "reopen_when": "Question, intended use, population, or available design changes."
+    },
+    {
+      "step": 2,
+      "input": "Actual source artifacts and restrictions",
+      "action": "Record provenance, extraction/query, version, permitted use, source owner, collection context, dictionary, raw/derived distinction, and the independent unit. Preserve originals.",
+      "output": "Data inventory and dictionary",
+      "owner": "Analyst with data owner",
+      "dependency": "Step 1 and authorized access",
+      "review_checkpoint": "The same records could be located again without revealing unnecessary personal data.",
+      "reopen_when": "Definitions, schema, extraction, permissions, or data version change."
+    },
+    {
+      "step": 3,
+      "input": "Data/corpus and dictionary",
+      "action": "Check quality and coverage: row/case counts, types, ranges, units, duplicates, keys, join cardinality, timing, missingness, and collection changes. Record exclusions/repairs without overwriting raw material.",
+      "output": "Quality report and transformation log",
+      "owner": "AI performs available checks; analyst/domain owner resolves ambiguity",
+      "dependency": "Step 2",
+      "review_checkpoint": "Identify issues that block a claim versus issues that can be reported as limitations.",
+      "reopen_when": "New errors, unexplained loss, drift, or inconsistent counts appear."
+    },
+    {
+      "step": 4,
+      "input": "Quality-assessed records",
+      "action": "Explore distributions, time order, dependence, subgroups, and anomalies; or familiarize with qualitative records and document interpretive orientation. Log newly suggested hypotheses.",
+      "output": "Exploratory summaries/plots or qualitative memos",
+      "owner": "Analyst; qualitative researcher for interpretive work",
+      "dependency": "Step 3",
+      "review_checkpoint": "Keep discovery separate from confirmation; check meaningful exceptions.",
+      "reopen_when": "A pattern reveals another data issue or invalid model assumption."
+    },
+    {
+      "step": 5,
+      "input": "Specification and exploratory knowledge",
+      "action": "Apply the smallest justified method. Preserve primary/secondary/exploratory analyses, assumptions, model or coding decisions, multiplicity handling, and actual deviations. Use no test when a descriptive answer suffices.",
+      "output": "Analysis tables, figures, estimates, or traceable themes",
+      "owner": "AI computes/drafts; analyst reviews method",
+      "dependency": "Steps 1-4; confirmatory choices respect prior exposure",
+      "review_checkpoint": "The result answers the specified question under the actual design.",
+      "reopen_when": "A major assumption fails or a requested claim exceeds the design."
+    },
+    {
+      "step": 6,
+      "input": "Results and assumptions",
+      "action": "Check decisive arithmetic/source records, reconcile totals, and rerun the available workflow. Examine relevant missing-data, exclusion, measurement, model, and coding alternatives. Preserve negative results and changed conclusions.",
+      "output": "Verification and sensitivity record",
+      "owner": "Analyst; independent reviewer for consequential claims",
+      "dependency": "Step 5",
+      "review_checkpoint": "State which conclusions survive reasonable alternatives and which do not.",
+      "reopen_when": "Independent checks fail or sensitivity changes the action."
+    },
+    {
+      "step": 7,
+      "input": "Checked findings and unresolved limits",
+      "action": "Report observed results, uncertainty, practical meaning, what remains unproven, and an honest status: answered within scope, partly answered, inconclusive, or no data. Recommend the smallest next action.",
+      "output": "Analysis report and reproducibility/handoff record",
+      "owner": "AI drafts; analyst and decision owner review",
+      "dependency": "Step 6",
+      "review_checkpoint": "Receiver can reproduce or audit the finding and understands limits; adoption remains a named decision.",
+      "reopen_when": "New data, collection changes, contradictory evidence, or intended use changes."
+    }
+  ],
+  "quality_checks": {
+    "measurement_and_units": [
+      "State what each measure represents and what it misses. A convenient proxy is not automatically the intended construct.",
+      "Record units, calibration where applicable, denominators, exposure windows, timezone, collection changes, and the unit of independent information.",
+      "For repeated, paired, clustered, batched, or time-correlated records, make dependence explicit; resampling and uncertainty methods must respect the design."
+    ],
+    "data_quality": [
+      "Keep source data intact and transformations reversible. Check join multiplicity and record counts before/after each consequential transformation.",
+      "Separate absent, not collected, invalid, censored, not applicable, and explicit zero values as the source permits.",
+      "Describe missingness by variable, time/group, and analysis stage. Do not silently drop incomplete records or mean-fill values; state assumptions and compare relevant alternatives. Missingness mechanisms are often not identifiable from observed data alone."
+    ],
+    "inference": [
+      "Use a method matched to the question and design; report estimates, units, interval meaning, and practical relevance where justified.",
+      "Define the analysis family/primary outcomes and disclose multiple comparisons, subgroup searches, repeated looks, and selection of reported results. Use appropriate multiplicity/sequential methods for formal claims; do not prescribe one correction for every exploratory task.",
+      "A nonsignificant result can be inconclusive. Evidence of equivalence needs a suitable design, justified bounds, and method.",
+      "Distinguish sampling uncertainty, measurement uncertainty, model uncertainty, selection bias, and unmeasured confounding; one numerical interval rarely covers all of them."
+    ],
+    "qualitative": [
+      "Name the approach and its assumptions; check excerpts against original context and preserve discrepant cases.",
+      "Document how researcher position, prior beliefs, tools, and interactions shaped interpretation.",
+      "Use agreement/reliability measures only when consistent with the chosen coding approach; use reflexive dialogue for reflexive thematic work.",
+      "If AI assists coding or summarization, record its role, source coverage, limitations, and human review; never present generated material as collected evidence."
+    ],
+    "reproducibility": [
+      "Record input version/location, extraction, code or formulas/manual steps, software dependencies where relevant, parameters, seeds where used, output locations, and actual rerun status.",
+      "Verify decisive totals or excerpts independently; inspect changed results after corrections.",
+      "Keep computational reproducibility distinct from a new-data replication or independent validation."
+    ],
+    "verification": "Check that extraction, transformations, calculations, coding records, and report values follow the stated procedures and source material.",
+    "validation": "Assess whether measurement, sampling, method, and evidence answer the intended question in its intended setting.",
+    "acceptance": "The authorized owner decides whether uncertainty is tolerable for the proposed action. Record acceptance separately from analysis correctness or empirical validity.",
+    "stopping": "Stop at the defined question and boundary once necessary checks pass. If assumptions or precision cannot support the requested choice, report the inconclusive result and the most useful missing evidence. Do not continue trying methods until a preferred conclusion appears."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Fabricated analysis when no dataset exists",
+      "symptom": "The report includes plausible metrics, quotes, plots, or p-values without source records.",
+      "consequence": "The user mistakes a demonstration for empirical evidence.",
+      "prevention": "Enter plan-only mode and label toy data explicitly.",
+      "recovery": "Remove invented results and deliver a data request/specification with uncomputed outputs."
+    },
+    {
+      "mistake": "Undefined or shifting denominator",
+      "symptom": "A rate changes when events, users, eligible users, or observation windows are mixed.",
+      "consequence": "Comparisons answer different questions.",
+      "prevention": "Specify numerator, denominator, unit, cohort, and window before calculating.",
+      "recovery": "Recalculate matched definitions and report the prior ambiguity."
+    },
+    {
+      "mistake": "Pseudoreplication or ignored dependence",
+      "symptom": "Thousands of readings from one unit are treated as thousands of independent units.",
+      "consequence": "Uncertainty is understated and generalization exceeds the design.",
+      "prevention": "Distinguish record count, experimental unit, cluster, and replicate.",
+      "recovery": "Reanalyze at the suitable unit or with a justified dependent-data model."
+    },
+    {
+      "mistake": "Selective testing or certainty from a threshold",
+      "symptom": "Only the winning subgroup is reported, or p above a cutoff becomes no effect.",
+      "consequence": "Evidence and practical importance are misstated.",
+      "prevention": "Declare primary/exploratory status, preserve analyses, and report effect/uncertainty.",
+      "recovery": "Disclose the search and reinterpret as exploratory or inconclusive; obtain appropriate review."
+    },
+    {
+      "mistake": "Cleaning away meaningful extremes or missingness",
+      "symptom": "Outliers and blanks disappear without an audit trail.",
+      "consequence": "The analysis hides failure modes or changes the target population.",
+      "prevention": "Investigate origin and document transformations and assumptions.",
+      "recovery": "Restore raw records and compare reasonable handling choices."
+    },
+    {
+      "mistake": "Predictive association becomes causal effect",
+      "symptom": "A model coefficient or before/after chart is used to claim a feature caused an outcome.",
+      "consequence": "A proposed action may fail despite predictive fit.",
+      "prevention": "Specify the causal design and assumptions or stay descriptive/predictive.",
+      "recovery": "Restate the supported association and design the missing causal investigation."
+    },
+    {
+      "mistake": "Mix incompatible qualitative rules",
+      "symptom": "A study claims reflexive thematic analysis but treats consensus coding or saturation as compulsory proof.",
+      "consequence": "The method and quality criteria conflict.",
+      "prevention": "Name the tradition and use coherent analytic/review procedures.",
+      "recovery": "Clarify the actual approach and revise its claims and audit record."
+    },
+    {
+      "mistake": "Unnecessary statistical machinery",
+      "symptom": "A simple total or corpus description becomes an elaborate modeling exercise.",
+      "consequence": "The beginner loses the decision and gains unsupported assumptions.",
+      "prevention": "Ask what additional decision the method will support.",
+      "recovery": "Return a checked descriptive result and reserve complex analysis for a defined need."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "DAT-C1",
+      "statement": "USGS describes data dictionaries as definitions of data structure/content, including types, missing/quality codes, and validation rules, and recommends updating them when structures change.",
+      "source_ids": [
+        "DAT-S1"
+      ],
+      "evidence_class": "Official data-management guidance",
+      "applicability": "Scientific data, engineering telemetry, product events, and business tables.",
+      "limitations": "The USGS policy context is agency-specific; a dictionary does not itself establish valid collection."
+    },
+    {
+      "claim_id": "DAT-C2",
+      "statement": "NIST presents EDA as an approach for examining structure, anomalies, and assumptions, often using graphical techniques.",
+      "source_ids": [
+        "DAT-S2"
+      ],
+      "evidence_class": "Official statistical handbook",
+      "applicability": "Quantitative exploration before choosing or interpreting a model.",
+      "limitations": "The selected introduction does not supply complete procedures for every data type or formal inference."
+    },
+    {
+      "claim_id": "DAT-C3",
+      "statement": "NIST measurement-uncertainty reporting includes uncertainty components, how they were evaluated, and the basis for any coverage/probability interpretation.",
+      "source_ids": [
+        "DAT-S3"
+      ],
+      "evidence_class": "Official metrology guidance",
+      "applicability": "Physical and scientific measurement reports.",
+      "limitations": "This is a 1994-edition treatment; the page warns it is no longer maintained. Check current domain metrology requirements before formal use."
+    },
+    {
+      "claim_id": "DAT-C4",
+      "statement": "The ASA 2016 principles warn against interpreting p-values as hypothesis probabilities, effect sizes, or sole decision rules, and require transparent reporting.",
+      "source_ids": [
+        "DAT-S4"
+      ],
+      "evidence_class": "Professional association statement",
+      "applicability": "Quantitative inference and communication.",
+      "limitations": "The inspected ASA release summarizes the principles; it is not a complete analysis-design guide and does not prohibit p-values."
+    },
+    {
+      "claim_id": "DAT-C5",
+      "statement": "STROBE recommends reporting missing-data amounts and handling assumptions, sensitivity analyses, and planned versus data-suggested analyses; adjustment does not eliminate all threats to causal interpretation.",
+      "source_ids": [
+        "DAT-S5"
+      ],
+      "evidence_class": "Original methodological reporting guideline",
+      "applicability": "Observational research; selected reporting principles transfer to other contexts.",
+      "limitations": "STROBE guides reporting of cohort, case-control, and cross-sectional studies; it is not a study-conduct recipe or quality certificate."
+    },
+    {
+      "claim_id": "DAT-C6",
+      "statement": "Braun and Clarke distinguish qualitative traditions and explain that intercoder reliability is not a universal quality criterion for reflexive thematic analysis. Reflexive work foregrounds researcher interpretation.",
+      "source_ids": [
+        "DAT-S6"
+      ],
+      "evidence_class": "Original method authors guidance",
+      "applicability": "Choosing coherent qualitative coding and review practices.",
+      "limitations": "Indexed author text was inspected; full-page retrieval failed. This does not imply reliability measures are inappropriate for coding-reliability approaches."
+    },
+    {
+      "claim_id": "DAT-C7",
+      "statement": "The UK RAP strategy recommends reducing undocumented manual processing, versioning analytical work, and peer review; access/confidentiality restrictions may limit which parts can be automated or shared.",
+      "source_ids": [
+        "DAT-S7"
+      ],
+      "evidence_class": "Official analytical-practice strategy",
+      "applicability": "Repeatable quantitative pipelines and audit trails.",
+      "limitations": "Government strategy for 2022-2026, not a universal mandate to use a specific language or publish sensitive data."
+    },
+    {
+      "claim_id": "DAT-C8",
+      "statement": "Hernan, Hsu, and Healy distinguish descriptive, predictive, and counterfactual/causal tasks and explain that causal interpretation requires domain causal knowledge beyond predictive fit.",
+      "source_ids": [
+        "DAT-S8"
+      ],
+      "evidence_class": "Original methodological paper",
+      "applicability": "Question framing and causal-claim limits across data analysis.",
+      "limitations": "The inspected arXiv manuscript is dated January 14, 2019; it is conceptual guidance rather than an empirical comparison of every method."
+    },
+    {
+      "claim_id": "DAT-C9",
+      "statement": "NIH mixed-methods guidance calls for intentional integration of qualitative and quantitative work and recognizes that added complexity, expertise, and time are not justified for every question.",
+      "source_ids": [
+        "DAT-S9"
+      ],
+      "evidence_class": "Official commissioned methodological guidance",
+      "applicability": "Mixed-method study design and integration.",
+      "limitations": "Health-science grant context; current funding instructions and domain rules must be checked separately."
+    },
+    {
+      "claim_id": "DAT-C10",
+      "statement": "The 2021 ASA president's task-force statement defends properly applied significance tests while emphasizing uncertainty, multiplicity, transparent reporting, and goal-based decision thresholds.",
+      "source_ids": [
+        "DAT-S10"
+      ],
+      "evidence_class": "Task-force methodological statement published by ASA",
+      "applicability": "Avoiding both automatic threshold decisions and blanket rejection of tests.",
+      "limitations": "It is the task-force statement, not a claim that every analysis requires a test or a universal cutoff."
+    },
+    {
+      "claim_id": "DAT-R1",
+      "statement": "Recommendation: make the prompt choose a claim type and target quantity or interpretive question before tools or tests, then offer descriptive, inferential, qualitative, mixed, and plan-only paths.",
+      "source_ids": [
+        "DAT-S1",
+        "DAT-S2",
+        "DAT-S8",
+        "DAT-S9"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from guidance",
+      "applicability": "Portable R&D prompt and skill route.",
+      "limitations": "The combined prompt has not been empirically validated with the team."
+    }
+  ],
+  "source_url": "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
+  "research_gaps": [
+    {
+      "gap": "[uncertain] No actual project dataset or corpus was provided, so data quality, effect sizes, patterns, model fit, themes, and decision thresholds remain unassessed.",
+      "next_check": "Request the smallest relevant authorized extract plus dictionary, origin, design, and intended decision."
+    },
+    {
+      "gap": "[uncertain] Usability and effectiveness of the combined prompt with this team are untested.",
+      "next_check": "Pilot it on one descriptive dataset and one qualitative or engineering case; inspect whether users understand units, evidence status, and next actions."
+    },
+    {
+      "gap": "The original-author thematic-analysis site failed full-page retrieval; indexed passages and the institutional repository abstract supported only the recorded methodological point.",
+      "next_check": "Consult the authors' current guidance or original article before conducting a formal qualitative study; do not claim a complete appraisal."
+    },
+    {
+      "gap": "NIST TN1297 is foundational and its reporting page carries an archive warning.",
+      "next_check": "For formal measurement work, verify current applicable domain guidance, uncertainty practice, and calibration requirements with a metrology specialist."
+    },
+    {
+      "gap": "The sources do not establish a universal sample size, effect threshold, missingness cutoff, model, coding method, or statistical test.",
+      "next_check": "Choose these from the question, design, error consequences, resources, and domain methods."
+    }
+  ],
+  "artifact_templates": {
+    "analysis_specification": [
+      "analysis_id/version/date/owner",
+      "decision or learning aim and intended use",
+      "claim type and exploratory/confirmatory status; prior data exposure",
+      "population/unit/outcome/condition-or-comparison/window/summary, or qualitative question/orientation",
+      "source/design and inclusion/exclusion rules",
+      "primary/secondary/exploratory outputs",
+      "assumptions, uncertainty/sensitivity plan, and review criteria",
+      "available authority and next action"
+    ],
+    "data_dictionary_columns": [
+      "table/file/corpus ID",
+      "field or record type",
+      "meaning and source",
+      "data type and units",
+      "valid values/range",
+      "missing/quality codes",
+      "timing and timezone",
+      "key/unit/relationships",
+      "derivation and collection changes",
+      "permitted use and access owner"
+    ],
+    "quality_record": {
+      "check_id": "DQ-001",
+      "input_version": "actual file/query/extraction version",
+      "check": "e.g. key uniqueness, denominator reconciliation, missingness, timing, transcript accuracy",
+      "result": "observed value or not run",
+      "affected_records": "actual counts/IDs if inspected",
+      "decision": "retain | repair in derived copy | exclude with reason | unresolved",
+      "impact": "claim affected and magnitude if known",
+      "owner_and_followup": "name/role and next action"
+    },
+    "quantitative_result": {
+      "result_id": "Q-001",
+      "question_and_target": "defined quantity or contrast",
+      "dataset_and_procedure": "versions, code/formulas, extraction",
+      "unit_population_window": "explicit",
+      "numerator_denominator_n": "actual values or not applicable with reason",
+      "estimate_and_units": "actual result or not computed",
+      "uncertainty": "method, interval interpretation, assumptions; or not estimated with reason",
+      "status": "descriptive | exploratory | planned confirmatory | sensitivity",
+      "limitations": "measurement, selection, design, and unknowns",
+      "decision_implication": "bounded recommendation"
+    },
+    "qualitative_record": {
+      "record_id": "QL-001",
+      "approach": "named tradition and orientation",
+      "source_locator": "pseudonym/file/excerpt/timecode",
+      "context": "collection setting and relevant participant/case scope",
+      "excerpt": "actual permitted extract or locator; never invented",
+      "code_or_interpretation": "analytic label and memo",
+      "theme_or_question": "relationship to the research aim",
+      "contrary_cases": "source-linked exceptions",
+      "reflexive_note": "researcher assumptions and influence",
+      "revision": "what changed and why"
+    },
+    "joint_display_columns": [
+      "shared research question",
+      "quantitative finding and scope",
+      "qualitative interpretation and scope",
+      "agreement/complement/conflict",
+      "possible selection/measurement/context explanation",
+      "integrated interpretation and limits",
+      "next discriminating check"
+    ],
+    "reproducibility_manifest": [
+      "input IDs/versions/locations and extraction date/query; checksums if available",
+      "raw/derived separation and transformation/exclusion log",
+      "code/formula/manual procedure versions",
+      "environment/dependencies/parameters/seeds where used",
+      "output IDs/locations and report version",
+      "actual rerun/independent-check status",
+      "access constraints and reproduction instructions",
+      "known deviations and unresolved failures"
+    ],
+    "inconclusive_result": "For [defined question], [actual analysis] cannot distinguish [relevant possibilities] because [specific precision, measurement, coverage, or design limit]. We observed [bounded result]. This does not establish [unsupported claim]. Next, [smallest useful check], owned by [role].",
+    "no_data_result": "No empirical analysis was run because [required data/access/definition] is absent. Prepared [specification/dictionary/request/procedure]. Demonstrations, if any, use labeled synthetic data. Results remain uncomputed.",
+    "small_task_option": "One analysis memo can combine question, inspected input, definitions, summary, checks, limitations, and next step. Add scripts, dictionaries, ledgers, and manifests only when they aid repeatability or handoff."
+  },
+  "worked_examples": [
+    {
+      "domain": "Product funnel",
+      "status": "Illustrative arithmetic only; toy counts, no actual product data.",
+      "weak_input": "Our conversion is 25%, so the new onboarding works.",
+      "useful_output_fragment": {
+        "definition": "Completed onboarding among eligible new accounts in a fixed window.",
+        "toy_counts": "12 completions / 60 eligible accounts = 20%. Among the 48 accounts that started, 12/48 = 25%; this is a different conditional rate.",
+        "quality_check": "Check account identity, eligibility, sequence, event capture, duplicates, and matched windows.",
+        "interpretation": "Both rates can be arithmetically correct but answer different questions."
+      },
+      "unproven": "Actual conversion, event validity, population performance, and whether onboarding caused any change."
+    },
+    {
+      "domain": "Engineering/scientific telemetry",
+      "status": "Illustrative analysis plan; no physical readings or computed performance.",
+      "weak_input": "We recorded 400 samples, so the design has been validated.",
+      "useful_output_fragment": {
+        "unit_question": "Are these readings from one sensor/run or independent devices/runs?",
+        "data_request": "Device/run ID, timestamps, calibrated units, operating load, environment, sampling rate, uncertainty information, and failure flags.",
+        "analysis": "Plot time order and run-level variation; model dependence only if needed. Separate instrument uncertainty from variability across units.",
+        "report_status": "No performance or validation conclusion until actual data and intended-use criteria are checked."
+      },
+      "unproven": "Independent sample size, physical accuracy, operating-envelope performance, reliability, and acceptance."
+    },
+    {
+      "domain": "Qualitative business/service analysis",
+      "status": "Illustrative record structure; no real interviews, excerpts, or themes claimed.",
+      "weak_input": "Five support comments prove all customers want automation.",
+      "useful_output_fragment": {
+        "scope": "Treat supplied support records as a selected corpus and identify its collection rules.",
+        "method_choice": "Choose a structured content/framework approach for specified categories, or a coherent interpretive approach for meaning; explain why.",
+        "record": "Use actual excerpt locator -> interpretation memo -> candidate finding, plus a contrary-case locator.",
+        "reflexivity": "Record that the analyst began with an automation hypothesis and looked for successful manual-work cases."
+      },
+      "unproven": "Prevalence, representativeness, willingness to pay, causal benefit, and whether automation best meets the need."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inspect authorized material, draft dictionaries/specifications, perform available calculations or coding assistance, produce figures, expose assumptions and contradictions, and document what ran. Do not create empirical evidence to fill gaps.",
+    "data_owner": "Confirm definitions, provenance, collection/instrumentation changes, permitted use, and access constraints.",
+    "analyst_or_qualitative_researcher": "Own method coherence, uncertainty interpretation, source-context review, transformations, and analysis limitations.",
+    "specialist": "Review consequential statistical, metrology, scientific, engineering, or domain assumptions and novel analyses.",
+    "decision_owner": "Choose material scope and actions using stated uncertainty; authorize genuinely new collection or operational work when needed. Existing authority remains in force.",
+    "stop_conditions": [
+      "Do not continue computing a requested claim after finding that the necessary unit, definition, or access is absent; narrow the supported output.",
+      "Pause only dependent activity when required review or authority is missing; continue safe independent analysis or planning.",
+      "Escalate contradictions or failed checks that could change a consequential decision."
+    ]
+  },
+  "handoffs": [
+    {
+      "from": "Director/exploration/planning",
+      "to": "Data analysis",
+      "contract": "Decision, claim, target units/population, actual artifacts, known definitions, design, prior exposure, constraints, and authority.",
+      "acceptance": "Analyst confirms feasible empirical analysis or states plan-only status and missing inputs.",
+      "provenance": "Keep origin artifact/version, source IDs, query/extraction, and raw/derived boundaries.",
+      "reopen": "Definitions, data version, design, or decision changes."
+    },
+    {
+      "from": "Experiments/testing",
+      "to": "Data analysis",
+      "contract": "Protocol/analysis plan, assignment and experimental unit, raw results, controls, exclusions, deviations, and exposure/stopping history.",
+      "acceptance": "Analyst checks that the available records match the intended comparison and identifies deviations.",
+      "provenance": "Link results to protocol and run IDs; separate planned from exploratory analyses.",
+      "reopen": "Allocation, acquisition, missingness, or measurement problems undermine the comparison."
+    },
+    {
+      "from": "Data analysis",
+      "to": "Feature/business/feasibility decisions",
+      "contract": "Checked findings, actual evidence class, practical relevance, uncertainty, sensitivity, negative/inconclusive results, and unsupported claims.",
+      "acceptance": "Receiving owner accepts that an association, forecast, or theme is not a causal/adoption proof.",
+      "provenance": "Link memo values and figures to reproducible procedures and source versions.",
+      "reopen": "New evidence, instrumentation, segment, environment, or use changes."
+    },
+    {
+      "from": "Data analysis",
+      "to": "Documentation/technology transfer/evidence review",
+      "contract": "Report, dictionary, code/formulas/manual steps, dependencies, results, quality/sensitivity record, access limits, and rerun instructions.",
+      "acceptance": "Receiver can rerun or audit within their authority and knows remaining expert review.",
+      "provenance": "Retain artifact/claim IDs, versions, permitted use, and actual verification status.",
+      "reopen": "Independent reproduction fails or transfer context changes the target quantity."
+    }
+  ],
+  "prompt_design": {
+    "entry_modes": [
+      "Actual dataset or qualitative corpus",
+      "Question plus existing project/protocol",
+      "Failed, conflicting, or inconclusive previous analysis",
+      "No data: specification and collection-request mode"
+    ],
+    "routing": "Identify descriptive, predictive, causal, measurement, qualitative, or mixed intent before selecting tools. Keep collection/experiment design, deployment, and domain acceptance separate unless explicitly in scope.",
+    "minimal_questions": "Inspect materials first and ask at most three material questions per round. Continue independent work with labeled provisional definitions; ask when ambiguity affects the measure, interpretation, authority, or action.",
+    "tools": "Use available authorized file, query, spreadsheet, statistical, or qualitative tools. State actual inputs and procedures; preserve originals and unrelated work. Record versions when useful.",
+    "no_tools_or_no_data": "Return an honest specification, data request, formulas/pseudocode, and empty result structure. Analyze only visible supplied values; do not claim unrun computations or access. Label every toy example and leave real result fields uncomputed.",
+    "depth_choices": {
+      "quick": "A defined descriptive question, checked summary, limits, and next action.",
+      "standard": "Dictionary/provenance, quality/EDA or qualitative memos, justified method, relevant uncertainty/sensitivity, and reproducible report.",
+      "deep": "Domain/statistical/qualitative review, formal design/analysis plan where appropriate, independent checks, justified causal or uncertainty treatment, and detailed reproducibility."
+    },
+    "outputs": [
+      "Analysis report or compact memo",
+      "Data dictionary and provenance as needed",
+      "Actual quality/transformations and analysis procedures",
+      "Results with evidence and claim status",
+      "Uncertainty, sensitivity, contradictions, and inconclusive outcomes",
+      "Reproducibility status and handoff/owner/reopen conditions"
+    ],
+    "coaching": "Explain only terms that change action. A denominator is what a rate is divided by; an independent unit is the entity contributing separate information; an estimand is the target quantity. Show a small labeled example and why it does not prove the actual case.",
+    "standalone_rule": "Include claim distinctions, data/no-data behavior, method selection, uncertainty, qualitative coherence, authority, outputs, and review checks inside the portable prompt rather than assuming hidden kit files."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "type": "Kit design recommendation",
+      "action": "Require the question, unit, target quantity or qualitative aim, and actual-data status before analysis.",
+      "reason": "Tools and tests cannot resolve an undefined denominator, population, or interpretive question.",
+      "claim_links": [
+        "DAT-C1",
+        "DAT-C8",
+        "DAT-R1"
+      ],
+      "limits": "A tiny descriptive task may need only a few explicit definitions."
+    },
+    {
+      "priority": 2,
+      "type": "Kit design recommendation",
+      "action": "Make a no-data path a complete deliverable with uncomputed empirical outputs.",
+      "reason": "The prompt stays useful without fabricating findings and produces the inputs needed next.",
+      "claim_links": [
+        "DAT-R1"
+      ],
+      "limits": "A plan does not answer the empirical question."
+    },
+    {
+      "priority": 3,
+      "type": "Kit design recommendation",
+      "action": "Separate exploratory discovery, planned inference, prediction, causal analysis, and qualitative interpretation.",
+      "reason": "Each needs different assumptions and supports a different claim.",
+      "claim_links": [
+        "DAT-C2",
+        "DAT-C5",
+        "DAT-C6",
+        "DAT-C8"
+      ],
+      "limits": "Real projects can combine modes; state their dependencies and prior data exposure."
+    },
+    {
+      "priority": 4,
+      "type": "Kit design recommendation",
+      "action": "Report practical quantities and appropriate uncertainty without forcing significance tests or banning them.",
+      "reason": "The ASA statements support context, transparent reporting, and correctly used inferential tools rather than a universal cutoff.",
+      "claim_links": [
+        "DAT-C4",
+        "DAT-C10"
+      ],
+      "limits": "Some formal designs require specific tests or thresholds; derive them from domain requirements and error consequences."
+    },
+    {
+      "priority": 5,
+      "type": "Kit design recommendation",
+      "action": "Give qualitative branches method-specific checks and reflexivity; deliberately integrate mixed-method findings.",
+      "reason": "Universal agreement or saturation requirements can contradict the chosen approach, and parallel summaries do not establish integration.",
+      "claim_links": [
+        "DAT-C6",
+        "DAT-C9"
+      ],
+      "limits": "Formal qualitative work needs relevant expertise and access to complete method guidance."
+    },
+    {
+      "priority": 6,
+      "type": "Kit design recommendation",
+      "action": "Preserve provenance, transformations, assumptions, and actual rerun status; report inconclusive results as legitimate outcomes.",
+      "reason": "A receiver needs to know both how a result arose and why it cannot support a stronger decision.",
+      "claim_links": [
+        "DAT-C1",
+        "DAT-C3",
+        "DAT-C5",
+        "DAT-C7",
+        "DAT-C10"
+      ],
+      "limits": "Computational reproducibility does not cure invalid measurement, selection, confounding, or interpretation."
+    }
+  ],
+  "sources": [
+    {
+      "id": "DAT-S1",
+      "title": "Data Dictionaries",
+      "url": "https://www.usgs.gov/data-management/data-dictionaries",
+      "publisher": "U.S. Geological Survey",
+      "published_or_updated": "2025-02-27",
+      "evidence_class": "Official data-management guidance",
+      "supported_claim_ids": [
+        "DAT-C1",
+        "DAT-R1"
+      ],
+      "limitations": "Agency context; documentation alone does not establish collection validity.",
+      "note": "Inspected dictionary contents, missing/quality codes, update guidance, and page date.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S2",
+      "title": "1.1.1. What is EDA?",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm",
+      "publisher": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official statistical handbook",
+      "supported_claim_ids": [
+        "DAT-C2",
+        "DAT-R1"
+      ],
+      "limitations": "Foundational introduction; page update date not stated and specialized methods need further guidance.",
+      "note": "Inspected goals, assumptions, structure, anomalies, and graphical approach.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S3",
+      "title": "NIST TN 1297: 7. Reporting Uncertainty",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+      "publisher": "NIST",
+      "published_or_updated": "1994 edition; web page updated 2026-06-03",
+      "evidence_class": "Official metrology guidance",
+      "supported_claim_ids": [
+        "DAT-C3"
+      ],
+      "limitations": "Page states it is no longer updated and may be out of date. Verify current domain requirements for formal use.",
+      "note": "Inspected reporting components, evaluation methods, coverage/probability interpretation, and archive notice.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S4",
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values",
+      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "publisher": "American Statistical Association",
+      "published_or_updated": "2016-03-07",
+      "evidence_class": "Official association statement release",
+      "supported_claim_ids": [
+        "DAT-C4"
+      ],
+      "limitations": "Inspected release summarizes six principles; it is not the full journal elaboration or a complete design guide.",
+      "note": "Read the three-page release, six principles, and selective-reporting warning.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S5",
+      "title": "Strengthening the Reporting of Observational Studies in Epidemiology (STROBE): Explanation and Elaboration",
+      "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0040297",
+      "publisher": "Vandenbroucke et al., PLOS Medicine",
+      "published_or_updated": "2007-10-16",
+      "evidence_class": "Original methodological reporting guideline",
+      "supported_claim_ids": [
+        "DAT-C5"
+      ],
+      "limitations": "Observational epidemiology reporting, not a study-conduct recipe; selected passages inspected rather than a full review of all cited studies.",
+      "note": "Inspected missing-data, sensitivity, confounding, planned/exploratory, precision, and interpretation sections.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S6",
+      "title": "Thematic Analysis FAQs",
+      "url": "https://www.thematicanalysis.net/faqs/",
+      "publisher": "Virginia Braun and Victoria Clarke",
+      "published_or_updated": "unknown",
+      "evidence_class": "Original method authors guidance",
+      "supported_claim_ids": [
+        "DAT-C6"
+      ],
+      "limitations": "Indexed source passages inspected; direct full-page retrieval returned errors. Repository abstract corroborated methodological plurality. No claim of full-source appraisal.",
+      "note": "Inspected author statements on reflexivity, coding traditions, and why intercoder reliability is not universal.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S7",
+      "title": "Reproducible Analytical Pipelines (RAP) strategy",
+      "url": "https://analysisfunction.civilservice.gov.uk/policy-store/reproducible-analytical-pipelines-strategy/",
+      "publisher": "UK Government Analysis Function",
+      "published_or_updated": "2022-2026 strategy; exact page update unknown",
+      "evidence_class": "Official analytical-practice strategy",
+      "supported_claim_ids": [
+        "DAT-C7"
+      ],
+      "limitations": "Government strategy; preferred tools and public sharing are conditional on context and access restrictions.",
+      "note": "Inspected reproducibility definition, minimum practices, audit/versioning, review, and confidentiality exceptions.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S8",
+      "title": "Data science is science's second chance to get causal inference right: A classification of data science tasks",
+      "url": "https://arxiv.org/pdf/1804.10846",
+      "publisher": "Miguel A. Hernan, John Hsu, and Brian Healy",
+      "published_or_updated": "Inspected manuscript dated 2019-01-14",
+      "evidence_class": "Original methodological paper manuscript",
+      "supported_claim_ids": [
+        "DAT-C8",
+        "DAT-R1"
+      ],
+      "limitations": "Conceptual paper with examples; not a universal identification protocol.",
+      "note": "Inspected task distinctions, domain knowledge, causal assumptions, confounding, and prediction limits.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S9",
+      "title": "Best Practices for Mixed Methods Research in the Health Sciences",
+      "url": "https://obssr.od.nih.gov/sites/g/files/mnhszr296/files/Best_Practices_for_Mixed_Methods_Research.pdf",
+      "publisher": "Creswell, Klassen, Plano Clark, and Smith for NIH OBSSR",
+      "published_or_updated": "2011-08",
+      "evidence_class": "Official commissioned methodological guidance",
+      "supported_claim_ids": [
+        "DAT-C9",
+        "DAT-R1"
+      ],
+      "limitations": "Health-science/grant context and foundational date; do not reuse old application instructions as current.",
+      "note": "Inspected question-method fit, intentional integration, roles, resource tradeoffs, and ethics context.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "DAT-S10",
+      "title": "ASA President's Task Force Statement on Statistical Significance and Replicability",
+      "url": "https://magazine.amstat.org/blog/2021/08/01/task-force-statement-p-value/",
+      "publisher": "ASA President's Task Force, published in Amstat News",
+      "published_or_updated": "2021-08-01",
+      "evidence_class": "Original task-force methodological statement",
+      "supported_claim_ids": [
+        "DAT-C10"
+      ],
+      "limitations": "Task-force statement clarifies interpretation; it does not mandate tests for every task or universal thresholds.",
+      "note": "Inspected uncertainty, multiplicity, selective reporting, proper tests, and goal-based decision thresholds.",
+      "accessed_on": "2026-10-17"
+    }
+  ],
+  "uncertain": [
+    "research_gaps"
+  ]
+}

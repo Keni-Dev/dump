@@ -1,0 +1,747 @@
+{
+  "item_name": {
+    "name": "User market competitor and feature analysis",
+    "as_of": "2026-10-17",
+    "scope": "Analyze tasks, needs, stakeholder requirements, current capabilities, alternatives, and evidence gaps before choosing changes."
+  },
+  "decision_scope": {
+    "supports": [
+      "Choose the next need or capability to investigate.",
+      "Compare vendors, methods, features, manual workarounds, and retaining the current approach.",
+      "Define candidate opportunities and requirements for planning, feasibility, and experiments."
+    ],
+    "exploratory_mode": "Discover task patterns, missing stakeholders, alternatives, and plausible explanations. Treat newly discovered patterns as hypotheses.",
+    "confirmatory_mode": "Evaluate a prior claim using a defined population, procedure, measure, comparison, and interpretation rule. Route performance and causal confirmation to experiments or validation.",
+    "limits": [
+      "Feature existence does not establish usability, quality, demand, commercial success, or causality.",
+      "Vendor documentation establishes what the vendor states for its documented context; it does not independently verify operation.",
+      "Interview preferences and review counts do not estimate population demand without an appropriate design.",
+      "Stakeholder agreement does not establish scientific validity, safety, or feasibility."
+    ],
+    "prerequisites": [
+      "A provisional decision and intended audience.",
+      "A bounded task or use scenario and accessible material.",
+      "Appropriate recruitment, consent, access, and domain review before empirical collection."
+    ],
+    "smallest_adequate_path": "For a reversible feature question, inspect the supplied artifact and a relevant original source, state the claim boundary, compare the current approach with a plausible alternative, and recommend one next check. Expand when missing evidence could change the decision.",
+    "formal_rd_boundary": "Market and feature analysis can support R&D without itself establishing novel knowledge or resolving scientific or technical uncertainty. Preserve that distinction in reports and cost classifications."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Software/products",
+      "adaptation": "Define task, platform, version, plan, role, locale, and entry state. Separate UI presence, successful task completion, API behavior, access permissions, and measured performance. Include integration, switching costs, support, and accessibility."
+    },
+    {
+      "domain": "Engineering/physical systems",
+      "adaptation": "Cover operators, purchasers, maintainers, integrators, affected people, and support/disposal owners. Compare normal and degraded operation. Record environment, duty cycle, tolerances, interfaces, lifecycle costs, hazards, and constraint sources. Supplier specifications remain claims until verified under relevant conditions."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "adaptation": "Analyze investigator, technician, sample/data provider, instrument user, and downstream needs. Compare methods by question, validity, uncertainty, resources, and reproducibility. Commercial analysis is relevant to adoption or translation; basic inquiry may have no buyer or market branch."
+    },
+    {
+      "domain": "Business/services",
+      "adaptation": "Separate users, economic buyers, approvers, channels, support staff, and noncustomers. Compare direct and indirect alternatives by task, segment, geography, adoption conditions, and total cost. Keep broad market size separate from reachable customers and observed purchasing."
+    },
+    {
+      "domain": "Depth calibration",
+      "adaptation": "Use desk inspection for cheap reversible choices. Add direct research for uncertain needs and technical/domain review for consequential requirements. A comparison matrix cannot replace specialized verification or validation."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Decision and intended reader.",
+      "Target task, stakeholder group, or capability.",
+      "Supplied evidence/artifact or authorization to research public sources."
+    ],
+    "inspect_first": [
+      "Existing briefs, prior decisions, notes, requirements, screenshots, working product, support logs, datasets, and links within granted access.",
+      "Dates, versions, eligibility, denominators, collection procedures, and permissions already documented."
+    ],
+    "optional": [
+      "Region, timeframe, languages, shortlist, baseline, resources, deadline, exclusions, and previous failed attempts."
+    ],
+    "questions": [
+      "What decision should this analysis change, and whose task or mission outcome matters?",
+      "What evidence can we inspect, and which population or conditions should the findings cover?",
+      "What constraints, deadline, and authority for new collection or live inspection already apply?"
+    ],
+    "missing_data": "Proceed with a provisional scope where safe. Label assumptions and missing observations. Screenshots support only visible-state findings. Draft a collection plan instead of inventing participants, sources, or runs.",
+    "authority": "Honor existing read-only authorization. Ask only for genuinely missing access or authority to contact people, collect sensitive data, spend, or operate systems. Public availability does not itself authorize republishing personal material."
+  },
+  "method_selection": [
+    {
+      "method": "Desk and artifact review",
+      "when": "Known capabilities, constraints, sources, or alternatives need inspection.",
+      "procedure": "Inspect original passages or artifacts. Capture locator, date, version, context, and claim boundary. Search documentation, changelogs, limitations, and failures alongside marketing.",
+      "tradeoffs": "Fast and traceable; weaker for undocumented behavior and actual performance.",
+      "escalate": "Do not label an uninspected feature absent. Resolve disputed behavior through authorized direct inspection."
+    },
+    {
+      "method": "Contextual observation and interviews",
+      "when": "Task sequence, workarounds, context, or reasons behind behavior are unclear.",
+      "procedure": "Ask about a recent concrete episode. Observe relevant tasks/artifacts when authorized. Separate observed action, participant report, and interpretation. Seek cases where the problem does not occur.",
+      "tradeoffs": "Explains context; recall and researcher presence can alter evidence.",
+      "escalate": "AI-generated personas and responses are synthetic material, not participant evidence. Obtain domain or ethics review where required."
+    },
+    {
+      "method": "Support/review/content analysis",
+      "when": "Existing material can reveal candidate failures and customer language.",
+      "procedure": "Define the unit before counting: ticket, incident, user, review, or post. Specify dates, platform, selection rules, duplicates, versions, context, and coding. Preserve counterexamples.",
+      "tradeoffs": "Low collection cost; often misses silent users, noncustomers, and excluded audiences.",
+      "escalate": "Describe the collected corpus, not population prevalence. Separate incident counts from affected people and unverified identities from confirmed users."
+    },
+    {
+      "method": "Survey or quantitative comparison",
+      "when": "Frequency, distribution, subgroup differences, or a defined quantitative question matters.",
+      "procedure": "Define population and sampling, pretest interpretation, preserve wording and missing values, and report denominators and exclusions.",
+      "tradeoffs": "Can quantify a defined construct; selection, coverage, response, measurement, and modeling assumptions limit inference.",
+      "escalate": "A larger convenience sample does not remove selection bias. Use qualified analysis for consequential inference or model-based precision."
+    },
+    {
+      "method": "Task-based alternatives matrix",
+      "when": "Compare the same task or requirement across designs, products, methods, or status quo.",
+      "procedure": "Define scenarios and criteria before evaluating. Separate existence, task outcome, performance, costs, and evidence status. Mark unknown or not examined honestly.",
+      "tradeoffs": "Exposes tradeoffs; uneven conditions and subjective weights can decide a ranking.",
+      "escalate": "A composite score needs explicit weights, scales, uncertainty, and sensitivity; otherwise show the underlying criteria."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Brief and accessible artifacts",
+      "action": "Frame the decision, task/mission, stakeholders, conditions, baseline, exclusions, and depth. State what evidence could change the choice.",
+      "output": "Analysis brief",
+      "owner": "AI drafts; decision owner reviews material scope",
+      "dependency": "Existing authority and material",
+      "review_checkpoint": "The reader can name the choice this analysis supports.",
+      "reopen_when": "Decision, population, intended use, or constraints change."
+    },
+    {
+      "step": 2,
+      "input": "Brief and prior evidence",
+      "action": "Map relevant current/likely users, nonusers or departed users, buyers, operators, and maintenance/support roles. Include current workarounds and indirect alternatives.",
+      "output": "Stakeholder coverage and alternatives table",
+      "owner": "Researcher with domain owner",
+      "dependency": "Step 1",
+      "review_checkpoint": "Name whose evidence is missing and whether that absence could reverse the recommendation.",
+      "reopen_when": "A new affected role or credible alternative appears."
+    },
+    {
+      "step": 3,
+      "input": "Questions and access limits",
+      "action": "Choose the smallest method for each question. Define required observation, source, collection rule, relevant conditions, contrary result, and stop rule.",
+      "output": "Question-to-method plan",
+      "owner": "Researcher; specialist for consequential measurement",
+      "dependency": "Steps 1-2",
+      "review_checkpoint": "The method can support the intended claim.",
+      "reopen_when": "Coverage or measurement cannot answer the question."
+    },
+    {
+      "step": 4,
+      "input": "Collection and source plan",
+      "action": "Inspect sources and authorized artifacts. Log observations, participant reports, vendor claims, measurements, and interpretations separately. Record versions, dates, failed access, and contradictions.",
+      "output": "Evidence ledger and capability inventory",
+      "owner": "AI for source inspection; authorized researcher for sessions",
+      "dependency": "Step 3 and any required consent/access",
+      "review_checkpoint": "Every decisive claim links to something actually inspected.",
+      "reopen_when": "A record is challenged, its context changes, or the source is updated."
+    },
+    {
+      "step": 5,
+      "input": "Evidence ledger",
+      "action": "Code with definitions, preserve disagreeing cases, and compare relevant segments and alternatives. Express needs as outcomes; keep requested implementations separate. Check rival explanations before causal interpretation.",
+      "output": "Needs map, comparison matrix, and unresolved explanations",
+      "owner": "AI proposes; researcher checks original records",
+      "dependency": "Step 4",
+      "review_checkpoint": "Review a source-to-code sample and every decisive counterexample.",
+      "reopen_when": "Coding changes or independent review finds a material mismatch."
+    },
+    {
+      "step": 6,
+      "input": "Findings and decision criteria",
+      "action": "Recommend investigate, retain, modify, defer, or reject. Explain evidence, uncertainty, cost/dependencies, contrary evidence, and the next discriminating check.",
+      "output": "Decision memo and candidate requirements/opportunities",
+      "owner": "AI recommends; decision owner chooses",
+      "dependency": "Step 5",
+      "review_checkpoint": "Claims about demand, performance, causality, or feasibility stay within evidence.",
+      "reopen_when": "New evidence changes a decisive assumption or comparison."
+    },
+    {
+      "step": 7,
+      "input": "Reviewed findings and chosen action",
+      "action": "Pass selected opportunities, evidence IDs, rejected alternatives, and open claims to the receiving module. Name when rejected alternatives should return.",
+      "output": "Versioned handoff with receiving owner",
+      "owner": "Research lead and receiver",
+      "dependency": "Step 6",
+      "review_checkpoint": "Receiver accepts claim boundaries and remaining work.",
+      "reopen_when": "Provenance is invalid or downstream assumptions fail."
+    }
+  ],
+  "quality_checks": {
+    "claim_labels": [
+      "Sourced claim",
+      "Direct observation",
+      "Participant report",
+      "Measured result",
+      "Interpretation",
+      "Hypothesis",
+      "Recommendation",
+      "Human decision"
+    ],
+    "setting_labels": "Record desk, synthetic/local, connected, observed user/field, or operational evidence separately from claim type and strength.",
+    "claim_limits": [
+      "Missing documentation does not prove absence.",
+      "A visible control proves its presence only in the observed state.",
+      "Observed usage does not alone establish why it occurs or its causal effect."
+    ],
+    "sampling": [
+      "State population, unit, sampling frame, selection/recruitment, dates, coverage, exclusions, and missing data.",
+      "Use segments linked to the task or experience; justify demographic splits.",
+      "Keep missing noncustomers/departed users visible where they limit conclusions.",
+      "Preserve units, instrument wording, and denominators. Do not attach a conventional margin of sampling error to an arbitrary opt-in corpus."
+    ],
+    "counterevidence": [
+      "Search for unused features, successful workarounds, absent needs, and failed alternatives.",
+      "Triangulate sources with different selection mechanisms. Several copied pages share one evidence lineage.",
+      "Preserve relevant rare or contradictory cases; severity can matter independently of frequency."
+    ],
+    "independent_checks": [
+      "Have a second reviewer inspect decisive source-to-finding links and ambiguous coding.",
+      "Repeat a documented comparison path or independently retrieve a primary source when feasible.",
+      "If scoring, test whether reasonable changes to weights and unknown cells reverse the recommendation."
+    ],
+    "verification": "Check records, calculations, coding, and capability statements against evidence and procedure.",
+    "validation": "Check needs and candidate outcomes against intended people, tasks, environment, and purpose.",
+    "acceptance": "The authorized owner decides whether remaining uncertainty is tolerable for the next action. Acceptance is a decision, not empirical proof.",
+    "stopping": "Stop when the scoped choice can be made with stated uncertainty or when the next evidence requires unavailable resources. A reversible choice may be provisional. Do not impose a universal participant count or all-module workflow."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Competitor presence becomes proven demand",
+      "symptom": "A recommendation cites only screenshots or a product page.",
+      "consequence": "The team copies an implementation without evidence of a relevant need.",
+      "prevention": "Separate capability and need evidence.",
+      "recovery": "Restate the opportunity as a hypothesis; investigate the task and adoption behavior."
+    },
+    {
+      "mistake": "Invented evidence or false causality",
+      "symptom": "A quote, persona, metric, or causal sentence has no record.",
+      "consequence": "Planning depends on fabricated or overstated evidence.",
+      "prevention": "Require provenance and claim type for decisive findings.",
+      "recovery": "Remove the claim, label examples, and propose the missing collection or experiment."
+    },
+    {
+      "mistake": "Self-selected complaints become population prevalence",
+      "symptom": "Review percentages become percentages of all customers.",
+      "consequence": "Frequency and priority are misstated.",
+      "prevention": "Use corpus denominators and report selection.",
+      "recovery": "Limit the finding to the corpus; design a suitable prevalence study if needed."
+    },
+    {
+      "mistake": "Unequal comparison conditions",
+      "symptom": "One product uses a paid admin account; another uses an anonymous free state.",
+      "consequence": "Access conditions look like capability differences.",
+      "prevention": "Record plan, role, version, region, task, environment, and procedure.",
+      "recovery": "Align conditions or report non-equivalence."
+    },
+    {
+      "mistake": "Discarded counterexamples",
+      "symptom": "Dominant themes erase serious rare cases.",
+      "consequence": "An excluded or high-consequence group is ignored.",
+      "prevention": "Keep a counterexample register.",
+      "recovery": "Restore relevant cases and assess severity separately from frequency."
+    },
+    {
+      "mistake": "Complex scoring before decision framing",
+      "symptom": "Weighted columns create a precise rank without a clear choice.",
+      "consequence": "Assumptions are hidden and a small task stalls.",
+      "prevention": "Start with the task, essential constraints, evidence, and next test.",
+      "recovery": "Remove non-decisive criteria and show the actual tradeoff."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "ANA-C1",
+      "statement": "GOV.UK recommends using existing evidence and actual or likely users, covering different users and support roles, and expressing needs around problems and outcomes.",
+      "source_ids": [
+        "ANA-S1"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Service/product needs research; adaptable outcome framing.",
+      "limitations": "Government guidance, not controlled evidence of universal workflow superiority."
+    },
+    {
+      "claim_id": "ANA-C2",
+      "statement": "Contextual observation examines tasks in ordinary settings; more questioning can improve understanding while changing how naturally the activity unfolds.",
+      "source_ids": [
+        "ANA-S2"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Workflow, environment, barriers, and workarounds.",
+      "limitations": "Observation can alter behavior; adapt outside service research."
+    },
+    {
+      "claim_id": "ANA-C3",
+      "statement": "GOV.UK advises recruiting actual or likely users, including access needs, and varying recruitment approaches to reduce bias. Participant numbers depend on method.",
+      "source_ids": [
+        "ANA-S3"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Qualitative recruitment.",
+      "limitations": "The example of four to eight interview/usability participants is not a universal adequacy or representativeness rule."
+    },
+    {
+      "claim_id": "ANA-C4",
+      "statement": "GOV.UK distinguishes captured observations, interpreted findings, and proposed actions.",
+      "source_ids": [
+        "ANA-S4"
+      ],
+      "evidence_class": "Official practitioner guidance",
+      "applicability": "Traceable qualitative synthesis.",
+      "limitations": "Its grouping advice permits discarding isolated notes. This kit recommends preserving relevant negative or critical cases in a separate register, a design judgment for broader R&D."
+    },
+    {
+      "claim_id": "ANA-C5",
+      "statement": "NASA identifies customer and other lifecycle stakeholders, refines expectations with operational scenarios, traces expectations to sources, and obtains stakeholder agreement.",
+      "source_ids": [
+        "ANA-S5"
+      ],
+      "evidence_class": "Official engineering handbook",
+      "applicability": "Engineering requirements and mission-oriented scientific systems.",
+      "limitations": "Scale NASA formality to the project; agreement does not prove performance or safety."
+    },
+    {
+      "claim_id": "ANA-C6",
+      "statement": "SBA distinguishes existing-source from direct research and includes market segments and indirect competitors in competitive analysis.",
+      "source_ids": [
+        "ANA-S6"
+      ],
+      "evidence_class": "Official business guidance",
+      "applicability": "Commercial products, services, and translation.",
+      "limitations": "U.S. small-business context; actual market claims need local evidence."
+    },
+    {
+      "claim_id": "ANA-C7",
+      "statement": "AAPOR specifies methodological disclosure for instruments, population, sampling, content selection, processing, dates, limitations, and AI use. Nonprobability precision measures require an explicit justified model.",
+      "source_ids": [
+        "ANA-S7"
+      ],
+      "evidence_class": "Professional association methodological standard",
+      "applicability": "Surveys and content-analysis reporting.",
+      "limitations": "Transparency allows assessment; it does not certify method quality."
+    },
+    {
+      "claim_id": "ANA-C8",
+      "statement": "AAPOR recommends checking whether a survey answers the question, considering existing data or other methods, pretesting the questionnaire, and checking quality through collection and analysis.",
+      "source_ids": [
+        "ANA-S8"
+      ],
+      "evidence_class": "Professional association guidance",
+      "applicability": "Quantitative needs and market research.",
+      "limitations": "An overview, not a full sample-design or causal-inference method."
+    },
+    {
+      "claim_id": "ANA-C9",
+      "statement": "NSF describes customer discovery as part of I-Corps work to assess inventions' market potential and prepare scientists and engineers for translation beyond laboratories.",
+      "source_ids": [
+        "ANA-S9"
+      ],
+      "evidence_class": "Official program description",
+      "applicability": "Commercial discovery and technology translation.",
+      "limitations": "Program purpose is not independent proof that interviews establish demand or scientific validity."
+    },
+    {
+      "claim_id": "ANA-R1",
+      "statement": "Recommendation: separate capability, evidence, need, outcome, and next-test records so desk comparisons cannot silently become demand or causal claims.",
+      "source_ids": [
+        "ANA-S1",
+        "ANA-S4",
+        "ANA-S5",
+        "ANA-S7"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from guidance",
+      "applicability": "Portable master prompt and skill route.",
+      "limitations": "This proposed template has not been validated with the team."
+    }
+  ],
+  "source_url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+  "research_gaps": [
+    {
+      "gap": "[uncertain] The effectiveness and usability of this combined workflow for the team remain untested.",
+      "next_check": "Try one software case and one engineering/scientific case; assess whether beginners can trace claims and choose a bounded next action."
+    },
+    {
+      "gap": "No project-specific interviews, competitor sessions, support corpus, market dataset, or instrument comparison was collected.",
+      "next_check": "Populate records only from real materials or authorized future collection."
+    },
+    {
+      "gap": "No universal sample size, demand threshold, score, or segmentation rule follows from these sources.",
+      "next_check": "Define criteria from the actual decision, heterogeneity, consequences, and analysis design."
+    },
+    {
+      "gap": "Transfer from the inspected general guidance to a specialty may need domain methods and oversight.",
+      "next_check": "Have a domain owner identify missing stakeholders, conditions, measurements, and review requirements."
+    }
+  ],
+  "artifact_templates": {
+    "analysis_brief": [
+      "ID/version/date/owner",
+      "decision and intended use",
+      "task or mission/population/conditions",
+      "baseline/alternatives/constraints",
+      "questions/claim types/required observations",
+      "available sources/missing evidence/depth/stop rule"
+    ],
+    "evidence_record": {
+      "evidence_id": "E-001",
+      "type": "sourced claim | observation | participant report | measured result",
+      "setting": "desk | synthetic/local | connected | observed user/field | operational",
+      "source": "URL/file/session ID and locator; participant pseudonym",
+      "observed_on": "date or unknown",
+      "context": "version/plan/role/region/environment/task",
+      "record": "what was stated or observed",
+      "collection_rule": "how it entered the corpus",
+      "limitations": "what it cannot establish",
+      "claim_ids": []
+    },
+    "need_record": {
+      "need_id": "N-001",
+      "stakeholder_context": "who and when",
+      "outcome": "what they need to accomplish and why",
+      "evidence_ids": [],
+      "status": "hypothesis | supported in observed context | contradicted | unresolved",
+      "coverage": "examined and missing groups",
+      "counterevidence": [],
+      "candidate_solutions": "separate from need",
+      "next_check": "what strengthens or weakens the claim"
+    },
+    "comparison_columns": [
+      "task/requirement/criterion/unit",
+      "alternative including baseline",
+      "documented capability/source",
+      "observed capability/evidence",
+      "performance under specified conditions or not measured",
+      "vendor/participant claims with attribution",
+      "plan/version/region/environment",
+      "cost/assumptions",
+      "unknowns/counterevidence/next check"
+    ],
+    "decision_record": [
+      "ID/owner/date/version",
+      "recommended action and alternatives",
+      "reasons with need/evidence IDs",
+      "contrary evidence and rival explanations",
+      "confidence rationale",
+      "unproven claims",
+      "receiving owner/module/next check/reopen condition"
+    ],
+    "lightweight_option": "Combine these into one table containing claim, evidence/context, limitation, implication, and next action when separate artifacts would add little."
+  },
+  "worked_examples": [
+    {
+      "domain": "Software",
+      "status": "Illustrative only; no real product or observed user is claimed.",
+      "weak_input": "Our competitor has team export, so customers want collaboration and we should build it.",
+      "useful_output_fragment": {
+        "observation": "In an illustrative supplied screenshot, a control labeled Export is visible.",
+        "boundary": "Destination, permissions, completion, and user value have not been inspected.",
+        "need_hypothesis": "A person preparing a recurring team report may need to share selected records.",
+        "alternatives": [
+          "Manual copy/paste",
+          "Existing integration",
+          "Export feature"
+        ],
+        "next_check": "Inspect an authorized export path and investigate a recent reporting task."
+      },
+      "unproven": "Frequency, collaboration intent, task success, revenue effect, and best solution."
+    },
+    {
+      "domain": "Engineering/scientific instrument selection",
+      "status": "Illustrative only; no real measurement or stakeholder response is claimed.",
+      "weak_input": "Instrument B advertises greater throughput, so it is best for our lab.",
+      "useful_output_fragment": {
+        "vendor_claim": "A hypothetical brochure states a maximum throughput; its conditions still need recording.",
+        "stakeholder_questions": "Which sample types and quality criteria matter? What preparation, maintenance, and export do technicians require?",
+        "alternatives": [
+          "Existing instrument plus workflow change",
+          "Outsourcing",
+          "Instrument B"
+        ],
+        "criteria": "Relevant samples, preparation time, uncertainty, repeatability, failure handling, operating cost, and staffing.",
+        "next_check": "Review original specifications and plan a matched evaluation with a domain expert."
+      },
+      "unproven": "Usable end-to-end capacity, validity, reproducibility, cost advantage, and fitness for the research question."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inspect authorized material; propose questions, traceable extraction, coding, comparisons, contradictions, and bounded recommendations. State access and tool limits.",
+    "researcher": "Own collection design, participant treatment, interpretation, original-record checks, and missing/negative findings.",
+    "specialist": "Review consequential engineering, scientific, statistical, or accessibility assumptions and methods.",
+    "decision_owner": "Choose material scope, tolerable uncertainty, resources, and next actions; existing authority remains in force.",
+    "stop_conditions": [
+      "Do not fabricate fieldwork or impersonate participants.",
+      "Pause only a dependent operation when required access, consent, oversight, or new authority is absent; continue independent work.",
+      "Return unresolved conflict when no justified conclusion follows."
+    ]
+  },
+  "handoffs": [
+    {
+      "from": "Intake/exploration",
+      "to": "Needs and alternatives",
+      "contract": "Decision brief, artifacts, source inventory, stakeholders, assumptions, and authority.",
+      "acceptance": "Analysis owner can answer or narrow the question.",
+      "provenance": "Preserve source IDs, dates, versions, and setting.",
+      "reopen": "Target use or evidence conflicts with scope."
+    },
+    {
+      "from": "Needs and alternatives",
+      "to": "Feature planning/requirements",
+      "contract": "Selected needs, candidate capabilities, alternatives, evidence/counterevidence, constraints, and open assumptions.",
+      "acceptance": "Planner separates supported outcomes from proposed implementations.",
+      "provenance": "Carry need/evidence IDs into draft requirements; preserve draft versus agreed status.",
+      "reopen": "New stakeholders, contradictory needs, changed constraints, or stale capabilities."
+    },
+    {
+      "from": "Needs and alternatives",
+      "to": "Feasibility/prototypes/experiments/validation",
+      "contract": "Uncertain claim, conditions, comparison, possible observations, decision owner, and counterexample cases.",
+      "acceptance": "Receiver supplies a protocol that can resolve this uncertainty.",
+      "provenance": "Keep original claim wording and reasons for revisions.",
+      "reopen": "Protocol tests another task, population, environment, or claim."
+    },
+    {
+      "from": "Needs and alternatives",
+      "to": "Business/paywall/technology transfer",
+      "contract": "User/buyer/operator distinctions, segments, alternatives, need evidence, and purchase/adoption assumptions.",
+      "acceptance": "Receiver does not treat stated preference or competitor presence as demonstrated willingness to pay.",
+      "provenance": "Separate observed behavior, participant reports, and inferred demand.",
+      "reopen": "Price, buyer authority, geography, reachable population, or adoption conditions change."
+    }
+  ],
+  "prompt_design": {
+    "entry_modes": [
+      "New idea/unclear need",
+      "Existing feature or competitor comparison",
+      "Supplied study, support/review corpus, or market data",
+      "Conflicting, failed, or inconclusive analysis"
+    ],
+    "routing": "Choose feature inventory, needs discovery, market/alternative comparison, or evidence synthesis from the immediate question. Route causal estimation, formal scientific confirmation, implementation, and high-stakes technical validation to their modules.",
+    "questions": "Inspect supplied artifacts first. Ask at most three material questions per round; offer provisional framing and continue independent useful work.",
+    "tools": "Inspect original passages and actual authorized states using available tools. Record failed access and separate source claims from direct observation.",
+    "no_tools": "Analyze supplied material only; mark dates and inaccessible facts unverified. Provide a collection plan and blank records instead of simulated evidence.",
+    "depth": {
+      "quick": "One scoped choice, short evidence table, alternatives, limitation, and next action.",
+      "standard": "Coverage, evidence ledger, needs/comparison tables, counterevidence, and decision handoff.",
+      "deep": "Documented collection/analysis, independent review, reproducible inspection or corpus procedures, specialized measurement, and uncertainty."
+    },
+    "outputs": [
+      "Decision/scope",
+      "Inspected material and method",
+      "Needs/stakeholders",
+      "Capabilities/alternatives",
+      "Evidence/contradictions/unknowns",
+      "Recommendation/next discriminating check",
+      "Owner/review/handoff/reopen condition"
+    ],
+    "beginner_coaching": "Explain unfamiliar terms only when they affect action. A sampling frame is the source from which people or records can enter the study. A counterexample weakens a proposed finding. Show one small filled record and its claim boundary.",
+    "standalone": "Include evidence limits, tool/no-tool behavior, questions, methods, outputs, and authority handling in the prompt itself. Do not assume the full kit or a software stack."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "type": "Kit design recommendation",
+      "action": "Compare alternatives by task or mission outcome; include the current/manual approach.",
+      "reason": "The same outcome anchors a relevant comparison and avoids defining the problem from a competitor checklist.",
+      "claim_links": [
+        "ANA-C1",
+        "ANA-C5",
+        "ANA-C6"
+      ],
+      "limits": "A narrow capability audit can stay narrow."
+    },
+    {
+      "priority": 2,
+      "type": "Kit design recommendation",
+      "action": "Separate documented capability, observed behavior, performance, inferred intent, and demand evidence.",
+      "reason": "Each supports a different claim; merging them overstates evidence.",
+      "claim_links": [
+        "ANA-C4",
+        "ANA-C7",
+        "ANA-R1"
+      ],
+      "limits": "The proposed taxonomy needs team testing."
+    },
+    {
+      "priority": 3,
+      "type": "Kit design recommendation",
+      "action": "Check counterevidence and missing stakeholders before material recommendations.",
+      "reason": "Current-user and dominant-theme evidence can omit excluded groups, successful workarounds, or serious rare cases.",
+      "claim_links": [
+        "ANA-C3",
+        "ANA-C4",
+        "ANA-C5"
+      ],
+      "limits": "Select coverage relevant to this decision."
+    },
+    {
+      "priority": 4,
+      "type": "Kit design recommendation",
+      "action": "Separate qualitative discovery from population estimation; report selection and collection.",
+      "reason": "A support pattern can identify a candidate problem without estimating prevalence.",
+      "claim_links": [
+        "ANA-C3",
+        "ANA-C7",
+        "ANA-C8"
+      ],
+      "limits": "Model-based nonprobability inference needs justified assumptions and qualified analysis."
+    },
+    {
+      "priority": 5,
+      "type": "Kit design recommendation",
+      "action": "Offer one-table and deeper paths, then hand unresolved claims to planning, feasibility, experiments, or validation.",
+      "reason": "Beginners can answer small questions without losing evidence needed later.",
+      "claim_links": [
+        "ANA-C5",
+        "ANA-C8",
+        "ANA-C9"
+      ],
+      "limits": "The kit cannot replace domain methods or establish its own effectiveness."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ANA-S1",
+      "title": "Learning about users and their needs",
+      "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2017-03-23",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C1",
+        "ANA-R1"
+      ],
+      "limitations": "UK public-service guidance; not experimental evidence.",
+      "note": "Inspected research sources, user coverage, need statements, and traceability.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S2",
+      "title": "Contextual research and observation",
+      "url": "https://www.gov.uk/service-manual/user-research/contextual-research-and-observation",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2017-09-01",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C2"
+      ],
+      "limitations": "Service examples; researcher involvement can affect behavior.",
+      "note": "Inspected observation options, planning, consent, and clarification.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S3",
+      "title": "Finding participants for user research",
+      "url": "https://www.gov.uk/service-manual/user-research/find-user-research-participants",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2026-09-22",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C3"
+      ],
+      "limitations": "Illustrative participant counts do not establish adequacy for every study.",
+      "note": "Inspected criteria, access needs, bias, privacy, and update history.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S4",
+      "title": "Analyse a research session",
+      "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session",
+      "publisher": "GOV.UK User research community",
+      "published_or_updated": "2016-05-24",
+      "evidence_class": "Official practitioner guidance",
+      "supported_claim_ids": [
+        "ANA-C4",
+        "ANA-R1"
+      ],
+      "limitations": "Advice permits discarding isolated notes; broader R&D should preserve relevant counterexamples.",
+      "note": "Inspected extraction, grouping, findings, actions, and date.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S5",
+      "title": "4.1 Stakeholder Expectations Definition",
+      "url": "https://www.nasa.gov/reference/4-1-stakeholder-expectations-definition/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-07-26 web page update; handbook revision 2 is 2016",
+      "evidence_class": "Official engineering handbook",
+      "supported_claim_ids": [
+        "ANA-C5",
+        "ANA-R1"
+      ],
+      "limitations": "Space-system context; scale formality and retain domain review.",
+      "note": "Inspected lifecycle roles, scenarios, source traceability, agreement, and outputs.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S6",
+      "title": "Market research and competitive analysis",
+      "url": "https://legacy.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+      "publisher": "U.S. Small Business Administration",
+      "published_or_updated": "2026-03-24",
+      "evidence_class": "Official business guidance",
+      "supported_claim_ids": [
+        "ANA-C6"
+      ],
+      "limitations": "Legacy URL holds detailed guide; original route redirected to broader planning. U.S. business context.",
+      "note": "Inspected market questions, source/direct research, indirect alternatives, and update date.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S7",
+      "title": "Transparency Initiative",
+      "url": "https://aapor.org/standards-and-ethics/transparency-initiative/",
+      "publisher": "American Association for Public Opinion Research",
+      "published_or_updated": "unknown",
+      "evidence_class": "Professional association methodological disclosure standard",
+      "supported_claim_ids": [
+        "ANA-C7",
+        "ANA-R1"
+      ],
+      "limitations": "Disclosure does not certify quality; no update date stated in inspected content.",
+      "note": "Inspected instruments, sampling, content selection, precision, processing, and AI disclosure.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S8",
+      "title": "Best Practices for Survey Research",
+      "url": "https://aapor.org/standards-and-ethics/best-practices/",
+      "publisher": "American Association for Public Opinion Research",
+      "published_or_updated": "unknown",
+      "evidence_class": "Professional association guidance",
+      "supported_claim_ids": [
+        "ANA-C8"
+      ],
+      "limitations": "Overview; specialist designs need further work. No update date stated in inspected content.",
+      "note": "Inspected method choice, pretesting, quality checks, and reporting.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "ANA-S9",
+      "title": "About I-Corps",
+      "url": "https://www.nsf.gov/funding/initiatives/i-corps/about-i-corps",
+      "publisher": "U.S. National Science Foundation",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official program description",
+      "supported_claim_ids": [
+        "ANA-C9"
+      ],
+      "limitations": "Program self-description; no causal impact estimate used. No update date stated in inspected content.",
+      "note": "Inspected customer discovery purpose and scientific/engineering commercialization scope.",
+      "accessed_on": "2026-10-17"
+    }
+  ],
+  "uncertain": [
+    "research_gaps"
+  ]
+}

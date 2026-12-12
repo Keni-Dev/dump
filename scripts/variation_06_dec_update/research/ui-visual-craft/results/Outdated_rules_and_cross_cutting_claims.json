@@ -1,0 +1,441 @@
+{
+ "item_name": "Outdated rules and cross cutting claims (checked 2026-12-07)",
+ "claims_checked": [
+  {
+   "claim_id": "C1",
+   "report_claim": "Hoober 2013: 49% one-handed, 36% cradled, 15% two-handed",
+   "verdict": "verified",
+   "corrected_statement": "Hoober's Feb 2013 UXmatters column reports 49/36/15 from 1,333 observations, 780 of them people touching the screen. These are observations of people in public, not a count of people.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Read via a summarizing fetch tool, not a direct page read."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "75% touch with one thumb",
+   "verdict": "uncertain",
+   "corrected_statement": "Not found as a single figure. The article gives right thumb 67% / left 33% among one-handers, and 72% thumb vs 28% finger among cradlers. Do not state 75% in a skill.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Figure may come from another Hoober source; not located."
+  },
+  {
+   "claim_id": "C3",
+   "report_claim": "Hoober repudiated the green/yellow/red thumb-zone heatmap in 2022",
+   "verdict": "corrected",
+   "corrected_statement": "The repudiation is in his own Nov 2013 UXmatters column, not 2022: he says the assumption behind thumb-sweep charts seems wrong, people shift grip to reach anywhere, and the center of the screen allows dense targets. A 2022 4ourth Mobile statement was reported secondhand by one search result and could not be verified.",
+   "source_ids": [
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Exact wording of the 2022 claim unverified. Osmani 2020 is a secondhand practitioner post. Quotes came through a summarizing fetch tool."
+  },
+  {
+   "claim_id": "C4",
+   "report_claim": "Frequent triggers out of top corners; bottom nav / center scannability",
+   "verdict": "uncertain",
+   "corrected_statement": "Hoober supports center-weighted dense targets and grip shifting. 'Keep primary triggers out of top corners' is not stated in the sources read; treat it as a practitioner heuristic, not a Hoober finding.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "No Hoober text found on top corners specifically."
+  },
+  {
+   "claim_id": "C5",
+   "report_claim": "Parhi et al. 2006: 9.2 mm single-target, 9.6 mm serial",
+   "verdict": "verified",
+   "corrected_statement": "MobileHCI 2006 abstract recommends 9.2 mm for discrete single-target tasks and 9.6 mm for serial tasks (such as text entry) for one-handed thumb use on small touchscreens. Study used small PDA-style screens of 2006, so it is a lower empirical bound, not a replacement for 44pt / 48dp / WCAG 24px.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Microsoft Research page copyright notice says 2007; venue year is 2006. Sample devices are old."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "W3C: short strings up to 10 chars expand 200-300% vs ~130% for long text",
+   "verdict": "verified",
+   "corrected_statement": "IBM table on the W3C page: up to 10 chars 200-300%, 11-20 180-200%, 21-30 160-180%, 31-50 140-160%, 51-70 151-170%, over 70 130%. The 51-70 row breaks the trend and may be a source typo. Figures are English to European languages. The report's 'German 30% only applies over 70 chars' is a fair reading of the over-70 row but German is not named there.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Table is old IBM data."
+  },
+  {
+   "claim_id": "C7",
+   "report_claim": "CJK contracts horizontally 10-50% and needs ~1.5x vertical line height",
+   "verdict": "corrected",
+   "corrected_statement": "The W3C page says CJK characters are complex so horizontal space can grow even with fewer characters (the Japanese 'desktop' example), and treats Chinese/Korean characters as about two English characters wide in the Flickr example. It gives Thai at about 150% of Latin vertical space. The '10-50% contraction' and '1.5x CJK line-height' were not found on the page.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Page may have other sections not surfaced by the fetch summary."
+  },
+  {
+   "claim_id": "C8",
+   "report_claim": "Arabic, Thai, Devanagari clip diacritics in fixed-height boxes",
+   "verdict": "corrected",
+   "corrected_statement": "The W3C page speaks of taller glyphs and larger inter-line spacing (Thai, Arabic Nastaliq, Devanagari, Tibetan), not diacritic clipping. The practical rule (use flexible heights, no fixed-height text boxes) still follows.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Diacritic clipping is a reasonable inference, not stated."
+  },
+  {
+   "claim_id": "C9",
+   "report_claim": "RTL: mirror navigation, back/forward arrows, progress",
+   "verdict": "verified",
+   "corrected_statement": "Apple HIG: flip controls that show progress, controls for ordered navigation, back button points right, icons showing forward/backward motion, and text-direction icons. Material 1 also says reverse back/forward navigation.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Material 3 and Material 2 pages are JavaScript-rendered and returned empty; Material 1 page was read instead."
+  },
+  {
+   "claim_id": "C10",
+   "report_claim": "Never mirror clocks",
+   "verdict": "verified",
+   "corrected_statement": "Apple: a traditional clock icon looks the same in any language direction. Material 1: clocks still turn clockwise in RTL.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C11",
+   "report_claim": "Never mirror media playback controls",
+   "verdict": "corrected",
+   "corrected_statement": "Material 1 says do not mirror media playback buttons and the media progress indicator. Apple's HIG page does not mention playback controls and says to flip progress controls, so Apple does not support this item. Microsoft and Adobe sources conflict in search results (Wikimedia Codex mirrors them). Treat as Material-only; keep media progress bars LTR on Material-style apps, and for SwiftUI follow system components.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Conflicting design systems; no universal rule. Conflicting-system claims came from a search summary only."
+  },
+  {
+   "claim_id": "C12",
+   "report_claim": "Never mirror checkmarks",
+   "verdict": "corrected",
+   "corrected_statement": "Apple HIG says universal symbols and marks like the checkmark keep one appearance. Material 1 page does not cover checkmarks. Wikimedia Codex (via search summary) says the opposite. Source it to Apple only.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C13",
+   "report_claim": "Never mirror numerals",
+   "verdict": "corrected",
+   "corrected_statement": "Apple: never flip the numerals themselves and do not reverse digit order in a specific number, but do reverse the order of a sequence of numerals that shows progress or counting. Material 1: numbers like phone numbers are not mirrored but must use local numerals where relevant. Apple notes Hebrew uses Western Arabic numerals.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C14",
+   "report_claim": "Never mirror logos / untranslated text, and real-world objects",
+   "verdict": "verified",
+   "corrected_statement": "Apple: always show a logo in original form; avoid flipping photos and illustrations; in general avoid flipping icons that depict real-world objects. 'Search magnifier handle' and 'coffee cup' specifics are not in the page. Apple also says to consider components of complex icons before flipping.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Material 1 page does not cover logos."
+  },
+  {
+   "claim_id": "C15",
+   "report_claim": "Hebrew keeps linear timelines and media controls LTR",
+   "verdict": "uncertain",
+   "corrected_statement": "Not supported by Apple or Material 1 pages read. Material 1 says Hebrew is RTL and should be mirrored. Apple has Hebrew notes only for numerals, font size (Hebrew/Arabic can look small, add about 2 points) and icons. Treat as unsupported until a native-speaker or platform source is found.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Could be a regional UX convention; no source found."
+  },
+  {
+   "claim_id": "C16",
+   "report_claim": "Pure black #000 with pure white text causes halation and blur; avoid #000",
+   "verdict": "corrected",
+   "corrected_statement": "Material 2 dark theme (via search summary) recommends #121212 and says dark grey helps elevation and eases eye strain. But Apple's own iOS dark-mode base background (systemBackground) is pure black per a WWDC 2019 session description (search summary), so a universal 'never #000' rule is wrong. Apple's HIG Dark Mode page does not address pure black. Halation for astigmatism is a practitioner explanation not backed by a peer-reviewed source in this check. Safe rule: prefer system semantic colors on iOS; for custom dark themes keep text off pure #FFF and verify contrast and elevation separation.",
+   "source_ids": [
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Material 2 page was JavaScript-rendered; claim comes from search result summary. Apple hex came from WWDC description, not the HIG."
+  },
+  {
+   "claim_id": "C17",
+   "report_claim": "Piepenbrock 2013 Ergonomics: positive polarity advantage",
+   "verdict": "verified",
+   "corrected_statement": "Europe PMC record: Ergonomics 56(7):1116-1124, 2013, 'Positive display polarity is advantageous for both younger and older adults'. Both age groups did better with positive polarity on acuity and proofreading. Pupil-size mechanism comes from the 2014 follow-up, and a later review calls the pupil-acuity link mixed. Report's 'sharpest at small sizes' matches the 2014 title but was not re-read.",
+   "source_ids": [
+    "S11"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "PubMed page blocked by cookie wall; Europe PMC used. Dark mode is not 'wrong'; users report comfort benefits."
+  },
+  {
+   "claim_id": "C18",
+   "report_claim": "Legge & Bigelow 2011: fluent range 0.2-2 degrees",
+   "verdict": "verified",
+   "corrected_statement": "Paper text: 10-fold range from about 0.2 to 2 degrees, equal to x-height 1.4-14 mm (4-40 pt) at 40 cm. Fluent means maximum reading speed in normal vision.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Read from author-hosted PDF."
+  },
+  {
+   "claim_id": "C19",
+   "report_claim": "Legge & Bigelow: excessive stroke boldness impairs peripheral reading speed",
+   "verdict": "uncertain",
+   "corrected_statement": "Not found in the paper text. Its only boldness remark says tiny letters rely on coarse features, so small type design stresses bold simple strokes. Drop this claim.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Full paper not exhaustively read."
+  },
+  {
+   "claim_id": "C20",
+   "report_claim": "Baymard 2026: 71,000+ elements, 150+ sites, 75% mediocre",
+   "verdict": "verified",
+   "corrected_statement": "Baymard mcommerce page states 71,000+ elements, 150+ US and European mobile sites, 75% only mediocre. Search summary says only one site rated good, none perfect. Sites are large, budget-rich ecommerce sites.",
+   "source_ids": [
+    "S13"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Page gives no precise publication date. Counts differ from older Baymard editions."
+  },
+  {
+   "claim_id": "C21",
+   "report_claim": "Baymard: 94% fail navigation scope; 93% fail adaptive validation messages",
+   "verdict": "verified",
+   "corrected_statement": "Both figures appear on the same Baymard page (94% do not show current scope in main navigation; 93% lack adaptive validation error messages). Only the headline numbers were read; the details are paywalled.",
+   "source_ids": [
+    "S13"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Underlying data paywalled. Ecommerce only; do not assume they apply to every app."
+  },
+  {
+   "claim_id": "C22",
+   "report_claim": "60-30-10 is superseded for software UI",
+   "verdict": "uncertain",
+   "corrected_statement": "No authoritative source supersedes it. It is an interior design heuristic widely repeated in UI blogs. The 'four-layer semantic palette' is a practitioner structure, not a standard. Classify as practitioner opinion, not an outdated rule with an official replacement.",
+   "source_ids": [
+    "S14"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Search found no UI-specific critique with substance; the UX Bootcamp critique article was not read."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "How Do Users Really Hold Mobile Devices?",
+   "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php",
+   "publisher": "UXmatters",
+   "published_or_updated": "2013-02",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Grip shares and sample size",
+   "limitations": "Observational, public places, read through summarizer"
+  },
+  {
+   "id": "S2",
+   "title": "Design for Fingers and Thumbs Instead of Touch (Hoober)",
+   "url": "http://www.uxmatters.com/mt/archives/2013/11/design-for-fingers-and-thumbs-instead-of-touch.php",
+   "publisher": "UXmatters",
+   "published_or_updated": "2013-11",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Hoober's own critique of thumb-sweep charts, grip shifting, center dense targets",
+   "limitations": "Hoober is the original researcher; not peer reviewed"
+  },
+  {
+   "id": "S3",
+   "title": "Modern Touch-Friendly Design (Osmani)",
+   "url": "https://addyosmani.com/blog/touch-friendly-design/",
+   "publisher": "addyosmani.com",
+   "published_or_updated": "2020",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Secondhand report that Hoober says avoid the thumb zone and users like the center",
+   "limitations": "Secondary blog"
+  },
+  {
+   "id": "S4",
+   "title": "Target Size Study for One-Handed Thumb Use on Small Touchscreen Devices",
+   "url": "https://www.microsoft.com/en-us/research/publication/target-size-study-for-one-handed-thumb-use-on-small-touchscreen-devices/",
+   "publisher": "Microsoft Research / ACM MobileHCI",
+   "published_or_updated": "2006",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "9.2 mm single and 9.6 mm serial",
+   "limitations": "Small 2006 devices"
+  },
+  {
+   "id": "S5",
+   "title": "Text size in translation",
+   "url": "https://www.w3.org/International/articles/article-text-size.en.html",
+   "publisher": "W3C Internationalization",
+   "published_or_updated": "n/a",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "standard",
+   "what_it_supports": "IBM expansion table, CJK and Thai height notes",
+   "limitations": "Old IBM data; 51-70 row anomalous"
+  },
+  {
+   "id": "S6",
+   "title": "Right to left (Apple HIG)",
+   "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/right-to-left.json",
+   "publisher": "Apple",
+   "published_or_updated": "accessed 2026-12-07",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Flip and do-not-flip lists",
+   "limitations": "Read through JSON endpoint of HIG page"
+  },
+  {
+   "id": "S7",
+   "title": "Bidirectionality (Material 1)",
+   "url": "https://m1.material.io/usability/bidirectionality.html",
+   "publisher": "Google Material Design",
+   "published_or_updated": "legacy",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Do not mirror media playback, clocks, numbers",
+   "limitations": "Legacy Material 1; m3 and m2 pages returned empty body"
+  },
+  {
+   "id": "S8",
+   "title": "Dark theme (Material 2)",
+   "url": "https://m2.material.io/design/color/dark-theme",
+   "publisher": "Google Material Design",
+   "published_or_updated": "legacy",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "#121212 recommendation, eye-strain rationale",
+   "limitations": "Seen through search summary only"
+  },
+  {
+   "id": "S9",
+   "title": "Dark Mode (Apple HIG)",
+   "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/dark-mode.json",
+   "publisher": "Apple",
+   "published_or_updated": "accessed 2026-12-07",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Prefer system background colors; 4.5:1 min, 7:1 for small text; silent on pure black",
+   "limitations": "Does not mention #000"
+  },
+  {
+   "id": "S10",
+   "title": "Apple WWDC 2019 session 214 (via search result)",
+   "url": "https://developer.apple.com/videos/play/wwdc2019/214/",
+   "publisher": "Apple",
+   "published_or_updated": "2019",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "systemBackground described as pure black in dark mode",
+   "limitations": "Seen only in a search snippet; hex not in HIG"
+  },
+  {
+   "id": "S11",
+   "title": "Positive display polarity is advantageous for both younger and older adults (Europe PMC record of PMID 23654206)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23654206/",
+   "publisher": "Ergonomics 56(7)",
+   "published_or_updated": "2013",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Positive polarity helps acuity and proofreading in both age groups",
+   "limitations": "PubMed blocked; abstract read from Europe PMC"
+  },
+  {
+   "id": "S12",
+   "title": "Does print size matter for reading? (Legge & Bigelow)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264",
+   "publisher": "Journal of Vision 11(5):8",
+   "published_or_updated": "2011",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Fluent range 0.2-2 degrees",
+   "limitations": "Read via author-hosted PDF"
+  },
+  {
+   "id": "S13",
+   "title": "Baymard mobile ecommerce UX research",
+   "url": "https://baymard.com/research/mcommerce-usability",
+   "publisher": "Baymard Institute",
+   "published_or_updated": "2026",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "71,000 elements, 150 sites, 75%, 94%, 93%",
+   "limitations": "Paywalled detail; no exact date"
+  },
+  {
+   "id": "S14",
+   "title": "Web search for 60-30-10 criticism",
+   "url": "https://www.livingetc.com/advice/is-the-60-30-10-rule-outdated",
+   "publisher": "Search results",
+   "published_or_updated": "n/a",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Rule originates in interior design; no UI standard supersedes it",
+   "limitations": "Interior-design context only"
+  }
+ ],
+ "skill_rule_effects": [
+  "When a skill states grip percentages, ask for Hoober's Feb 2013 UXmatters column and give only 49/36/15 from 1,333 observations; do not state 75% one thumb. Check text for web, SwiftUI, React Native.",
+  "When a skill discusses thumb zones, replace 'Hoober repudiated in 2022' with 'Hoober questioned thumb-sweep charts in 2013: people shift grip and center targets work'. Then check that no rule forces all actions to a bottom zone, on SwiftUI, Expo and web.",
+  "When setting touch targets, state 9.2/9.6 mm as a 2006 lower bound and still ask for 44x44pt on SwiftUI, 48dp on React Native/Expo, and WCAG 2.5.8 24px on web; check output for the larger value per platform.",
+  "When laying out buttons, tabs and badges for translation, ask for a long-text test: budget 200-300% for strings up to 10 chars, 130% over 70 chars; use flexible heights and wrap on SwiftUI, React Native/Expo and web; check by rendering German and a taller script like Thai.",
+  "When adding RTL support, use logical start/end (SwiftUI leading/trailing, I18nManager and start/end in React Native, inset-inline on web); mirror back arrows, progress and ordered navigation; do not flip logos, clocks, photos or numerals. Check checkmarks and media controls against the platform source (Apple for checkmarks, Material for media) rather than a universal rule.",
+  "When a spec claims Hebrew keeps timelines or media LTR, mark it uncertain and ask for a native-speaker review before adding it to a skill.",
+  "When choosing dark theme backgrounds, do not write 'never #000'. On SwiftUI use system semantic backgrounds; on web and Expo choose dark grey or black deliberately, keep text off full #FFFFFF if it glares, and check contrast and elevation separation. Label halation as practitioner opinion.",
+  "When justifying light vs dark UI, cite Piepenbrock 2013 for positive-polarity acuity and proofreading advantage, but allow user-chosen dark mode; check small text contrast in dark.",
+  "When citing reading size, use Legge and Bigelow's 0.2-2 degree fluent range (1.4-14 mm x-height at 40 cm); drop the claim that boldness impairs reading.",
+  "When a checklist cites Baymard, ask for the page and label figures as ecommerce mobile benchmark data (71,000+ elements, 150+ sites); do not apply as general app statistics.",
+  "When a rule calls 60-30-10 outdated, label it practitioner opinion with no official successor; recommend semantic neutral/accent/status/state roles as a design choice, not a standard."
+ ],
+ "conflicts_with_kit": "Kit (visual-craft.md) checks long text and translations: agrees with W3C figures; add the 200-300% short-string budget and drop diacritic-clipping and CJK 10-50% contraction until sourced. Kit's one-handed consumer mobile row: agrees with Hoober 49% one-handed, but any thumb-zone rule should cite 2013 Hoober and not a 2022 repudiation. Older prompts (mobile-master-prompt.md line 63, web-master-prompt.md line 67: 'true blacks feel dead, avoid #000000'): evidence is mixed. Material 2 recommends #121212, but Apple's iOS dark base background is pure black, so the evidence does not support 'avoid #000000' as a universal rule; soften to a platform-specific preference. This is checked from search summaries, not direct page text.",
+ "research_gaps": [
+  "Material 3 and Material 2 RTL and dark-theme pages are JavaScript-rendered and returned empty; used Material 1 RTL page and a search summary for #121212. A browser read of m3.material.io would settle checkmark and Hebrew wording.",
+  "Hoober's 2022 4ourth Mobile statement not found; need the original interview or Hoober's own post.",
+  "75% single-thumb figure not located in the 2013 UXmatters column.",
+  "Hebrew timeline/media LTR claim has no source; needs native-speaker or platform doc.",
+  "Apple systemBackground pure black comes from a WWDC 2019 snippet and forum; confirm in Xcode with UIColor.systemBackground resolved in dark trait.",
+  "Halation/astigmatism evidence not checked in peer-reviewed literature.",
+  "Piepenbrock 2014 Human Factors small-size study and the pupil mechanism not re-read.",
+  "Baymard detail behind paywall; only headline figures confirmed; page has no exact date.",
+  "Hick's law row (ux360.design) was not checked in this item."
+ ],
+ "uncertain": [
+  "claims_checked",
+  "conflicts_with_kit"
+ ]
+}

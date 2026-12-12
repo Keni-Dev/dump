@@ -1,0 +1,33 @@
+fields:
+  claim_check:
+    - name: report_claims
+      description: The report claims checked in this item, each with the report section it came from.
+      detail_level: moderate
+    - name: verdict
+      description: >
+        One object per claim with keys claim, status (verified | corrected | uncertain) and
+        correction (what is actually true, if corrected).
+      detail_level: detailed
+    - name: evidence
+      description: >
+        Original sources opened: URL, title, publisher, date checked (2026-12-07), and the exact
+        point each source supports. Prefer the licence text, spec or paper itself over blogs.
+      detail_level: detailed
+    - name: limits
+      description: What the evidence does not show, conditions where the claim fails, and gaps.
+      detail_level: moderate
+  skill_effect:
+    - name: skill_rule
+      description: >
+        The practical rule for the skill in the form "When <input/condition>, do <action>,
+        then check <output>". Write "none" if the finding should stay in notes only.
+      detail_level: moderate
+    - name: platform_scope
+      description: How the finding applies to SwiftUI, React Native / Expo, and web. Drop Flutter-only material.
+      detail_level: brief
+    - name: existing_library_conflict
+      description: >
+        Anything in master-prompts/v2/02_emotional_spec.md, research/emotional-design or
+        research/ai-design-workflow that this finding contradicts or confirms. "none found" if none.
+      detail_level: brief
+uncertain: []

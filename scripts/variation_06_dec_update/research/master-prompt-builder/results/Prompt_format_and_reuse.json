@@ -1,0 +1,97 @@
+{
+  "evidence": [
+    {
+      "source": "https://www.anthropic.com/research/building-effective-agents",
+      "checked": "2026-12-06",
+      "finding": "A single call can handle a bounded task. A chain suits predictable steps whose results feed later steps. Routing suits distinct requests that need different procedures. Intermediate checks can catch failures before later steps depend on them.",
+      "limit": "These are workflow design patterns. They do not establish that splitting a particular prompt improves its outputs."
+    },
+    {
+      "source": "https://agentskills.io/specification",
+      "checked": "2026-12-06",
+      "finding": "A skill folder contains SKILL.md with name and description. The description identifies the job and the conditions for using it. The body can point to relative references, scripts or assets, which the agent reads when needed.",
+      "limit": "The specification describes a portable package. Each host controls where it looks for installed skills."
+    },
+    {
+      "source": "https://code.claude.com/docs/en/skills",
+      "checked": "2026-12-06",
+      "finding": "Claude Code documents .claude/skills/<name>/SKILL.md for project skills. A short entry can link supporting files, and a project can explicitly ask Claude to read a named file.",
+      "limit": "A document inside the copied .agents directory can be available by path without being registered as a slash command."
+    },
+    {
+      "source": "https://agentskills.io/skill-creation/evaluating-skills",
+      "checked": "2026-12-06",
+      "finding": "Use realistic requests and compare outputs using the same inputs with the skill, without it, or with the previous version. Inspect the work produced. Use deterministic checks for file structure and human judgment for qualities such as visual fit.",
+      "limit": "One example and a correct file structure cannot establish reliability across seven product areas."
+    },
+    {
+      "source": "master-prompts/v2/README.md",
+      "finding": "The emotional-design chain passes emotional_strategy.md into a token specification. Screen-design stages use that specification. Asset production uses a separate asset strategy. Claude Design and Stitch are alternative routes.",
+      "limit": "The local guide defines the handoffs. Its time estimates and quality claims were not tested in this investigation."
+    },
+    {
+      "source": "master-prompts/research-development/SKILL.md",
+      "finding": "The R&D skill chooses among methods. A feasibility request can start at module 07, a data question at 06. A shared record is available for longer work.",
+      "limit": "This is a selector for a family of related jobs. Its twelve modules do not imply twelve required steps."
+    },
+    {
+      "source": "research/ai-design-workflow/SKILL.md",
+      "finding": "The design kit distinguishes a new surface, an extension of an approved design, a small repair and a review. A small repair has a narrow verification step. The wider kit carries optional references and review guidance.",
+      "limit": "The entry file establishes the intended route. It does not show an actual Claude run or a designer accepting the result."
+    }
+  ],
+  "prompt_change": [
+    "Ask what the next person will do with the output. Before proposing a new file, read the nearest existing prompt and its upstream and downstream artifacts. Compare the job, input, saved output and acceptance check. Preserve a working filename or explain which consumer must change.",
+    "Choose one prompt when the job yields a single result a reader can use immediately. Several reasoning steps within one task can stay together. For example, a motion review can inspect one interaction and deliver one fix list.",
+    "Choose a chain when named intermediate work must be checked, accepted or reused before the next stage. For each stage state what it reads, writes and how the next stage checks it. Let a user who already has a valid intermediate artifact start there.",
+    "Choose a kit when different requests need different starting points or when users consult reusable examples, templates or checks as needed. Write a short entry that maps an input and goal to a first file. Create a viewer or ZIP only if it meets a distribution or browsing need.",
+    "Add an automatically discoverable skill for a repeatable job with a recognizable trigger. Use one entry for closely related routes. Split entries when their user requests, outputs or permissions differ enough to test separately. Keep source reports as references and preserve the standalone path.",
+    "Draft a revised prompt beside its predecessor when comparing alternatives. Preserve the old inputs and assess both outputs before promoting a replacement. A proposal, local file check and actual Claude run have separate statuses."
+  ],
+  "acceptance_case": [
+    {
+      "input": "From this report, build a prompt that reviews one screen recording and outputs a prioritized motion fix list.",
+      "expect": "One prompt names its required recording or equivalent transition evidence and its review output. It asks for missing evidence or bounds its conclusions.",
+      "near_miss": "A single still screenshot cannot confirm how long a transition took.",
+      "status": "Designed; no Claude execution recorded."
+    },
+    {
+      "input": "From the report, upgrade how our team translates an approved emotional strategy into design tokens and then into screen prompts.",
+      "expect": "An upgrade preserves the strategy and token filenames or documents a migration. A user can begin with an existing token file. The screen stage consumes the actual saved tokens.",
+      "near_miss": "When an essential token is absent, the stage identifies the missing decision before presenting the screen output as complete.",
+      "status": "Compared with the local v2 chain description; execution untested."
+    },
+    {
+      "input": "Build a reusable design workflow for a new app, for additions to an approved design and for small fixes.",
+      "expect": "A kit selects the first file from the goal and work already approved. A narrow fix opens only the instructions and checks it needs.",
+      "near_miss": "A request to fix clipped text in an existing button should reach the repair route without a new visual-direction interview.",
+      "status": "Compared with the local UI/UX entry; execution untested."
+    },
+    {
+      "input": "Use the builder to create a teardown prompt. In a separate test, ask only for a teardown of a screenshot.",
+      "expect": "Only the first request selects prompt authoring. The second performs the teardown or selects its existing workflow. Check which entry Claude loaded as well as the artifact it wrote.",
+      "near_miss": "The word 'teardown' alone does not distinguish authoring a tool from using it.",
+      "status": "Designed; trigger behavior untested."
+    }
+  ],
+  "handoff": "Give the author the chosen format and why the next user needs it, the closest existing file, the proposed change and a concrete test. Give the person using a chain the input artifact, accepted decisions, known gaps, next file and completion check. For a kit, include one starting instruction and permit direct entry for a known job.",
+  "dependency": [
+    {
+      "path": "master-prompts/v2/README.md",
+      "purpose": "Existing sequential workflow and alternate screen-design routes."
+    },
+    {
+      "path": "master-prompts/research-development/00_INDEX.md",
+      "purpose": "Existing module catalog with saved outputs and sample routes."
+    },
+    {
+      "path": "research/ai-design-workflow/SKILL.md",
+      "purpose": "Existing UI/UX route selector with referenced supporting files."
+    },
+    {
+      "path": "https://code.claude.com/docs/en/skills",
+      "purpose": "Confirm host discovery separately from file availability. For the user's copy-only flow, take paths relative to the copied library, explicitly ask Claude to read its entry, and keep the entry with its references."
+    }
+  ],
+  "uncertain": []
+}

@@ -1,0 +1,18 @@
+{
+  "checked_on": "2026-10-17",
+  "research_field_validator": {
+    "chunk_id": "6b6344",
+    "wall_time_seconds": 0.000008958,
+    "exit_code": 0,
+    "original_token_count": 581,
+    "output": "Field definition file: research/research-development/fields.yaml\nTotal fields: 18 (required: 18, optional: 0)\n\n============================================================\n[PASS] Exploratory_research_and_problem_framing.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Feature_planning_and_prioritization.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Paywall_pricing_and_monetization_analysis.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Prior_art_invention_records_and_technical_documentation.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Prototyping_and_experiment_design.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Quantitative_and_qualitative_data_analysis.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Technical_problem_solving_and_feasibility_studies.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Technology_transfer_and_implementation_handoff.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] Testing_validation_and_reproducibility.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\n[PASS] User_market_competitor_and_feature_analysis.json\n============================================================\nCoverage: 100.0% (18/18)\n\n============================================================\nSummary\n============================================================\nValidation passed: 10/10\nAverage coverage: 100.0%\n"
+  },
+  "skill_format_validator": {
+    "chunk_id": "9bf715",
+    "wall_time_seconds": 0.000008958,
+    "exit_code": 0,
+    "original_token_count": 4,
+    "output": "Skill is valid!\n"
+  },
+  "scope": "Field coverage and skill file format only. Source/claim links and portability are checked by verify_bundle.py; behavioral fixture runs are recorded separately."
+}

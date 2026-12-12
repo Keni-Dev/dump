@@ -1,0 +1,84 @@
+{
+  "item_name": "Apple EU business terms Oct 2026",
+  "decision_supported": "Which Apple commission to model for EU-storefront IAP, in-app alternative payments, link-outs, and alternative distribution under the terms effective Oct 1, 2026, and what lock-in and attribution rules constrain the paywall setup.",
+  "claims": [
+    {
+      "claim": "Report 03 s4.2 table: native IAP 26% standard / 15% reduced (Small Business Program, year-2 subscriptions, etc.), effective Oct 1, 2026.",
+      "verdict": "verified",
+      "correct_statement": "26% on 'Sales processed by Apple In-App Purchase'. 15% for participants in the App Store Small Business Program, Mini Apps Partner Program, or Video Partner Program, and 'sales of auto-renewable subscriptions after their first year'. Effective October 1, 2026.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "Terms announced 2026-08-18 (DPLA updated Aug 18, 2026); effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "EU storefronts. Program eligibility thresholds not stated on the page."
+    },
+    {
+      "claim": "Report 03 s4.2: in-app alternative payment processing 20% / 10% (+ PSP).",
+      "verdict": "verified",
+      "correct_statement": "20% on 'Sales processed via alternative payment processing within the app'; 10% for Small Business, Mini Apps Partner, Video Partner Program participants and auto-renewable subscriptions after their first year. PSP cost is the developer's own (not an Apple fee). Monthly report of alternative payment transactions due within 15 days after month end. Newsroom: developers can offer IAP alongside alternative payment options.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18 / effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "PSP rate not from Apple."
+    },
+    {
+      "claim": "Report 03 s4.2 / 08a: link-out 15% / 10%.",
+      "verdict": "verified",
+      "correct_statement": "Store services commission on out-of-app offers: 15% standard; 10% for Small Business, Mini Apps Partner, Video Partner Program participants and for auto-renewable subscriptions after a subscriber's first year.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18 / effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "Applies to App Store-distributed apps in the EU. Note the page says the 'Store Services Fee' is eliminated yet still names a 'store services commission' for link-outs; terms are in DPLA Attachment 14, not read."
+    },
+    {
+      "claim": "Report 03 s4.2: 5% Core Technology Commission for alternative distribution, replacing the EUR 0.50 Core Technology Fee and the Initial Acquisition Fee; waived for small marketplaces (<EUR 10M global / <EUR 1M marketplace revenue); EU legal entity no longer required.",
+      "verdict": "corrected",
+      "correct_statement": "5% CTC applies to alternative app marketplaces, apps distributed through them, and Web Distribution, on sales of paid apps and digital goods/services for use within apps, on price less transaction taxes. The CTF ('a per-install fee for developers who achieve extraordinary scale') 'has been replaced by the Core Technology Commission'; the Initial Acquisition Fee and Store Services Fee are eliminated. The small-business waiver applies to the marketplace operator's own fees for downloading the marketplace app or accessing its apps, if the marketplace earns less than EUR 10 million global revenue in the last 12 months AND less than EUR 1 million lifetime revenue from the EU marketplace app's download price or access subscription; it is not a general CTC waiver for small app developers.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18 / effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "The current page does not restate the old EUR 0.50 rate (that part is not re-verified here). The 'EU legal entity no longer required' claim was not found on the page; [uncertain]."
+    },
+    {
+      "claim": "Report 08b ORCH-03 / brief: 12-month lock-in on payment configuration.",
+      "verdict": "verified",
+      "correct_statement": "'developers must maintain their choice of payment options for 12 months' (IAP, alternative processing, web links, or a combination). Newsroom Aug 18, 2026 says the same.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18 / effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "Exact start of the 12-month clock not stated in the fetched text."
+    },
+    {
+      "claim": "Brief: 7-day attribution window after link tap.",
+      "verdict": "verified",
+      "correct_statement": "'Only sales made within 7 days of the link tap are subject to this commission.' Applies to store services link-outs and CTC link-outs.",
+      "source_url": "https://developer.apple.com/support/apps-in-the-eu/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18 / effective 2026-10-01",
+      "date_checked": "2026-12-07",
+      "limits": "How Apple measures the tap-to-sale window (reporting API) not read."
+    },
+    {
+      "claim": "Report 08b s1/SKILL_05: Apple Newsroom Aug 2026 announcement; 'tiered 5%-26% commission structure'; terms announced Aug 18, 2026 effective Oct 1, 2026.",
+      "verdict": "verified",
+      "correct_statement": "Apple Newsroom update dated Aug 18, 2026 announces the CTC (5% on digital transactions in apps distributed outside the App Store), 26%/15% IAP, 20%/10% alternative payments, 15%/10% link-out, 12-month choice, effective October 1. The 5%-26% range summary matches (lowest 5% CTC, highest 26% IAP).",
+      "source_url": "https://www.apple.com/newsroom/2026/08/apple-announces-changes-for-apps-in-the-european-union/",
+      "source_type": "primary_policy",
+      "published": "2026-08-18",
+      "date_checked": "2026-12-07",
+      "limits": "Newsroom text read through a summarising fetch tool; exact wording for the 15% reduced tier was paraphrased."
+    }
+  ],
+  "contradictions": "Report 03 s4.2 table describes the CTC small-marketplace thresholds as a waiver of the 5% CTC; Apple's page applies them to marketplace operators' download/access fees. Report 03 s3 calls the regime 'Unified Business Terms (UBTs)'; Apple's page calls them unified terms in DPLA Attachment 14 superseding the Alternative Terms Addendum and the EU StoreKit External Purchase Link Entitlement Addendum as of Oct 1, 2026. 08b s1 says EUR 0.50 CTF was replaced by 'tiered 5%-26%', which is accurate only as a range across distribution and payment paths. Report 03 s3 math ('15% IAP vs 10% link-out + ~5% PSP = 0.0% cushion' for Small Business Program) uses correct Apple rates; the PSP figure is not Apple-sourced. master-prompts/onboarding-v2/06_monetization_compliance.md Batch 7 (EU DFA pre-audit) and Batch 8 store audit do not mention the EU payment-option 12-month lock-in or the 7-day link-tap window.",
+  "practical_effect": "When an EU-storefront app chooses IAP, alternative in-app payment, link-out, or a mix, ask for the developer's Small Business / Mini Apps / Video Partner Program status and subscription age, then check the model uses 26/15 (IAP), 20/10 (alternative payment) or 15/10 (link-out), with 10%/15% for renewals after year one. When choosing EU payment options, take the action of flagging the 12-month lock-in before launch, then check the plan does not need to switch options within 12 months. When implementing an EU link-out, take the action of attributing web sales to the link tap for 7 days, then check reporting covers only sales within 7 days of a tap. When distributing outside the App Store in the EU, take the action of modelling 5% CTC on digital sales less taxes, then check no EUR 0.50 per-install CTF remains in the model. When someone cites the EUR 10M / EUR 1M thresholds, ask whether the developer runs a marketplace, then check the waiver is applied only to marketplace download/access fees.",
+  "chain_section_affected": "master-prompts/onboarding-v2/06_monetization_compliance.md BATCH 2 (Web checkout line), BATCH 7 (EU Digital Fairness Act Q4 2026 pre-audit) and BATCH 8 (App Store + Play Store compliance audit). research/gemini-reports-2026-12/08b-marketing-skillset-audit.md SKILL_05 EU DMA row and ORCH-03 (12-month lock-in supported). research-development/05_paywall_and_pricing.md not found in the repo during this check.",
+  "gaps": "DPLA Attachment 14 (the binding terms) not read; the support page and newsroom were the sources. Program eligibility thresholds (Small Business Program etc.) not re-checked. 'EU legal entity no longer required' not found on the page. Prior EUR 0.50 CTF rate not re-verified against an archived page. Newsroom read through a summarising fetch, so exact wording is paraphrased in places. Start date of the 12-month lock-in and the 7-day measurement method not confirmed.",
+  "uncertain": [
+    "claims",
+    "gaps"
+  ]
+}

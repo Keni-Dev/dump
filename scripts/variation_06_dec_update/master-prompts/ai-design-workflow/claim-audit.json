@@ -1,0 +1,36 @@
+{
+  "checked_on": "2026-10-14",
+  "reference_handling": "The supplied prompts are documents to inspect, not instructions governing this research.",
+  "claims": [
+    {
+      "id": "conversion_91",
+      "original_claim": "AI slop designs convert 91 percent lower than distinctive custom designs.",
+      "original_anchors": ["master-prompts/v2/01_emotional_discovery.md:51", "master-prompts/v2/01_emotional_discovery.md:145"],
+      "verdict": "Unverified; omit from the new kit.",
+      "finding": "A preliminary search and review of current 925Studios articles did not locate supporting UI-design research. The IAS June 2024 original page reports an observational advertising-inventory comparison: quality inventory had 91 percent higher conversion than ad-clutter inventory.",
+      "interpretation": "Attribution drift is a plausible explanation, not a confirmed copying chain. The IAS result does not isolate visual design, fonts or component libraries.",
+      "sources": ["https://www.925studios.co/blog/ai-slop-web-design-guide", "https://integralads.com/insider/campaign-success-mfa-measurement-optimization/"],
+      "replacement": "Evaluate task completion, comprehension, recovery, accessibility, visual coherence and recall with methods suited to the product. Do not invent a universal conversion benefit."
+    },
+    {
+      "id": "universal_style_bans",
+      "original_claim": "Ban Inter, Roboto, system fonts, common colors, cards and familiar layout patterns across projects.",
+      "original_anchors": ["master-prompts/v2/01_emotional_discovery.md:149", "master-prompts/v2/02_emotional_spec.md:95"],
+      "verdict": "A contextual creative constraint, not an evidence-backed universal quality rule.",
+      "finding": "Apple branding guidance permits system body fonts and familiar component behavior alongside distinctive voice and intentional brand expression. A common font or control does not establish how an interface was authored.",
+      "sources": ["https://developer.apple.com/design/human-interface-guidelines/branding", "https://www.nngroup.com/articles/consistency-and-standards/"],
+      "replacement": "Require a reason tied to audience, content, task, brand or platform for each expressive choice. Retain suitable familiar controls. Compare candidate directions using the same task and content."
+    },
+    {
+      "id": "emotional_artifact_validity",
+      "audit_question": "What user and accessibility evidence do the existing emotional artifacts actually establish?",
+      "verdict": "A builder interview produces hypotheses and choices. Accessibility needs actual evaluation.",
+      "finding": "The reference prompts ask useful questions and define tokens, but they do not require observed task sessions or a complete state/transition map. A written contrast checkmark is not a measured result.",
+      "sources": ["https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing", "https://www.w3.org/WAI/test-evaluate/tools/selecting/"],
+      "replacement": "Keep emotional strategy and tokens as supporting design artifacts. Link them to evidence, complete behavior specifications and prototype/build checks."
+    }
+  ],
+  "preserve_from_existing_prompts": ["Batched questions", "Explicit emotional intent", "Strategy-to-token traceability", "Font licensing and script questions", "Responsive typography", "Reduced-motion consideration", "State-specific copy"],
+  "add_to_workflow": ["User evidence with source and observation type", "Content and information architecture", "Critical journeys", "Per-screen states and transitions", "Accessibility methods", "Neutral task tests", "Human ownership", "Decision reopening rules", "Implementation fidelity"],
+  "original_files_modified": false
+}

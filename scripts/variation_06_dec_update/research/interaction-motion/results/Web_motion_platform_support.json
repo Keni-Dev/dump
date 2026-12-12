@@ -1,0 +1,565 @@
+{
+ "item_name": "Web motion platform support (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "W01",
+   "report_claim": "CSS View Transitions API reached Baseline newly available (2025-2026).",
+   "verdict": "corrected",
+   "corrected_statement": "Same-document view transitions (document.startViewTransition, ::view-transition-*) are Baseline Newly available since 2025-10-14 (Chrome/Edge 111, Safari 18, Firefox 144); web-features projects Widely available 2028-04-14. Cross-document view transitions (@view-transition { navigation: auto }) are NOT Baseline. The report merges the two under one name.",
+   "source_ids": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "web-features data was read from the main branch dated 2026-12-07; Widely-available date is a projection."
+  },
+  {
+   "claim_id": "W02",
+   "report_claim": "Cross-document view transitions are part of the cross-browser Baseline alignment.",
+   "verdict": "corrected",
+   "corrected_statement": "Cross-document support: Chrome/Edge 126, Safari 18.2, Firefox none. web-features lists baseline: false with no Firefox entry. caniuse marks Firefox 144-164 as 'partial' (Firefox 143 disabled by default), but Mozilla's meta bug 1860854 for View Transitions 2 is still NEW with no Firefox 162-164 flag set, and I found no release note saying @view-transition shipped. Treat Firefox as not supported for MPA transitions; always progressive-enhance.",
+   "source_ids": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "[uncertain] what caniuse 'partial' for Firefox covers was not explained on the page I read; Firefox pref-gated work may exist."
+  },
+  {
+   "claim_id": "W03",
+   "report_claim": "Firefox supports View Transitions.",
+   "verdict": "corrected",
+   "corrected_statement": "Firefox 144 (2025-10-14) added same-document view transitions only. Firefox 147 added same-document view transition types. The initial Firefox release did not support view transition types, so code that depends on types needs a fallback.",
+   "source_ids": [
+    "S1",
+    "S3",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Per-feature Firefox version for types came from a web.dev post and search summary; not re-checked on the Firefox 147 notes page."
+  },
+  {
+   "claim_id": "W04",
+   "report_claim": "Scroll-driven animations (animation-timeline: scroll()/view()) are Baseline and aligned across browsers.",
+   "verdict": "verified",
+   "corrected_statement": "As of today the feature is Baseline Newly available since 2026-10-27: Chrome/Edge 115, Safari 26, Firefox 159 (enabled by default, released 2026-10-27). Because Firefox only shipped 6 weeks ago, many real users still lack it, so feature-detect with @supports (animation-timeline: scroll()).",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Release-note and web-features data agree. Details like animation-range completeness in Firefox were not checked. Safari 26 on iOS requires iOS 26."
+  },
+  {
+   "claim_id": "W05",
+   "report_claim": "Scroll-driven animations run off the main thread.",
+   "verdict": "uncertain",
+   "corrected_statement": "Chrome documents that scroll-driven animations of compositor-friendly properties (transform, opacity) can run on the compositor. I did not fetch a Chrome or spec source in this pass, and Firefox/Safari behavior was not checked, so do not make a blanket off-main-thread rule.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "[uncertain] No primary source read for off-main-thread behavior; the claim is plausible but unproven here."
+  },
+  {
+   "claim_id": "W06",
+   "report_claim": "CSS linear() easing is supported by modern browsers.",
+   "verdict": "verified",
+   "corrected_statement": "linear() easing is Baseline Widely available: newly available 2023-12-11, widely available 2026-06-11. Chrome/Edge 113, Firefox 112, Safari 17.2. Fallback easing is still sensible for older devices.",
+   "source_ids": [
+    "S9",
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Version numbers from web-features data."
+  },
+  {
+   "claim_id": "W07",
+   "report_claim": "linear() springs are compositor-accelerated zero-runtime CSS.",
+   "verdict": "corrected",
+   "corrected_statement": "Partly true. Chrome guidance says to apply linear() to properties that run on a separate thread (transform, opacity) for smooth physics-based easing. The acceleration comes from the animated property, not from linear() itself. WebKit bug 312407 (filed 2026-04-15, closed as duplicate of 312015) reported that linear() forced Safari animations onto the main thread; WebKit said released Safari behaves that way and Safari Technology Preview changes it with a feature flag. So Safari behavior is version-dependent. Also a CSS spring has a fixed duration and cannot take live gesture velocity.",
+   "source_ids": [
+    "S10",
+    "S11"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "[uncertain] whether current shipped Safari 26.x still forces linear() to the main thread; only a developer comment was available."
+  },
+  {
+   "claim_id": "W08",
+   "report_claim": "Interactive dragging, velocity handoff and fluid physics need Motion or GSAP rather than CSS.",
+   "verdict": "verified",
+   "corrected_statement": "Reasonable, a practitioner judgement. CSS transitions/linear() cannot read live gesture velocity. Motion docs describe physics springs (stiffness, damping, mass) and an animate() that is hardware accelerated where supported.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner-level rule; no standard says it."
+  },
+  {
+   "claim_id": "W09",
+   "report_claim": "Interop 2026 focus areas include View Transitions and scroll-driven animations.",
+   "verdict": "verified",
+   "corrected_statement": "The Interop 2026 README lists 'View transitions' and 'Scroll-driven animations' among its focus areas (20 headings counted, not 19). Interop goals are test-pass alignment targets, not a guarantee that a feature is shipped everywhere.",
+   "source_ids": [
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Read through a summarizing fetch of the README; the fetch tool miscounted once and corrected itself."
+  },
+  {
+   "claim_id": "W10",
+   "report_claim": "Only transform and opacity run on the compositor (skip layout and paint).",
+   "verdict": "corrected",
+   "corrected_statement": "web.dev says to restrict animation to transform and opacity to stay in the compositing stage. Chrome's own hardware-acceleration post says opacity, filter and transform are accelerated by default and that background-color and clip-path were planned. Motion's guide says filter, background-color, clip-path are supported or gaining support depending on browser. Safe rule: transform and opacity everywhere; filter often but browser-dependent; background-color and clip-path not guaranteed and must be profiled.",
+   "source_ids": [
+    "S14",
+    "S15",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Chrome post has no date (written around Chromium 89, about 2021). I did not find a current official list; Motion's guide is a vendor source and undated."
+  },
+  {
+   "claim_id": "W11",
+   "report_claim": "Frame budget is 16.67 ms at 60 fps and 8.33 ms at 120 fps for layout, paint and composite.",
+   "verdict": "verified",
+   "corrected_statement": "The arithmetic is correct (1000/60, 1000/120). In practice the browser needs part of each frame, so the budget for your own work is smaller than the full frame.",
+   "source_ids": [
+    "S14"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "[uncertain] I did not fetch a source for the smaller usable budget; MDN's page checked gives no 16.7 ms figure."
+  },
+  {
+   "claim_id": "W12",
+   "report_claim": "Animating margin/padding/width/height forces Layout, Paint, Composite every frame.",
+   "verdict": "verified",
+   "corrected_statement": "web.dev: avoid any property that triggers layout or paint unless absolutely necessary. Emil Kowalski also says transform and opacity trigger only the composite step.",
+   "source_ids": [
+    "S14",
+    "S17"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Does not list every property; csstriggers.com is the lookup MDN points to."
+  },
+  {
+   "claim_id": "W13",
+   "report_claim": "prefers-reduced-motion: reduce is the web detection query.",
+   "verdict": "verified",
+   "corrected_statement": "Values are no-preference and reduce. Baseline Widely available since January 2020. MDN suggests swapping motion-heavy animation for a gentler one, for example a dissolve instead of a pulse scale.",
+   "source_ids": [
+    "S18"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "MDN page has sections not read (page truncated)."
+  },
+  {
+   "claim_id": "W14",
+   "report_claim": "Set 0.01ms !important instead of 0ms so transitionend listeners still fire.",
+   "verdict": "corrected",
+   "corrected_statement": "The rationale matches the CSS Transitions spec: a transition starts only when its combined duration is greater than 0s, so a 0s transition never starts and fires no transitionend. 0.01ms avoids that. But the blanket reset is contested: Chris Coyier (2022) quotes Josh Comeau that it can backfire with JavaScript animations and become fast and dizzying, and Eric Bailey argues it strips animation rather than reducing it. Treat it as a CSS-only safety net, not the whole reduced-motion design. It does not touch JS or WAAPI animations and does not replace the opacity-fade design.",
+   "source_ids": [
+    "S19",
+    "S20"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "[uncertain] I did not read Bailey's original essay or verify animationend behavior for 0s keyframe animations; the spec text I read was cut off before any explicit zero-duration event rule."
+  },
+  {
+   "claim_id": "W15",
+   "report_claim": "Replace spatial motion with 0.2s opacity fades; JS should combine OS setting and an app toggle using OR.",
+   "verdict": "uncertain",
+   "corrected_statement": "Opacity-swap guidance is consistent with MDN's example. The 0.2s value and the OR-with-localStorage pattern are practitioner conventions with no standard behind them. The OR design is sensible because it never overrides the OS setting.",
+   "source_ids": [
+    "S18"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner pattern; no source read for the OR rule or 0.2s."
+  },
+  {
+   "claim_id": "W16",
+   "report_claim": "CSS @keyframes are not interruptible; transitions are.",
+   "verdict": "verified",
+   "corrected_statement": "Original source found: Emil Kowalski's Sonner essay says keyframes are not interruptible ('you can't smoothly change the end position while the animation is running') while transitions can be interrupted and retargeted. The report cites emilkowal.ski/ui/great-animations, which only says transitions are interruptible; the keyframes half comes from the toast essay. Scope: keyframes cannot retarget the end value mid-run; they can still be paused or reversed with JS.",
+   "source_ids": [
+    "S21",
+    "S17"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner source, not a spec. Essay has no publication date on the page."
+  },
+  {
+   "claim_id": "W17",
+   "report_claim": "Origin-aware popovers: set transform-origin to the trigger, e.g. Radix --radix-popover-content-transform-origin.",
+   "verdict": "verified",
+   "corrected_statement": "Emil Kowalski's 'good vs great animations' essay says the dropdown should change origin to the button's position and names --radix-popover-content-transform-origin. Radix exposes similar variables per component (dropdown, select, tooltip, hover card); not re-checked here.",
+   "source_ids": [
+    "S22"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Radix docs were not fetched; other components' variable names not confirmed."
+  },
+  {
+   "claim_id": "W18",
+   "report_claim": "Vaul iOS sheet uses cubic-bezier(0.32, 0.72, 0, 1) and 500 ms.",
+   "verdict": "verified",
+   "corrected_statement": "Vaul's source (src/constants.ts) has TRANSITIONS DURATION 0.5 and EASE [0.32, 0.72, 0, 1]. The report cites learn-ui.com, not Vaul itself, and emilkowal.ski does not mention Vaul.",
+   "source_ids": [
+    "S23"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Read on main branch via a summarizing fetch; the library may change its constants."
+  },
+  {
+   "claim_id": "W19",
+   "report_claim": "Motion (Framer Motion) is a WAAPI-backed hybrid engine.",
+   "verdict": "corrected",
+   "corrected_statement": "Motion's docs describe animate() with a WAAPI-only mini version and a hybrid version, where values animated through the Web Animations API are committed to the element's style and other values run in JavaScript. Motion also says it deactivates acceleration when that gives better performance. 'WAAPI-backed' is true only for supported values; JavaScript animations always run on the main thread, and CSS variables are not accelerated.",
+   "source_ids": [
+    "S12",
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Vendor docs; the split of which features use WAAPI is not specified."
+  },
+  {
+   "claim_id": "W20",
+   "report_claim": "Offload eligible transitions to CSS or WAAPI because main-thread rAF loops drop frames.",
+   "verdict": "verified",
+   "corrected_statement": "Emil Kowalski recommends CSS or WAAPI when the main thread is busy. MDN says CSS animations and rAF both sample on the main thread unless the animation can run off-main-thread (properties that do not trigger reflow or repaint).",
+   "source_ids": [
+    "S17",
+    "S24"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "MDN page is older Firefox-focused material mentioning an old about:config flag."
+  },
+  {
+   "claim_id": "W21",
+   "report_claim": "AI streaming: directional shimmer for thinking, word-by-word streaming, blinking cursor, 100-300ms micro-animations.",
+   "verdict": "uncertain",
+   "corrected_statement": "Classified as a practitioner pattern with no standard or study. The cited uxpatterns.dev page (updated 2026-03-14) does not mention shimmer, a blinking cursor or the 100-300 ms range; it only says to stabilize layout and use subtle motion. Keep as a design suggestion, not a rule.",
+   "source_ids": [
+    "S25"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No measured evidence found; page is a pattern library."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "View transitions (web-features data, view-transitions.yml.dist)",
+   "url": "https://raw.githubusercontent.com/web-platform-dx/web-features/main/features/view-transitions.yml.dist",
+   "publisher": "web-platform-dx / WebDX Community Group",
+   "published_or_updated": "main branch, commit dated 2026-12-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Same-document Baseline low 2025-10-14; Chrome 111, Safari 18, Firefox 144.",
+   "limitations": "Generated data file; same-document and cross-document are separate features."
+  },
+  {
+   "id": "S2",
+   "title": "View transitions (web-features explorer)",
+   "url": "https://web-platform-dx.github.io/web-features-explorer/features/view-transitions/",
+   "publisher": "web-platform-dx",
+   "published_or_updated": "2026-12",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Newly available 2025-10-14; widely available projection 2028-04-14.",
+   "limitations": "Does not split same- and cross-document."
+  },
+  {
+   "id": "S3",
+   "title": "Same-document view transitions are now Baseline Newly available",
+   "url": "https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "2025-10-16",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Firefox 144 completes same-document support; no types in the first Firefox release.",
+   "limitations": "Same-document only."
+  },
+  {
+   "id": "S4",
+   "title": "Cross-document view transitions (web-features data)",
+   "url": "https://raw.githubusercontent.com/web-platform-dx/web-features/main/features/cross-document-view-transitions.yml.dist",
+   "publisher": "web-platform-dx",
+   "published_or_updated": "main branch, commit dated 2026-12-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "baseline false; Chrome/Edge 126, Safari 18.2, no Firefox.",
+   "limitations": "Data, not prose."
+  },
+  {
+   "id": "S5",
+   "title": "Can I use: View Transitions (cross-document); Mozilla Bugzilla 1860854",
+   "url": "https://caniuse.com/cross-document-view-transitions",
+   "publisher": "caniuse / Mozilla",
+   "published_or_updated": "accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Chrome 126, Safari 18.2; Firefox 144-164 'partial'; Mozilla meta bug for View Transitions 2 still NEW (https://bugzilla.mozilla.org/show_bug.cgi?id=1860854).",
+   "limitations": "'Partial' not explained; page and bug read through a summarizer."
+  },
+  {
+   "id": "S6",
+   "title": "Scroll-driven animations (web-features data)",
+   "url": "https://raw.githubusercontent.com/web-platform-dx/web-features/main/features/scroll-driven-animations.yml.dist",
+   "publisher": "web-platform-dx",
+   "published_or_updated": "main branch, commit dated 2026-12-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline low 2026-10-27; Chrome 115, Firefox 159, Safari 26.",
+   "limitations": "Data file."
+  },
+  {
+   "id": "S7",
+   "title": "Firefox 159 release notes for developers",
+   "url": "https://developer.mozilla.org/en-US/Firefox/Releases/159",
+   "publisher": "MDN / Mozilla",
+   "published_or_updated": "released 2026-10-27",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Scroll-driven animations enabled by default in Firefox 159.",
+   "limitations": "One MDN copy was labelled Nightly; the stable-labelled copy was used."
+  },
+  {
+   "id": "S8",
+   "title": "New to the web platform in October (2026)",
+   "url": "https://web.dev/blog/web-platform-10-2026",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "2026-11",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Scroll-driven animations Baseline Newly available with Firefox 159; support table Chrome 115, Safari 26.",
+   "limitations": "Only first 100000 characters read."
+  },
+  {
+   "id": "S9",
+   "title": "linear() easing (web-features data)",
+   "url": "https://raw.githubusercontent.com/web-platform-dx/web-features/main/features/linear-easing.yml.dist",
+   "publisher": "web-platform-dx",
+   "published_or_updated": "main branch, commit dated 2026-12-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Baseline high; low 2023-12-11, high 2026-06-11; versions.",
+   "limitations": "Data file."
+  },
+  {
+   "id": "S10",
+   "title": "Physics Based Easing (Chrome modern web guidance)",
+   "url": "https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/physics-based-easing",
+   "publisher": "Chrome for Developers",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Apply linear() to properties that run on a separate thread such as transform and opacity.",
+   "limitations": "Undated; does not say compositor explicitly."
+  },
+  {
+   "id": "S11",
+   "title": "WebKit bug 312407: CSS linear() easing curve forces animations onto the main thread",
+   "url": "https://bugs.webkit.org/show_bug.cgi?id=312407",
+   "publisher": "WebKit Bugzilla",
+   "published_or_updated": "filed 2026-04-15",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "linear() made animations lose frames in released Safari; closed as duplicate of 312015; Tech Preview changes it.",
+   "limitations": "Bug tracker comment, not a release note."
+  },
+  {
+   "id": "S12",
+   "title": "Motion: animate()",
+   "url": "https://motion.dev/docs/animate",
+   "publisher": "Motion (vendor)",
+   "published_or_updated": "accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Mini version is WAAPI only; hybrid version commits WAAPI values to style and also animates non-DOM values.",
+   "limitations": "Vendor docs; does not state the exact split."
+  },
+  {
+   "id": "S13",
+   "title": "Interop 2026 README",
+   "url": "https://github.com/web-platform-tests/interop/blob/main/2026/README.md",
+   "publisher": "web-platform-tests Interop",
+   "published_or_updated": "accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Focus areas include View transitions and Scroll-driven animations.",
+   "limitations": "Read through a summarizing fetch."
+  },
+  {
+   "id": "S14",
+   "title": "Animations guide / Rendering performance",
+   "url": "https://web.dev/articles/animations-guide",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Restrict animation to opacity and transform to stay in compositing.",
+   "limitations": "Does not discuss filter, clip-path, background-color; undated."
+  },
+  {
+   "id": "S15",
+   "title": "Updates in hardware-accelerated animation capabilities",
+   "url": "https://developer.chrome.com/blog/hardware-accelerated-animations",
+   "publisher": "Chrome for Developers",
+   "published_or_updated": "undated, about Chromium 89 era",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "opacity, filter, transform accelerated by default; background-color and clip-path planned.",
+   "limitations": "Old; status of the planned items not confirmed."
+  },
+  {
+   "id": "S16",
+   "title": "Motion: performance guide",
+   "url": "https://motion.dev/guides/performance",
+   "publisher": "Motion (vendor)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "transform and opacity usually compositor; filter, background-color, clip-path vary by browser; CSS variables not accelerated; adaptive acceleration.",
+   "limitations": "Vendor source."
+  },
+  {
+   "id": "S17",
+   "title": "Great animations (Emil Kowalski)",
+   "url": "https://emilkowal.ski/ui/great-animations",
+   "publisher": "Emil Kowalski",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Transitions interruptible; transform and opacity only composite; CSS or WAAPI when main thread busy; reduced-motion media query.",
+   "limitations": "Does not state keyframes are non-interruptible, 0.01ms, or frame-time numbers."
+  },
+  {
+   "id": "S18",
+   "title": "prefers-reduced-motion (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+   "publisher": "MDN",
+   "published_or_updated": "accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Values, Baseline Widely available since January 2020, dissolve instead of scale example.",
+   "limitations": "Page truncated in fetch."
+  },
+  {
+   "id": "S19",
+   "title": "CSS Transitions Level 1 (Working Draft)",
+   "url": "https://www.w3.org/TR/css-transitions-1/",
+   "publisher": "W3C CSS Working Group",
+   "published_or_updated": "2026-01-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "A transition starts only if combined duration is greater than 0s.",
+   "limitations": "Explicit zero-duration transitionend rule not read; document partly read."
+  },
+  {
+   "id": "S20",
+   "title": "No Motion Isn't Always prefers-reduced-motion (Chris Coyier, CSS-Tricks)",
+   "url": "https://css-tricks.com/?p=363057",
+   "publisher": "CSS-Tricks",
+   "published_or_updated": "2022-02-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Criticism of the 0.01ms !important snippet, citing Josh Comeau.",
+   "limitations": "Secondary blog; Bailey's original essay not read."
+  },
+  {
+   "id": "S21",
+   "title": "Building a toast component (Emil Kowalski)",
+   "url": "https://emilkowal.ski/ui/building-a-toast-component",
+   "publisher": "Emil Kowalski",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Keyframes are not interruptible; transitions can be retargeted.",
+   "limitations": "Practitioner source."
+  },
+  {
+   "id": "S22",
+   "title": "Good vs great animations (Emil Kowalski)",
+   "url": "https://emilkowal.ski/ui/good-vs-great-animations",
+   "publisher": "Emil Kowalski",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "transform-origin to trigger; --radix-popover-content-transform-origin.",
+   "limitations": "Radix docs not checked."
+  },
+  {
+   "id": "S23",
+   "title": "Vaul constants.ts",
+   "url": "https://github.com/emilkowalski/vaul/blob/main/src/constants.ts",
+   "publisher": "Vaul (GitHub)",
+   "published_or_updated": "main branch, accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "TRANSITIONS DURATION 0.5, EASE [0.32, 0.72, 0, 1].",
+   "limitations": "Library constant, can change."
+  },
+  {
+   "id": "S24",
+   "title": "CSS and JavaScript animation performance (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/CSS_JavaScript_animation_performance",
+   "publisher": "MDN",
+   "published_or_updated": "accessed 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Main-thread sampling for CSS and rAF; off-main-thread when no reflow or repaint.",
+   "limitations": "Older Firefox-flag content; no frame-time figures."
+  },
+  {
+   "id": "S25",
+   "title": "AI loading states (UX Patterns for Developers)",
+   "url": "https://uxpatterns.dev/patterns/ai-intelligence/ai-loading-states",
+   "publisher": "uxpatterns.dev",
+   "published_or_updated": "2026-03-14",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Only supports 'stabilize layout, subtle motion'.",
+   "limitations": "Does not support shimmer, cursor or 100-300 ms."
+  }
+ ],
+ "skill_rule_effects": [
+  "When a web design uses same-document view transitions (document.startViewTransition), ask for a feature check (if (document.startViewTransition)) and an instant-swap fallback, then check that Firefox before 144 and other older browsers still update the DOM without animation.",
+  "When a web design uses cross-document (multi-page) view transitions via @view-transition, take the action of treating it as Chrome/Edge 126+ and Safari 18.2+ only, then check that Firefox gets a normal page navigation and the page works fully without the animation.",
+  "When a web design uses animation-timeline scroll() or view(), ask for an @supports (animation-timeline: scroll()) wrapper and a static fallback state, then check Firefox below 159 and Safari below 26 show a finished, readable layout.",
+  "When a web spec says 'spring' on a CSS transition, take a linear() easing with a fixed duration and a normal easing fallback, then check that the animated property is transform or opacity and that the Safari result is acceptable; use Motion or WAAPI with gesture velocity when the user drags.",
+  "When a web animation must stay smooth under a busy main thread, ask for the animated properties, then take transform and opacity as the default, treat filter, clip-path and background-color as browser-dependent and profile them, and check that no width, height, margin or padding is animated.",
+  "When a web design needs a reduced-motion rule, take @media (prefers-reduced-motion: reduce) with spatial motion (slide, zoom, parallax) swapped for a short opacity fade or instant change, then check that JavaScript and WAAPI animations are also gated by matchMedia.",
+  "When a web stylesheet uses a global 'animation-duration/transition-duration: 0.01ms !important' reset, take it only as a CSS safety net (0s transitions fire no transitionend, which is why 0.01ms is used), then check that scripted animations, state machines waiting on events and fast-looking effects behave correctly under reduce.",
+  "When rapidly toggled web UI (menus, toasts, drawers) is specified, take CSS transitions or a velocity-preserving JS spring instead of @keyframes, then check that toggling mid-animation retargets smoothly from the current position.",
+  "When a web popover or dropdown opens from a trigger, take transform-origin set to the trigger edge (for Radix, the component's --radix-*-content-transform-origin variable), then check the scale-in starts at the trigger and not the center.",
+  "When copying a Vaul-style bottom sheet on web, take 0.5 s with cubic-bezier(0.32, 0.72, 0, 1) from the Vaul source as a starting point, then check it feels right with drag release velocity before treating it as a rule.",
+  "When a web spec uses Motion, ask whether the animated values are transform/opacity/CSS-property values that Motion can send to WAAPI, then check that CSS variables and non-DOM values are known to run on the main thread.",
+  "When a web AI chat design asks for shimmer or a streaming cursor, take it as a practitioner pattern (no standard), keep layout stable while text streams, and check that the shimmer stops under prefers-reduced-motion."
+ ],
+ "conflicts_with_kit": [
+  "Animation_Principles_For_App_UX.json says View Transitions are 'modern web only'. Now outdated for same-document use: Baseline Newly available since 2025-10-14 (Firefox 144). Cross-document still lacks Firefox.",
+  "That file says to animate 'transform + opacity + filter' and also to avoid animating filter; the two lines contradict each other. Evidence: filter is accelerated in Chrome by default but browser-dependent; use transform and opacity as the safe default.",
+  "That file says to override reduced-motion duration to 0. For CSS transitions 0s means no transitionend fires, so 0.01ms (or checking prefers-reduced-motion in script) is safer; the 0.01ms reset also has documented drawbacks.",
+  "That file says Framer Motion is a good default for scroll-driven animations. Native CSS scroll-driven animations are now Baseline Newly available (2026-10-27) but only a few weeks old in Firefox, so a JS fallback may still be needed.",
+  "That file's reduced-motion rule ('no motion or shorter cross-fade') agrees with MDN's opacity-swap example."
+ ],
+ "research_gaps": [
+  "[uncertain] Items below remain open.",
+  "Official current list of compositor-animatable CSS properties: Chrome's post is undated and old; no web.dev/Chrome page found that settles background-color and clip-path today. The report's 'Motion tier list' was not opened. A Chrome DevTools or Chromium source check would settle it.",
+  "Whether Firefox ships any form of cross-document view transitions today (caniuse says partial for 144-164; no release note found). Test in current Firefox or read Mozilla's standards-positions and bug 1860854 comments.",
+  "Whether shipped Safari 26.x runs linear() animations off the main thread (WebKit bug 312407 says a flag change landed in Technology Preview).",
+  "Scroll-driven animations running off the main thread was not verified from a Chrome or spec source, and Firefox and Safari behavior was not checked.",
+  "Eric Bailey's original prefers-reduced-motion essay and the CSS Animations spec on animationend for 0s keyframe animations were not read.",
+  "Usable frame budget below 16.67 ms (about 10 ms of app work) was not sourced.",
+  "Most web.dev, MDN and GitHub pages were read through a summarizing fetch tool, not raw HTML; exact wording could differ."
+ ],
+ "uncertain": [
+  "claims_checked",
+  "research_gaps"
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "item_name": "Project instruction files and skills folders",
+ "decision_supported": "How to structure CLAUDE.md, AGENTS.md, Cursor rules and skills folders so each tool loads the right instructions at low context cost.",
+ "claims": [
+  {
+   "claim": "CLAUDE.md should be under 200 lines",
+   "verdict": "verified",
+   "correct_statement": "Docs say: target under 200 lines per CLAUDE.md file; longer files use more context and reduce adherence. Move part-of-codebase instructions into path-scoped .claude/rules. @imports organise but do not cut context cost. Note: separate 200-line/25KB cap applies to auto-memory MEMORY.md, not CLAUDE.md.",
+   "source_url": "https://code.claude.com/docs/en/memory",
+   "source_type": "vendor docs",
+   "published": "page undated; mentions v2.1.283",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim (guidance, not a hard limit; no measurement shown)."
+  },
+  {
+   "claim": "/init generates a starting CLAUDE.md",
+   "verdict": "verified",
+   "correct_statement": "/init analyses the codebase and writes CLAUDE.md with build commands, test instructions, conventions; if one exists it suggests improvements rather than overwriting. Setting CLAUDE_CODE_NEW_INIT=1 gives an interactive multi-phase flow that can also set up skills and hooks.",
+   "source_url": "https://code.claude.com/docs/en/memory",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim."
+  },
+  {
+   "claim": "CLAUDE.local.md holds private per-project preferences",
+   "verdict": "verified",
+   "correct_statement": "./CLAUDE.local.md at project root loads alongside CLAUDE.md, appended after it in each directory; add it to .gitignore. Gitignored file exists only in the worktree where created (import a home-directory file to share across worktrees).",
+   "source_url": "https://code.claude.com/docs/en/memory",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim."
+  },
+  {
+   "claim": "/doctor prompt-audit checks instruction files",
+   "verdict": "verified",
+   "correct_statement": "/doctor prompt-audit audits CLAUDE.md, CLAUDE.local.md, AGENTS.md plus rules, skills, commands, subagents, output styles under .claude/ and ~/.claude/ for outdated instructions, missing file references and contradictions; outputs findings with proposed edits, changes nothing until asked. Needs Claude Code v2.1.283+ and the bundled /claude-api skill. Separately, plain /doctor estimates skill-listing context cost.",
+   "source_url": "https://code.claude.com/docs/en/memory ; https://code.claude.com/docs/en/skills",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim."
+  },
+  {
+   "claim": "Claude Code reads AGENTS.md",
+   "verdict": "corrected",
+   "correct_statement": "Not an unconditional cross-tool read. By default Claude Code reads AGENTS.md only when there is no CLAUDE.md, .claude/CLAUDE.md or CLAUDE.local.md in the working directory or above; if both exist only CLAUDE.md files load. Setting 'Project instructions' = claude-md-and-agents-md loads both. Requires v2.1.277+; some sessions (older versions on Bedrock or with telemetry off) read CLAUDE.md only; fix is @AGENTS.md import in CLAUDE.md. AGENTS.local.md and AGENTS.override.md are not read. A CLAUDE.local.md added to an AGENTS.md-only repo silently stops AGENTS.md loading.",
+   "source_url": "https://code.claude.com/docs/en/memory",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim. Older third-party posts saying 'Claude Code reads CLAUDE.md, not AGENTS.md' are out of date against this page."
+  },
+  {
+   "claim": "Codex reads AGENTS.md",
+   "verdict": "verified",
+   "correct_statement": "Codex builds its instruction chain at startup: global ~/.codex (CODEX_HOME) AGENTS.override.md else AGENTS.md; then from project root down to cwd, per directory AGENTS.override.md, then AGENTS.md, then project_doc_fallback_filenames, at most one file per directory; concatenated root-down, closer files later. Combined cap project_doc_max_bytes defaults to 32 KiB. Filenames not on the list are ignored; CLAUDE.md is not read unless added as a fallback filename (page does not mention CLAUDE.md).",
+   "source_url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md (developers.openai.com/codex/guides/agents-md redirects here with 308)",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim. Fetched via redirect from developers.openai.com. Summary produced by a fetch-model, not read verbatim. The CLAUDE.md-as-fallback point is my inference from the fallback-names mechanism."
+  },
+  {
+   "claim": "Cursor reads AGENTS.md and CLAUDE.md",
+   "verdict": "uncertain",
+   "correct_statement": "Could not open Cursor's own docs: cursor.com/docs, /docs/context/rules, /help/customization/rules and docs.cursor.com all 308-redirect to docs.grok.com/build/... A Grok-hosted rules page derived from Cursor's docs says: project rules live in .cursor/rules as .mdc files (plain .md ignored in the Agents Window), four rule types (Always Apply, Apply Intelligently, Apply to Specific Files, Apply Manually), AGENTS.md supported incl. nested files, rules under 500 lines, no CLAUDE.md mention (only .claude/rules/ for TUI compatibility). A search snippet attributed to a Cursor help page says CLAUDE.md at project root is read like AGENTS.md; not confirmed by opening it.",
+   "source_url": "https://docs.grok.com/build/agents-window/rules",
+   "source_type": "vendor docs (Grok-hosted mirror, not Cursor's domain)",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Redirect target is a different vendor's domain; treat as unconfirmed for Cursor itself. CLAUDE.md support unverified. 500-line figure is vendor guidance."
+  },
+  {
+   "claim": "AGENTS.md is a cross-tool open standard",
+   "verdict": "verified",
+   "correct_statement": "agents.md describes AGENTS.md as a simple open Markdown format ('a README for agents'), no required fields, stewarded by the Agentic AI Foundation under the Linux Foundation, and lists support in Codex, Cursor, Gemini CLI, Copilot coding agent, Jules, Aider, Zed, Windsurf and others. Closest file to the edited one wins; explicit chat prompts override. Claude Code is not named in the support list as fetched; it reads it per the Claude docs (see AGENTS.md claim). Page claims 60k+ open-source projects, self-reported.",
+   "source_url": "https://agents.md",
+   "source_type": "vendor/standard site",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Self-reported adoption number; no method or date shown."
+  },
+  {
+   "claim": "Skills live in ~/.claude/skills and .claude/skills",
+   "verdict": "verified",
+   "correct_statement": "Personal: ~/.claude/skills/<name>/SKILL.md; project: .claude/skills/<name>/SKILL.md; also nested subdir .claude/skills, plugin skills/, enterprise via managed settings, --add-dir, and claude.ai-synced skills in ~/.claude/skills/synced/ (reserved name). Platform docs confirm the two main paths.",
+   "source_url": "https://code.claude.com/docs/en/skills ; https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim."
+  },
+  {
+   "claim": "SKILL.md name max 64 chars, lowercase letters/numbers/hyphens, reserved words anthropic and claude; description max 1,024 chars",
+   "verdict": "verified",
+   "correct_statement": "Platform Agent Skills overview: name max 64 chars, only lowercase letters, numbers, hyphens, no XML tags, reserved words anthropic and claude; description non-empty, max 1,024 chars, no XML tags. Caveat: the Claude Code skills page states different/looser rules: no 64-char limit stated, reserves the name anthropic-skills (and 'synced' folder), combined description+when_to_use is truncated at 1,536 chars in the listing. So the 64/1,024 limits are API/claude.ai platform rules; Claude Code's own page does not state them.",
+   "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview ; https://code.claude.com/docs/en/skills",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Limits differ between surfaces; do not assume they all apply to local Claude Code skills."
+  },
+  {
+   "claim": "Progressive disclosure: about 100 tokens per skill at startup",
+   "verdict": "verified",
+   "correct_statement": "Platform docs table: Level 1 metadata (name+description) always loaded, ~100 tokens per Skill; Level 2 SKILL.md body when triggered, under 5k tokens; Level 3 resources load as needed. Claude Code page gives no per-skill figure; it caps each listing entry at 1,536 chars, sets listing budget at 1% of the context window (skillListingBudgetFraction), and advises SKILL.md under 500 lines. /doctor and /context show listing cost.",
+   "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview ; https://code.claude.com/docs/en/skills",
+   "source_type": "vendor docs",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "~100 tokens is a vendor approximation for a short description; Claude Code can use up to 1,536 chars per entry so real cost can be higher."
+  },
+  {
+   "claim": "'Skills over MCP' (2026-11-24) and SHA-256 manifests",
+   "verdict": "uncertain",
+   "correct_statement": "Neither the Claude Code skills page nor the platform skills overview mentions SHA-256 or integrity manifests, or a 'skills over MCP' announcement. The only manifest mention is a bug note: before v2.1.280 a manifest.json in ~/.claude/skills moved listed skill folders to .trash. Vendor security guidance is: use only trusted skills and audit all bundled files; Enterprise has optional skill content scanning for claude.ai/Cowork uploads. Did not locate an original source for the 2026-11-24 item.",
+   "source_url": "https://code.claude.com/docs/en/skills ; https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+   "source_type": "vendor docs (absence of mention)",
+   "published": "not shown on page",
+   "date_checked": "2026-12-11",
+   "limits": "Absence on two pages is not proof of absence elsewhere; a dedicated post was not found in the time spent."
+  }
+ ],
+ "contradictions": "Gemini-style claim that AGENTS.md is read by all three tools is too simple: Claude Code reads it only when no CLAUDE.md exists (or if configured), Codex reads only AGENTS.md/override/configured fallbacks. Skill name limits (64 chars, reserved claude/anthropic) are platform rules; Claude Code's own page states looser/different rules.",
+ "practical_effect": "Keep one shared AGENTS.md and add a CLAUDE.md containing @AGENTS.md (plus Claude-only notes) if you also keep CLAUDE.md or CLAUDE.local.md; otherwise Claude reads AGENTS.md alone. Keep CLAUDE.md under about 200 lines, SKILL.md under 500 lines and descriptions short and trigger-focused. Use .mdc files for Cursor rules; keep Codex AGENTS.md total under 32 KiB.",
+ "file_affected": "CLAUDE.md, CLAUDE.local.md, AGENTS.md, .cursor/rules/*.mdc, ~/.claude/skills/*/SKILL.md, .claude/skills/*/SKILL.md",
+ "gaps": "Cursor's own docs unreachable (redirect to docs.grok.com); CLAUDE.md support in Cursor unconfirmed. No docs date shown on Claude pages. 'Skills over MCP 2026-11-24' and SHA-256 manifests not found.",
+ "uncertain": [
+  "Cursor reads CLAUDE.md",
+  "Skills over MCP 2026-11-24 and SHA-256 manifests"
+ ]
+}

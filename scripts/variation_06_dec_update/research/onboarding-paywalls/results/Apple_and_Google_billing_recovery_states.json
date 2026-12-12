@@ -1,0 +1,124 @@
+{
+  "item_name": "Apple and Google billing recovery states",
+  "decision_supported": "How to set grace period, billing retry, account hold, pause and in-app recovery messaging per store, and what access state the app should show in each.",
+  "claims": [
+    {
+      "claim": "03 s3.2: Apple Billing Grace Period options are 3, 16 or 28 days; weekly subscriptions limited (3d or 6d).",
+      "verdict": "verified",
+      "correct_statement": "App Store Connect help: choose 3, 16 or 28 days for all subscriptions in the app (per app, not per product). Table: weekly = 3 / 6 / 6 days for the 3/16/28 settings; monthly and yearly = 3 / 16 / 28. Note: 'actual grace period will only be 6 days' for weekly even when 16 or 28 is chosen. (StoreKit doc 'Reducing Involuntary Subscriber Churn' says '3 or 6 days for a weekly subscription, 3, 16, or 28 days for monthly and longer'.) Grace period is set at the time of billing error and cannot be altered once assigned.",
+      "source_url": "https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated; page footer 2026",
+      "date_checked": "2026-12-07",
+      "limits": "Sandbox renewal rates differ. Apple's StoreKit doc still describes receipt-era fields."
+    },
+    {
+      "claim": "03 s3.2: 'All renewals' vs 'paid-to-paid only' setting.",
+      "verdict": "verified",
+      "correct_statement": "All Renewals: applies to all renewals, including free introductory offers and free subscription offers transitioning to paid. Only Paid to Paid Renewals: applies only to a currently paid period; subscriptions in a free period get no grace period. Edits take up to 24 hours and apply to upcoming renewals; users already in grace keep access.",
+      "source_url": "https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated; page footer 2026",
+      "date_checked": "2026-12-07",
+      "limits": "Also asks for environment (sandbox only vs production and sandbox)."
+    },
+    {
+      "claim": "03 s3.2: Apple billing retry runs up to 60 days; revoke access when grace expires.",
+      "verdict": "verified",
+      "correct_statement": "StoreKit doc: billing issue puts the subscription in a billing retry state where 'the App Store attempts to collect payment for up to 60 days'; recovery within 60 days sets a new billing date on recovery. Recovery inside grace period keeps the renewal date and no revenue gap. Apple does not tell you to revoke access in the retry period in these words, but grace is the only access-with-no-payment window; outside it the app should not entitle. Apple's subscriptions page also says 'If you've chosen to pause access to your service or content during this time, you'll need to reinstate access once the issue is resolved'.",
+      "source_url": "https://developer.apple.com/documentation/storekit/reducing-involuntary-subscriber-churn",
+      "source_type": "primary_policy",
+      "published": "undated",
+      "date_checked": "2026-12-07",
+      "limits": "Apple lists a refund remedy if developers do not fulfill the offer for the whole period incl. any grace period (DPLA Schedule 2 s3.8(c))."
+    },
+    {
+      "claim": "03 s3.2: Apple Retention Messaging API exists and lets you choose a message inside iOS subscription management in real time.",
+      "verdict": "corrected",
+      "correct_statement": "Exists. Apple docs: server-to-server service to select which message the system shows 'when they view a subscription details page and might cancel'; message types: text, text with image, switch-plan, promotional-offer. Shown after the user taps Cancel Subscription, on a Confirm Cancellation page. Real-time flow needs your server to answer an App Store call; default messages are text only. Apple news (Nov 4 2026) 'Now available: Retention messages for subscriptions': configure in App Store Connect; 'API access is available by request.' The doc page also says 'pre-release' and to express interest. So 'exists and is available by request', not open to all. It acts at the cancel step (voluntary churn), not billing failure.",
+      "source_url": "https://developer.apple.com/news/?id=fk9ps3gv",
+      "source_type": "primary_policy",
+      "published": "2026-11-04",
+      "date_checked": "2026-12-07",
+      "limits": "Doc: https://developer.apple.com/documentation/retentionmessaging . Save-rate figures Apple cites were not captured. A search result said a performance test is needed before real-time production use; not confirmed from the doc text I read."
+    },
+    {
+      "claim": "03 s3.2: StoreKit Message / billing issue sheet.",
+      "verdict": "verified",
+      "correct_statement": "StoreKit docs: 'A StoreKit message represents a sheet that appears over your app to display important information from the App Store.' StoreKit retrieves messages at launch and presents them by default; apps on iOS 16+ can delay or suppress via a message listener; StoreKit shows it only while still relevant. Fits the billing issue sheet. Reason value for billing issue not read.",
+      "source_url": "https://developer.apple.com/documentation/storekit/message",
+      "source_type": "primary_policy",
+      "published": "undated",
+      "date_checked": "2026-12-07",
+      "limits": "I did not read the Message.Reason documentation, so the exact reason name for billing issues is unconfirmed."
+    },
+    {
+      "claim": "03 s3.2: Google Play grace period 'enabled by default: 3 or 7 days (weekly), 7, 14 or 30 days (monthly/annual)'.",
+      "verdict": "uncertain",
+      "correct_statement": "Google says all auto-renewing base plans have grace period enabled by default and you can adjust or disable it; no default length or option list found in Google's pages I read. Google's I/O 2025 post says 'up to 30 days' grace. The 3/7/14/30 option list came only from a RevenueCat guide in search results and the lifecycle doc uses '7 days to 14 days' as an example. Treat the numbers as unverified.",
+      "source_url": "https://developer.android.com/google/play/billing/lifecycle/subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated; I/O post 2025-06-30",
+      "date_checked": "2026-12-07",
+      "limits": "Play Console itself not opened. Console option list needs checking in the product."
+    },
+    {
+      "claim": "03 s3.2: Play account hold enabled by default, 60 days minus grace; hard floor grace + hold at least 30 days.",
+      "verdict": "verified",
+      "correct_statement": "Lifecycle doc: 'By default, all auto-renewing base plans and installment plans have account hold enabled and the lengths are automatically calculated. The calculation will be 60 days minus any grace period duration.' Play Console help (Understanding subscriptions): 'The total of account hold and grace period durations must total 30 days or more.' Google I/O 2025 post: grace up to 30 days, account hold up to 60 days, combined cannot exceed 60 days. Shorter periods 'may reduce the number of subscriptions recovered'.",
+      "source_url": "https://support.google.com/googleplay/android-developer/answer/12154973",
+      "source_type": "primary_policy",
+      "published": "help page undated; I/O blog 2025-06-30",
+      "date_checked": "2026-12-07",
+      "limits": "The Play Console help page for settings (answer 140504) states no minimum and no grace options list."
+    },
+    {
+      "claim": "03 s3.2: Silent grace period - 24h ACTIVE state, no RTDN yet; up to 48h extra retry before account hold.",
+      "verdict": "verified",
+      "correct_statement": "Lifecycle doc: you can set grace of 0 days but 'Play will wait a minimum of 1 day'; during this 24-hour silent grace the subscription remains ACTIVE and no grace-period RTDN is sent until it ends. Separately: before account hold 'Google Play makes additional attempts to charge the payment method for up to 48 hours. The user retains subscription benefits during this period.' Apple has no equivalent separate silent grace.",
+      "source_url": "https://developer.android.com/google/play/billing/lifecycle/subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated",
+      "date_checked": "2026-12-07",
+      "limits": "Report's 'up to 48h extra retry before Account Hold' matches doc; relationship between the 24h and 48h windows is not explained in the doc."
+    },
+    {
+      "claim": "03 s3.2: Play in-app messaging (showInAppMessages) for payment declines.",
+      "verdict": "verified",
+      "correct_statement": "With InAppMessageCategoryId.TRANSACTIONAL enabled, 'Google Play will show a message to users when there is a payment issue or an outstanding opt-in price increase'; shown 'during grace period and account hold once per day'. Call BillingClient.showInAppMessages() when the user opens the app; response SUBSCRIPTION_STATUS_UPDATED then refresh status via the Developer API. Google's Sept 29 2026 blog says the In-App Messaging API is 'Available now to all developers'.",
+      "source_url": "https://developer.android.com/google/play/billing/subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated; blog 2026-09-29",
+      "date_checked": "2026-12-07",
+      "limits": "Message frequency 'once per day' as stated in docs."
+    },
+    {
+      "claim": "03 s3.2: Play subscription pause is 1 week to 3 months on weekly/monthly; disallowed on annual.",
+      "verdict": "corrected",
+      "correct_statement": "Google doc: pause enabled by default; 'between one week and three months, depending on the recurring period'. Table lists annual with pause lengths 1, 2, 3 months (also 3-month and 6-month plans). Weekly: 1-4 weeks. 'Subject to change at any time.' So annual is allowed. Pause is not supported for subscriptions with add-ons (Play Console help). Paused subscription takes effect after current billing period; user loses access and is not billed; failed resume goes to account hold.",
+      "source_url": "https://developer.android.com/google/play/billing/lifecycle/subscriptions",
+      "source_type": "primary_policy",
+      "published": "undated",
+      "date_checked": "2026-12-07",
+      "limits": "Claim 'disallowed on annual' conflicts with Google's own table. Per-country or per-app availability not checked."
+    },
+    {
+      "claim": "03 s3.2: Dynamic Grace Period (0-30d personalized) announced Sept 2026 (Early Access).",
+      "verdict": "corrected",
+      "correct_statement": "Google's Android Developers blog 'Unlocking Google Play subscription growth' (29 September 2026): 'Google Play utilizes machine learning and heuristic models to tailor the grace period duration for individual subscribers following a payment decline'; account hold is adjusted so 'your total configured recovery window' is preserved, no client-side code changes. Many features are 'currently available or rolling out through our Early Access Program' and others in testing with select partners; contact the partner manager. The blog states no '0-30 day' range or per-feature status for Dynamic Grace Period. Announced and early/limited: yes. '0-30d' figure [uncertain]: comes from the general 30-day grace limit.",
+      "source_url": "https://android-developers.googleblog.com/2026/09/unlocking-Google-play-subscription-growth.html",
+      "source_type": "primary_policy",
+      "published": "2026-09-29",
+      "date_checked": "2026-12-07",
+      "limits": "Not confirmed as generally available; do not build logic that depends on it. Play Console docs for the feature not found."
+    }
+  ],
+  "contradictions": "Report 03 s3.2 table (Google column): 'Subscription Pause ... disallowed on annual' is contradicted by Google's lifecycle doc table. Play grace default values '3 or 7 / 7, 14, 30' are not in Google's pages I read. Dynamic Grace Period '0-30d' is not stated by Google. Apple items match primary sources. Library check: master-prompts/onboarding-v2/06_monetization_compliance.md was not re-read for billing recovery lines in this pass.",
+  "practical_effect": "When configuring Apple recovery, ask for subscription durations offered (including weekly) and take the action 'set grace per app to 16 or 28 days for monthly/annual, accept that weekly gets 6 days max, choose All Renewals vs Paid-to-Paid deliberately', then check the grace setting in App Store Connect and that the app grants access only while the status shows grace period. When reading Apple status, ask for server notification handling and take the action 'treat billing retry beyond grace as no entitlement, up to 60 days to recover', then check recovery restores access without a new purchase. When configuring Play recovery, ask for grace and hold values and take the action 'keep grace + hold at least 30 days and at most 60 days total, call showInAppMessages with TRANSACTIONAL on app open', then check the Play Console base plan settings and RTDN handling for ACTIVE (silent grace), IN_GRACE_PERIOD, ON_HOLD. When planning pause, ask for plan durations and take the action 'offer pause also on annual plans if the business wants it, but not on add-on subscriptions', then check the Console pause toggle. When a plan depends on Retention Messaging or Dynamic Grace Period, ask whether the account has access and take the action 'treat as optional, request access', then check approval status.",
+  "chain_section_affected": "master-prompts/onboarding-v2/06_monetization_compliance.md (paywall config and store audit batches: billing recovery, grace period, account hold); research-development/05_paywall_and_pricing.md if it holds a recovery table (not opened in this pass).",
+  "gaps": "Play Console default grace period length and option list not found in Google pages; Console not opened. Apple Message.Reason billing issue name not read. Retention Messaging performance-test requirement seen only in a search summary. 'Play grace default 3/7/14/30' and 'Dynamic Grace 0-30d' unconfirmed. Apple StoreKit doc cites old receipt fields. Google Play help page answer 17156318 cited by the report was not opened.",
+  "uncertain": [
+    "claims",
+    "gaps"
+  ]
+}

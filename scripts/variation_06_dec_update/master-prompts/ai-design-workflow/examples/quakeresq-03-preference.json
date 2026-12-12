@@ -1,0 +1,36 @@
+{
+  "id": "PREF-QRQ-03",
+  "owner": "User of this kit",
+  "recorded_on": "2026-10-26",
+  "status": "human_selected_visual_direction",
+  "human_statement": "I choose direction 03 for the QuakeResQ redesign. personally i also like the design kit for 03, so save it now also for future preferences.",
+  "example": {
+    "project": "QuakeResQ",
+    "direction": "03 · Gentler Streak inspired",
+    "workspace_artifact_locator": "QuakeResQ/uiux-research/direction-comparison/03/",
+    "locator_base": "Original project workspace; copy the selected design kit when moving this preference to another workspace",
+    "selected_design_kit": "QuakeResQ/uiux-research/design-kits/03-everyday/",
+    "selected_tokens_copy": "quakeresq-03-tokens.json",
+    "selected_tokens_sha256": "15ded043719e0e72ffd0aa00a79b865acd44da803b643f6c8947856ab0dddcdd"
+  },
+  "liked_principles": [
+    "Calm everyday app",
+    "Commissioner type",
+    "Pale slate and white surfaces",
+    "Restrained coral actions",
+    "Illustration supporting useful tasks",
+    "Compact data and distinct task layouts"
+  ],
+  "reuse_strength": "Preferred starting point while still presenting researched references for each new project; not a fixed style.",
+  "reuse_limits": [
+    "Keep this as a personal preference example, separate from the reusable kit's neutral token example",
+    "Inspect a future project's brand, platform, users and tasks before proposing it",
+    "Present researched references when starting new visual work; reuse settled choices for narrow follow-ups",
+    "Selection does not establish native implementation, accessibility, usability or production acceptance"
+  ],
+  "preference_record_basis": "Direct user selection, supported by the actual direction-03 source; no new user study.",
+  "reuse_confirmation": {
+    "source": "Direct human answer to the current preference question",
+    "answer": "Preferred starting point, while still presenting researched references each time"
+  }
+}

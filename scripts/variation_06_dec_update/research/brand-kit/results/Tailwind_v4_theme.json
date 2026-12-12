@@ -1,0 +1,79 @@
+{
+ "report_claims": [
+  "Tailwind v4 uses CSS @theme",
+  "Default colours are OKLCH",
+  "--color-indigo-*: initial removes that palette",
+  "@theme inline is recommended for variables",
+  "oklch() browser support and hex fallbacks"
+ ],
+ "verdict": [
+  {
+   "claim": "Tailwind v4 uses @theme",
+   "status": "verified",
+   "correction": ""
+  },
+  {
+   "claim": "Default colour palette is OKLCH",
+   "status": "verified",
+   "correction": "Almost every default colour is oklch() (for example --color-red-500: oklch(63.7% 0.237 25.331)); black and white are hex."
+  },
+  {
+   "claim": "--color-*: initial removes all default colours",
+   "status": "verified",
+   "correction": "The theme docs show --color-*: initial followed by custom colours; default utilities like bg-red-500 are removed."
+  },
+  {
+   "claim": "--color-indigo-*: initial removes one palette",
+   "status": "uncertain",
+   "correction": "The docs page shows only the whole-namespace reset; it has no indigo example. The same namespace pattern with a narrower wildcard is plausible but not shown on the page I read."
+  },
+  {
+   "claim": "@theme inline is for variables that reference other variables",
+   "status": "verified",
+   "correction": "Docs: use inline so the utility uses the variable value, not a reference to the variable, avoiding wrong resolution of var() (example --font-sans: var(--font-inter)). Related: @theme static always emits all variables."
+  },
+  {
+   "claim": "oklch() browser support and fallbacks",
+   "status": "corrected",
+   "correction": "MDN: oklch() is 'Widely available' since May 2023 (my recalled minimums: Chrome/Edge 111, Safari 15.4, Firefox 113; the MDN table was not readable). Tailwind v4 itself targets Chrome 111, Safari 16.4, Firefox 128 and its docs say older browsers are unsupported, so for Tailwind v4 projects hex fallbacks add nothing. They only help non-Tailwind CSS aimed at older Safari."
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://tailwindcss.com/docs/theme",
+   "title": "Theme variables",
+   "publisher": "Tailwind Labs",
+   "date_checked": "2026-12-07",
+   "supports": "@theme, namespaces, --color-*: initial, @theme inline, @theme static. No indigo-specific example."
+  },
+  {
+   "url": "https://tailwindcss.com/docs/colors",
+   "title": "Colors",
+   "publisher": "Tailwind Labs",
+   "date_checked": "2026-12-07",
+   "supports": "Default palette in oklch(); no P3 or fallback guidance."
+  },
+  {
+   "url": "https://tailwindcss.com/docs/compatibility",
+   "title": "Browser support",
+   "publisher": "Tailwind Labs",
+   "date_checked": "2026-12-07",
+   "supports": "Page source (curl) names Chrome 111, Safari 16.4, Firefox 128."
+  },
+  {
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch",
+   "title": "oklch()",
+   "publisher": "MDN",
+   "date_checked": "2026-12-07",
+   "supports": "'Widely available' since May 2023; compatibility table not retrieved."
+  }
+ ],
+ "limits": "caniuse returned 406 so exact per-browser minimums come from MDN's summary and my memory, not a table. Relative colour syntax (oklch(from ...)) needs newer browsers than plain oklch(). Gamut: oklch values outside sRGB are clipped on sRGB screens.",
+ "skill_rule": "When the brand token file feeds a Tailwind v4 web project, do write colours as oklch() inside @theme (use @theme inline for tokens that point at other variables, --color-*: initial only when replacing the whole default palette), then check the built CSS still resolves each var() and that no hex fallback is added unless the project must support browsers older than Tailwind's own floor.",
+ "platform_scope": "Web only for @theme and CSS oklch(). SwiftUI and React Native do not read CSS; they need sRGB or Display P3 values converted from the same OKLCH source (React Native has no native oklch() colour string guaranteed here; convert to hex/rgb in the build).",
+ "existing_library_conflict": "Partly contradicts 02_emotional_spec.md: its hex fallback for Safari <15.4 is unnecessary when targeting Tailwind v4 (floor is Safari 16.4) but harmless for plain CSS. Its 50-950 OKLCH ramps match Tailwind's default scale shape. The tokens.example.json uses srgb components, so the OKLCH to sRGB conversion step is needed for mobile.",
+ "uncertain": [
+  "verdict",
+  "limits"
+ ]
+}

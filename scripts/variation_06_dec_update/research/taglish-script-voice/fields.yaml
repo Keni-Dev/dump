@@ -1,0 +1,43 @@
+topic: Natural spoken Taglish scriptwriting and personalization to Kenny’s voice
+research_rules:
+  shape: Flat JSON with every defined field and a final uncertain array. Use English for research prose and examples described in the reports. Cite source locations for Taglish evidence instead of reproducing it.
+  source_records: Give each source an ID unique within its report, title, direct URL, author or institution, year, inspected location, and limit. Prefer primary scholarship, original corpora, and practitioner guidance for its own practice. Separate the evidence types.
+  claim_records: Give each finding a claim ID, source IDs, a plain-English claim, the relevant context or method, and what the source cannot establish. Distinguish evidence, inference, and design recommendation. Include credible negative findings or competing explanations where relevant.
+  search_log: Record actual queries or direct lookups, search service, and material access limits. Date of research run is 2026-11-07 Manila time.
+  uncertainty: Put [uncertain] in the value when an issue is unresolved and list its top-level key in uncertain. Kenny chose a format-neutral first test. No approved spoken samples have been supplied as of outline drafting. Do not search for Kenny’s identity, mine private data, or guess his voice.
+  execution: Own only the assigned result JSON. Other researchers are working in parallel. Use rtk for shell commands and return a concise completion notice.
+fields:
+  framing:
+    - name: item_name
+      description: Exact item name from the outline.
+      detail_level: brief
+    - name: question_and_scope
+      description: Explain what this research can inform and bound the audiences, genres, evidence, and first format-neutral test.
+      detail_level: moderate
+  evidence:
+    - name: evidence_findings
+      description: Traceable findings using the claim records convention.
+      detail_level: detailed
+    - name: sources
+      description: Inspected sources using the source records convention.
+      detail_level: detailed
+    - name: search_log
+      description: Actual query and inspection trail, including access limits.
+      detail_level: moderate
+    - name: applicability_and_gaps
+      description: State what transfers to scriptwriting, what depends on audience, and what still needs direct evidence, including evidence about Kenny.
+      detail_level: detailed
+  design:
+    - name: skill_rules
+      description: Give practical guidance for a scriptwriting skill. Explain why each rule exists and when to make exceptions.
+      detail_level: detailed
+    - name: failure_modes
+      description: Show what the failure looks like, its likely cause, and the smallest useful fix.
+      detail_level: detailed
+    - name: personalization_boundary
+      description: Separate general Taglish guidance, user-stated preferences, observed voice cues, and unsupported personal traits.
+      detail_level: moderate
+    - name: validation_checks
+      description: Specify practical checks and the evidence each would provide. Keep proposed checks separate from executed tests.
+      detail_level: detailed
+uncertain: []

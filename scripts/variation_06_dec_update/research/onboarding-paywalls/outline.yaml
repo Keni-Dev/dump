@@ -1,0 +1,82 @@
+topic: Onboarding and paywalls skill - verification of rule-forming claims (report 03, Dec 2026)
+generated: "2026-12-07"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/03-onboarding-paywalls.md that would become a rule
+  in an onboarding-and-paywalls skill that routes into master-prompts/onboarding-v2/. Cross-check against
+  08a "Skill 5" and 08b "SKILL_05" (08b is a correction patch to 08a). Not in scope: onboarding psychology
+  patterns already covered by research/onboarding-v2/ (May 2026, 65 items); churn, cancel flows and win-back
+  (planned UX/retention skill).
+freshness: "Sources current to 2026-12-07. Policy, fee and law claims need a primary source; benchmarks need the original report, its sample and denominator."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android stores), websites and web apps. Flutter out of scope."
+prior_work: >
+  research/onboarding-v2/results/ (65 items) recorded vendor benchmarks and some law, with empty uncertain arrays and
+  no primary-source tracing for fees or court status. Its item 50 already notes Click-to-Cancel was vacated; item 40
+  describes the pre-2026 EU fee stack. This run does not redo pattern research.
+items:
+  - name: Apple paywall review rules
+    priority: 1
+    description: >
+      Free-trial toggle rejection under 3.1.2 since Jan 2026; billed amount must be the most prominent price
+      (Schedule 2 3.8(b)); restore mechanism; required disclosures and Terms/Privacy links in app and metadata;
+      Family Sharing cannot be turned off once enabled; reviewers test iPhone apps on iPad; 5.1.2(i) AI data consent;
+      StoreKit 1 deprecated. Primary: App Review Guidelines, Apple Developer Program License Agreement Schedule 2,
+      Apple subscription docs, App Store Connect help.
+  - name: Apple US external link status
+    priority: 1
+    description: >
+      US storefront link-out to web checkout without entitlement and at 0% commission since the April/May 2025
+      contempt order; Ninth Circuit Dec 2025 ruling (affirmed contempt, remanded on commission?); Supreme Court
+      docket 25-1311 and Jan 11 2027 argument date; Apple's proposed commission; external browser vs webview rules;
+      whether IAP must stay available. Primary: court records, Apple guideline 3.1.1(a)/3.1.3 text, Apple news.
+  - name: Apple EU business terms Oct 2026
+    priority: 1
+    description: >
+      Rates under the EU terms effective Oct 1 2026: IAP 26%/15%, alternative in-app processing 20%/10%,
+      link-out 15%/10%, 5% Core Technology Commission, CTF/IAF retired, 12-month lock-in, 7-day attribution
+      window. Primary: developer.apple.com/support/apps-in-the-eu and Apple Newsroom Aug 2026.
+  - name: Google Play fees and billing 2026
+    priority: 1
+    description: >
+      June 30 2026 unbundled 10% service fee + 5% billing fee (US/UK/EEA), later regions; whether service fee applies
+      to alternative billing and external links; Play Billing Library 8 requirement date (Aug 31 2026, Nov 1 extension);
+      subscriptions policy disclosure rules; grace period and account hold defaults. Primary: Play Console Help,
+      Android Developers blog and billing docs.
+  - name: US auto-renewal law 2026
+    priority: 1
+    description: >
+      FTC Click-to-Cancel rule vacated July 8 2025 (8th Cir. 24-3137); status of any new FTC rulemaking (report 03 says
+      ANPRM Jan 30 2026, 08b says Mar 13 2026); ROSCA requirements; California ARL as amended by AB 2863 (effective
+      July 1 2025) requirements; New York and NYC rules; which baseline controls every checkout needs. Primary:
+      court opinion, FTC site, state statute text.
+  - name: EU and UK subscription law 2026
+    priority: 1
+    description: >
+      Directive (EU) 2023/2673 Article 11a withdrawal function applying from June 19 2026 and whether it covers
+      app and web subscriptions; Digital Fairness Act status (proposal published? date?); UK DMCC Act subscription
+      contract regime commencement date (chain says April 2026). Primary: EUR-Lex, European Commission, UK gov.
+  - name: Apple and Google billing recovery states
+    priority: 2
+    description: >
+      Apple Billing Grace Period options (3/16/28 days, weekly limits, all renewals vs paid-to-paid), billing retry up
+      to 60 days, Retention Messaging API availability; Play grace period defaults, account hold, pause, in-app
+      messages. Primary: Apple developer docs, App Store Connect help, Android developer docs.
+  - name: Benchmarks for the decision tree
+    priority: 2
+    description: >
+      Find the original report, sample and denominator for: RevenueCat SOSA 2026 hard vs freemium (10.7% vs 2.1% D35,
+      $3.09 vs $0.38 D60 RPI), trial-length conversion (<=4d vs 17-32d), share of trials started day 0, App Store vs
+      Play download-to-paid; Adapty onboarding vs later paywall conversion (0.85% vs 0.23%; chain says 1.35%), the
+      weekly+trial "$7.40 to $54.50 / 636%" figure and what it compares; Adapty trial LTV effect by category
+      (Lifestyle -21.2%, Productivity -13.7%).
+  - name: Benchmarks for paywall anatomy and testing
+    priority: 2
+    description: >
+      Original source, sample and denominator for: Adapty localization 62.3% LTV win rate (share of tests, not lift);
+      Superwall multi-page 12.41% vs 9.07%; Blinkist trial-timeline test (+23% trials, -55% complaints); Adapty
+      State of Onboarding 16.2% of tests with clear winner / median 43 conversions; FunnelFox web2app ~3% vs ~1.5%
+      paid-click conversion; app-to-web conversion drop (03 says -5% to -12%, 08b says -20% to -40%).
+execution:
+  batch_size: 4
+  items_per_agent: 2
+  output_dir: ./results
+  note: "Owner asked for economy. Framework gap check by a separate researcher was skipped; scope was fixed by the owner's brief. Arithmetic checks (fee breakeven, sample size, AI margin table) are done locally in results/Arithmetic_checks.json."

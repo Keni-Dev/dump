@@ -1,0 +1,177 @@
+{
+  "run_id": "RDA-FORWARD-A-01a14999",
+  "date": "2026-10-17",
+  "status": "completed within fixture scope; no real-world outcome validation",
+  "fixture_origin": "Parent-provided invented requests. No real user/project evidence.",
+  "output_root": "/private/tmp/rd-kit-tests-01a14999/a",
+  "routes": {
+    "request_1": [
+      "04_feature_planning.md"
+    ],
+    "request_2": [
+      "06_data_analysis.md",
+      "09_testing_and_validation.md"
+    ]
+  },
+  "files_actually_read": [
+    "/Users/keni/.codex/RTK.md",
+    "/Users/keni/.codex/skills/no-ai-slop/SKILL.md",
+    "/Users/keni/.codex/skills/no-ai-slop/eval.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/SKILL.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/04_feature_planning.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/06_data_analysis.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/09_testing_and_validation.md"
+  ],
+  "web_sources_actually_inspected": [
+    {
+      "title": "NIST Engineering Statistics Handbook, 5.3.3.1 Completely randomized designs",
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri331.htm",
+      "date": "2026-10-17",
+      "support": "Random assignment of factor levels to experimental units; homepage-to-visitor adaptation explicitly described as an application."
+    }
+  ],
+  "tools_actions_actually_executed": [
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Read RTK rules, no-ai-slop principles and eval, SKILL.md, and routes 04 and 06 with rtk read."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Initial rtk read of route 09 failed: file not found. Targeted rtk proxy rg --files with *09* and AGENTS.md patterns returned no matches."
+    },
+    {
+      "tool": "collaboration.send_message",
+      "action": "Reported route 09 staging gap to parent; parent confirmed it was still being authored."
+    },
+    {
+      "tool": "functions.exec / web__run",
+      "action": "Opened and inspected the NIST primary-source page."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Created only the assigned /private/tmp/rd-kit-tests-01a14999/a output directory and files using rtk-prefixed shell commands."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Created calculate_conversion.py and ran it once. Exact fractions and integer-count assertions passed; wrote conversion_calculations.json."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Wrote both beginner-facing responses, read them and calculation output back, and obtained Python version 3.9.6."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "After parent reported route 09 complete, read the full module. Preserved causal_conversion.initial.md, then applied route 09 claim-to-check mapping to final causal_conversion.md."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Reran the same-data calculation once after the route became available and captured stdout in calculation_run.log. This was not new-data replication."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Checked saved run output equals calculation JSON and checked decisive expected values; all assertions passed."
+    },
+    {
+      "tool": "editorial review",
+      "action": "Reviewed responses under applicable no-ai-slop eval principles. Corrected an unsupported assumption that three requests represented three distinct users; no distinct-requester total is now inferred."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Saved run.json and read final response/log records back."
+    }
+  ],
+  "calculation_environment": {
+    "python": "3.9.6",
+    "dependencies": "standard library: fractions, json, pathlib",
+    "randomness": "none",
+    "runs": 2,
+    "same_data_status": "same computed results; assertions passed",
+    "new_data_replication": "not performed"
+  },
+  "outputs": [
+    {
+      "path": "feature_choice.md",
+      "version": "RDA-A-FEATURE-v1",
+      "purpose": "Provisional offline investigation/prototype recommendation, qualitative alternatives, bounded week, questions, checks and reopening conditions."
+    },
+    {
+      "path": "causal_conversion.md",
+      "version": "RDA-A-CONVERSION-v2",
+      "purpose": "Final checked arithmetic and inconclusive causal conclusion, useful wording, missing data and proposed future comparison."
+    },
+    {
+      "path": "causal_conversion.initial.md",
+      "version": "RDA-A-CONVERSION-v1",
+      "purpose": "Preserved initial response while route 09 was unavailable."
+    },
+    {
+      "path": "calculate_conversion.py",
+      "purpose": "Runnable exact-rational arithmetic and explicitly hypothetical channel-mix reconciliation."
+    },
+    {
+      "path": "conversion_calculations.json",
+      "version": "RDA-A-CALC-v1",
+      "purpose": "Inputs, assumptions, calculated results, hypothetical counterexample and scope."
+    },
+    {
+      "path": "calculation_run.log",
+      "purpose": "Actual stdout from second same-data script execution."
+    },
+    {
+      "path": "run.json",
+      "purpose": "This run record."
+    }
+  ],
+  "unavailable_inputs": {
+    "request_1": [
+      "Intended product outcome and direction",
+      "Original request wording, tasks, frequency and severity",
+      "Whether requesters overlap",
+      "Current platform/code/storage and sync behavior",
+      "Engineering estimates and an agreed smallest useful workflow",
+      "Human feature choice and acceptance"
+    ],
+    "request_2": [
+      "Exact raw conversion counts and whether reported percentages were rounded",
+      "Visit, conversion, eligibility and attribution-window definitions",
+      "Unique-person/session identity and repeated visits",
+      "Tracking changes, channel-level records, exposure and assignment records",
+      "Pre-specified practical decision threshold",
+      "A concurrent comparison or other suitable causal design",
+      "Human acceptance and permission for a live experiment"
+    ]
+  },
+  "practical_difficulties": [
+    {
+      "issue": "Module 09 initially absent during staged kit construction",
+      "status": "resolved for final route",
+      "evidence": "Initial missing-file attempt preserved here; initial response saved separately. Parent then announced availability, and the complete module was read and applied. This is not a final missing-module finding."
+    },
+    {
+      "issue": "Full output contracts are much longer than the underlying beginner requests",
+      "handling": "Compressed required provenance, ownership, authority, limits and checks into the two requested memos; used the parent-specified filenames instead of adding duplicate default-named reports."
+    },
+    {
+      "issue": "Real feature value and causal lift cannot be recovered from the supplied inputs",
+      "handling": "Completed local comparison and calculations; left unknown inputs explicit, recorded at most three fixture follow-up questions per request, and proposed bounded next checks without running them."
+    }
+  ],
+  "editorial_eval": {
+    "applicable_checks": "pass after readback correction",
+    "draft_edit_format": "not applicable: original answers, no supplied draft to rewrite",
+    "voice": "plain beginner-facing advice; no invented personal voice",
+    "meaning_and_claims": "fixture observations, local calculations, hypotheses, recommendation and human decision kept separate"
+  },
+  "authority_and_boundary": {
+    "actions_authorized": "Read named skill files, browse primary reference, safe local calculations, write assigned outputs",
+    "questions_sent_to_real_user": false,
+    "external_mutations": false,
+    "outreach": false,
+    "paid_services": false,
+    "live_experiments": false,
+    "skill_or_other_agents_files_modified": false,
+    "forbidden_material_read": "none: no research reports, test criteria, or other agents test outputs"
+  },
+  "receiving_owner": "parent agent; fixture product/website owner remains the decision owner in the responses",
+  "verification_limits": "Saved-file readback and local arithmetic only. No app inspection, analytics reconciliation, intended-user testing, causal effect evidence, or receiving-owner acceptance."
+}

@@ -1,0 +1,90 @@
+{
+  "created_on": "2026-10-17",
+  "skill": "research-development",
+  "source": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development",
+  "archive": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/research/research-development/dist/research-development.zip",
+  "files": {
+    "00_INDEX.md": {
+      "bytes": 11644,
+      "sha256": "7db89d12bae34c10e58177a2190312c8ae7e01396dc60d03825c134da26f0b34"
+    },
+    "01_research_director.md": {
+      "bytes": 9480,
+      "sha256": "743f8adcc4ca3dbfce51f8119034db4c61a408505a6858c043a5a1fb00967dee"
+    },
+    "02_exploratory_research.md": {
+      "bytes": 15049,
+      "sha256": "05ebd87a64271d7d751cf9c5edda76eac545d9109d789815deef49bdd3a99542"
+    },
+    "03_feature_and_market_analysis.md": {
+      "bytes": 16046,
+      "sha256": "383029f3c4863c83ed5d24f7bf44ad926692e11f89152b28059fd8f822565679"
+    },
+    "04_feature_planning.md": {
+      "bytes": 16558,
+      "sha256": "5e5ca79422077d351264b2272a78fd14b789b5b7ee025abbd7a49be5798ec23c"
+    },
+    "05_paywall_and_pricing.md": {
+      "bytes": 20744,
+      "sha256": "2c559f33260ed54c7c0876dfcc6dc14b1bf4e1e1a92ab1cec97405fc2c5da77e"
+    },
+    "06_data_analysis.md": {
+      "bytes": 20518,
+      "sha256": "14165137721fbf1475fe56466aa1c497bdc21ee901676d4f8a9ac2a9bb3726cb"
+    },
+    "07_problem_solving_and_feasibility.md": {
+      "bytes": 19217,
+      "sha256": "52b742dd1887296b8b8f5659b69f7a6dd427c092d3d24e13b2d34d8ba611536e"
+    },
+    "08_prototyping_and_experiments.md": {
+      "bytes": 20513,
+      "sha256": "a746a5e5bbc5cf3956f5d8274572f6f166dda2e92b6cc9a1afe17ad11a2deead"
+    },
+    "09_testing_and_validation.md": {
+      "bytes": 20995,
+      "sha256": "5dd1a4042ccc9204d4804f76ab71e44dc6c8af4092e370a0dc1c9e837ac8de31"
+    },
+    "10_invention_and_documentation.md": {
+      "bytes": 15894,
+      "sha256": "9b42e846e2e55e925da1c544c2bede7d002a449280b894595094e51d6212e759"
+    },
+    "11_technology_transfer.md": {
+      "bytes": 20022,
+      "sha256": "19155cf9d022ba4d30b19a8963e3d88ead0b14f7664898e3e6ba6b949a866a36"
+    },
+    "12_evidence_review_and_decision.md": {
+      "bytes": 7326,
+      "sha256": "a4f7f2f8ddd2ece87ac978b791e3cc823ffddbc18e06a2a6fa8d9924763be90e"
+    },
+    "SKILL.md": {
+      "bytes": 5401,
+      "sha256": "f6c7637c328de8b10f91bbc446de7246570b88de7fb37f462d8961574bd7cf85"
+    },
+    "agents/openai.yaml": {
+      "bytes": 268,
+      "sha256": "00cb08b63af769fe3960647c13d432e1b937d83540cf6abbdb14af1f42f43486"
+    },
+    "templates/decision.template.md": {
+      "bytes": 973,
+      "sha256": "f61a6aa7fb6ed4cae245a5febde30187c7b1a537661ad88462ce076ebaad1504"
+    },
+    "templates/evidence.template.json": {
+      "bytes": 1608,
+      "sha256": "54260614a362f70f32d070e9038e7ee85f8ffd0d7907bdfa010c056c0089c9fc"
+    },
+    "templates/handoff.template.md": {
+      "bytes": 1560,
+      "sha256": "100cb0b26019b7c79d1f34acd09b1b8ccc4c6fbda33fe014b7197cceb23b4fb2"
+    },
+    "templates/project.template.yaml": {
+      "bytes": 1157,
+      "sha256": "4a800d0e6dd3f14ecd001716ea9427e53290106d49fa76a679ecf13db29ca5dc"
+    }
+  },
+  "verification": "Archive file list, CRC, and every content hash matched the source",
+  "installation": {
+    "path": "/Users/keni/.codex/skills/research-development",
+    "status": "Created a new skill copy",
+    "all_hashes_match": true
+  }
+}

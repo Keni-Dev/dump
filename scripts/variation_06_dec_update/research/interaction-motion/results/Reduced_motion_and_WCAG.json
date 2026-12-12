@@ -1,0 +1,530 @@
+{
+ "item_name": "Reduced motion and WCAG rules (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "R1",
+   "report_claim": "WCAG 2.3.3 Animation from Interactions is Level AAA",
+   "verdict": "verified",
+   "corrected_statement": "2.3.3 is Level AAA. Normative text: 'Motion animation triggered by interaction can be disabled, unless the animation is essential to the functionality or the information being conveyed.' Already checked in the prior wave; reconfirmed here.",
+   "source_ids": [
+    "S1",
+    "S6",
+    "S19"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Prior result cited, not redone. Understanding page and WCAG 2.2 TR both read."
+  },
+  {
+   "claim_id": "R2",
+   "report_claim": "Non-essential interaction motion 'must be disableable via OS preferences or a site control'",
+   "verdict": "corrected",
+   "corrected_statement": "The SC only says the motion 'can be disabled'. It does not name the OS setting as the only route. C39 (CSS prefers-reduced-motion) and SCR40 (same query read in JavaScript) are listed as SUFFICIENT techniques, and the Understanding page also lists a general technique 'allowing users to set a preference that prevents animation'. So an OS query or an in-page control both qualify. It is AAA, so it is a target, not a pass/fail rule for AA conformance.",
+   "source_ids": [
+    "S1",
+    "S4",
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Report wording is close in effect; the 'must' is stronger than a Level AAA criterion implies."
+  },
+  {
+   "claim_id": "R3",
+   "report_claim": "C39/SCR40 give an 'essential-or-suppressed' test",
+   "verdict": "verified",
+   "corrected_statement": "C39 and SCR40 both relate to 2.3.3 as Sufficient. C39's test: for each interactive element that triggers motion, turn on the reduced-motion setting, then check that the motion is essential or is suppressed (expected result: one of those holds). 'Essential' = removing it would fundamentally change the information or functionality, and it cannot be achieved another way that conforms. Decoration is therefore not essential (reasonable reading of the definition; the pages do not use the word 'decoration').",
+   "source_ids": [
+    "S1",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "'Decoration and brand polish are never essential' is the report's gloss, not W3C text. SCR40 page only summarised."
+  },
+  {
+   "claim_id": "R4",
+   "report_claim": "Opacity fades, colour transitions and blurs fall outside WCAG's definition of motion animation",
+   "verdict": "corrected",
+   "corrected_statement": "Glossary: motion animation is 'addition of steps between conditions to create the illusion of movement or to give a sense of a smooth transition'. Changes of colour and opacity are excluded (they do not change the perceived size, shape or position). Blurring is NOT safe: the Understanding page carries an erratum saying the definition was amended 'to not exclude blurring'. So the report's blur claim is wrong or outdated; opacity and colour are fine for 2.3.3. C39 itself never mentions opacity. A full-screen fade can still matter for 2.3.1 flashing if it is fast and high-contrast.",
+   "source_ids": [
+    "S1",
+    "S6",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Exact current glossary sentence on blur was in the unread part of the 270k-char WCAG 2.2 page; erratum text taken from the Understanding page via a summarising fetch."
+  },
+  {
+   "claim_id": "R5",
+   "report_claim": "Shortening a panel's slide distance still counts as spatial motion",
+   "verdict": "uncertain",
+   "corrected_statement": "Neither the Understanding page nor C39 addresses shortened distance. By the definition, any remaining change of position still creates 'the illusion of movement', so a shorter slide is still motion animation and would not by itself count as 'disabled' [uncertain: inference, no W3C sentence]. Apple's criteria are softer: reduce or replace motion that conveys meaning rather than delete everything.",
+   "source_ids": [
+    "S1",
+    "S6",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The report cites a Robert Penner gist (practitioner) for this. Not read; claim treated as a reading of the definition, not a W3C statement."
+  },
+  {
+   "claim_id": "R6",
+   "report_claim": "2.2.2 Pause, Stop, Hide (Level A) governs autoplaying or looping motion (carousels, tickers, background video)",
+   "verdict": "corrected",
+   "corrected_statement": "2.2.2 is Level A. Moving, blinking or scrolling information is covered only when it (1) starts automatically, (2) lasts more than five seconds, and (3) is presented in parallel with other content; then a mechanism to pause, stop or hide is needed, unless the movement is part of an activity where it is essential. Separate clause: auto-updating information that starts automatically and is in parallel with other content needs pause/stop/hide or a frequency control (no 5-second condition). The word 'looping' is not in the text; the test is duration and parallel presentation, not whether it loops. Under 5 seconds, or content that is the only thing on the page, is out of scope. Mechanism must not tie up focus.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Techniques list read from the Understanding page, normative text from the same page."
+  },
+  {
+   "claim_id": "R7",
+   "report_claim": "Honoring prefers-reduced-motion alone does not satisfy 2.2.2",
+   "verdict": "verified",
+   "corrected_statement": "The 2.2.2 Understanding page does not mention prefers-reduced-motion and none of its sufficient techniques (G4, G186, G11, G152, SCR22, SCR33, G191) is a media query. The SC requires a mechanism available to the user; an OS setting a user may not have turned on is not that. MDN also links the query to 2.3.3 and 2.2.2 only as a related topic. Conclusion is derived from absence plus the 'mechanism' wording, not from a W3C sentence that says it outright.",
+   "source_ids": [
+    "S2",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No explicit W3C statement found. Practical rule: honor the query AND offer a pause control for autoplay over 5 s."
+  },
+  {
+   "claim_id": "R8",
+   "report_claim": "2.3.1/2.3.2 regulate seizure-risk flashing independently of motion preferences",
+   "verdict": "corrected",
+   "corrected_statement": "Add the numbers. 2.3.1 Three Flashes or Below Threshold is Level A: nothing flashes more than three times in any one-second period, OR the flash is below the general and red flash thresholds. General flash = a pair of opposing luminance changes of 10% or more of max relative luminance where the darker image is below 0.80. Area limit: combined flashing area under 0.006 steradians within any 10-degree field (about 341 x 256 px at 1024 x 768). 2.3.2 Three Flashes is Level AAA and drops the threshold exception: no more than three flashes in one second. prefers-reduced-motion does not make a flashing page safe.",
+   "source_ids": [
+    "S3",
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Report gave no numbers or levels. 2.3.2 level and text from the WCAG 2.2 TR."
+  },
+  {
+   "claim_id": "R9",
+   "report_claim": "Web CSS: @media (prefers-reduced-motion: reduce), wrap smooth scrolling in no-preference",
+   "verdict": "verified",
+   "corrected_statement": "MDN: values no-preference and reduce; 'reduce' means the user wants an interface that removes, reduces, or replaces motion-based animations. Baseline Widely available (all main browsers since January 2020). Wrapping smooth scroll in no-preference is consistent with C39's inverse approach.",
+   "source_ids": [
+    "S7",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "MDN accessibility section on WCAG was not in the first 100k chars; not quoted."
+  },
+  {
+   "claim_id": "R10",
+   "report_claim": "Replace spatial transform/zoom/parallax with short (0.2 s) opacity fades",
+   "verdict": "verified",
+   "corrected_statement": "MDN's own example swaps a scaling animation for a dissolve and calls it 'a more muted animation that is not a vestibular motion trigger'. The 0.2 s number is the report's choice; no source sets it.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Duration is a design default, not a standard."
+  },
+  {
+   "claim_id": "R11",
+   "report_claim": "Force 0.01ms !important (not 0ms) so transitionend/animationend listeners still fire",
+   "verdict": "uncertain",
+   "corrected_statement": "Common practitioner reset pattern; not in MDN or W3C. Plausible because a zero duration can skip some events in some engines [uncertain]. Needs a browser test (Chrome, Safari, Firefox) before it becomes a rule.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not tested. Report source was a practitioner blog (openreplay)."
+  },
+  {
+   "claim_id": "R12",
+   "report_claim": "Combine OS preference with an in-app toggle using logical OR",
+   "verdict": "uncertain",
+   "corrected_statement": "This is a design choice, not a standard. It is safe because the in-app switch can only add reduction, never remove the OS one. Apple's App Store Connect page accepts an in-app setting as long as it gives similar or more granular control, and says detecting the system setting is recommended but not mandatory. WCAG 2.3.3 allows a user control (general technique). So: allowed and sensible, not required. A tri-state (follow system / reduce / full) is a different design the report did not consider.",
+   "source_ids": [
+    "S8",
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Classified as design choice by the checker."
+  },
+  {
+   "claim_id": "R13",
+   "report_claim": "iOS/SwiftUI: @Environment(\\.accessibilityReduceMotion) is the detection API",
+   "verdict": "verified",
+   "corrected_statement": "Apple documents accessibilityReduceMotion as a SwiftUI environment value (page exists; body is JavaScript-rendered and was not readable here). UIKit equivalent is UIAccessibility.isReduceMotionEnabled [uncertain: not read from Apple's page].",
+   "source_ids": [
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Availability versions not confirmed from Apple's page. Live-update behaviour of the environment value not verified."
+  },
+  {
+   "claim_id": "R14",
+   "report_claim": "iOS fallback: swap zoom/slide/spring flights for cross-fades or immediate state updates",
+   "verdict": "corrected",
+   "corrected_statement": "Apple's Reduced Motion criteria: disable or change depth simulation (parallax, animated blur, depth-of-field), multi-axis motion, multi-speed motion, spinning and vortex effects. For motion that carries meaning, offer a replacement such as a dissolve, highlight fade or colour shift. Do NOT remove everything: 'don't remove or modify all animations prematurely'; keep animations that convey a status change (item moved to cart) or a hierarchy change (subview). Purely decorative motion may be stopped entirely. Auto-advancing carousels: consider stopping or add a stop control. 'Immediate state updates' for meaningful transitions is therefore weaker than Apple's advice. The HIG Motion page itself says: make motion optional, do not use it as the only way to convey important information, supplement with haptics and audio; it has no cross-fade rule for reduced motion (the fade advice there is visionOS-specific).",
+   "source_ids": [
+    "S8",
+    "S9"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The text 'zoom' and 'slide' as named triggers is not in Apple's list as fetched. iOS 'Prefer Cross-Fade Transitions' is a separate user setting."
+  },
+  {
+   "claim_id": "R15",
+   "report_claim": "React Native: AccessibilityInfo.isReduceMotionEnabled(), bypass Reanimated springs for fades",
+   "verdict": "verified",
+   "corrected_statement": "isReduceMotionEnabled() returns a Promise<boolean>. The reduceMotionChanged event fires on toggle; on Android it reports true when 'Transition Animation Scale' in Developer options is 'Animation off'. prefersCrossFadeTransitions() is iOS-only and reports whether reduce motion AND prefer cross-fade are both on. The report omitted the change event and the Android mapping. Reanimated side (ReduceMotion config) not checked here.",
+   "source_ids": [
+    "S11"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Platform labels for the first two calls are not stated on the page. Reanimated not read."
+  },
+  {
+   "claim_id": "R16",
+   "report_claim": "Android: native Animator Duration Scale integration 'not detailed'; M3 reduced-motion signal vague",
+   "verdict": "corrected",
+   "corrected_statement": "Official facts. ValueAnimator.areAnimatorsEnabled() returns false when the user sets the animator duration scale to 0 in Developer options, or when Battery Saver is on; Google says most apps need not call it but may offer a different experience. ValueAnimator.getDurationScale() returns the system scale (0 makes animations end immediately) and a DurationScaleChangeListener exists. In Compose, MotionDurationScale scale factor 0 ends motion on the next frame. The Dev.to and Kotlin Slack posts say the 'Remove animations' accessibility setting sets this scale to 0 [uncertain: community, not read on developer.android.com]. There is no Android API named 'reduce motion' equal to iOS's; the signal IS the animator duration scale. Infinite animations may freeze at scale 0, so check loaders.",
+   "source_ids": [
+    "S12",
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "API levels for areAnimatorsEnabled not shown in fetched text. Community reports conflict on whether Compose always follows the scale."
+  },
+  {
+   "claim_id": "R17",
+   "report_claim": "M3 Expressive's web engine automatically collapses spring durations to 0 under reduced motion",
+   "verdict": "corrected",
+   "corrected_statement": "This is not official Material or Android behaviour. The sentence comes from expressive.grenishrai.pro, a community library whose footer says 'Inspired by Material 3 Expressive; not affiliated with Google' (its page: every spring duration becomes 0, fluid deformation turns off, indeterminate progress keeps animating). A search found other guides that cut durations to 10-20% instead, so there is no single rule. Do not write 'M3 Expressive does X' in a skill; write 'the community Expressive library does X'. The official m3.material.io motion page returned no reduced-motion text in this check.",
+   "source_ids": [
+    "S18",
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Official M3 pages are JavaScript-rendered; absence of text there is not proof of absence in the site."
+  },
+  {
+   "claim_id": "R18",
+   "report_claim": "Android VibrationEffect.Composition primitives, API 30+, with hardware check",
+   "verdict": "corrected",
+   "corrected_statement": "Composition was introduced in Android 11 (API 30) as the report's and the v2 table's claim says. All eight primitives exist: CLICK, TICK, LOW_TICK, THUD, SPIN, QUICK_RISE, SLOW_RISE, QUICK_FALL. Corrections: (1) the check method is Vibrator.arePrimitivesSupported / areAllPrimitivesSupported, and per-primitive checking is only reliable from Android 12 (SDK 31); on Android 11 it returns TRUE for every id. (2) Composition has no fallback: if one primitive is unsupported the whole effect plays nothing. (3) Newer: on Android 16 (docs label '26Q4'; API 36 appears elsewhere on the page) VibrationEffect.Builder is the preferred API with automatic fallback and replaces short primitives with presets (PRESET_CLICK, PRESET_TICK, PRESET_LOW_TICK) and longer ones with envelopes. The report's table predates this. Per-primitive API levels (e.g. LOW_TICK 31) were not extractable [uncertain].",
+   "source_ids": [
+    "S14",
+    "S15"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Reference page 'added in' markers were not rendered in fetched HTML. Also needs the VIBRATE permission and hasAmplitudeControl for scaled amplitudes."
+  },
+  {
+   "claim_id": "R19",
+   "report_claim": "(v2 table) HapticFeedbackConstants.CONFIRM/REJECT/GESTURE_START: no permission needed, built-in fallback",
+   "verdict": "verified",
+   "corrected_statement": "Android docs: View.performHapticFeedback with these constants needs no VIBRATE permission, honours View.hapticFeedbackEnabled and the user's system Touch feedback setting, and needs no fallback code; the only concern is the SDK level of each constant. CONFIRM is described as short and light, REJECT as stronger. API levels per constant were not readable; commonly CONFIRM/REJECT/GESTURE_START/GESTURE_END are API 30 and TOGGLE_ON/OFF, DRAG_START, SEGMENT_TICK and GESTURE_THRESHOLD_* are API 34 [uncertain: from memory, unverified]. Predefined VibrationEffect: docs say Android 10+ (API 29), matching the v2 'API 29+'.",
+   "source_ids": [
+    "S16",
+    "S17",
+    "S14",
+    "S20"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Constants' numeric values read; API levels not."
+  },
+  {
+   "claim_id": "R20",
+   "report_claim": "(v2 table) haptics should respect system Reduce Motion",
+   "verdict": "corrected",
+   "corrected_statement": "Android haptics honour the Touch feedback setting (Settings.System.HAPTIC_FEEDBACK_ENABLED), not an animation or reduce-motion setting. Apple's HIG says to offer haptics and audio as ALTERNATIVES to motion, so Reduce Motion does not mean 'turn haptics off'. Gate haptics on the haptics setting and the app's own toggle.",
+   "source_ids": [
+    "S14",
+    "S17",
+    "S9",
+    "S20"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "iOS side: whether sensoryFeedback follows Reduce Motion was not checked."
+  },
+  {
+   "claim_id": "R21",
+   "report_claim": "(v2 table) Material 3 Expressive ships a Modifier.haptic tied to HapticFeedbackConstants",
+   "verdict": "uncertain",
+   "corrected_statement": "No source found. The official haptics pages fetched mention no such modifier [uncertain: do not repeat until a Compose API page confirms it].",
+   "source_ids": [
+    "S20",
+    "S17"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not searched beyond the haptics docs."
+  },
+  {
+   "claim_id": "R22",
+   "report_claim": "Rive/Lottie row: evaluate prefers-reduced-motion on mount and show a static poster; never run looping animation unconditionally",
+   "verdict": "corrected",
+   "corrected_statement": "A static first frame is a valid reduction (Apple: stop purely decorative motion). But 'on mount' misses later setting changes: add the matchMedia change listener. 'Never' is too strong: meaningful animations (a loading spinner) can stay in a reduced form, and under 2.2.2 any autoplaying animation over 5 seconds beside other content still needs a pause/stop/hide control even when the query is honoured.",
+   "source_ids": [
+    "S2",
+    "S7",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Rive/Lottie runtime APIs not checked here (other item)."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Understanding SC 2.3.3: Animation from Interactions",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Level AAA, normative text, essential exception, glossary exclusion of colour/opacity, blur erratum, C39/SCR40 sufficient",
+   "limitations": "Read through a summarising fetch"
+  },
+  {
+   "id": "S2",
+   "title": "Understanding SC 2.2.2: Pause, Stop, Hide",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Level A, three conditions, 5 seconds, auto-updating clause, essential, technique list",
+   "limitations": "No mention of prefers-reduced-motion"
+  },
+  {
+   "id": "S3",
+   "title": "Understanding SC 2.3.1: Three Flashes or Below Threshold",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Level A, three flashes, general and red flash thresholds, area",
+   "limitations": "2.3.2 details not on this page"
+  },
+  {
+   "id": "S4",
+   "title": "Technique C39: Using the CSS prefers-reduced-motion query to prevent motion",
+   "url": "https://www.w3.org/WAI/WCAG22/Techniques/css/C39",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "Sufficient for 2.3.3; test procedure; covers motion only",
+   "limitations": "Does not discuss opacity"
+  },
+  {
+   "id": "S5",
+   "title": "Technique SCR40: Using the CSS prefers-reduced-motion query in JavaScript to prevent motion",
+   "url": "https://www.w3.org/WAI/WCAG22/Techniques/client-side-script/SCR40",
+   "publisher": "W3C WAI",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "SCR40 exists; JavaScript equivalent of C39",
+   "limitations": "Only a short summary was returned"
+  },
+  {
+   "id": "S6",
+   "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "publisher": "W3C",
+   "published_or_updated": "2.2 Recommendation (current edition)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "standard",
+   "what_it_supports": "2.3.3 AAA text, 2.3.2 AAA text, motion animation and essential definitions",
+   "limitations": "Only the first 100k of 270k characters read"
+  },
+  {
+   "id": "S7",
+   "title": "prefers-reduced-motion",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
+   "publisher": "MDN",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Values, meaning of reduce (removes, reduces, or replaces), dissolve example, Baseline widely available since Jan 2020",
+   "limitations": "Last 30k characters not read"
+  },
+  {
+   "id": "S8",
+   "title": "Reduced motion evaluation criteria",
+   "url": "https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria",
+   "publisher": "Apple (App Store Connect Help)",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "What to disable or change, dissolve/highlight fade/colour shift replacements, do not remove all animation, in-app setting acceptable",
+   "limitations": "Evaluation criteria for App Store accessibility labels, not an API spec"
+  },
+  {
+   "id": "S9",
+   "title": "Human Interface Guidelines: Motion",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/motion.md",
+   "publisher": "Apple",
+   "published_or_updated": "Change log latest entry 2025-09-09",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Make motion optional, supplement with haptics and audio, system components adjust to accessibility settings",
+   "limitations": "No Reduce Motion cross-fade rule outside visionOS"
+  },
+  {
+   "id": "S10",
+   "title": "accessibilityReduceMotion (SwiftUI EnvironmentValues)",
+   "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion",
+   "publisher": "Apple",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Existence of the environment value (page title only)",
+   "limitations": "Body is JavaScript-rendered; no availability or behaviour text read"
+  },
+  {
+   "id": "S11",
+   "title": "AccessibilityInfo",
+   "url": "https://reactnative.dev/docs/accessibilityinfo",
+   "publisher": "React Native docs",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "isReduceMotionEnabled, reduceMotionChanged, Android Transition Animation Scale mapping, prefersCrossFadeTransitions iOS",
+   "limitations": "No platform labels on two entries"
+  },
+  {
+   "id": "S12",
+   "title": "ValueAnimator (areAnimatorsEnabled, getDurationScale)",
+   "url": "https://developer.android.com/reference/android/animation/ValueAnimator",
+   "publisher": "Android Developers",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Animators disabled by duration scale 0 or Battery Saver; scale 0 ends animations immediately",
+   "limitations": "API level badges not rendered"
+  },
+  {
+   "id": "S13",
+   "title": "Search results: Compose MotionDurationScale, Dev.to Android reduced motion, Kotlin Slack",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/ui/MotionDurationScale",
+   "publisher": "Android Developers plus community posts",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Scale 0 ends Compose motion next frame (official); Remove animations sets scale 0 (community)",
+   "limitations": "Only search snippets read; community conflicts"
+  },
+  {
+   "id": "S14",
+   "title": "Android haptics API reference (haptics-apis)",
+   "url": "https://developer.android.com/develop/ui/views/haptics/haptics-apis",
+   "publisher": "Android Developers",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Composition API 11+, per-primitive check reliable from Android 12, no fallback for Composition, Builder preferred on Android 16, predefined effects Android 10+",
+   "limitations": "Docs use label 'Android 16 (26Q4)'"
+  },
+  {
+   "id": "S15",
+   "title": "VibrationEffect.Composition",
+   "url": "https://developer.android.com/reference/android/os/VibrationEffect.Composition",
+   "publisher": "Android Developers",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Eight primitive names and descriptions; scale 0-1; check support before playing",
+   "limitations": "Added-in markers missing"
+  },
+  {
+   "id": "S16",
+   "title": "HapticFeedbackConstants",
+   "url": "https://developer.android.com/reference/android/view/HapticFeedbackConstants",
+   "publisher": "Android Developers",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "CONFIRM, REJECT, GESTURE_START and related constants exist",
+   "limitations": "API levels not rendered"
+  },
+  {
+   "id": "S17",
+   "title": "Add haptic feedback to events",
+   "url": "https://developer.android.com/develop/ui/views/haptics/haptic-feedback",
+   "publisher": "Android Developers",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "No VIBRATE permission for View constants; honours touch feedback setting; CONFIRM/REJECT example",
+   "limitations": "No API level table"
+  },
+  {
+   "id": "S18",
+   "title": "Expressive motion docs (community library)",
+   "url": "https://expressive.grenishrai.pro/docs/motion",
+   "publisher": "Grenish (community, MIT, 'not affiliated with Google')",
+   "published_or_updated": "not shown on page",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Source of the 'springs collapse to 0' sentence",
+   "limitations": "Not an official Material or Google source"
+  },
+  {
+   "id": "S19",
+   "title": "Web contrast and accessibility thresholds (prior wave)",
+   "url": "research/ui-visual-craft/results/Web_contrast_and_accessibility_thresholds.json",
+   "publisher": "Repo",
+   "published_or_updated": "2026-12-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "2.3.3 = AAA checked earlier",
+   "limitations": "Local file"
+  },
+  {
+   "id": "S20",
+   "title": "Haptic Feedback Architecture (older v2 result)",
+   "url": "research/emotional-design/results/Haptic_Feedback.json",
+   "publisher": "Repo",
+   "published_or_updated": "earlier wave",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "v2 haptic claims compared with Android docs",
+   "limitations": "Local file; unverified claims inside"
+  }
+ ],
+ "skill_rule_effects": [
+  "When a design adds a slide, zoom, parallax or spin on tap/scroll on the web, ask for the prefers-reduced-motion branch (C39) and for the replacement (opacity fade or instant), then check with the OS setting on that the element does not change position or size. Blur must be removed too, not treated as safe.",
+  "When a screen has any animation that starts alone, runs over 5 seconds and sits beside other content (carousel, ticker, video background, Lottie/Rive loop), ask for a visible pause/stop/hide control on web, then check that it works with reduced motion OFF. Honoring the media query alone is not enough for 2.2.2.",
+  "When a component can flash or strobe (alert pulse, celebration, video), ask for the flash rate, then check it stays at 3 flashes per second or fewer, or under the 2.3.1 general/red thresholds, regardless of the reduce-motion setting.",
+  "When writing SwiftUI motion, ask for the accessibilityReduceMotion branch, replace depth/parallax/spin/multi-axis motion with dissolve, highlight fade or colour shift, and keep status or hierarchy transitions in reduced form, then check that nothing meaningful became an instant jump.",
+  "When writing React Native or Expo motion, ask for AccessibilityInfo.isReduceMotionEnabled() plus a reduceMotionChanged listener, then check that on Android the value flips when Transition Animation Scale is set to Animation off.",
+  "When writing Android (Compose or Views) motion, ask for a check of ValueAnimator.areAnimatorsEnabled() or Compose MotionDurationScale, then check on a device with animator scale 0 that infinite loaders and progress indicators still show a usable static state.",
+  "When a spec says 'Material 3 Expressive collapses springs to 0 under reduced motion', do not write it as an official rule; ask which library the behaviour belongs to, then check against the library's own docs.",
+  "When writing Android haptics with VibrationEffect.Composition, ask for the minimum API (30) and a call to areAllPrimitivesSupported (reliable from API 31), then check there is a fallback to a predefined effect, because one unsupported primitive silences the whole composition. On Android 16 and up, prefer VibrationEffect.Builder.",
+  "When writing Android feedback for success or failure, prefer View.performHapticFeedback with CONFIRM or REJECT (no permission, built-in fallback), then check the minimum SDK of the constant; do not gate it on reduce-motion.",
+  "When adding an in-app motion toggle, ask whether it is OR-combined with the system setting or a three-way choice, label it a design choice, then check that the toggle can only add reduction.",
+  "When a Rive or Lottie loop is shown, ask for a static first-frame fallback and a live listener on the preference, not a mount-time check, then check the same pause control from the 2.2.2 rule exists."
+ ],
+ "conflicts_with_kit": [
+  "Agrees with research/ui-visual-craft/results/Web_contrast_and_accessibility_thresholds.json that 2.3.3 is AAA (evidence supports both).",
+  "Report says blurs are outside motion animation; W3C errata says blur is no longer excluded. The evidence supports W3C; any older master prompt that lists blur as a safe replacement should change.",
+  "Older v2 haptic table (Haptic_Feedback.json): Composition API 30+, areAllPrimitivesSupported before play, no auto-fallback, predefined effects API 29+, View constants need no permission: all supported by Android docs. Gaps in v2: it predates VibrationEffect.Builder (Android 16), says per-primitive check works on API 30 (reliable from 31), pairs haptics with Reduce Motion (not an Android rule), and mentions Modifier.haptic with no source [uncertain].",
+  "Report's iOS advice of 'immediate state updates' is stricter than Apple's guidance to keep meaningful animation in a reduced form; Apple's page supports the milder rule."
+ ],
+ "research_gaps": [
+  "Apple HIG and SwiftUI doc pages are JavaScript-rendered; the SwiftUI accessibilityReduceMotion availability and live-update behaviour were not read. Settle with the Xcode docs or a simulator test.",
+  "Per-constant and per-primitive 'Added in API level' values for HapticFeedbackConstants and VibrationEffect.Composition were not rendered; settle with the Android SDK android.jar or the API diff pages.",
+  "Exact current WCAG glossary sentence on blur: only the Understanding erratum was read; read the glossary in the unread part of the WCAG 2.2 page.",
+  "'Shortened slide still counts' has no W3C sentence; the gist cited by the report was not read.",
+  "0.01ms trick not tested across browsers.",
+  "Android 'Remove animations' setting mapping rests on community posts; settle with Android accessibility docs or a device test.",
+  "Official M3 Expressive reduced-motion guidance not found; the m3.material.io pages did not render text."
+ ],
+ "uncertain": [
+  "claims_checked",
+  "skill_rule_effects",
+  "conflicts_with_kit"
+ ]
+}

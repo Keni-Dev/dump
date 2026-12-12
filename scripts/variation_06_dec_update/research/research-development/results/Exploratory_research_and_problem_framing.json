@@ -1,0 +1,736 @@
+{
+  "item_name": {
+    "name": "Exploratory research and problem framing",
+    "as_of": "2026-10-17",
+    "scope": "A portable discovery workflow for turning an unclear situation into a bounded research question, a traceable evidence map, and a next learning decision."
+  },
+  "decision_scope": {
+    "decisions_supported": [
+      "Which problem, population, operating context, or unknown deserves attention next?",
+      "What is already known, which explanations remain plausible, and which missing evidence could change the decision?",
+      "Should the team stop, reframe, use an existing solution, conduct primary discovery, or hand a specific hypothesis to feasibility or experimentation?"
+    ],
+    "modes": {
+      "exploratory": "Generate and refine questions, explanations, concepts, and candidate hypotheses. Record how questions changed. Treat patterns noticed after examining evidence as discoveries awaiting further testing.",
+      "confirmatory": "Test a sufficiently specific claim using an appropriate plan set before exposure to the test outcomes. Route detailed design to the experimentation module. Disclose prior exposure to data, departures from the plan, and exploratory follow-up."
+    },
+    "cannot_establish": [
+      "A desk scan alone does not establish a user's actual behavior, a device's physical performance, scientific causality, market demand, or willingness to pay.",
+      "A set of interviews can reveal experiences and candidate explanations; it does not by itself estimate prevalence in a population.",
+      "A source count or an AI-generated confidence percentage does not establish the reliability of a finding.",
+      "A discovery brief is not authorization to recruit people, collect sensitive information, build a live experiment, spend money, publish, or change operations."
+    ],
+    "prerequisites": [
+      "An intended decision or learning aim",
+      "A named context or an explicit provisional scope",
+      "Access to at least some supplied material, relevant sources, or a documented plan to obtain evidence"
+    ],
+    "smallest_adequate_path": "For a reversible, low-cost decision, inspect existing artifacts, write a short problem statement, compare the few credible explanations or options, record one material gap, and choose the next check. Expand only when stakes, conflicting evidence, or coverage gaps warrant it.",
+    "formal_rd_boundary": "OECD's statistical R&D classification requires novelty, creativity, uncertainty, systematic work, and transferable or reproducible results. The broader kit should also cover related product, engineering, market, and business inquiry. Label the activity's purpose without implying tax, funding, accounting, patentability, or regulatory eligibility. See EXP-C01.",
+    "design_status": "The workflow and artifact choices in this record are kit design recommendations informed by the cited guidance; they have not been validated as one universal cross-domain method."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Software and products",
+      "framing": "Start with a user task, a failure in an existing flow, or a technical uncertainty. Inspect repository context, support records, instrumentation definitions, previous decisions, and available user research before asking for a new study.",
+      "evidence": "Separate recorded behavior, reported experience, screenshots, competitor claims, and the team's interpretation. Scope by version, device, user group, and environment.",
+      "next_step": "A behavior question routes to primary discovery or data analysis; a performance question routes to a bounded technical experiment; a proposed feature routes to feature planning after the problem is sufficiently framed."
+    },
+    {
+      "domain": "Engineering and physical systems",
+      "framing": "Specify the operating envelope, interfaces, measured symptom, relevant units, failure conditions, and any known safety constraints. Distinguish a proposed mechanism from a measured effect.",
+      "evidence": "Use drawings, test records, calibration status, material information, operating logs, and relevant technical literature. A simulation or vendor specification remains distinct from an independently measured physical result.",
+      "next_step": "Pass competing failure mechanisms and discriminating observations to feasibility or controlled testing. A competent technical owner reviews work that could affect equipment, people, or the environment."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "framing": "Specify the phenomenon, system or population, context, existing theory, and unresolved question. Decide whether the intended output is a literature map, a new hypothesis, an interpretation, or a confirmatory study plan.",
+      "evidence": "Track study design, measurement, population, uncertainty, competing explanations, retractions or corrections encountered, and dependence between reports of the same study.",
+      "next_step": "Route consequential effect or causal claims to a domain-appropriate protocol, analysis plan, and relevant institutional review. Preserve exploratory findings and null or contradictory evidence."
+    },
+    {
+      "domain": "Business and operations",
+      "framing": "Define the decision, affected customers or staff, geography, time horizon, current process, alternatives, and resource limits. Replace a request such as 'prove this market is attractive' with a question whose answer can change the action.",
+      "evidence": "Separate official statistics, internal records, customer accounts, observed purchases, surveys, forecasts, and supplier marketing. State currency, period, segment, and denominator when using numbers.",
+      "next_step": "Route demand or pricing assumptions to an appropriate validation plan. A market comparison supports a shortlist; it does not prove that a proposed offer will sell."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Topic or observed situation",
+      "What the next decision is, or permission to propose a provisional learning aim",
+      "Domain and affected system, people, or organization"
+    ],
+    "optional": [
+      "Existing plans, studies, data, source lists, notes, or failed attempts",
+      "Known constraints and excluded approaches",
+      "Deadline and acceptable research depth",
+      "Decision owner and existing authorizations",
+      "Required geography, language, date range, versions, standards, or institutional policies"
+    ],
+    "inspect_before_asking": "Read supplied artifacts, the user's stated objective, existing source references, previous conclusions, and available evidence. Do not ask the user to retype information already accessible.",
+    "intake_questions_max_three": [
+      "What action or decision should this research help you make, and by when?",
+      "Which people, system, setting, or market is in scope, and what material already exists?",
+      "What constraints would change the research approach, such as resources, access, reversibility, or required review?"
+    ],
+    "missing_data_handling": "State provisional assumptions, label unavailable evidence, and continue work that does not depend on the missing information. If the intended decision is unknown, propose a short learning aim for review. Never invent observations or replace missing user data with synthetic examples presented as facts.",
+    "authority": "Honor authority already granted. Ask only for genuinely missing permission before external contact, new data collection, restricted access, costs, live changes, or consequential experiments."
+  },
+  "method_selection": {
+    "status": "Recommendations for routing; use domain methods when a formal study or review is required.",
+    "options": [
+      {
+        "method": "Bounded desk scan",
+        "use_when": "The team needs orientation or a reversible shortlist.",
+        "output": "A short evidence memo with search limits and open questions.",
+        "tradeoff": "Fast but partial. Do not call it exhaustive or a systematic review."
+      },
+      {
+        "method": "Evidence or literature map",
+        "use_when": "Terms, study types, mechanisms, or candidate technologies are unclear.",
+        "output": "A matrix linking questions, source types, contexts, and gaps.",
+        "tradeoff": "Organizes coverage; does not by itself estimate an effect or identify the best option."
+      },
+      {
+        "method": "Formal scoping or systematic review",
+        "use_when": "The decision or publication requires defensible coverage under a recognized review method.",
+        "output": "A protocol and traceable search, screening, extraction, and synthesis records.",
+        "tradeoff": "Needs method expertise and resources. Select a conduct method separately from a reporting checklist."
+      },
+      {
+        "method": "Qualitative discovery",
+        "use_when": "The unknown concerns experience, context, workflow, needs, or language.",
+        "output": "A research plan, approved recruitment and consent approach where applicable, observation records, and traceable themes.",
+        "tradeoff": "Participant access and researcher interpretation shape findings. Choose sampling for the question; do not treat a convenience sample as representative."
+      },
+      {
+        "method": "Exploration of existing data",
+        "use_when": "Relevant records exist and their collection and meaning can be inspected.",
+        "output": "Data inventory, descriptive patterns, anomalies, and candidate explanations.",
+        "tradeoff": "Missingness, measurement changes, selection, and prior analysis limit interpretation. Send inference and causal questions to the data or experiment module."
+      },
+      {
+        "method": "Competing-explanation map",
+        "use_when": "A symptom or pattern could arise through several mechanisms.",
+        "output": "Each explanation's supporting evidence, contrary evidence, and an observation that could distinguish it.",
+        "tradeoff": "The map is a reasoning aid. It supplies no causal proof until discriminating evidence is collected."
+      }
+    ],
+    "avoid_or_escalate": [
+      "Avoid a complete multi-stage review for a simple factual lookup.",
+      "Avoid interviewing users merely to approve a predetermined solution.",
+      "Escalate formal evidence synthesis to a librarian or method specialist when missing studies could materially change a high-stakes decision.",
+      "Escalate highly interpretive qualitative synthesis when the team lacks the relevant experience."
+    ]
+  },
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Request and existing artifacts",
+      "action": "Identify the next decision, affected context, known facts, proposed explanations, constraints, and available authority. Offer a provisional framing if needed.",
+      "output": "A brief with a decision owner and explicit unknowns.",
+      "owner": "AI drafts; requester corrects material scope.",
+      "dependency": "None",
+      "review_checkpoint": "Confirm only scope choices that materially change the work.",
+      "reopen_when": "The decision, population, system, or constraints change."
+    },
+    {
+      "step": 2,
+      "input": "Brief",
+      "action": "Write a question that can change the decision. Distinguish the reported symptom, the proposed cause, and any requested solution. List plausible alternatives and what could disconfirm the preferred explanation.",
+      "output": "Prioritized questions and a provisional explanation map.",
+      "owner": "Research lead with AI support.",
+      "dependency": "Step 1",
+      "review_checkpoint": "Check that the question does not assume its answer.",
+      "reopen_when": "New evidence exposes a missing affected group or different mechanism."
+    },
+    {
+      "step": 3,
+      "input": "Questions, risk, and resources",
+      "action": "Choose the smallest adequate method, depth, and source coverage. State inclusion boundaries and the point at which another source or primary study would change the action.",
+      "output": "A short research plan or a formal protocol when required.",
+      "owner": "Research lead; domain reviewer for formal work.",
+      "dependency": "Step 2",
+      "review_checkpoint": "Check fit between the question and method before collecting new evidence.",
+      "reopen_when": "The evidence is too sparse, contradictory, or different in kind from what the method assumed."
+    },
+    {
+      "step": 4,
+      "input": "Plan",
+      "action": "Search with synonyms, competing terms, failure or null-result queries, and relevant source families. Inspect original passages. Follow useful citation trails. Keep a proportional query and screening record.",
+      "output": "Search log, source register, and exclusions with reasons where material.",
+      "owner": "AI or researcher; human checks high-impact coverage.",
+      "dependency": "Step 3",
+      "review_checkpoint": "Verify decisive sources and identify unsupported coverage claims.",
+      "reopen_when": "Terminology, scope, source availability, or the search date changes."
+    },
+    {
+      "step": 5,
+      "input": "Inspected sources or primary records",
+      "action": "Extract observations and claims with source locations and context. Distinguish source assertions, direct observations, interpretations, hypotheses, and recommendations. Note shared underlying datasets or studies.",
+      "output": "Evidence ledger with provenance and limitations.",
+      "owner": "Researcher; independent reader checks decisive extractions.",
+      "dependency": "Step 4",
+      "review_checkpoint": "Read the decisive source passage again against the draft claim.",
+      "reopen_when": "A source correction, extraction error, or dependency is found."
+    },
+    {
+      "step": 6,
+      "input": "Evidence ledger",
+      "action": "Group evidence by question and explanation. Compare contrary cases, source relevance, methods, and context before merging conclusions. Report what would change the current interpretation.",
+      "output": "Findings, unresolved explanations, and a gap map.",
+      "owner": "Research lead with domain review proportionate to stakes.",
+      "dependency": "Step 5",
+      "review_checkpoint": "Challenge the strongest conclusion with the best contrary evidence.",
+      "reopen_when": "A contradiction remains unexplained or applicability assumptions fail."
+    },
+    {
+      "step": 7,
+      "input": "Findings and decision brief",
+      "action": "Recommend stop, reframe, use an existing approach, collect specific missing evidence, or hand a testable claim to the next module. Record the owner's choice and a reopening condition.",
+      "output": "Decision or learning handoff with bounded claims.",
+      "owner": "AI proposes; named person chooses consequential action.",
+      "dependency": "Step 6",
+      "review_checkpoint": "Ensure the next action is supported by the actual evidence class.",
+      "reopen_when": "The named trigger occurs, including new evidence, environmental change, or failed downstream validation."
+    }
+  ],
+  "quality_checks": {
+    "framing": "Can a different answer change the proposed action? Does the wording separate the problem from a favored solution?",
+    "provenance": "Can a reviewer trace each decisive factual statement to an inspected source passage or actual observation? Are dates, versions, locations, and prior transformations available when relevant?",
+    "measurement": "Does each recorded measure reflect the question? Are units, denominators, time windows, missing data, and operational definitions visible?",
+    "selection": "Which voices, settings, source types, languages, unpublished or negative results, and inaccessible materials could be missing? State the effect of these limits without asserting that coverage is complete.",
+    "alternative_explanations": "Record contrary observations and plausible confounding, selection, reporting, instrumentation, or contextual explanations. Resolve conflicts when possible; otherwise preserve them.",
+    "uncertainty": "Describe why a claim is uncertain and what evidence would reduce that uncertainty. Use quantitative intervals only when a justified analysis supplies them. Do not generate numerical confidence merely to fill a table.",
+    "independence": "Several reports can repeat one study, dataset, company claim, or news release. Group dependent evidence before describing corroboration.",
+    "qualitative_checks": "Trace themes to records, examine negative cases, and record how researcher assumptions affect interpretation. Formal review appraisal should use the relevant method with qualified review; a simple kit should not imply compliance with GRADE-CERQual.",
+    "reproducibility": "Retain enough search and extraction detail for another person to follow the work. Dynamic search rankings may change, so reproducibility of the record does not guarantee identical retrieval.",
+    "stopping": "For bounded work, stop when the planned coverage is completed and remaining gaps do not justify more work for the stated decision, or when the time boundary is reached. Report unresolved gaps. Formal review stopping follows its protocol. Avoid universal source counts or claims of universal saturation.",
+    "verification_validation_acceptance": {
+      "verification": "Check that sources, extraction, calculations, and records accurately reflect the work performed.",
+      "validation": "Check whether the evidence and method answer the intended question in the intended context; desk evidence may require later empirical validation.",
+      "acceptance": "The decision owner accepts a bounded conclusion or next step with its limits. Acceptance does not turn an uncertain hypothesis into a fact."
+    },
+    "recommendation_status": "These checks operationalize kit design judgments. Their depth should follow the stakes and the chosen method."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Answering a proposed solution as if it were the problem",
+      "symptom": "The question starts with 'prove we need feature X'.",
+      "consequence": "The search selects reasons to build X and misses the actual task or mechanism.",
+      "prevention": "Rewrite the decision around the outcome and include existing or non-build alternatives.",
+      "recovery": "Reopen framing and identify evidence that could favor another action."
+    },
+    {
+      "mistake": "Inventing evidence or citations",
+      "symptom": "A precise statistic, quote, user statement, or paper appears without an accessible record.",
+      "consequence": "The output looks stronger than the evidence.",
+      "prevention": "Maintain claim-to-source links and label illustrations.",
+      "recovery": "Remove or downgrade the claim, inspect the source, and revise dependent decisions."
+    },
+    {
+      "mistake": "Promoting exploration to confirmation",
+      "symptom": "A pattern noticed during analysis is described as a successfully predicted effect.",
+      "consequence": "The result's evidential status is overstated.",
+      "prevention": "Track when hypotheses and analysis decisions were formed.",
+      "recovery": "Relabel the finding as exploratory and plan a suitable independent test."
+    },
+    {
+      "mistake": "False causality",
+      "symptom": "A before-after difference or interview explanation becomes 'X caused Y'.",
+      "consequence": "The team adopts an ineffective intervention.",
+      "prevention": "List alternative mechanisms and route causal claims to suitable study design.",
+      "recovery": "State the observed association and seek discriminating evidence."
+    },
+    {
+      "mistake": "Counting citations as independent corroboration",
+      "symptom": "Several articles repeat the same original company or study claim.",
+      "consequence": "Confidence rises without new information.",
+      "prevention": "Record original study or dataset identifiers.",
+      "recovery": "Group related reports and reassess the claim."
+    },
+    {
+      "mistake": "False precision",
+      "symptom": "The AI labels a finding '87% confident' without a model or empirical calibration.",
+      "consequence": "A judgment is mistaken for measured uncertainty.",
+      "prevention": "State support, applicability, limitations, and what could change the conclusion.",
+      "recovery": "Remove the number and explain the evidence basis."
+    },
+    {
+      "mistake": "Using a reporting checklist as proof of method quality",
+      "symptom": "A search log is called a systematic review because it contains PRISMA fields.",
+      "consequence": "Coverage and appraisal claims exceed the work.",
+      "prevention": "Name the actual review type and its conduct method.",
+      "recovery": "Correct the label or complete a suitable protocol under qualified review."
+    },
+    {
+      "mistake": "Forcing every task through a large workflow",
+      "symptom": "A simple technology question generates many unused registers and approval rounds.",
+      "consequence": "Research costs exceed the decision's value.",
+      "prevention": "Choose a small path and reuse a single brief for low-stakes work.",
+      "recovery": "Drop redundant artifacts and name the one unresolved decision."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "EXP-C01",
+      "statement": "OECD distinguishes formal R&D from broader innovation activity. Its R&D definition has five criteria: novelty, creativity, uncertain outcome, systematic work, and transferable or reproducible results. Engineering, design, marketing, IP, software, and other activities can support innovation without all meeting R&D criteria.",
+      "source_ids": [
+        "EXP-S01"
+      ],
+      "evidence_class": "Official statistical classification guidance",
+      "applicability": "Useful for clear language and scope across the kit.",
+      "limitations": "This classification does not itself decide eligibility under a country's tax, funding, or patent rules."
+    },
+    {
+      "claim_id": "EXP-C02",
+      "statement": "The Center for Open Science distinguishes hypothesis-generating exploration from planned tests. It recommends identifying planned and unplanned analyses and reporting changes transparently. Its guidance discusses fresh data or protected holdouts for testing a hypothesis developed through exploration.",
+      "source_ids": [
+        "EXP-S02"
+      ],
+      "evidence_class": "Official research-method guidance from the operating organization",
+      "applicability": "Empirical research and experiments where data-dependent analysis could overstate confirmation.",
+      "limitations": "Preregistration does not establish that the question, measures, design, or interpretation are sound; its details depend on method and prior data exposure."
+    },
+    {
+      "claim_id": "EXP-C03",
+      "statement": "PRISMA-S is a search-reporting extension with 16 items, intended for reporting rather than prescribing conduct. It covers databases and platforms, exact strategies, restrictions, dates, update methods, record counts, and deduplication, with relevant items selected for the search performed.",
+      "source_ids": [
+        "EXP-S03"
+      ],
+      "evidence_class": "Original consensus-based reporting guideline",
+      "applicability": "Formal reviews; selected provenance fields also inform a lighter research log as a kit recommendation.",
+      "limitations": "Completing reporting items does not establish comprehensive retrieval or appropriate review methods. Web rankings and proprietary search tools can change."
+    },
+    {
+      "claim_id": "EXP-C04",
+      "statement": "GOV.UK recommends turning unsupported opinions into research questions, choosing methods for the knowledge needed, and preparing research the team can act upon. Its service guidance says questions often evolve during discovery and should become more specific later.",
+      "source_ids": [
+        "EXP-S04"
+      ],
+      "evidence_class": "Official government service-research practice guidance",
+      "applicability": "Directly relevant to service and product discovery; broader use is an adaptation.",
+      "limitations": "The guidance's operational cadence and participant-number examples are context-specific and should not become universal kit thresholds."
+    },
+    {
+      "claim_id": "EXP-C05",
+      "statement": "Design Council describes discovery as learning about a problem with affected people, then defining the challenge. Its Double Diamond moves between broader exploration and focused action, allows early tests, and explicitly permits returning to earlier framing.",
+      "source_ids": [
+        "EXP-S05"
+      ],
+      "evidence_class": "Original method-owner guidance",
+      "applicability": "Communicating an iterative discovery-to-development workflow.",
+      "limitations": "A process model does not demonstrate that a particular problem statement or solution is correct."
+    },
+    {
+      "claim_id": "EXP-C06",
+      "statement": "The National Academies describes exploration as an early part of building knowledge, followed by scrutiny, confirmation, and examination of limits. It calls for communicating uncertainty and distinguishes obtaining results again with the same computational inputs from consistency across studies with new data.",
+      "source_ids": [
+        "EXP-S06"
+      ],
+      "evidence_class": "National scientific consensus study",
+      "applicability": "Scientific and engineering inquiry, with useful terminology for evidence handoffs.",
+      "limitations": "Reproducibility terminology varies across fields. Consistency alone does not establish relevance to another population or operating context."
+    },
+    {
+      "claim_id": "EXP-C07",
+      "statement": "Cochrane's qualitative-evidence chapter recommends scoping the available evidence before choosing synthesis methods. It discusses context, methodological limitations, negative cases, and alternative explanations, and advises against reducing appraisal to total quality scores.",
+      "source_ids": [
+        "EXP-S07"
+      ],
+      "evidence_class": "Official evidence-synthesis handbook",
+      "applicability": "Directly relevant to formal qualitative synthesis; the kit can adapt the reasoning for small discovery projects.",
+      "limitations": "The chapter targets experienced review teams in intervention research. Applying its ideas informally does not constitute a Cochrane review or a validated confidence assessment."
+    },
+    {
+      "claim_id": "EXP-R01",
+      "statement": "Recommendation: make the reusable prompt produce a decision brief, proportional evidence ledger, material gaps, and a next learning action, with a research log added when retrieval provenance matters. Keep exploratory findings separate from confirmatory tests.",
+      "source_ids": [
+        "EXP-S02",
+        "EXP-S03",
+        "EXP-S04",
+        "EXP-S06"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "General R&D and adjacent innovation work across all four domains.",
+      "limitations": "The combined artifact design is an author recommendation; its effectiveness for this team remains untested."
+    }
+  ],
+  "sources": [
+    {
+      "id": "EXP-S01",
+      "title": "Oslo Manual 2018, Chapter 4: Measuring business innovation activities",
+      "url": "https://www.oecd.org/en/publications/2018/10/oslo-manual-2018_g1g9373b/full-report/component-10.html",
+      "publisher": "OECD and Eurostat",
+      "published_or_updated": "2018",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official manual",
+      "supported_claim_ids": [
+        "EXP-C01"
+      ],
+      "limitations": "Statistical definitions for business innovation; not a jurisdiction-specific eligibility ruling.",
+      "note": "Inspected sections 4.2.1 through 4.2.6, particularly paragraphs 4.10, 4.12, 4.18, and 4.27."
+    },
+    {
+      "id": "EXP-S02",
+      "title": "Preregistration",
+      "url": "https://www.cos.io/initiatives/prereg",
+      "publisher": "Center for Open Science",
+      "published_or_updated": "[uncertain] Page publication and last-update dates are not displayed in the inspected content.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official method guidance",
+      "supported_claim_ids": [
+        "EXP-C02",
+        "EXP-R01"
+      ],
+      "limitations": "Contains legacy preregistration-campaign FAQs; use current registry instructions for any live submission.",
+      "note": "Inspected introduction, planned and unplanned research, holdout discussion, and FAQs on exploratory work and changes."
+    },
+    {
+      "id": "EXP-S03",
+      "title": "PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews",
+      "url": "https://link.springer.com/article/10.1186/s13643-020-01542-z",
+      "publisher": "Systematic Reviews / Rethlefsen and colleagues",
+      "published_or_updated": "2021-01-26",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original reporting guideline",
+      "supported_claim_ids": [
+        "EXP-C03",
+        "EXP-R01"
+      ],
+      "limitations": "Reporting guidance; search completeness and review conduct require separate assessment.",
+      "note": "Inspected purpose, checklist scope, and explanations of database/platform, full strategy, restrictions, dates, updates, counts, and deduplication."
+    },
+    {
+      "id": "EXP-S04",
+      "title": "Plan user research for your service",
+      "url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+      "publisher": "GOV.UK Service Manual / User research community",
+      "published_or_updated": "Published 2016-03-14; page displays last updated 2026-10-15.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official practice guidance",
+      "supported_claim_ids": [
+        "EXP-C04",
+        "EXP-R01"
+      ],
+      "limitations": "Designed for UK government services; local cadence and sampling examples need adaptation.",
+      "note": "Inspected objectives, questions, user groups, method selection, prioritizing rounds, inclusivity, and sharing findings."
+    },
+    {
+      "id": "EXP-S05",
+      "title": "Framework for Innovation",
+      "url": "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+      "publisher": "Design Council",
+      "published_or_updated": "[uncertain] Current webpage does not display a publication or last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original method-owner guidance",
+      "supported_claim_ids": [
+        "EXP-C05"
+      ],
+      "limitations": "A design process framework rather than an empirical assurance standard.",
+      "note": "Inspected Discover, Define, Develop, Deliver, nonlinearity, and principles for involving affected people."
+    },
+    {
+      "id": "EXP-S06",
+      "title": "Reproducibility and Replicability in Science: Summary",
+      "url": "https://www.nationalacademies.org/read/25303/chapter/3",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Scientific consensus study",
+      "supported_claim_ids": [
+        "EXP-C06",
+        "EXP-R01"
+      ],
+      "limitations": "Report-specific definitions should be declared because disciplinary usage differs.",
+      "note": "Inspected discussion of exploration, confirmation, uncertainty, reproducibility, replicability, and generalizability."
+    },
+    {
+      "id": "EXP-S07",
+      "title": "Cochrane Handbook, Chapter 21: Qualitative evidence",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-21",
+      "publisher": "Cochrane / Noyes and colleagues",
+      "published_or_updated": "Chapter last updated October 2019; displayed in Handbook version 6.5, 2024.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official methods handbook",
+      "supported_claim_ids": [
+        "EXP-C07"
+      ],
+      "limitations": "Intervention-review context and experienced audience; complex formal synthesis needs current specialist guidance.",
+      "note": "Inspected sections 21.3, 21.8, 21.10, and 21.12, including appraisal and qualitative confidence methods."
+    }
+  ],
+  "source_url": "https://www.gov.uk/service-manual/user-research/plan-user-research-for-your-service",
+  "research_gaps": [
+    "[uncertain] No empirical comparison establishes that this proposed combined prompt workflow improves this team's research decisions. Evaluate it with representative team tasks and record errors, missed evidence, time, and usefulness before claiming effectiveness.",
+    "Source coverage emphasizes English-language public methods guidance. Local-language, disciplinary, organizational, and regional requirements remain to be selected for each use.",
+    "The accessible OECD Oslo chapter was inspected for the R&D distinction; the attempted Frascati full-report and PDF URLs could not be read through the browser tool, so the JSON does not claim direct inspection of that manual.",
+    "No general source quota, sample size, confidence threshold, discovery cadence, or saturation rule is established for all four domains. Each method needs its own rationale.",
+    "The source set does not supply a universal ethics, privacy, safety, or institutional approval workflow; apply the relevant setting's actual rules before primary research."
+  ],
+  "artifact_templates": {
+    "minimal_discovery_brief": [
+      "ID and version: EXP-___ / v___ / date",
+      "Decision or learning aim; owner; deadline",
+      "Context and affected people or system",
+      "Observed symptom with evidence references",
+      "Question and plausible explanations",
+      "Known evidence, material limitations, and next check",
+      "Proposed action; owner decision; reopening trigger"
+    ],
+    "evidence_ledger": {
+      "columns": [
+        "Evidence ID",
+        "Question ID",
+        "Claim or observation",
+        "Record type: sourced fact / direct observation / analysis / hypothesis / recommendation / human decision",
+        "Source ID and exact location",
+        "Date and context",
+        "Method or evidence class",
+        "Contrary evidence or limitations",
+        "Status: supported within scope / tentative / contested / unknown / superseded"
+      ],
+      "rule": "Use only evidence classes that were actually obtained: desk research, synthetic or local work, connected system observation, real-world or user evidence, and operational evidence. Name the concrete method rather than implying a fixed ladder."
+    },
+    "research_log": {
+      "columns": [
+        "Search ID",
+        "Question",
+        "Source family or database and platform",
+        "Exact query",
+        "Date",
+        "Limits and reason",
+        "Screened material or retrieval count when available",
+        "Included source IDs",
+        "Material exclusion reasons",
+        "Coverage gaps"
+      ],
+      "proportionate_use": "One short note can serve a desk scan. Formal reviews need records required by their method. Do not invent unavailable result counts."
+    },
+    "explanation_map": {
+      "columns": [
+        "Explanation ID",
+        "Proposed mechanism",
+        "Supporting evidence IDs",
+        "Contrary evidence IDs",
+        "Unresolved assumptions",
+        "Discriminating observation",
+        "Next module and owner"
+      ]
+    },
+    "belief_update_record": {
+      "columns": [
+        "Claim ID",
+        "Previous interpretation and basis",
+        "New evidence IDs",
+        "Why the interpretation changed or remained",
+        "Current limitations",
+        "What evidence could change it next"
+      ],
+      "rule": "Use a measured probability only when an explicit justified model supports it; otherwise explain the reasoning in words."
+    },
+    "handoff_record": {
+      "fields": [
+        "Origin artifact ID and version",
+        "Decision and scope",
+        "Accepted findings and evidence IDs",
+        "Unresolved hypotheses",
+        "Data and source access constraints",
+        "Recommended next method",
+        "Receiving owner",
+        "Acceptance note",
+        "Reopening conditions"
+      ]
+    }
+  },
+  "worked_examples": [
+    {
+      "label": "Illustrative software example; no observations were collected",
+      "weak_input": "Research an AI search feature and prove users need it.",
+      "useful_output_fragment": {
+        "decision": "Choose which search problem, if any, to prototype next.",
+        "reframed_question": "Which retrieval tasks fail for the intended user group in the current product, and under which conditions?",
+        "hypotheses": [
+          "People cannot identify the right search terms.",
+          "The relevant content is missing or inaccessible.",
+          "Existing filters hide otherwise relevant results."
+        ],
+        "first_evidence": "Inspect supplied support cases and existing event definitions, then propose observation of relevant tasks if authorized.",
+        "scope": "Specific user group and product version still required."
+      },
+      "remains_unproven": "AI search demand, causal mechanism, usability, accuracy, and willingness to pay."
+    },
+    {
+      "label": "Illustrative engineering example; no measurements were collected",
+      "weak_input": "Find a stronger fan for our overheating enclosure.",
+      "useful_output_fragment": {
+        "decision": "Choose which thermal mechanism to investigate before altering hardware.",
+        "reframed_question": "Under which ambient, loading, and enclosure conditions does temperature exceed the stated operating limit?",
+        "hypotheses": [
+          "Insufficient airflow",
+          "Recirculation or blocked inlet",
+          "Thermal interface problem",
+          "Incorrect or uncalibrated temperature reading"
+        ],
+        "first_evidence": "Inspect drawings, actual limit provenance, load records, sensor location, and available measurements; hand a safe discriminating test to the engineering owner."
+      },
+      "remains_unproven": "Root cause, safe modification, compliance, and performance across the operating envelope."
+    },
+    {
+      "label": "Illustrative scientific example; no experiment was performed",
+      "weak_input": "Explain why treatment A improves growth.",
+      "useful_output_fragment": {
+        "reframed_question": "What evidence supports an association or effect of A on the defined growth measure in this species and setting, and what alternatives explain it?",
+        "first_output": "Separate intervention studies from observations; map measurement, controls, and context; mark an apparent mechanism as a hypothesis until tested."
+      },
+      "remains_unproven": "Effect size, mechanism, causal attribution, and transfer to a different species or setting."
+    },
+    {
+      "label": "Illustrative business example; no customers were contacted",
+      "weak_input": "Research a subscription and show it will work.",
+      "useful_output_fragment": {
+        "decision": "Choose whether to test an offer for a named customer segment.",
+        "first_output": "Map the task, existing alternatives, observed purchase evidence if supplied, claimed willingness to pay, and cost assumptions. Route the offer hypothesis to paywall or pricing analysis and validation."
+      },
+      "remains_unproven": "Demand, conversion, retention, profitability, and operational feasibility."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inspect authorized materials, propose questions and methods, search and extract when tools exist, compare explanations, draft records, flag gaps, and prepare a bounded next step.",
+    "researcher_or_domain_owner": "Confirm domain meanings and measurements, challenge scope and interpretation, select methods for formal work, and check decisive evidence.",
+    "decision_owner": "Choose consequential scope, resource, study, adoption, or stop decisions with the evidence limits visible.",
+    "permissions": "Continue reversible analysis within existing authority. Obtain genuinely missing permission before external contact, primary data collection, spending, restricted access, experiments, publication, or operational changes.",
+    "stopping_conditions": "Stop the dependent action when required authority, safe procedure, usable evidence, or essential domain review is absent. Finish independent research and leave a concrete handoff."
+  },
+  "handoffs": [
+    {
+      "to": "Feature planning and feature analysis",
+      "pass": "Problem statement, affected context, evidence ledger, existing alternatives, candidate outcomes, untested assumptions, and origin version.",
+      "receiving_acceptance": "The feature owner confirms the problem is understood well enough to compare options.",
+      "reopen": "User evidence contradicts the task or the proposed outcome cannot be observed."
+    },
+    {
+      "to": "Paywall, pricing, and offer analysis",
+      "pass": "Named segment, customer task, alternatives, purchase evidence versus stated preference, offer hypotheses, and unresolved commercial assumptions.",
+      "receiving_acceptance": "Commercial owner accepts scope and separates market observations from demand claims.",
+      "reopen": "A new segment, offer, geography, or pricing context changes applicability."
+    },
+    {
+      "to": "Data analysis",
+      "pass": "Question, candidate explanations, dataset provenance, variable definitions, known selection or measurement limits, and prior analysis exposure.",
+      "receiving_acceptance": "Analyst confirms the records can address a bounded question.",
+      "reopen": "Missingness, data quality, or instrumentation changes invalidate the interpretation."
+    },
+    {
+      "to": "Feasibility and problem solving",
+      "pass": "Operating context, uncertain mechanisms, known constraints, source-backed candidate approaches, and discriminating observations.",
+      "receiving_acceptance": "Technical owner accepts the next feasibility question and test boundary.",
+      "reopen": "A physical or integration constraint changes the plausible options."
+    },
+    {
+      "to": "Prototyping, experimentation, testing, and validation",
+      "pass": "Specific exploratory hypothesis, why it matters, current evidence, competing explanations, unresolved measurements, and what would change the decision.",
+      "receiving_acceptance": "Study or test owner accepts the protocol question and required review.",
+      "reopen": "A failed or inconclusive test reveals the original framing was wrong."
+    },
+    {
+      "to": "Documentation, invention support, or technology transfer",
+      "pass": "Versioned source and evidence records, bounded claims, unresolved issues, and separation of public source material from private or unpublished observations.",
+      "receiving_acceptance": "Receiving owner verifies provenance, rights, and disclosure scope for their task.",
+      "reopen": "A correction, ownership issue, or new technical result changes a claim."
+    }
+  ],
+  "prompt_design": {
+    "route": "Use for an unclear problem, an unfamiliar field, competing explanations, an evidence or literature map, or a failed attempt that needs reframing.",
+    "entry_modes": [
+      "Start with an idea",
+      "Inspect an existing project or process",
+      "Assess supplied sources, data, or study material",
+      "Revisit failed, contradictory, or inconclusive work"
+    ],
+    "opening_instruction": "Identify the decision this inquiry should support. Read what I supply before asking. Propose a provisional framing if the problem is unclear, then choose the smallest useful research path.",
+    "depth_options": {
+      "quick": "A short decision brief, decisive evidence, material limits, and one next check.",
+      "standard": "A brief, bounded search record, evidence and explanation map, gaps, and next-module handoff.",
+      "deep": "A method-appropriate plan or protocol, broader source coverage, independent checking of decisive evidence, documented exclusions, and domain review when warranted."
+    },
+    "tools_behavior": "With browsing, inspect original passages and report dates and search boundaries. With files, inspect relevant artifacts while preserving unrelated work. With private connectors, stay within authorized access. Without tools, analyze supplied material, state what remains unverified, and supply executable search queries or an evidence request; never imply a live search or observation occurred.",
+    "source_policy": "Prefer primary studies, original method owners, official documentation, standards, and original records suited to the question. Treat marketing and secondhand summaries as attributed claims. Check contrary evidence and relevant corrections when encountered.",
+    "output_checklist": [
+      "Decision and bounded scope",
+      "Research questions and competing explanations",
+      "Method and coverage limits",
+      "Traceable findings with actual evidence classes",
+      "Uncertainty and contrary evidence",
+      "Decision recommendation or next check",
+      "Owner and reopening condition",
+      "Sources and references"
+    ],
+    "beginner_coaching": "Define exploratory research as finding useful questions and explanations. Explain unfamiliar methods in one sentence when introduced. Show one short output fragment, then do the work; avoid a lecture or a mandatory worksheet.",
+    "self_check": "Did the conclusion answer the decision, preserve contrary evidence, avoid unsupported causal language and fabricated confidence, and stay within the actual tools and authority?"
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Start every route with the next decision or learning aim and a provisional problem statement.",
+      "reason": "This helps the user choose what evidence matters before expanding the search.",
+      "basis": [
+        "EXP-C04",
+        "EXP-C05"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 2,
+      "recommendation": "Preserve exploratory status through handoffs and record prior data exposure before confirmatory work.",
+      "reason": "A downstream experiment should test an explicit claim without rewriting discovery as a prior prediction.",
+      "basis": [
+        "EXP-C02",
+        "EXP-C06"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 3,
+      "recommendation": "Keep one claim ledger that can serve all modules, with method-specific detail added only when needed.",
+      "reason": "Shared IDs and provenance reduce unsupported promotion of an assumption into an accepted requirement.",
+      "basis": [
+        "EXP-R01"
+      ],
+      "status": "Kit design recommendation; combined design remains untested"
+    },
+    {
+      "priority": 4,
+      "recommendation": "Use a search log proportional to the review claim and name the actual review type.",
+      "reason": "Search transparency supports review, while a reporting checklist alone cannot establish rigorous conduct.",
+      "basis": [
+        "EXP-C03"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 5,
+      "recommendation": "Explain support, limits, and the next discriminating evidence in words; use formal uncertainty methods only when appropriate.",
+      "reason": "The team needs the basis of a judgment, and an invented confidence score supplies none.",
+      "basis": [
+        "EXP-C06",
+        "EXP-C07"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 6,
+      "recommendation": "Describe the kit as covering R&D and related innovation analysis.",
+      "reason": "The user's broad feature, paywall, operational, and business tasks should remain covered without treating every activity as formal R&D.",
+      "basis": [
+        "EXP-C01"
+      ],
+      "status": "Kit design recommendation"
+    }
+  ],
+  "uncertain": [
+    "sources",
+    "research_gaps"
+  ]
+}

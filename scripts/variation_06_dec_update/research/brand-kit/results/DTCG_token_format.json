@@ -1,0 +1,87 @@
+{
+ "report_claims": [
+  "DTCG reached a first stable version 2025.10 on 28 Oct 2025 (report section on token format)",
+  "DTCG colour supports oklch and display-p3",
+  "A JSON schema exists at designtokens.org/schemas/2025.10/format.json",
+  "Terrazzo and Style Dictionary v4 support the format",
+  "Output to SwiftUI and React Native is supported"
+ ],
+ "verdict": [
+  {
+   "claim": "First stable version 2025.10 announced 28 Oct 2025",
+   "status": "verified",
+   "correction": "Announced by the W3C Design Tokens Community Group on 2025-10-28. It is a Community Group report, NOT a W3C Recommendation and not on the W3C standards track. The spec page header says 'Final Community Group Report' while its Status section calls it a 'Candidate Recommendation' published by the DTCG; the two labels conflict, so treat it as a stable community spec only."
+  },
+  {
+   "claim": "Colour supports oklch and display-p3",
+   "status": "verified",
+   "correction": "Colour $value is an object: colorSpace (required), components (required, numbers or 'none'), alpha (optional 0-1, default 1), hex (optional 6-digit fallback). colorSpace values: srgb, srgb-linear, hsl, hwb, lab, lch, oklab, oklch, display-p3, a98-rgb, prophoto-rgb, rec2020, xyz-d65, xyz-d50."
+  },
+  {
+   "claim": "Schema at https://www.designtokens.org/schemas/2025.10/format.json",
+   "status": "corrected",
+   "correction": "The URL returns HTTP 200 application/json (a JSON Schema, draft-07, $id equal to that URL). But the spec text itself says the group is only 'exploring the addition of a JSON Schema', so the schema is not normative. Its '$schema' property is stated as not part of the spec."
+  },
+  {
+   "claim": "Typography composite type and fontFamily type are in 2025.10",
+   "status": "verified",
+   "correction": "fontFamily (section 8.3, string or ordered array) and typography composite (section 9.8) both appear in the table of contents; typography is used in examples. Body of 9.8 was beyond the read window, so exact sub-property list not checked."
+  },
+  {
+   "claim": "Terrazzo and Style Dictionary support 2025.10",
+   "status": "uncertain",
+   "correction": "styledictionary.com/info/dtcg says: 'the latest format 2025.10 does not have full support yet', with full support work in progress for v5. A search summary claims v5 adopted 2025.10 as base format, but that is secondary. Terrazzo docs returned 403; the DTCG FAQ lists Terrazzo among tools proving the spec, but no page confirming full 2025.10 conformance was read."
+  },
+  {
+   "claim": "Output to SwiftUI and React Native",
+   "status": "uncertain",
+   "correction": "Search summaries say Terrazzo has plugins for CSS, Sass, JS/TS, Swift (.xcassets) and Tailwind v4; Style Dictionary has an ios-swift format. I could not open the official pages for either (403/no match), so this is not confirmed from primary docs. No built-in React Native format found; a JS/TS output or custom format would be needed."
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://www.designtokens.org/tr/2025.10/format/",
+   "title": "Design Tokens Format Module 2025.10",
+   "publisher": "W3C Design Tokens Community Group",
+   "date_checked": "2026-12-07",
+   "supports": "Dated 28 Oct 2025; status labels conflict (Final Community Group Report vs Candidate Recommendation); fontFamily 8.3; typography 9.8; schema only 'being explored'."
+  },
+  {
+   "url": "https://www.designtokens.org/tr/2025.10/color/",
+   "title": "Design Tokens Color Module 2025.10",
+   "publisher": "W3C Design Tokens Community Group",
+   "date_checked": "2026-12-07",
+   "supports": "Colour object shape and the 14 colorSpace values."
+  },
+  {
+   "url": "https://www.designtokens.org/schemas/2025.10/format.json",
+   "title": "DTCG Format Schema",
+   "publisher": "DTCG",
+   "date_checked": "2026-12-07",
+   "supports": "Fetched with curl: HTTP 200 JSON Schema draft-07."
+  },
+  {
+   "url": "https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/",
+   "title": "Design Tokens specification reaches first stable version",
+   "publisher": "W3C Design Tokens Community Group",
+   "date_checked": "2026-12-07",
+   "supports": "Search result confirms the 2025-10-28 post (page itself read via search snippet only)."
+  },
+  {
+   "url": "https://styledictionary.com/info/dtcg/",
+   "title": "Style Dictionary DTCG page",
+   "publisher": "Style Dictionary",
+   "date_checked": "2026-12-07",
+   "supports": "'latest format 2025.10 does not have full support yet'; v5 work in progress. No mention of colorSpace objects or Swift/RN formats."
+  }
+ ],
+ "limits": "Terrazzo official docs (terrazzo.app) returned 403 and Style Dictionary versioning/format pages were not readable, so tool support and Swift/React Native output are unconfirmed. The styledictionary.com page may lag behind the 5.x releases (5.5.0 exists on npm). The spec status wording is internally inconsistent. Typography 9.8 body not fully read.",
+ "skill_rule": "When the skill writes a brand token file, do emit DTCG 2025.10 tokens with colour as {colorSpace, components, alpha, hex} and call the file a community-group spec, not a W3C standard, then check that every colour has a valid colorSpace and that the chosen build tool version (Style Dictionary or Terrazzo) actually reads object colours by running one build and opening the generated Swift, CSS and JS files.",
+ "platform_scope": "Web: CSS variables via Terrazzo or Style Dictionary are the safest path. SwiftUI: Terrazzo Swift/xcassets plugin and Style Dictionary ios-swift reportedly exist (unconfirmed from primary docs); hand-written Asset Catalog colours are a fallback. React Native/Expo: no built-in format found; generate a TS/JS object with a JS plugin or custom format.",
+ "existing_library_conflict": "Confirms research/ai-design-workflow/tokens.example.json, which uses the 2025.10 colour object (colorSpace srgb, components, alpha). 02_emotional_spec.md outputs plain hex/OKLCH CSS, not DTCG, so no contradiction; it does not mention the token format at all.",
+ "uncertain": [
+  "verdict",
+  "limits",
+  "platform_scope"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "evidence": [
+    {
+      "checked": "2026-12-10",
+      "url": "https://www.dre.ca.gov/files/pdf/relaw/2026/relaw.pdf",
+      "finding": "Section 10140.8 addresses specified people, advertisements and digitally altered images. Check scope and exceptions."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://kb.crmls.org/knowledgebase/digitally-altered-image-guidance-faqs/",
+      "finding": "CRMLS specifies labeling and adjacent original listing photos. This does not set rules for every destination or format."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+      "finding": "Provider marking and deployer disclosure are distinct obligations with conditions. Identify role and content before invoking either."
+    },
+    "[uncertain] Application to a particular video, buyer and jurisdiction depends on the intended use and current rules."
+  ],
+  "prompt_change": "Identify advertiser, market, service, format and alteration. Compare video to originals and use independent dimensions when scale matters.",
+  "acceptance_case": "A studio lead with no destination or pilot cannot establish applicable listing rules, quality acceptance or willingness to pay.",
+  "uncertain": [
+    "evidence"
+  ]
+}

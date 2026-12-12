@@ -1,0 +1,141 @@
+{
+ "item_name": "Screen states and recovery rules",
+ "decision_supported": "Which screen-state rules (undo, toasts, empty states, permissions, rate limits, billing grace) the app-quality skill can state as platform or standards rules versus practitioner advice.",
+ "claims": [
+  {
+   "claim": "Report row 3: 'Follow Aza Raskin's and WCAG SC 3.3.4's rule: execute immediately and offer Undo' for reversible actions.",
+   "verdict": "corrected",
+   "correct_statement": "Two separate sources, wrongly merged. Raskin (A List Apart, 21 Jul 2007) does argue 'Never use a warning when you mean undo': confirmation dialogs get clicked through by habit, so act at once and let the user reverse. WCAG 2.2 SC 3.3.4 (Level AA) says nothing about Undo or immediate execution. It applies only to pages that cause legal or financial commitments, modify or delete user-controllable data, or submit test responses. For those, ONE of three must hold: submissions are reversible; data is checked and the user can correct it; or a mechanism exists for reviewing, confirming and correcting before finalizing. Undo is one way to meet the 'reversible' option, and the page's technique G99 is 'recover deleted information'. It does not forbid confirmation dialogs and says it is not meant to require confirmation for each save. The report's footnote 29 is uxreference.com, a secondary page that cites both; it rates the undo-over-confirm evidence weak (one expert essay).",
+   "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html; https://alistapart.com/article/neveruseawarning/",
+   "source_type": "primary_policy",
+   "published": "WCAG 2.2 (2023); Raskin 2007-07-21",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation (W3C) plus one expert essay (Raskin). Not causal evidence that undo beats confirm. Apple HIG Alerts independently says: 'Avoid displaying alerts for common, undoable actions' (read from developer.apple.com HIG JSON, checked 2026-12-11), so the rule has platform support, just not from WCAG."
+  },
+  {
+   "claim": "Report row 3: Undo toasts must be paired with Trash/Recently Deleted so 'disappearing toasts do not violate WCAG 2.2.1'; ban Undo offered only in a 3-second auto-dismissing toast.",
+   "verdict": "corrected",
+   "correct_statement": "SC 2.2.1 Timing Adjustable is Level A. A time limit set by content must be turn-off-able, adjustable (at least 10x the default) or extendable, unless real-time, essential, or longer than 20 hours. The Understanding page's own toast example: an email message that disappears after 5 seconds is acceptable if the user can learn of the new mail another way (the Inbox). If the toast is the ONLY way to get that information or do that function, the criterion applies. So: a toast carrying the only Undo is a risk under 2.2.1; a toast whose Undo is duplicated by a persistent Trash/History is the accepted pattern. The report's pairing advice is sound, but '3 seconds' is the report's own number: neither WCAG nor the Material page I could open gives a snackbar duration.",
+   "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+   "source_type": "primary_policy",
+   "published": "WCAG 2.2 (2023)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Material 3 web page body would not load (title only). Material Components Android docs: LENGTH_INDEFINITE exists 'until it's either dismissed'; the page gives no exact seconds and says to check timeout suits assistive-tech users. A '4-10 seconds' figure appeared only in a third-party README, so I did not use it. Flutter's M3 change makes snackbars with an action stay until dismissed (a vendor design choice, not a WCAG ruling)."
+  },
+  {
+   "claim": "Report row 4: empty states have '5 distinct sub-types' (first-time, user-cleared, no results, pending system calculation, paywall-gated) and a 3-part 'What happened -> Why -> What to do next' formula.",
+   "verdict": "corrected",
+   "correct_statement": "The five-type list and the three-part formula both come from one practitioner blog (uxmagic.ai, author Surbhi Sinha, 'Updated Sep 25 2026'), which cites no research. The second source the report uses (kompassify, 'Updated July 2026', vendor blog, no research) lists a DIFFERENT five: first-use, cleared/completed, no-results, error, permission. So there is no agreed taxonomy. NN/g (Kate Kaplan, 19 Sep 2021) gives 3 purposes (communicate system status, give learning cues, give direct pathways to key tasks) and four typical places empty states appear; it lists no five types. Apple HIG has no empty-states page (URL returned not found when fetched 2026-12-11).",
+   "source_url": "https://uxmagic.ai/blog/empty-states-ui-design; https://kompassify.com/blog/empty-states-guide; https://www.nngroup.com/articles/empty-state-interface-design/",
+   "source_type": "practitioner_blog",
+   "published": "2021 (NN/g); 2026 (blogs)",
+   "date_checked": "2026-12-11",
+   "limits": "Practitioner guidance only, not platform guidance. NN/g is expert opinion, not an experiment. Safe use: treat the list as a checklist of situations to cover, not a standard; require each empty state to say status, a reason where known, and one next action."
+  },
+  {
+   "claim": "Report row 7: prime users in plain language before the OS dialog; on denial show recovery steps plus an OS Settings deep link (Apple HIG Privacy, Android permission workflow).",
+   "verdict": "corrected",
+   "correct_statement": "Apple HIG Privacy: request permission 'only when your app clearly needs access'; wait until the person uses the feature; avoid launch-time requests unless the data is required for the app to function; purpose string should be a brief active sentence. If a custom screen precedes the system alert, it must have ONE button titled like 'Continue' or 'Next', and no cancel or close option; a pre-alert button using 'Allow' is called manipulative. Android 'Request runtime permissions': ask in context; show a rationale UI when shouldShowRequestPermissionRationale() is true, and that UI must be cancellable ('no thanks'); after denial, degrade gracefully, be specific, do not block the UI. Android's own sample code comment says: 'Don't link to system settings in an effort to convince the user to change their decision.' It also says denying twice (Android 11+) makes the system dialog stop appearing. Android also warns persistent nagging 'is not respectful'. So a Settings link is allowed when the user taps the gated feature, but a pre-prompt with a Not now button is Android-only advice and conflicts with iOS HIG, and a nagging Settings link conflicts with Android.",
+   "source_url": "https://developer.apple.com/design/human-interface-guidelines/privacy; https://developer.android.com/training/permissions/requesting",
+   "source_type": "primary_policy",
+   "published": "current docs read 2026-12-11 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Apple HIG text read from developer.apple.com JSON feed (the page itself needed a script). HIG wording on denial recovery was not found; Settings > Privacy mention only says people can update their choice there."
+  },
+  {
+   "claim": "Report row 7: Settings deep link exists on both platforms.",
+   "verdict": "verified",
+   "correct_statement": "iOS: UIApplication.openSettingsURLString is 'The URL string you use to deep link to your app's custom settings in the Settings app'; pass it to open(_:). A separate openNotificationSettingsURLString exists for notification settings. Android: Settings.ACTION_APPLICATION_DETAILS_SETTINGS is 'Show screen of details about a particular application' (use with a package: URI).",
+   "source_url": "https://developer.apple.com/documentation/uikit/uiapplication/opensettingsurlstring; https://developer.android.com/reference/android/provider/Settings",
+   "source_type": "primary_policy",
+   "published": "current docs",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Apple's page describes the constant, not when it is acceptable to use it; the App Review rule below governs that."
+  },
+  {
+   "claim": "Report: App Review Guideline 5.1.1(iv) and 2.1 (permission pressure; completeness).",
+   "verdict": "verified",
+   "correct_statement": "5.1.1(iv): 'Apps must respect the user's permission settings and not attempt to manipulate, trick, or force people to consent to unnecessary data access.' Example given: an app that posts photos must not require microphone access before allowing upload; 'Where possible, provide alternative solutions for users who don't grant consent' (e.g. manual address if Location is declined). 2.1(a): submissions should be final; 'placeholder text, empty websites, and other temporary content should be scrubbed'; test on device for bugs and stability; provide demo account info; a built-in demo mode is allowed only 'with prior approval by Apple' and must exhibit full features; 'We will reject incomplete app bundles and binaries that crash or exhibit obvious technical problems.' 2.1(b): in-app purchases must be 'complete, up-to-date, visible to the reviewer and functional'.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "primary_policy",
+   "published": "current guidelines, read 2026-12-11 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Guidelines change; re-read before citing a clause letter. 5.1.1(iv) lets an app require a permission only when the data is not 'unnecessary', so a core-function request is allowed."
+  },
+  {
+   "claim": "Report row 8: on HTTP 429 'read Retry-After headers, show the exact wait countdown'.",
+   "verdict": "corrected",
+   "correct_statement": "RFC 6585 section 4: 429 means 'too many requests in a given amount of time'; the response SHOULD include details and 'MAY include a Retry-After header'. So the header is optional and may be missing. RFC 9110 section 10.2.3 defines Retry-After as either an HTTP-date or delay-seconds (non-negative integer); its text names 503 and 3xx, not 429. A client must handle both formats and the missing case (fall back to capped backoff and a message with no countdown).",
+   "source_url": "https://www.rfc-editor.org/rfc/rfc6585.txt; https://www.rfc-editor.org/rfc/rfc9110.txt",
+   "source_type": "primary_policy",
+   "published": "RFC 6585 (2012); RFC 9110 (2022)",
+   "date_checked": "2026-12-11",
+   "limits": "Standards text (IETF), read 2026-12-11. Servers may send non-standard headers (X-RateLimit-*) that RFCs do not cover."
+  },
+  {
+   "claim": "Report row 5: validation must pair text and icons, 'never color alone' (WCAG).",
+   "verdict": "verified",
+   "correct_statement": "SC 1.4.1 Use of Color (Level A): 'Color is not used as the only visual means of conveying information, indicating an action, prompting a response, or distinguishing a visual element.' SC 3.3.1 Error Identification (Level A): if an input error is automatically detected, the item in error is identified and the error is described to the user in text; it does not mandate any display method and does not say when to validate. The report's 'validate on blur or after first error' is therefore design advice, not WCAG. Apple HIG Entering data supports early feedback: 'provide feedback as soon as you detect a problem'.",
+   "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html; https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html",
+   "source_type": "primary_policy",
+   "published": "WCAG 2.2 (2023)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Text is required by 3.3.1; an icon is optional extra. The 'on blur / debounced' rule has no primary source in this item (practitioner advice)."
+  },
+  {
+   "claim": "Report row 9: Apple Billing Grace Period is 3, 16 or 28 days and the user keeps full access during it.",
+   "verdict": "verified",
+   "correct_statement": "App Store Connect help: 'Billing Grace Period lets subscribers whose auto-renewal failed due to a payment issue continue accessing your app's paid content' while Apple keeps trying to collect. Options: 'select a period of 3, 16, or 28 days to apply across all subscription products'. Weekly subscriptions get at most 6 days. StoreKit RenewalState.inGracePeriod: 'An auto-renewable subscription in this state is entitled to service.' Apple also says the app 'still needs to perform purchase validation' to detect grace period. Matches the earlier result in onboarding-paywalls/results/Apple_and_Google_billing_recovery_states.json.",
+   "source_url": "https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions; https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate/ingraceperiod",
+   "source_type": "primary_policy",
+   "published": "current docs, read 2026-12-11 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Report omits the weekly cap. Billing retry runs up to 60 days in Apple's retry doc (earlier result); access during retry after grace is not entitled."
+  },
+  {
+   "claim": "Report row 9: Adapty's vendor data reports grace period 'recovers 15-20% more subscriptions'.",
+   "verdict": "corrected",
+   "correct_statement": "Adapty's blog (dated 2 Mar 2023) says 'apps with grace period enabled recover 15-20% more subscriptions than those without' and lists 'recovery rate with grace period + proactive communication' as 15-20%. It gives NO sample, source, year or method. It is an unsourced vendor assertion, and the second table row bundles grace period with proactive messaging, so the effect is not isolated. The report's phrase 'vendor data' overstates it: there is no data shown.",
+   "source_url": "https://adapty.io/blog/how-to-handle-apple-billing-grace-period/",
+   "source_type": "vendor_blog",
+   "published": "2023-03-02",
+   "date_checked": "2026-12-11",
+   "limits": "Company claim, no method. Do not put 15-20% in a rule. The report's '14% of App Store and 31% of Play cancellations' (footnote 79, techconcepts.org) was NOT checked here."
+  },
+  {
+   "claim": "Report row 9: start StoreKit 2 Transaction.updates at app launch; finish transactions.",
+   "verdict": "verified",
+   "correct_statement": "Apple, Transaction.updates: 'Create a Task to iterate through the transactions from the listener as soon as your app launches.' Unfinished transactions arrive once at launch; 'Without the Task to listen for these transactions, your app may miss them.' It covers purchases made outside the app, on other devices, Ask to Buy and offer codes. Transaction.finish(): call it 'after you deliver the purchased content or enable the purchased service.'",
+   "source_url": "https://developer.apple.com/documentation/storekit/transaction/updates; https://developer.apple.com/documentation/storekit/transaction/finish()",
+   "source_type": "primary_policy",
+   "published": "current docs, read 2026-12-11 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation. Report's '.inGracePeriod keeps full access' matches the renewalState doc quoted above."
+  },
+  {
+   "claim": "Report row 9: 'Stripe Smart Retries (default up to 8 retries within 2 weeks)'.",
+   "verdict": "corrected",
+   "correct_statement": "Stripe docs: 'For new Stripe accounts, Stripe enables Smart Retries by default and configures it for up to 8 retries within 2 weeks.' It is configurable (1 week to 2 months). Stripe does not retry when no payment method exists, on hard declines, and some local methods (Cash App Pay, Amazon Pay) get one attempt. So 'default' applies to new accounts only, and many failures are not retried.",
+   "source_url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+   "source_type": "primary_policy",
+   "published": "current docs, read 2026-12-11 (undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Documentation; Stripe test tooling is covered by another checker."
+  },
+  {
+   "claim": "Report row 6: offline pill with pending count, local outbox queue; platform guidance on offline states.",
+   "verdict": "uncertain",
+   "correct_statement": "I found no Apple HIG offline page (URL returned not found) and the HIG Loading, Feedback and Launching pages had no offline wording in the text I searched. I did not locate a Material offline-state page. The report's offline rule rests on footnotes 17 and 45 (pavanrangani.com, codesparring.dev), practitioner blogs I did not open. So the pill and outbox pattern is design practice, not platform guidance.",
+   "source_url": "https://developer.apple.com/design/human-interface-guidelines/",
+   "source_type": "unverified",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Absence of a page is not proof no guidance exists in other Apple or Android docs (for example Android 'Build an offline-first app'); not searched."
+  }
+ ],
+ "contradictions": "Report row 3 merges Raskin (undo) and WCAG 3.3.4 (reversible OR checked OR confirmed; no mention of Undo). Report row 7 says prime users then deep-link to Settings; Apple HIG says a pre-alert screen has one 'Continue' button and no cancel, while Android says the rationale screen must be cancellable and warns against linking to Settings to change a decision. Report row 4's five empty-state types match uxmagic.ai only; kompassify (also cited) lists a different five; NN/g lists none. Report row 9 says Adapty 'data'; Adapty shows no data. Report cites '3-second toast' as a ban threshold; no source gives a number.",
+ "practical_effect": "When a destructive action is reversible, ask for a working Undo plus a persistent Trash/History (not a timed toast alone), then check Undo remains reachable after the toast disappears and with a screen reader. When an action commits money, legal terms or deletes stored data, ask which of reversible, checked or confirmed is met, then check that one exists. When a 429 is handled, ask whether Retry-After is absent, a number or a date, then check the app shows a countdown only if the header is valid and otherwise a plain 'try again later' with capped backoff. When a permission is denied, ask that the feature degrades with a specific message and a one-tap Settings link only on the user's own tap, then check there is no repeated prompt or nag and that a core non-gated path still works. When writing an empty state, ask for status, reason where known, one next action, then check each distinct empty situation was handled; do not cite a 'five types' standard. When a billing failure occurs, ask that access continues during grace (3/16/28 days, weekly max 6) and that Transaction.updates starts at launch, then check access ends outside grace/retry; do not quote 15-20%.",
+ "skill_section_affected": "references/screen-states.md (undo, empty, permission, 429, billing rows); references/break-it-test.md (permission-denial and undo audit)",
+ "gaps": "Material 3 snackbar page and Material empty-state/offline pages did not load, so no official toast duration was confirmed; Apple HIG has no empty-states or offline page I could find; footnote 29 (uxreference.com) read only as a secondary page; footnotes 17, 45, 40, 79 and the '14% / 31% cancellations' figure not opened; Apple HIG denial-recovery wording not found; 429 handling beyond RFC text not checked.",
+ "uncertain": []
+}

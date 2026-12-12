@@ -1,0 +1,49 @@
+# Fields for verifying product-teardown claims that could become rules in a method skill.
+fields:
+  item:
+    - name: item_name
+      description: Item name exactly as in outline.yaml.
+      detail_level: brief
+      required: true
+    - name: decision_supported
+      description: The teardown-method decision this item informs, in one sentence.
+      detail_level: brief
+      required: true
+    - name: claims
+      description: One entry per checked claim, using the claim_record fields below.
+      detail_level: detailed
+      required: true
+    - name: contradictions
+      description: Where report 06, earlier research or a primary source disagree. Name the file or section.
+      detail_level: detailed
+      required: true
+    - name: practical_effect
+      description: For each finding that should become a rule, write "When <input or condition>, ask for <evidence> or take <action>, then check <output>." Say "none" when it stays a research note.
+      detail_level: detailed
+      required: true
+    - name: skill_section_affected
+      description: Which part of the proposed teardown method the finding changes (for example the evidence-label rules, the numbers rule, the framework list).
+      detail_level: moderate
+      required: true
+    - name: gaps
+      description: Sources that could not be opened, measurements missing, or questions left open.
+      detail_level: moderate
+      required: true
+  claim_record:
+    - name: claim
+      description: The claim as stated in the report.
+    - name: verdict
+      description: verified, corrected, or uncertain.
+    - name: correct_statement
+      description: What the original source actually supports.
+    - name: source_url
+      description: Original source URL actually opened.
+    - name: source_type
+      description: primary_policy, primary_law, filing, company_disclosure, company_blog, peer_reviewed_paper, original_benchmark_report, vendor_blog, press_report, third_party_estimate, secondary_summary.
+    - name: published
+      description: Publication date.
+    - name: date_checked
+      description: Date the source was opened (2026-12-11).
+    - name: limits
+      description: Who published it, disclosed vs estimated vs self-reported, sample, period, evidence kind (causal, correlation, company claim) and what it does not show.
+uncertain: []

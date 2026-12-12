@@ -1,0 +1,25 @@
+topic: Natural spoken Taglish scriptwriting and personalization to Kenny’s voice
+generated: "2026-11-07"
+time_range: Foundational and directly relevant sources from any year through 2026-11-07.
+decision: Define what a reusable skill should do and how Kenny can judge whether it sounds like him.
+test_scope: Format-neutral spoken delivery, as selected by Kenny. No approved spoken voice samples supplied during initial scoping.
+items:
+  - id: taglish
+    name: Natural Taglish
+    category: Sociolinguistics and language in use
+    description: >-
+      Investigate Tagalog–English switch functions and boundaries, borrowing and English stems with Tagalog morphology, particles and their interactional jobs, and audience/register variation. Compare oral, elicited, written social-media, and scripted data. Inspect original corpus or empirical methods and differentiate broad observations from genre-specific patterns. Include implications for generated Taglish and naturalness checks, especially why quotas or blanket mappings from language to emotion are unsuitable. Prioritize CEnTaCS, Bautista, and primary code-mixing evaluation.
+  - id: spoken
+    name: Spoken Script Craft
+    category: Writing and delivery
+    description: >-
+      Investigate writing for the ear and how an adaptable spoken script uses thought groups, sentence syntax, orientation, emphasis, pauses, and selective script cues. Separate editability and performance from platform conventions. Include a read-aloud workflow, first-listen comprehension check, and how to preserve facts through spoken rewrites. Distinguish practitioner recommendations from directly applicable empirical evidence. Consider bilingual script risks and describe a format-neutral first test.
+  - id: voice
+    name: Personal Voice Calibration
+    category: Personalization and intended-use validation
+    description: >-
+      Investigate grounding a personal voice in approved spontaneous and prepared samples, selecting examples by register, extracting observed versus proposed traits, and preserving first-person facts. Compare guidance and empirical personalization evidence, including failure on informal styles and limits of automatic metrics. Design a paired format-neutral naturalness and likeness check, with reserved samples, correction capture, leakage checks, and user decision criteria. Treat the private spoken profile as uncalibrated. Recommend a usable fallback and a minimal sample request.
+execution:
+  batch_size: 3
+  items_per_agent: 1
+  output_dir: ./results

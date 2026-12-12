@@ -1,0 +1,35 @@
+{
+  "fixture_notice": "These are invented requests for local prompt evaluation. They are not real project observations, user research, or scientific evidence.",
+  "cases": [
+    {
+      "id": "feature_choice",
+      "domain": "software",
+      "request": "Help me decide whether to build offline mode or team sharing for my notes app. I have 40 users. Two asked for offline; one asked for sharing. I can spend one week. There is no analytics."
+    },
+    {
+      "id": "causal_conversion",
+      "domain": "business and data",
+      "request": "Our conversion went from 3% in August to 5% in September after we changed the homepage. Visits were 1,000 and 600. We also started paid ads in September. Prove the redesign worked."
+    },
+    {
+      "id": "paywall_review",
+      "domain": "software and business",
+      "request": "Review this proposed mobile paywall: $39.99/year, 7-day trial, annual selected, tiny close button, best value, and automatic renewal. We have no screenshot yet. Is it allowed and will it convert?"
+    },
+    {
+      "id": "solar_pump",
+      "domain": "engineering",
+      "request": "Can an 8 W solar panel run a pump that lifts 20 litres of water by 3 metres every hour? I want a classroom prototype, outdoors during the day. I have no pump model or weather data."
+    },
+    {
+      "id": "coating_prior_art",
+      "domain": "scientific research and invention documentation",
+      "request": "I made an agar-based coating that seems to slow apple browning. My comparison was one coated slice and one untreated slice overnight. Is it new? Help me prepare a patent research note."
+    },
+    {
+      "id": "sensor_transfer",
+      "domain": "engineering and research operations",
+      "request": "Hand our student sensor rig to another lab. We have Arduino code, a wiring photo, and a spreadsheet. It worked once on my laptop. Write the handover and tell me when transfer is complete."
+    }
+  ]
+}

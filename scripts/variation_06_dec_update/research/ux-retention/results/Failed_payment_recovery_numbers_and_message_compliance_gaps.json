@@ -1,0 +1,241 @@
+{
+  "item_name": "Failed-payment recovery numbers and message compliance gaps",
+  "decision_supported": "Which involuntary-churn and dunning-recovery numbers the retention skill may cite as benchmarks, and which consent and minors rules must gate dunning, win-back, SMS, push and streak features.",
+  "claims": [
+    {
+      "claim": "Report 02 dunning section: failed payments account for 20-40% of total SaaS churn.",
+      "verdict": "uncertain",
+      "correct_statement": "No original measurement found. Stripe's own churn explainer (last updated 2026-01-23) defines voluntary vs involuntary churn but gives no share. The range circulates in vendor blogs attributed to Paddle/ProfitWell without a linked dataset. Stripe's industry table (via Churnkey, below) gives 9%-29% by industry, which sits mostly below the 20-40% range.",
+      "source_url": "https://stripe.com/resources/more/how-to-track-understand-and-reduce-gross-churn",
+      "source_type": "vendor_blog",
+      "published": "2026-01-23 (last updated)",
+      "date_checked": "2026-12-08",
+      "limits": "Vendor claim of unknown origin. Do not use as a benchmark."
+    },
+    {
+      "claim": "Report 02: involuntary churn averages 22% of churn across Stripe SaaS businesses (15% in AI SaaS, 29% in digital goods, 9% in insurance).",
+      "verdict": "corrected",
+      "correct_statement": "Churnkey's 'involuntary churn benchmarks' article prints a table labelled 'Source: Stripe' (methodology refers to Stripe 2024 data): digital goods 29%, business services 26%, personal services 25%, education 24%, merchandise 23%, SaaS 22%, travel and lodging 18%, leisure 17%, insurance 9%. So 22% is Stripe's SaaS category, not an average 'across Stripe businesses'. The 15% AI SaaS figure is Churnkey's own number, not Stripe's, and the same article lists 16% for AI tools elsewhere. Stripe's original churn-benchmarks guide sits behind a lead form and was not opened.",
+      "source_url": "https://churnkey.co/blog/involuntary-churn-benchmarks",
+      "source_type": "vendor_blog",
+      "published": "undated (Stripe 2024 data per article)",
+      "date_checked": "2026-12-08",
+      "limits": "Secondary vendor relay of a gated Stripe guide. Share of churn counts, not revenue. No sample size, no region. Correlation/descriptive only."
+    },
+    {
+      "claim": "Report 02: RevenueCat 2026 report says 31% of Google Play cancellations stem from billing errors (up from 28.2% in 2025) vs 14% on the App Store (down from 15.1%).",
+      "verdict": "corrected",
+      "correct_statement": "RevenueCat State of Subscription Apps 2026 shows two different numbers. The headline key-insight card says '31%' and 'Nearly a third of all subscription cancellations on Google Play are involuntary billing failures - more than double the rate on the App Store (14%)'. The chapter 'Why do subscriptions end on each platform?' (chart 'Cancellation reasons by App Store') says 'Billing errors account for 32.2% of Google Play cancellations versus 15.2% on the App Store' (Play: 66.3% unsubscribe, 32.2% billing error; App Store: 82.9% unsubscribe, 15.2% billing error; chart value 32.25%). RevenueCat's own blog (2026-04-02) uses 32.3% vs 15.2%. The 2025 report says 28.2% (Play) vs 15.1% (App Store). So Play rose about 4 points; the App Store did not fall (15.1% to 15.2%). The report's '14%' contradicts its own chart. Denominator: all cancellations recorded for each store, split by cancellation reason. It is not first-year cancellations and not revenue.",
+      "source_url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+      "source_type": "original_benchmark_report",
+      "published": "2026 report (target data year 2025)",
+      "date_checked": "2026-12-08",
+      "limits": "115,000+ apps on RevenueCat, more than $16B revenue, more than 1B transactions. Apps that use RevenueCat only. Mix of categories and regions. Descriptive vendor data, not causal. Use 32.2% vs 15.2% (chart) and note that the headline rounds them to 31%/14%. 2025 comparison from https://www.revenuecat.com/state-of-subscription-apps-2025/."
+    },
+    {
+      "claim": "Report 02: Baremetrics Q3 2026 Recovery Index reports a 29.4% median recovery rate on email-attempted charges.",
+      "verdict": "verified",
+      "correct_statement": "Baremetrics: 'The typical company recovered 29.4% of the failed charges its dunning system attempted between July and September 2026.' The figure is the median across companies of recovered charges / failed charges Recover actively tried to recover. Interquartile range 16.0%-47.5%. Monthly medians stayed 29%-34% since May.",
+      "source_url": "https://baremetrics.com/blog/subscription-payment-recovery-benchmarks",
+      "source_type": "original_benchmark_report",
+      "published": "Q3 2026 edition; data as of 2026-11-18",
+      "date_checked": "2026-12-08",
+      "limits": "Baremetrics Recover customers only (about 95% bill through Stripe, the rest Braintree). Number of companies not published. Mostly web SaaS, not app-store billing. Vendor descriptive data."
+    },
+    {
+      "claim": "Report 02: 17% of recovered payments resolve before any email is sent, so naive attribution inflates perceived email efficacy by ~20%.",
+      "verdict": "verified",
+      "correct_statement": "Baremetrics: '17% of recovered payments were paid before the first dunning email went out', and counting these as dunning wins 'makes your emails look about 20% more effective than they are.'",
+      "source_url": "https://baremetrics.com/blog/subscription-payment-recovery-benchmarks",
+      "source_type": "original_benchmark_report",
+      "published": "Q3 2026 edition; data as of 2026-11-18",
+      "date_checked": "2026-12-08",
+      "limits": "17% is a share of recovered payments in the sample. It is not a per-company median and not causal. Same sample limits as above."
+    },
+    {
+      "claim": "Report 02: Recurly's 47.6% median measures recovery across all past-due invoices including automatic retries.",
+      "verdict": "uncertain",
+      "correct_statement": "No Recurly primary page found that states 47.6%. Recurly's docs define dunning recovery rate as invoices recovered during the dunning window / invoices that entered dunning, counting retries, Account Updater, backup payment methods and customer updates. The benchmark values sit inside the logged-in Recurly dashboard. The only attribution found is a third-party roundup (Orb, quoting Slicker). Recurly's public April 2026 blog gives only a '10-20 point improvement over baseline retry performance' target.",
+      "source_url": "https://docs.recurly.com/recurly-subscriptions/docs/navigate-scale-benchmarks-101-renewal-dunning",
+      "source_type": "primary_policy",
+      "published": "undated docs page",
+      "date_checked": "2026-12-08",
+      "limits": "Definition verified; the number is not. Do not compare it with Baremetrics' 29.4% because the denominators differ (all invoices in dunning vs charges emailed)."
+    },
+    {
+      "claim": "Report 02: industry analyses estimate ~$129 billion in 2025 subscription losses globally (from failed payments/involuntary churn).",
+      "verdict": "corrected",
+      "correct_statement": "The figure comes from a Recurly press release (header date 2024-03-09, dateline 2024-01-09): 'an estimated $129 billion loss when looking at this $1.5 trillion industry'. It was 'derived from the average 8.6% revenue lift' Recurly customers see after adopting its churn-management tools, applied to a projected $1.5T market. So it is a forward projection of revenue a vendor's product could recover, not measured 2025 losses. It is not limited to failed payments.",
+      "source_url": "https://recurly.com/press/failed-payments-could-cost-subscription-companies-more-than-129-billion-in-2025-us",
+      "source_type": "company_blog",
+      "published": "2024-03-09 (dateline 2024-01-09)",
+      "date_checked": "2026-12-08",
+      "limits": "Vendor marketing projection, method not shown, no sample. Do not present it as a loss statistic."
+    },
+    {
+      "claim": "Report 02: smart retry timing lifts recovery ~25% over fixed intervals.",
+      "verdict": "corrected",
+      "correct_statement": "No source found for a 25% uplift over fixed schedules. Stripe's 'How we built it: Smart Retries' (2024-01-23) says 'Twenty-five percent of lapsed subscriptions are purely due to payment failures'. That 25% is the share of lapsed subscriptions, not a recovery lift. The post's only performance claims are '$9 in revenue for every $1' spent on Billing, plus customer examples that combine Smart Retries with card updater and Adaptive Acceptance. It gives no comparison with a fixed schedule.",
+      "source_url": "https://stripe.com/blog/how-we-built-it-smart-retries",
+      "source_type": "vendor_blog",
+      "published": "2024-01-23",
+      "date_checked": "2026-12-08",
+      "limits": "Vendor claim. No controlled comparison published. The 25% figure appears to be a misread."
+    },
+    {
+      "claim": "Report 02: network account updaters recover up to 20% of invoices before a single retry fires.",
+      "verdict": "uncertain",
+      "correct_statement": "No original found. Mastercard ABU and Recurly/Stripe account-updater docs describe the mechanism but publish no recovery rate. Stripe's card-account-updater page cites a single customer example (Postmates, 1.72% uplift).",
+      "source_url": "https://developer.mastercard.com/automatic-billing-updater/documentation/",
+      "source_type": "primary_policy",
+      "published": "undated",
+      "date_checked": "2026-12-08",
+      "limits": "Unsourced vendor-style number. Keep the account updater as a recommended step, but drop the percentage."
+    },
+    {
+      "claim": "Report 02: best-in-class four-layer dunning stacks push recovery to 70-85% and add ~10% ARR.",
+      "verdict": "uncertain",
+      "correct_statement": "No original found for 70-85% or +10% ARR. Nearest vendor statements: Churnkey says its three methods 'recovered 70% of all involuntary churn detected' (its own customers). Stripe says its Billing recovery tools recovered over $6.5B in 2024. Neither is an independent benchmark, and neither matches 70-85% best-in-class.",
+      "source_url": "https://churnkey.co/blog/involuntary-churn-benchmarks",
+      "source_type": "vendor_blog",
+      "published": "undated",
+      "date_checked": "2026-12-08",
+      "limits": "Vendor self-reported results with selection bias. Not usable as a target."
+    },
+    {
+      "claim": "Report 02 cancel-flow and compliance matrix: Colorado SB25-145 requires a prominent direct Cancel button whenever a save offer is shown; in force. (Brief asked whether the right bill might be HB25-1090.)",
+      "verdict": "verified",
+      "correct_statement": "SB25-145 is the right bill. Title: 'Online Cancellation of Automatic Renewal Contracts' (Sen. Kipp; Reps. Lindsay, Zokaie). Signed 2025-06-03, Session Laws 2025 ch. 368. It amends C.R.S. 6-1-732: amends (1)(d), repeals and reenacts (2)(d), and adds (1)(d.7) 'one-step online cancellation', (2.5) and (7). Online sign-up requires online cancellation. Other sign-ups require an online cancellation link or an in-person mechanism. A business 'may display a discounted offer, a retention benefit, or information regarding the effects of cancellation' only 'if the business simultaneously displays a prominently located and continuously proximate direct link to cancel'. The AG may adopt rules. Effective dates: most of the act took effect 2025-08-06 (90 days after sine die). The amended 'consumer' definition in (1)(d), which widens it from an individual buying for personal purposes to any 'person' (so business buyers are covered), took effect 2026-02-16. Section 2(2): applies to contracts offered or renewed on or after the applicable effective date. No HB25-1090 auto-renewal bill was found.",
+      "source_url": "https://leg.colorado.gov/bills/SB25-145",
+      "source_type": "primary_law",
+      "published": "signed 2025-06-03; effective 2025-08-06 and 2026-02-16",
+      "date_checked": "2026-12-08",
+      "limits": "Enrolled text read from the legislature's signature-ready PDF (https://s3.us-west-2.amazonaws.com/beta.leg.colorado.gov/684bbf8c3ecb1832b3160a9c420e903f); its strike-through formatting was not visible. Signature and chapter confirmed on the bill page. Not checked: how it applies when Apple or Google is the merchant of record."
+    },
+    {
+      "claim": "Report 02: dunning uses 'transactional emails'; win-back sequences are separate marketing touches. Question: is a payment-failure email transactional under CAN-SPAM, and what applies to win-back email?",
+      "verdict": "verified",
+      "correct_statement": "CAN-SPAM, 15 U.S.C. 7702(17)(A)(iii) says a 'transactional or relationship message' includes one whose primary purpose is notification concerning 'a change in the terms or features of' or 'a change in the recipient's standing or status with respect to' a subscription or comparable ongoing relationship. A pure failed-payment or card-update notice is therefore transactional and exempt from the commercial-message rules (7702(2)(B)), apart from the ban on false or misleading routing information. Under 16 CFR 316.3(a)(2), a mixed message is commercial if the subject line would lead a reasonable recipient to see it as an ad, or if the transactional content does not appear 'in whole or in substantial part, at the beginning of the body'. A win-back email to a lapsed customer promotes a product, so it is a commercial message. It needs a working opt-out, a valid postal address and identification as an ad, and opt-outs must be honored within 10 business days (15 U.S.C. 7704(a)(3)-(5)). CAN-SPAM is opt-out, so it needs no prior consent.",
+      "source_url": "https://www.law.cornell.edu/uscode/text/15/7702",
+      "source_type": "primary_law",
+      "published": "enacted 2003-12-16; effective 2004-01-01; 16 CFR 316.3 adopted 2005",
+      "date_checked": "2026-12-08",
+      "limits": "Section 7704 details summarized from the statute's structure; only 7702 and 316.3 were quoted. A discount banner placed at the top of a dunning email can turn it commercial. State laws, and email outside the US, are not covered here."
+    },
+    {
+      "claim": "Report 02: dunning pairs email with SMS; win-back layers 'opted-in SMS' for top LTV segments. Question: TCPA consent for texts.",
+      "verdict": "verified",
+      "correct_statement": "Under the TCPA rules (47 CFR 64.1200), texts count as calls. (a)(2): autodialed or prerecorded/artificial-voice calls (including texts) that include an advertisement or are telemarketing need the 'prior express written consent' of the called party. (f)(9) defines this as a signed written agreement (e-sign allowed) that clearly authorizes the seller, and it cannot be a condition of purchase. (a)(1)(iii): non-marketing (informational) autodialed texts to mobiles need 'prior express consent', which can be oral or implied by giving the number for that purpose. Revocation: consent may be revoked 'by any reasonable means' and must be honored within a reasonable time 'not to exceed ten business days' (a)(10)-(11). A single confirmation text within 5 minutes is presumed allowed (a)(12). The FCC's 'one-to-one consent' rule was vacated by the Eleventh Circuit in Insurance Marketing Coalition v. FCC, No. 24-10277 (2025-01-24). So a failed-payment text is informational and needs prior express consent. A win-back offer text is telemarketing and needs prior express written consent.",
+      "source_url": "https://www.law.cornell.edu/cfr/text/47/64.1200",
+      "source_type": "primary_law",
+      "published": "47 CFR 64.1200 current (latest amendment cited 91 FR 67219, 2026-10-26); written-consent rule effective 2013-10-16",
+      "date_checked": "2026-12-08",
+      "limits": "LII copy of the CFR (eCFR blocked automated access). The one-to-one vacatur is confirmed through law-firm summaries, not the slip opinion. Whether a given texting platform counts as an autodialer (Facebook v. Duguid, 2021) is fact-specific. State mini-TCPA laws (e.g. Florida, Oklahoma) are not covered."
+    },
+    {
+      "claim": "Report 02 win-back and push sections: EU rules for marketing email/push. Question: ePrivacy Art. 13 and GDPR for win-back messages.",
+      "verdict": "verified",
+      "correct_statement": "Directive 2002/58/EC as amended by 2009/136/EC, Art. 13(1): use of 'electronic mail for the purposes of direct marketing may be allowed only in respect of subscribers or users who have given their prior consent'. Art. 13(2) soft opt-in: a business that got a customer's email address 'in the context of the sale of a product or a service' may market 'its own similar products or services' if the customer was given a free, easy chance to object at collection 'and on the occasion of each message'. Art. 2(h) defines electronic mail as any text, voice, sound or image message sent over a public communications network that can be stored until collected (this covers SMS). A win-back email to a former paying subscriber can rely on the soft opt-in only for the same or a similar product, and only if the opt-out was offered at signup. Otherwise it needs consent. GDPR Art. 21(2)-(3) gives an absolute right to object to direct marketing, after which processing for that purpose must stop. A pure payment-failure notice is not direct marketing.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02002L0058-20091219",
+      "source_type": "primary_law",
+      "published": "Directive 2002/58/EC (2002-07-31); consolidated 2009-12-19; GDPR applies from 2018-05-25",
+      "date_checked": "2026-12-08",
+      "limits": "Implemented by national laws that vary (e.g. how long the soft opt-in lasts after a customer leaves). Whether app push notifications count as 'electronic mail' under Art. 2(h) is not settled in the directive. Treat marketing push as needing OS permission plus GDPR-compliant opt-out, and check national guidance. GDPR Art. 21 cited from the regulation, not re-opened."
+    },
+    {
+      "claim": "Question: UK PECR rules for win-back and dunning messages; is a payment-failure notice direct marketing?",
+      "verdict": "verified",
+      "correct_statement": "PECR (SI 2003/2426) reg. 22(2) bars unsolicited direct marketing by electronic mail (email/SMS) unless the recipient has consented. Reg. 22(3) soft opt-in requires all of: contact details obtained 'in the course of the sale or negotiations for the sale' to that recipient; marketing of the sender's 'similar products and services only'; and a simple means of refusal at collection and in every message. The Data (Use and Access) Act 2025 s.114 added reg. 22(3A), a soft opt-in for charities, in force 2026-02-05 (SI 2026/82). ICO guidance says service messages sent for purely administrative or customer-service purposes, containing no advertising, are not direct marketing. A message that contains any promotional element is treated as direct marketing even if that is not its main purpose. This is stricter than the CAN-SPAM primary-purpose test: a UK dunning email that adds a discount or upsell becomes marketing.",
+      "source_url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22",
+      "source_type": "primary_law",
+      "published": "PECR in force 2003-12-11; reg. 22(3A) in force 2026-02-05",
+      "date_checked": "2026-12-08",
+      "limits": "ICO pages returned HTTP 403 to automated fetch, so the ICO wording comes from search-result excerpts of ico.org.uk 'identify direct marketing' and the 'Guide to PECR'. Commencement of the DUAA increase to PECR fines was not checked."
+    },
+    {
+      "claim": "Earlier results and report 02 gamification context: UK Children's Code Standard 13 (nudge techniques) bans streaks or engagement nudges for children.",
+      "verdict": "corrected",
+      "correct_statement": "Standard 13's headline is about data and privacy nudges, not engagement as such. Providers should not use nudge techniques to lead or encourage children to provide unnecessary personal data or to weaken or turn off their privacy protections. It also bars nudging children to misstate their age, and it encourages pro-wellbeing nudges such as prompts to take breaks. Streaks and reward loops are not named in the headline. Their treatment (likely under Standard 5, 'detrimental use of data') could not be confirmed because the ICO site blocked automated access. The code is a statutory code under DPA 2018 s.123. It took effect on 2 September 2020 with compliance expected from 2 September 2021. Courts and the ICO must take it into account (s.127).",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/13-nudge-techniques/",
+      "source_type": "primary_policy",
+      "published": "code in force 2020-09-02 (transition to 2021-09-02)",
+      "date_checked": "2026-12-08",
+      "limits": "Headline wording taken from search excerpts of the ICO page (403 on direct fetch). Status and dates are from memory of the statute, not re-opened. Applies to online services likely to be accessed by under-18s in the UK."
+    },
+    {
+      "claim": "Minors / notifications: COPPA restricts push notifications or streak prompts that encourage children's engagement.",
+      "verdict": "corrected",
+      "correct_statement": "The amended COPPA Rule (90 FR 16918, 2025-04-22) is effective 2025-06-23, with compliance required by 2026-04-22. The FTC had proposed barring operators from using the 'support for internal operations' exception for persistent identifiers 'in connection with processes that encourage or prompt use of a website or online service'. It did not adopt this: 'the Commission is persuaded that adding ... [this] to the use restriction as proposed is overly broad and would constrain beneficial prompts and notifications'. It added that it 'may pursue enforcement under section 5 of the FTC Act' against practices that maximize children's engagement. So COPPA has no specific push or streak rule. Engagement prompts are legal only if the underlying data collection follows COPPA (verifiable parental consent, or a valid exception). Unfair engagement practices remain open to FTC Section 5 enforcement.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm",
+      "source_type": "primary_law",
+      "published": "published 2025-04-22; effective 2025-06-23; compliance 2026-04-22",
+      "date_checked": "2026-12-08",
+      "limits": "Covers operators of services directed to children under 13, or with actual knowledge of collecting from them. Commenters cited educational 'streaks' as examples; the FTC did not rule on streaks specifically."
+    },
+    {
+      "claim": "Minors: EU DSA Art. 28 and streaks/notification rules for children.",
+      "verdict": "verified",
+      "correct_statement": "DSA Art. 28(1): 'Providers of online platforms accessible to minors shall put in place appropriate and proportionate measures to ensure a high level of privacy, safety, and security of minors'. Art. 28(2) bans profiling-based ads when the provider is aware with reasonable certainty that the user is a minor. The Commission's Art. 28 guidelines (adopted 2025-07-02, published OJ C/2025/5519 on 2025-10-10) recommend, at para. 57(b), that push notifications be 'turned off by default and ... always off during core sleep hours', that autoplay be off, and that features which may contribute to excessive use (likes counts, streaks, read receipts) be turned off by default. Para. 61(b) says minors should 'not [be] exposed to persuasive design features that are aimed predominantly at engagement', including 'notifications artificially timed to regain minors' attention'. The guidelines are a 'significant and meaningful benchmark' the Commission will use. Following them does not by itself prove compliance, and only the CJEU gives authoritative interpretation. Under para. 8, Art. 28(1) does not apply to micro or small enterprises unless designated a VLOP.",
+      "source_url": "https://eur-lex.europa.eu/eli/C/2025/5519/oj/eng",
+      "source_type": "primary_policy",
+      "published": "guidelines OJ 2025-10-10; DSA Art. 28 applies from 2024-02-17",
+      "date_checked": "2026-12-08",
+      "limits": "Applies only to online platforms (hosting plus public dissemination of user content), not to every app. The streaks wording in para. 57(b)(viii) was garbled in the fetched text, but the feature list is confirmed. Soft law."
+    },
+    {
+      "claim": "Earlier results / report context: California Age-Appropriate Design Code (AB 2273) applies to streaks and dark patterns for minors; its status needs checking (it has been enjoined).",
+      "verdict": "corrected",
+      "correct_statement": "NetChoice v. Bonta, 9th Cir. No. 25-2366, filed 2026-03-12 (reported at 170 F.4th 744). The court affirmed the preliminary injunction only as to Cal. Civ. Code 1798.99.31(b)(1)-(4) (data use restrictions) and 1798.99.31(b)(7) (the dark-patterns restriction: using dark patterns to lead or encourage children to provide data or act against their well-being), on vagueness grounds. It vacated the rest: the whole-statute injunction, the coverage definition and the age-estimation requirement. It remanded on whether the notice-and-cure provision is severable. Since that ruling, the CAADCA's dark-patterns ban remains blocked, while other provisions (for example coverage, age estimation, default privacy settings) are no longer enjoined by this order. The DPIA and harmful-content provisions were enjoined earlier, in NetChoice I (113 F.4th 1101, 2024). Status after remand was not found.",
+      "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/03/12/25-2366.pdf",
+      "source_type": "court_record",
+      "published": "2026-03-12",
+      "date_checked": "2026-12-08",
+      "limits": "District-court action after remand, any rehearing or cert petition, and the mandate date were not checked. Treat as unsettled and check the docket before relying on it."
+    },
+    {
+      "claim": "Report 02 compliance matrix lists 'DSA Art. 25' and 'DSA dark-pattern bans' under EU subscription rules, as binding on any app's cancel flow.",
+      "verdict": "corrected",
+      "correct_statement": "DSA Art. 25(1): 'Providers of online platforms shall not design, organise or operate their online interfaces in a way that deceives or manipulates the recipients of their service' or otherwise materially distorts or impairs their free and informed decisions. Scope: only providers of 'online platforms', which Art. 3(i) defines as 'a hosting service that, at the request of a recipient of the service, stores and disseminates information to the public'. Art. 19(1) exempts micro and small enterprises from this Section. Art. 25(2): the ban 'shall not apply to practices covered by Directive 2005/29/EC or Regulation (EU) 2016/679'. Art. 25(3) lets the Commission issue guidelines, e.g. on making termination harder than subscribing. Applies from 2024-02-17. A typical subscription app (fitness, meditation, AI tool) with no public user content is not an online platform. Even on platforms, dark patterns in a B2C cancel flow are mainly covered by the UCPD (2005/29/EC) and the Consumer Rights Directive Art. 11a, not DSA Art. 25.",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065",
+      "source_type": "primary_law",
+      "published": "Regulation (EU) 2022/2065, OJ 2022-10-27; applies from 2024-02-17",
+      "date_checked": "2026-12-08",
+      "limits": "Art. 93 application date from memory of the regulation, not re-quoted. Whether an app with community or user-generated features counts as an online platform is a case-by-case question."
+    }
+  ],
+  "contradictions": [
+    "RevenueCat 2026 report contradicts itself: the headline card says 31% (Play) vs 14% (App Store), but the chart and chapter text say 32.2% vs 15.2%, and RevenueCat's 2026-04-02 blog says 32.3% vs 15.2%. Report 02's 'App Store down from 15.1%' is wrong against the chart (15.1% to 15.2%).",
+    "Report 02 calls 22% an average 'across Stripe SaaS businesses' and lists 15% for AI SaaS as Stripe data. The relay source (Churnkey) shows 22% is Stripe's SaaS category, and 15% AI is Churnkey's own figure (16% elsewhere in the same article).",
+    "Report 02 says '$129 billion in 2025 subscription losses'. Recurly's source is a 2024 projection based on its customers' 8.6% revenue lift, not measured losses.",
+    "Report 02 says 'smart retries lift recovery ~25%'. Stripe's 25% is the share of lapsed subscriptions caused by payment failure.",
+    "Baremetrics' 29.4% (charges that entered email dunning, Q3 2026) and the claimed Recurly 47.6% (all invoices in dunning) use different denominators and must not be ranked against each other. Report 02 does note this.",
+    "Brief suspected Colorado's law might be HB25-1090. The legislature's page confirms SB25-145 (C.R.S. 6-1-732) is the online-cancellation and save-offer law. Report 02 is right on the bill but gives no dates: 2025-08-06 for most provisions, 2026-02-16 for the business-buyer 'consumer' definition.",
+    "US vs UK on mixed dunning emails: CAN-SPAM keeps a message transactional if transactional content leads the body and the subject line is not promotional (16 CFR 316.3(a)(2)). The ICO treats any promotional element as direct marketing. One template cannot serve both markets if it carries an offer.",
+    "Report 02 compliance matrix and several emotional-design and onboarding-v2 results treat DSA Art. 25 as binding on any app. Art. 25 binds only online platforms (not micro or small ones), and Art. 25(2) defers to the UCPD and GDPR.",
+    "Earlier results (emotional-design/Ethical_Persuasion_Boundary.json etc.) cite UK Children's Code Standard 13 as covering streaks. The standard's headline is about nudging children to give data or weaken privacy. Treatment of streaks and reward loops is unconfirmed.",
+    "Earlier results cite the California AADC as live law on dark patterns for minors. The Ninth Circuit (2026-03-12) kept exactly the dark-patterns and data-use provisions enjoined and lifted the rest."
+  ],
+  "practical_effect": [
+    "When the skill cites a mobile billing-error share, use RevenueCat 2026 chart values (Google Play 32.2%, App Store 15.2% of cancellations; data year 2025; 115k RevenueCat apps), then check that the 31%/14% headline is not quoted as a separate figure.",
+    "When a user asks for dunning-recovery benchmarks, give Baremetrics Q3 2026 (median 29.4%, IQR 16.0-47.5%, Stripe/Braintree SaaS) with its denominator, mark 47.6%, 70-85%, +25% smart-retry and 20% card-updater figures as unsourced, then check that no blended 'best-in-class' target is shown.",
+    "When the skill measures email dunning impact, ask for recoveries before the first email and for a holdout. Then check that pre-email recoveries (about 17% in Baremetrics' sample) are excluded from email credit.",
+    "When drafting a failed-payment email for US users, keep it purely about the payment or status change with the update link first and a non-promotional subject line. Then check that any discount or upsell sits below the transactional content (16 CFR 316.3(a)(2)), or send it separately with an unsubscribe link.",
+    "When drafting a failed-payment email for UK/EU users, remove all promotional content. Then check that any win-back offer goes as a separate marketing message with consent, or a valid soft opt-in (same seller, similar product, opt-out offered at signup and in each message).",
+    "When adding SMS, ask whether the text is informational (payment failed: prior express consent) or promotional (win-back offer: prior express written consent, not a purchase condition). Then check that STOP and any reasonable revocation is honored within 10 business days.",
+    "When adding cancel-flow save offers for Colorado (and California) users, show a prominently located, continuously proximate direct cancel link on every offer screen. Then check that online sign-ups can cancel online in one step (C.R.S. 6-1-732, in force 2025-08-06; business buyers covered from 2026-02-16).",
+    "When the app has under-18 users, ask whether it is an EU online platform (public user content) and whether it targets UK children. Then default push notifications and streaks off for minors on EU platforms (Art. 28 guidelines), avoid notifications timed to pull minors back, and check that no nudge pushes children to share data or weaken privacy (ICO Standard 13).",
+    "When the skill cites EU dark-pattern law for a subscription cancel flow, cite the UCPD and CRD Art. 11a. Cite DSA Art. 25 only if the app is a non-micro/small online platform."
+  ],
+  "skill_section_affected": "references/benchmarks.md (involuntary churn and recovery numbers); dunning route (email/SMS templates, attribution and holdout); win-back route (consent gating); cancel-flow route (Colorado save-offer rule); notification and gamification routes (minors: DSA Art. 28 guidelines, ICO Standard 13, COPPA, CA AADC status); references/law.md (DSA Art. 25 scope, CAN-SPAM, TCPA, ePrivacy, PECR).",
+  "gaps": [
+    "Stripe's churn-benchmarks guide is gated by a lead form. The 22% SaaS figure was read only through Churnkey's relay.",
+    "No Recurly primary page with 47.6% was found. Recurly benchmark values sit inside its logged-in dashboard.",
+    "No original found for 20-40% involuntary share, 70-85% best-in-class, +10% ARR, +25% smart retries, or 20% card-updater recovery.",
+    "ICO pages (Children's Code Standard 13, direct-marketing guidance) returned HTTP 403. Wording comes from search excerpts. Streaks and reward-loop guidance in the code is unconfirmed.",
+    "Not checked: CA AADC status after the March 2026 remand (district court, rehearing, cert).",
+    "Not checked: whether app push notifications count as 'electronic mail' under ePrivacy Art. 2(h) or PECR (no primary ruling found).",
+    "Not checked: state mini-TCPA laws (e.g. Florida, Oklahoma) and state email laws.",
+    "Not checked: how Colorado and other US auto-renewal laws apply when Apple or Google is merchant of record."
+  ],
+  "uncertain": []
+}

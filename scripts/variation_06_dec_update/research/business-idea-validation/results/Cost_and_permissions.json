@@ -1,0 +1,30 @@
+{
+  "evidence": [
+    {
+      "checked": "2026-12-10",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "finding": "Managed runtime policy distinguishes interactive work from unrelated web services. Some restrictions depend on a positive compute balance."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://docs.runpod.io/serverless/pricing",
+      "finding": "Startup, execution and idle time affect worker charges."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md",
+      "finding": "The model license treats use of weights and use of outputs separately."
+    },
+    {
+      "checked": "2026-12-10",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/veo/3-1-generate?hl=en",
+      "finding": "Model-specific clip durations can increase purchased seconds beyond the edit length."
+    },
+    "[uncertain] No provider access, price paid, rights or job acceptance rate was measured."
+  ],
+  "prompt_change": "Compare costs per accepted delivery with matched quality, billed durations, labor and incremental overhead. Check intended use against exact terms.",
+  "acceptance_case": "An assumed $0.10 per second times 60 seconds times 1.8 costs $10.80 before other costs.",
+  "uncertain": [
+    "evidence"
+  ]
+}

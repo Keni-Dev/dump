@@ -1,0 +1,161 @@
+{
+ "item_name": "Paid ads basics (Apple Ads, Meta, TikTok)",
+ "decision_supported": "Which paid-ads rules and benchmark numbers are safe to put into a launch/growth skill for an indie subscription app, and which must be labelled as vendor claims or dropped.",
+ "claims": [
+  {
+   "claim": "Apple Search Ads was renamed Apple Ads in April 2025.",
+   "verdict": "verified",
+   "correct_statement": "Apple's own news page lists 'Apple Search Ads is now Apple Ads' dated 14 April 2025; reason given: offerings extend beyond search.",
+   "source_url": "https://ads.apple.com/news",
+   "source_type": "primary_policy",
+   "published": "2025-04-14",
+   "date_checked": "2026-12-11",
+   "limits": "Platform fact. Naming only; no performance meaning."
+  },
+  {
+   "claim": "Apple added a second ad slot on search results, dated 3 March (one source) vs 25 March 2026 (another).",
+   "verdict": "corrected",
+   "correct_statement": "Apple's news page (17 Dec 2025) says ads will be added further down search results from early 2026. Apple's email to developers, as reported by MacRumors, set 3 March 2026 (UK and Japan first; other markets such as the US by end of March; iOS/iPadOS 26.2+) and says multiple slots further down. AppTweak says up to two ads per query and that advertisers cannot bid per slot. I found no source for 25 March as a start date; it is likely a later market date or a confusion. 'Second slot' is a simplification; Apple's wording is 'multiple slots further down'. The +44.9% impressions / +35.8% installs figures were NOT on the AppTweak page I opened.",
+   "source_url": "https://ads.apple.com/news",
+   "source_type": "primary_policy",
+   "published": "2025-12-17",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. 3 March date comes from MacRumors quoting Apple's email (secondary); AppTweak (vendor blog) agrees. Did not open Apple's email itself. Rollout was phased by market."
+  },
+  {
+   "claim": "Maximize Conversions replaced the CPA cap (Feb 2026).",
+   "verdict": "corrected",
+   "correct_statement": "Apple announced Maximize Conversions on 25 Feb 2026 and API 5.5 (Feb 2026) added it as a new bid strategy; you switch between manual (default) and Maximize Conversions. Apple's help page frames target CPA as an AVERAGE goal (daily CPA may be over or under), not a cap; it requires an automated ad group with Search Match that cannot be turned off; search results only. Apple's pages do not say it 'replaces' a CPA cap or CPA goal. Manual bidding still exists.",
+   "source_url": "https://ads.apple.com/app-store/help/campaigns/0095-maximize-conversions",
+   "source_type": "primary_policy",
+   "published": "2026-02-25",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Whether older CPA-goal settings were removed elsewhere was not confirmed."
+  },
+  {
+   "claim": "AdServices returns attribution=false for age/gender-targeted campaigns from 2026-09-01.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's AdServices changelog says: 'September, 2026 - Attribution payload will return attribution = false for campaigns using age or gender targeting.' Apple gives only the month. The 1 September day comes from AppsFlyer/Singular bulletins (search summaries; AppsFlyer page returned 403, not opened). Date is now past (today 2026-12-11), so the behaviour should be live.",
+   "source_url": "https://developer.apple.com/documentation/adservices/changelog.md",
+   "source_type": "primary_policy",
+   "published": "2026-09",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Exact day unverified in Apple's own text. Apple's changelog says 'campaigns'; reports say 'ad groups'."
+  },
+  {
+   "claim": "65% of App Store downloads follow a search.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's own Advanced page says 'Almost 65% of downloads happen directly after a search.' It is Apple's marketing claim with no stated sample or year; AppTweak repeats it without a source. Treat as 'almost 65%, per Apple', not a measured benchmark.",
+   "source_url": "https://ads.apple.com/app-store/advanced",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Company claim (Apple marketing). No method disclosed."
+  },
+  {
+   "claim": "78% of search volume from users with Personalized Ads off (iOS 17+); attributed in the report to SplitMetrics.",
+   "verdict": "verified",
+   "correct_statement": "Apple's help page states '78 percent of App Store iOS 17 and later search volume came from devices with Personalized Ads turned off' (FY24, all countries serving Apple ads). Apple also states age or gender refinements automatically exclude customers with Personalized Ads off. The original is Apple, not SplitMetrics (SplitMetrics page I opened does not contain it). Earlier version of the stat: 78% for iOS 15 in Q1 2022 (MacRumors).",
+   "source_url": "https://ads.apple.com/app-store/help/ad-groups/0021-modify-audience-settings",
+   "source_type": "primary_policy",
+   "published": "FY24 data",
+   "date_checked": "2026-12-11",
+   "limits": "Platform data, Apple-reported, FY24, iOS/iPadOS 17+. Search volume share, not user share."
+  },
+  {
+   "claim": "AppTweak Apple Ads medians: Brand CPI 2.84, 73.5% CR, 25.3% TTR; Discovery CPI 3.10, CPT 1.16, 44.5% CR; Generic CPI 5.31.",
+   "verdict": "verified",
+   "correct_statement": "AppTweak lists these for its 'Apps' (non-games) U.S. search results columns: Brand CPI $2.84, CR 73.5%, TTR 25.3%; Discovery CPI $3.10, CPT $1.16, CR 44.5%; Generic CPI $5.31. Sample: ~2,800 U.S. advertisers, Jan-Dec 2025, medians across monthly app/campaign rows, not spend-weighted. Separate Campaign Manager set (~3,500 apps, 50,000 campaigns, ~$1B, 38 countries, 2025): global CPT $0.92, CPI $1.80, CR 56%, TTR 7.40%; U.S. CPT $1.91, CPI $4.06. Do not mix the two sets. 'Apps' is the label; report calls it non-gaming.",
+   "source_url": "https://www.apptweak.com/en/aso-blog/apple-ads-benchmarks",
+   "source_type": "original_benchmark_report",
+   "published": "2026-08-19",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor benchmark (medians, 2025 data). Not a target. Page shows 2026-08-19 date."
+  },
+  {
+   "claim": "Meta removed attribution windows in Jan 2026; report says 28-day click and 7/28-day view were deprecated, defaulting to 7-day click / 1-day view.",
+   "verdict": "corrected",
+   "correct_statement": "Meta's developer blog: from 12 Jan 2026 the Ads Insights API no longer returns 7d_view and 28d_view via action_attribution_windows. Remaining: 1d_click, 7d_click, 28d_click, 1d_ev (engaged view), 1d_view, plus default windows from the advertiser's attribution setting. 28-day click was NOT removed. This is an API reporting change; it does not by itself change the 7d click/1d view Ads Manager default. Meta's 2026 out-of-cycle changelog page had no entry on this.",
+   "source_url": "https://developers.facebook.com/blog/post/2025/10/16/ads-insights-api-metric-availability-updates/",
+   "source_type": "primary_policy",
+   "published": "2025-10-16",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule for the Insights API only. 'Link clicks only' (Mar 2026) and 'default 7d click/1d view fallback on non-opted iOS' were not checked."
+  },
+  {
+   "claim": "Meta Value Rules (launched June 2025) with age multipliers: 18-24 -30%, 25-34 -15%, 35-44 0%, 45+ +20%.",
+   "verdict": "corrected",
+   "correct_statement": "Meta's developer docs: Value Rules let you raise or lower bids by age, gender, OS, device, location, audience labels, select placements and conversion locations. Range: increase 1% to 1000%, decrease 1% to 90%; 6 rule sets per account, 10 rules per set, 4 criteria per rule; works with LOWEST_COST_WITHOUT_CAP and COST_CAP. The docs give no launch date (June 2025 comes from Social Media Today via search, not opened). The specific -30/-15/0/+20 numbers are an ePPC practitioner example (not opened), not Meta guidance.",
+   "source_url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/bidding/value-rules.md",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule for the mechanism; multiplier numbers are practitioner opinion, not evidence. Not tested for Advantage+ App campaigns specifically."
+  },
+  {
+   "claim": "Meta CAPI dedup needs byte-identical event_id plus event_name within ~120 ms; unmatched IDs double-count and overreport ROAS 30-50%.",
+   "verdict": "corrected",
+   "correct_statement": "Meta docs: dedup matches Pixel eventID to server event_id AND Pixel event to server event_name; duplicates are discarded only if they arrive within 48 hours of the first event with that key. The page does not require 'byte-identical' content and mentions no 120 ms window. A fallback method matches event_name plus fbp and/or external_id, with browser event first. The 30-50% overreport figure has no primary source.",
+   "source_url": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Overreport percentage is unsourced."
+  },
+  {
+   "claim": "TikTok Spark Ads authorization codes last 30/60/365 days.",
+   "verdict": "uncertain",
+   "correct_statement": "TikTok help (Content Suite page, opened) says 'All Spark authorization requests are defaulted to 365 days.' Search summaries of TikTok pages list 7, 30, 60 or 365 days for creator-generated codes (7 included; report omits 7) and the Business API lists 7/30/60/180/365 with default 30, but the pages I opened (spark-ads-creation-guide, Ads Manager PDF, API doc) did not show the full list. Only the 365-day default is confirmed by an opened source.",
+   "source_url": "https://ads.tiktok.com/help/article/how-to-use-content-suite-to-create-and-launch-spark-ads",
+   "source_type": "primary_policy",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule, partly unverified. Options may differ by flow (code vs Content Suite vs brand tag vs Business Center)."
+  },
+  {
+   "claim": "TikTok Spark Ads give '69% more conversions, 30-40% lower CPA' (used in the launch kit).",
+   "verdict": "uncertain",
+   "correct_statement": "No TikTok source found. 69% higher conversion rate and 37% lower CPA appear on agency blogs (Stack Influence, Aspire) with no named study (search summaries, not opened). TikTok's own Spark Ads page lists per-brand case results (e.g. Puy du Fou -79% CPA, Merit America -45% cost per application) that are not 69%/30-40%. Launch kit states '69% more conversions' and '30-40% lower CPA'; treat as unsourced.",
+   "source_url": "https://ads.tiktok.com/business/en-US/inspiration/solution/Spark%20Ads",
+   "source_type": "vendor_blog",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor marketing claim / survivor stories, not a causal estimate or target."
+  },
+  {
+   "claim": "Meta Advantage+ needs 6-10 (08a), 8-12 (07) or 15-25 (08b) distinct creative concepts.",
+   "verdict": "uncertain",
+   "correct_statement": "Meta publishes no official concept count that I could find. Practitioner sources disagree (4-6, 10-20, 'no fixed quota'). The three report numbers contradict each other. Only a rule of 'distinct concepts, not minor variants' is defensible.",
+   "source_url": "https://www.adexchanger.com/data-driven-thinking/what-metas-andromeda-update-actually-changes-and-what-it-doesnt/",
+   "source_type": "secondary_summary",
+   "published": "undated",
+   "date_checked": "2026-12-11",
+   "limits": "Practitioner opinion. I did not open Meta Business Help for this; absence of an official number is from search only."
+  },
+  {
+   "claim": "Adapty Apple Ads: $1,000 buys 65 payers in Brazil vs 15 in US; 14x geo swing; 2.1x paid conversion vs other paid; search-matched paywalls +82% D92 ROAS; CPPs +23% installs.",
+   "verdict": "corrected",
+   "correct_statement": "Adapty (8,000+ apps, 1M+ ad groups, 90 countries, Apple Ads run through Adapty in 2025): 65 vs 15 payers per $1,000 confirmed as headline, statistic type not stated. '14x' is a cost-per-TAP gap (US $1.576 vs Algeria $0.11), not cost-per-payer (map range $13.14 to $362.55 is ~28x). Install-to-paid 1.92% vs 0.91% (2.1x); install-to-trial 3.66% vs 1.45% (2.5x); 'other paid' undefined. The 82% D92 ROAS is stated but the two stage lifts shown (+41.5%, +24%) compound to ~75%, so 82% rests on unshown data. CPP: 62 vs ~76 installs per 1,000 impressions (~+23%). Adapty labels only median CPI $0.51 and median CR 62% as medians.",
+   "source_url": "https://adapty.io/apple-ads-for-subscription-apps/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 (July 2026 per press; page undated)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor benchmark of Adapty customers; correlation, not causal; not a target."
+  },
+  {
+   "claim": "Meta cost per payer by optimization event (Adapty): Subscribe $42.77 vs Start Trial $57.32; D7 ROAS 75% vs 45%.",
+   "verdict": "verified",
+   "correct_statement": "Adapty Q3 2026 Meta Ads report: medians of ~5K Adapty subscription apps, 45 countries, July-Sept 2026. Cost per paying user: Subscribe $42.77, Start Trial $57.32, Purchase $82.23. D7 ROAS (gross revenue in first 7 days / spend, D7 install cohorts): 75%, 45%, 34%. Trials converting after day 7 and renewals excluded, so Start Trial is penalized by the cohort window. FunnelFox figures were not opened; no verdict.",
+   "source_url": "https://adapty.io/meta-ads-benchmarks/",
+   "source_type": "original_benchmark_report",
+   "published": "2026 Q3",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor benchmark, correlation (apps choosing events differ); not a target or promise."
+  }
+ ],
+ "contradictions": "(1) /Users/keni/Downloads/MAIN PROMPTSSSS/master-prompts/launch/00_INDEX.md and 00_INDEX.draft.md (Spark Ads box, ~line 85) state 'TikTok Spark Ads (69% more conversions, 30-40% lower CPA)'; no TikTok source supports it (agency blogs say 69% and 37%; TikTok's own case studies show different per-brand numbers). (2) Launch kit still calls the product 'Apple Search Ads' (00_INDEX.md, 01_launch_strategy.md); Apple renamed it Apple Ads on 2025-04-14 (naming only, low risk). (3) Reports disagree among themselves: second-slot date 3 March (07) vs 25 March (08a); Meta concept count 6-10 (08a) vs 8-12 (07) vs 15-25 (08b). (4) 07 attributes the 78% stat to SplitMetrics and iOS 17; original is Apple's help page (FY24); the SplitMetrics page I opened lacks it. (5) 07 says Meta deprecated 28-day click; Meta's own post keeps 28d_click. (6) 07 says '14x' for cost-per-payer; Adapty's 14x is cost per tap. (7) 07 says Maximize Conversions 'replaced' CPA caps; Apple's pages describe it as an added strategy with an average CPA target, manual bidding remains. (8) 08a says age/gender filters return zero attribution 'effective Sep 1, 2026'; Apple's changelog gives only 'September, 2026'. The launch kit also tells founders Apple Search Ads exact-match '$66/wk' and a 'search-suggestion-slot hijack' (Adam Lyttle founder claim); not checked here.",
+ "practical_effect": "When a rule mentions Apple Ads age or gender targeting, ask for the campaign's audience setting (should be all eligible users) or take the action 'leave age/gender open', then check that the AdServices attribution payload returns attribution=true (it returns false for age/gender campaigns from September 2026) and that reach is not cut by Personalized Ads off (78% of iOS 17+ search volume, Apple FY24). When a rule cites a date for the extra search ad slots, say 'rolled out in phases from 3 March 2026 (UK, Japan first; others by end of March)' and do not cite 25 March, then check against Apple's news page. When a rule suggests Maximize Conversions, describe target CPA as an average goal requiring Search Match, search results only, and keep manual CPT as the alternative, then check actual CPA weekly. When a Meta report reads from the Insights API, ask for the attribution windows requested (7d_view and 28d_view return nothing since 12 Jan 2026, 28d_click still works), then check totals against Ads Manager. When Pixel and CAPI both send the same event, ask for identical event_id and event_name on both, within 48 hours, then check Events Manager for deduplication; do not quote '120 ms' or '30-50% overreport'. When using Value Rules, state the allowed range (-90% to +1000%) and treat any age multipliers as the founder's own test hypothesis, then check cost per payer by cohort. When a plan quotes any Apple Ads, Meta or Adapty benchmark, ask for the sample, year and median/average, label it 'vendor benchmark', and never turn it into a target. When a plan quotes '65% of downloads follow a search', write 'almost 65%, per Apple's marketing', then check no method is implied. When a plan quotes 'Spark Ads 69% more conversions, 30-40% lower CPA', remove it or mark it 'unsourced'. When a creator grants Spark Ads rights, ask for the authorization length chosen (365 days is the Content Suite default) and its end date, then check it outlasts the campaign. When a plan states a Meta concept count, say 'distinct concepts; no official number'.",
+ "skill_section_affected": "Launch kit paid-channel section (00_INDEX Spark Ads box, 04_publicity_outreach Spark Ads, 01_launch_strategy Apple Search Ads steps); a paid-ads reference with Apple Ads, Meta and TikTok platform rules; benchmark table must carry vendor-benchmark labels.",
+ "gaps": "Not opened: AppsFlyer/Singular bulletins on the 1 Sept 2026 date (403 / search summary only); Apple's own email about 3 March (MacRumors report only) and any source for 25 March; Meta Business Help pages on Value Rules, attribution settings, learning phase 50 events and Meta's October 2026 analysis; ePPC Digital and FunnelFox; SplitMetrics full report (gated); TikTok full list of authorization durations on an opened page; TikTok source for 69%/30-40%; AppTweak +44.9% impressions/+35.8% installs (not found on the AppTweak page I opened); Adapty's method for the 82% ROAS lift. Did not check Meta 'link clicks only' (Mar 2026) change or AEM top-8 events.",
+ "uncertain": []
+}

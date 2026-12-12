@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-10-17",
+  "status": "pass",
+  "reports_present": 10,
+  "reports_expected": 10,
+  "required_fields_per_report": 18,
+  "source_records": 95,
+  "unique_source_urls": 85,
+  "traceable_findings": 105,
+  "master_prompts": 12,
+  "broken_local_links": [],
+  "errors": [],
+  "evidence_scope": "Structure, field coverage, source/claim references, route completeness, and portable local links only. Not factual truth, legal review, real-user testing, scientific replication, or operational acceptance."
+}

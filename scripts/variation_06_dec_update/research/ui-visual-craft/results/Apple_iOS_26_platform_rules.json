@@ -1,0 +1,326 @@
+{
+ "item_name": "Apple iOS 26 platform rules (checked 2026-12-07)",
+ "claims_checked": [
+  {
+   "claim_id": "C1a",
+   "report_claim": "Liquid Glass belongs only on the floating navigation/control layer; lists, cards, text stay off glass",
+   "verdict": "verified",
+   "corrected_statement": "Apple: Liquid Glass is a functional layer for controls and navigation floating above content. Do not use it in the content layer; use standard materials there. Exception: transient sliders and toggles take a glass look while activated. Use glass sparingly on custom controls.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "HIG says nothing literal about 'opaque solid' content surfaces; it names standard materials (ultra-thin, thin, regular, thick) for content-layer distinction."
+  },
+  {
+   "claim_id": "C1b",
+   "report_claim": "Avoid glass on glass; keep all glass inside a single GlassEffectContainer",
+   "verdict": "corrected",
+   "corrected_statement": "Glass-on-glass avoidance was not found in the HIG Materials page text I read (uncertain here). The 'single GlassEffectContainer' rule is wrong as stated: Apple documents the container as a way to render nearby glass shapes together so they blend and morph; it is not a requirement that all glass sit in one container.",
+   "source_ids": [
+    "S1",
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "WWDC25 'Meet Liquid Glass' / 'Get to know the new design system' transcripts not read, so the explicit glass-on-glass statement stays unconfirmed."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "regular for text-heavy chrome; clear only over rich media with ~35% dark dimming when bright",
+   "verdict": "verified",
+   "corrected_statement": "Apple: regular adapts to legibility and suits components with significant text; clear is for components over visually rich backgrounds such as photos and video. If content beneath is bright, consider a dark dimming layer of 35% opacity; not needed over sufficiently dark content or AVKit controls. The wording is 'consider', not a mandate.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Variant look also changes with the user's Liquid Glass setting and accessibility settings."
+  },
+  {
+   "claim_id": "C3",
+   "report_claim": "Single primary action via .buttonStyle(.glassProminent) on the trailing side of the toolbar",
+   "verdict": "verified",
+   "corrected_statement": "Apple HIG: use the prominent style for key actions such as Done or Submit, only one primary action, trailing side of the toolbar. glassProminent exists from iOS 26.0. Correction: the report calls it 'opaque'; Apple says only that it separates and tints the action.",
+   "source_ids": [
+    "S4",
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Button style naming for toolbar items (prominent) is HIG wording; glassProminent is the SwiftUI style shown in WWDC25."
+  },
+  {
+   "claim_id": "C4",
+   "report_claim": "TabView floating tab bar with tabBarMinimizeBehavior(.onScrollDown) and a detached search tab (role: .search)",
+   "verdict": "verified",
+   "corrected_statement": "tabBarMinimizeBehavior and .onScrollDown exist from iOS 26.0; Apple notes minimizing is supported only on iPhone. WWDC25 shows .tabBarMinimizeBehavior(.onScrollDown) (tab bar re-expands on scrolling the other way) and Tab(role: .search) with searchable on the TabView. HIG places a dedicated search tab at the trailing end. TabRole.search itself dates from iOS 18. HIG ties the minimize-with-accessory behavior to tab bars with an attached accessory.",
+   "source_ids": [
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "'Detached' look of the search tab not described in the pages read."
+  },
+  {
+   "claim_id": "C5",
+   "report_claim": "ConcentricRectangle(corners: .concentric, isUniform: true) with .containerShape(...) gives concentric corners",
+   "verdict": "uncertain",
+   "corrected_statement": "ConcentricRectangle and containerShape(_:) both exist from iOS 26.0 and work as described: a shape whose corners can be squared, rounded, or concentric to a container shape's corners; system sheets and popovers do this automatically. The exact initializer text in the report (corners: .concentric, isUniform: true) was not confirmed; the WWDC25 transcript summary quoted .rect(corner: .containerConcentric) instead, which may be beta-era syntax. Check Xcode autocomplete before a skill hard-codes a signature.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Initializer signature not read from the doc page body. The report's 'sheet corner formerly 12pt' not checked."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "Remove custom sheet backgrounds (presentationBackground) so iOS 26 glass applies",
+   "verdict": "verified",
+   "corrected_statement": "WWDC25 session 323 advises considering removal of custom sheet backgrounds so the new material shows. Correction: presentationBackground is not deprecated (available since iOS 16.4); the advice is to drop it where it overrides the system look.",
+   "source_ids": [
+    "S6",
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Report's 'iOS 18 .presentationBackground(Color.white)' framing is the report's own; edge cases exist (forum reports of opaque sheets in extensions)."
+  },
+  {
+   "claim_id": "C7",
+   "report_claim": "44 x 44 pt minimum iOS hit target",
+   "verdict": "corrected",
+   "corrected_statement": "Apple HIG Accessibility table: iOS/iPadOS default control size 44x44 pt, minimum control size 28x28 pt (macOS 28/20, visionOS 60/28, watchOS 44/28, tvOS 66/56). So 44x44 pt is the default/recommended size, and Apple's stated floor is 28x28 pt. Also add roughly 12 pt padding around bezeled elements and about 24 pt around unbezeled ones.",
+   "source_ids": [
+    "S3"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Current HIG wording; older HIG versions said 44x44 pt minimum. Table values are in points."
+  },
+  {
+   "claim_id": "C8a",
+   "report_claim": "Dynamic Type Large defaults: Large Title 34, Title1 28, Title2 22, Title3 20, Headline 17, Body 17, Caption1 12, Caption2 11",
+   "verdict": "verified",
+   "corrected_statement": "Apple HIG iOS/iPadOS Large (default): Large Title 34, Title 1 28, Title 2 22, Title 3 20, Headline 17 (semibold), Body 17, Callout 16, Subhead 15, Footnote 13, Caption 1 12, Caption 2 11. Leading: 41, 34, 28, 25, 22, 22, 21, 20, 18, 16, 13.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Table is the Large size category only; smaller and larger categories differ (xSmall body is 14, Caption 2 stays 11)."
+  },
+  {
+   "claim_id": "C8b",
+   "report_claim": "SF Pro Text/Display optical cut switches at 19pt/20pt",
+   "verdict": "corrected",
+   "corrected_statement": "Apple HIG says system fonts support dynamic optical sizes that merge Text and Display into one continuous design, so no discrete switch is needed in code; discrete Text/Display cuts only matter in design tools that lack variable-font support. The 19/20 pt cut-over number was not found in the HIG page. The report's 'SF Pro Text 17pt tracking -0.43px' was not checked.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "The 19/20 pt figure may come from older Apple font documentation; not verified."
+  },
+  {
+   "claim_id": "C9",
+   "report_claim": "iOS 26 no longer auto-uppercases list section headers",
+   "verdict": "uncertain",
+   "corrected_statement": "No Apple source found that states this. HIG Lists and Tables only says to use title-style capitalization in one place. Forum/search results show iOS 26 header changes (background, overlap) but nothing on capitalization. SwiftUI section header uppercasing was a long-standing style behavior controllable with textCase(nil).",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Not verified; test on a device or read Xcode 26 / iOS 26 release notes before a skill states it."
+  },
+  {
+   "claim_id": "C10a",
+   "report_claim": "iOS 26.1 added a Clear/Tinted Liquid Glass appearance choice",
+   "verdict": "verified",
+   "corrected_statement": "iOS 26.1 shipped Nov 3, 2025 with a two-option Clear/Tinted choice at Settings > Display & Brightness > Liquid Glass (Mac: Settings > Appearance). Tinted raises opacity and contrast; it is a choice, not a slider.",
+   "source_ids": [
+    "S9"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Secondary source (9to5Mac). Apple's iOS 26.1 release notes not fetched."
+  },
+  {
+   "claim_id": "C10b",
+   "report_claim": "iOS 27 shipped Sept 14, 2026 with a continuous clear-to-tinted slider",
+   "verdict": "verified",
+   "corrected_statement": "Apple Newsroom (Sept 14, 2026): new Settings slider adjusts Liquid Glass from ultraclear to fully tinted. A secondary source places it at Settings > Appearance > Liquid Glass and says beta 5 made the clear end more transparent.",
+   "source_ids": [
+    "S8",
+    "S10"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Whether it is strictly continuous or stepped is inferred from 'anywhere from'; no Apple developer API for reading the slider value was found."
+  },
+  {
+   "claim_id": "C11",
+   "report_claim": "Reduce Transparency and Increase Contrast change Liquid Glass; run a 6-state audit",
+   "verdict": "uncertain",
+   "corrected_statement": "Apple HIG confirms glass variants can look different when users choose a preferred Liquid Glass look or turn on accessibility settings that reduce transparency or increase contrast. Apple does not publish exact rendering rules on the page read. The '6-state audit' and the 1.5:1 contrast from an Infinum audit are report or secondary claims, not verified. A reasonable testing rule (test default, dark, Clear, Tinted, Reduce Transparency, Increase Contrast) is sound practice, not an Apple requirement.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Infinum source not fetched."
+  },
+  {
+   "claim_id": "C12",
+   "report_claim": "React Native/Expo can render native Liquid Glass",
+   "verdict": "verified",
+   "corrected_statement": "Expo's expo-glass-effect provides GlassView and GlassContainer that render native iOS glass via UIVisualEffectView; iOS 26+ only, plain View fallback elsewhere; styles clear, regular, none; isLiquidGlassAvailable() to check.",
+   "source_ids": [
+    "S11"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Vendor docs only; no Android equivalent; HIG alignment of its props not checked."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Human Interface Guidelines: Materials",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Liquid Glass is a functional layer for controls/navigation above content; do not use it in the content layer (exception: transient sliders/toggles); use sparingly; clear only over visually rich backgrounds; consider 35% dark dimming layer over bright content; variants change with reduce-transparency/increase-contrast settings.",
+   "limitations": "Read via Apple's JSON endpoint for the page (developer.apple.com/tutorials/data/design/...), the same content as the HIG page; the HTML page itself returned only a title to the fetcher. Page-level update date not shown in the extract. Does not describe exact Reduce Transparency rendering and has no literal 'glass on glass' sentence in the extract."
+  },
+  {
+   "id": "S2",
+   "title": "Human Interface Guidelines: Typography",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "iOS Dynamic Type table at Large (default); system fonts use dynamic optical sizes merging Text and Display.",
+   "limitations": "Read via Apple's JSON endpoint for the page (developer.apple.com/tutorials/data/design/...), the same content as the HIG page; the HTML page itself returned only a title to the fetcher. Page-level update date not shown in the extract."
+  },
+  {
+   "id": "S3",
+   "title": "Human Interface Guidelines: Accessibility",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Control sizes table: iOS/iPadOS default 44x44 pt, minimum 28x28 pt; padding guidance; Increase Contrast fallback.",
+   "limitations": "Read via Apple's JSON endpoint for the page (developer.apple.com/tutorials/data/design/...), the same content as the HIG page; the HTML page itself returned only a title to the fetcher. Page-level update date not shown in the extract."
+  },
+  {
+   "id": "S4",
+   "title": "Human Interface Guidelines: Toolbars",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Prominent style for key actions like Done/Submit; one primary action, trailing side.",
+   "limitations": "Read via Apple's JSON endpoint for the page (developer.apple.com/tutorials/data/design/...), the same content as the HIG page; the HTML page itself returned only a title to the fetcher. Page-level update date not shown in the extract."
+  },
+  {
+   "id": "S5",
+   "title": "Human Interface Guidelines: Tab bars",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "iOS tab bar floats above content; minimize on scroll described for tab bars with an accessory; dedicated search tab at trailing end.",
+   "limitations": "Read via Apple's JSON endpoint for the page (developer.apple.com/tutorials/data/design/...), the same content as the HIG page; the HTML page itself returned only a title to the fetcher. Page-level update date not shown in the extract."
+  },
+  {
+   "id": "S6",
+   "title": "SwiftUI documentation: ConcentricRectangle, containerShape(_:), glassEffect(_:in:), GlassEffectContainer, glassProminent, tabBarMinimizeBehavior, onScrollDown, TabRole.search, presentationBackground(_:)",
+   "url": "https://developer.apple.com/documentation/swiftui/concentricrectangle",
+   "publisher": "Apple",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "All listed APIs exist; Liquid Glass APIs and ConcentricRectangle/containerShape are iOS 26.0+; presentationBackground is iOS 16.4+; TabRole.search is iOS 18+; onScrollDown minimizing is iPhone only; GlassEffectContainer exists to render glass shapes together and let them morph.",
+   "limitations": "Read through Apple's documentation JSON endpoint (same host path with /tutorials/data/). Exact ConcentricRectangle initializer signature not confirmed."
+  },
+  {
+   "id": "S7",
+   "title": "WWDC25 session 323: Build a SwiftUI app with the new design",
+   "url": "https://developer.apple.com/videos/play/wwdc2025/323/",
+   "publisher": "Apple",
+   "published_or_updated": "June 2025",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Advice to remove custom sheet backgrounds and let the new material show; tabBarMinimizeBehavior(.onScrollDown); Tab(role: .search); glass and glassProminent button styles.",
+   "limitations": "Transcript summarized by the fetch tool. Does not cover list section header capitalization. Concentric corner syntax mentioned there differs from the report (see claim C5)."
+  },
+  {
+   "id": "S8",
+   "title": "Apple Newsroom: Major updates for Apple's software platforms are now available",
+   "url": "https://www.apple.com/newsroom/2026/09/major-updates-for-apples-software-platforms-are-now-available/",
+   "publisher": "Apple",
+   "published_or_updated": "2026-09-14",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "iOS 27 released Sept 14, 2026; new Settings slider adjusts Liquid Glass from ultraclear to fully tinted.",
+   "limitations": "Newsroom copy is marketing-level; no detail on API or app behavior."
+  },
+  {
+   "id": "S9",
+   "title": "9to5Mac: Apple releases iOS 26.1 for iPhone with these changes",
+   "url": "https://9to5mac.com/2025/11/03/apple-releases-ios-26-1-for-iphone-with-these-changes/",
+   "publisher": "9to5Mac (secondary)",
+   "published_or_updated": "2025-11-03",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "iOS 26.1 released Nov 3, 2025 with a Clear/Tinted Liquid Glass choice at Settings > Display & Brightness > Liquid Glass.",
+   "limitations": "Secondary news source; Apple's own release-notes page was not fetched."
+  },
+  {
+   "id": "S10",
+   "title": "9to5Mac: iOS 27 beta 5 makes Liquid Glass more transparent",
+   "url": "https://9to5mac.com/2026/08/11/ios-27-beta-5-lets-you-make-liquid-glass-more-transparent-than-ever/",
+   "publisher": "9to5Mac (secondary)",
+   "published_or_updated": "2026-08-11",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "practitioner",
+   "what_it_supports": "iOS 27 slider location (Settings > Appearance > Liquid Glass) and beta 5 range change.",
+   "limitations": "Secondary; beta-era article."
+  },
+  {
+   "id": "S11",
+   "title": "Expo docs: GlassEffect (expo-glass-effect)",
+   "url": "https://docs.expo.dev/versions/latest/sdk/glass-effect/",
+   "publisher": "Expo",
+   "published_or_updated": "not shown in extract",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "GlassView and GlassContainer render native iOS Liquid Glass via UIVisualEffectView; iOS 26+ only, falls back to plain View; glassEffectStyle clear/regular/none; isLiquidGlassAvailable() helper.",
+   "limitations": "Vendor docs for a third-party library, not Apple. Extract did not say whether a development build is required."
+  }
+ ],
+ "skill_rule_effects": [
+  "SwiftUI: When a screen uses .glassEffect or glass button styles, ask for a map of which views are navigation/controls versus content, then check that lists, cards, and body text use standard materials or solid fills (HIG: no Liquid Glass in the content layer; sliders/toggles are the only exception).",
+  "SwiftUI: When choosing glass variant, ask what sits behind it; use .regular for text-heavy or unknown backgrounds, .clear only over photos/video, and when the background is bright consider a 35% dark dimming layer, then check legibility on bright and dark test content.",
+  "SwiftUI: When a toolbar has several actions, ask which one is primary, give only that one the prominent/.glassProminent treatment on the trailing side, then check there is exactly one.",
+  "SwiftUI: When adopting iOS 26 chrome, ask for the app's TabView and sheets; use .tabBarMinimizeBehavior(.onScrollDown) (iPhone only) and Tab(role: .search) when a search tab fits, remove custom presentationBackground and nav bar backgrounds unless required, then check the sheet shows system glass.",
+  "SwiftUI: When nesting rounded shapes near screen or sheet edges, prefer ConcentricRectangle with .containerShape (iOS 26+), but ask for the exact initializer from Xcode autocomplete before writing it, then check corners stay parallel in a sheet and on a smaller phone.",
+  "SwiftUI and React Native/Expo (iOS): When sizing tap targets, use 44x44 pt as the default size and treat 28x28 pt as Apple's absolute minimum for iOS, with 12 pt padding around bezeled controls; then check no primary control is below 44 pt without a stated reason.",
+  "SwiftUI: When specifying type, use Dynamic Type text styles (Large: 34/28/22/20/17/17/16/15/13/12/11) and system fonts, not hand-picked Text/Display cuts; then check layouts at an accessibility size category.",
+  "SwiftUI and React Native/Expo: When glass is used, test with Reduce Transparency, Increase Contrast, Dark, and the user Clear/Tinted (iOS 26.1) or slider (iOS 27) settings, then check text stays readable; do not assume the exact glass rendering of each state.",
+  "React Native/Expo: When native glass is wanted on iOS, ask the Expo SDK version; use expo-glass-effect GlassView/GlassContainer, gate with isLiquidGlassAvailable(), and supply a solid fallback for iOS below 26 and Android, then check both paths.",
+  "Any platform: When a draft says iOS 26 dropped uppercase list headers, treat it as unverified, ask for a device or release-notes check, then check header casing in the running app."
+ ],
+ "conflicts_with_kit": "Kit line 'comfortable mobile targets commonly 44px or larger where the platform calls for it' agrees with Apple: 44x44 pt is the iOS default control size, and Apple's own minimum is 28x28 pt (HIG Accessibility). Older prompts that say 'touch targets 44pt iOS minimum' overstate it: 44 pt is the default/recommended size, not the stated floor; the evidence supports saying 'default 44 pt, never below 28 pt'. Kit flag on functional text below 11 CSS px agrees with Apple: Caption 2 at Large is 11 pt and the smallest default text style. The report's 'Single GlassEffectContainer' and '19/20pt font switch' lines conflict with Apple docs and should not enter the skill. The report's Liquid Glass layering rules agree with the HIG.",
+ "research_gaps": [
+  "Apple HTML pages returned only titles to the fetcher; content was read from Apple's documentation/HIG JSON endpoints. Page dates were not available in the extract.",
+  "WWDC25 'Meet Liquid Glass' and 'Get to know the new design system' transcripts not read; explicit 'avoid glass on glass' statement unconfirmed. Settle by reading those transcripts.",
+  "Exact ConcentricRectangle initializer (corners: .concentric, isUniform: true) not confirmed; settle by reading the doc page body or compiling in Xcode 26.",
+  "iOS 26 no longer auto-uppercasing list section headers: no Apple source found. Settle with Xcode 26 / iOS 26 release notes or a device test.",
+  "SF Pro Text/Display 19/20 pt switch figure not found in HIG; settle with Apple's font download notes if it matters.",
+  "Reduce Transparency and Increase Contrast exact glass rendering, the 6-state audit, and the Infinum 1.5:1 contrast figure unverified.",
+  "Apple's own iOS 26.1 release notes not fetched (9to5Mac used as secondary). iOS 27 slider confirmed from Apple Newsroom only at marketing level; no developer-facing API guidance found.",
+  "Report's component geometry numbers (switch 51x31, top bar 44, sheet corner 12pt before) and 'six states' not checked."
+ ],
+ "uncertain": []
+}

@@ -1,0 +1,879 @@
+{
+  "item_name": {
+    "name": "Testing validation and reproducibility",
+    "as_of": "2026-10-17",
+    "scope": "Plan, execute when authorized, and interpret checks against claims, requirements, intended use, and a receiving owner's bounded acceptance decision."
+  },
+  "decision_scope": {
+    "supports": [
+      "Determine whether an artifact or system meets specified requirements under examined conditions.",
+      "Assess fitness for intended people, tasks, scientific questions, operating conditions, or business outcomes.",
+      "Decide whether evidence supports a bounded next step, more investigation, correction, or rejection.",
+      "Make analysis reproducible and distinguish reruns from studies with new data."
+    ],
+    "core_distinctions": {
+      "verification": "Evidence that specified requirements or claims are satisfied using suitable inspection, analysis, demonstration, or testing.",
+      "validation": "Evidence that the product, measurement, model, or method serves its intended purpose in relevant use conditions.",
+      "acceptance": "The receiving owner's recorded decision on a particular artifact/version for a stated purpose, based on agreed criteria, evidence, unresolved limits, and their actual authority.",
+      "structural_validation": "A check against schema, format, required fields, or other encoded assertions; it establishes only those checked constraints.",
+      "computational_reproducibility": "Consistent computational results from the same inputs and documented analytical procedures/conditions, using the stated convention.",
+      "replication": "A study with new data aimed at the same or similar scientific question; relevant consistency and uncertainty need interpretation."
+    },
+    "terminology_caveat": "Domains use these terms differently. Define the convention before using a status; an API or schema library calling a check validation does not make it intended-use evidence.",
+    "modes": {
+      "exploratory": "Investigate failures, limits, adverse cases, and new hypotheses. Mark newly discovered criteria and explanations as exploratory.",
+      "confirmatory": "Evaluate predefined claims with suitable procedures and decision rules set before examining relevant results; disclose prior exposure and deviations."
+    },
+    "cannot_establish": [
+      "A green command, high coverage score, valid JSON, or complete checklist alone does not prove factual accuracy, usefulness, safety, readiness, or commercial impact.",
+      "One passing example does not establish reliability across untested conditions or populations.",
+      "Repeated runs of the same deterministic code/data do not supply independent scientific replication.",
+      "Acceptance or a waiver does not erase a failed requirement or create evidence that was not obtained.",
+      "Statistical significance does not establish practical importance; a nonsignificant result does not automatically show no effect."
+    ],
+    "prerequisites": [
+      "An actual artifact/version or a plan-only task.",
+      "A claim/requirement or intended-use question and relevant conditions.",
+      "Sufficient testable criteria or an explicit need to define them.",
+      "Existing execution authority and appropriate domain oversight before consequential operations."
+    ],
+    "smallest_adequate_path": "For a low-impact reversible change, inspect what changed, check the relevant requirement or main path and a few plausible failures when useful, record actual evidence and untested limits, and stop. A wording-only edit may need readback rather than a new automated suite.",
+    "rd_boundary": "Testing can support formal R&D, routine development, or operational assurance. Report the knowledge or uncertainty addressed rather than treating all test activity as formal R&D."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Software and ordinary services",
+      "adaptation": "Pin code/build/configuration and dependency versions, test data, permissions, and environment. Select unit, integration, end-to-end, accessibility, recovery, performance, or security checks from actual claims and risk. A mock or fixture establishes behavior under the simulated contract; separately inspect real connections and intended-user tasks when needed."
+    },
+    {
+      "domain": "AI systems",
+      "adaptation": "Record model/version, prompts, tool permissions, retrieval corpus, evaluation cases, rubric, grader/version, parameters, and sampling conditions. Use representative tasks, plausible failures, harmful outcomes relevant to intended use, and fresh/held-out cases where justified. Inspect grading validity with human/domain review. Nondeterminism, drift, and limited generalization require explicit uncertainty and retest triggers; no universal pass rate follows."
+    },
+    {
+      "domain": "Engineering and physical performance",
+      "adaptation": "Identify specimen/device/configuration, physical quantities and units, load/environment envelope, interfaces, instrumentation/calibration, uncertainty, fixtures, operator competence, and relevant hazards. Distinguish simulation, component, integrated-system, qualification, and unit-acceptance evidence. Apply a documented conformity decision rule when measurement uncertainty affects the tolerance decision."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "adaptation": "Distinguish protocol/instrument checks, computational reproducibility, independent new-data replication, and transfer to another population/material/setting. Record controls, experimental unit versus technical replicate, exclusions, uncertainty, deviations, negative results, and alternative explanations. An inconclusive study may complete its valid protocol without confirming the favored hypothesis."
+    },
+    {
+      "domain": "Business outcomes",
+      "adaptation": "Separate process delivery, observed outcomes, causal impact, and costs/value. Define eligible units, baseline/comparison, follow-up, denominators, practical decision criteria, and context. A working workflow or stakeholder approval does not demonstrate attributable revenue, retention, adoption, or operational benefit."
+    },
+    {
+      "domain": "Calibration to stakes",
+      "adaptation": "Choose the least work that can resolve the bounded claim. Deepen testing for high-consequence failures, irreversible decisions, poor observability, novel designs, or weak prior evidence. Domain requirements can set mandatory checks; do not infer that every project needs a formal certification program."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Decision or intended use and receiving owner.",
+      "Artifact/system/data/protocol version, or explicit plan-only status.",
+      "Claims/requirements, conditions/population, existing evidence, and intended execution boundary."
+    ],
+    "inspect_first": [
+      "Existing requirements, acceptance criteria, specifications, user needs, protocols, test scripts, previous results, defect logs, change record, environment, datasets, and calibration/grading records.",
+      "Already granted access, execution authority, constraints, consent, resources, and domain review."
+    ],
+    "optional": [
+      "Critical failure modes, meaningful thresholds, required precision, operational envelope, release/adoption criteria, dependency owners, deadline, available reviewers, and known evidence gaps."
+    ],
+    "questions": [
+      "What claim or intended-use decision should be checked, for which artifact/version, people or system, and conditions?",
+      "What requirements, criteria, prior evidence, environments, and data can we actually inspect?",
+      "Who owns acceptance, and what execution, resources, and domain review are already authorized?"
+    ],
+    "criteria_missing": "Propose testable criteria and explain their rationale; obtain a consequential choice only when it is genuinely unsettled. Preserve the original requirement and revision history. Do not invent a threshold, change criteria after seeing results without disclosure, or mark a vague claim passed.",
+    "no_access_or_artifact": "Deliver a concrete test specification, evidence request, and unexecuted cases. State not run or blocked where appropriate. Never fabricate logs, cases, measurements, source access, or user approvals.",
+    "authority": "Honor existing authority for local/reversible checks. Generic testing authority does not authorize live production mutation, spending, participant recruitment, physical operation, hazardous testing, payments, outreach, publication, or release. Prepare the dependent action before asking for genuinely missing authorization; continue independent checks."
+  },
+  "method_selection": [
+    {
+      "method": "Inspection and structural checks",
+      "use_when": "The claim concerns content, schema, format, configuration, traceability, static properties, or visible states.",
+      "procedure": "Inspect actual artifacts and run relevant validators. Record validator/schema/version, options, discovered test/case counts, and encoded assertions.",
+      "tradeoffs": "Often cheap and appropriate; only checks what was inspected or encoded.",
+      "limits": "Structural conformance does not establish source truth, intended-use success, or accessibility by itself. Confirm the harness actually examined the expected material."
+    },
+    {
+      "method": "Analysis and simulation",
+      "use_when": "A mathematical model, calculation, code analysis, or simulation can address the claim at this stage.",
+      "procedure": "Document assumptions, model/domain validity, inputs, units, solver/code version, expected behavior, and independent check. Distinguish simulated from physical outcomes.",
+      "tradeoffs": "Can explore conditions cheaply; model error and applicability may dominate numerical precision.",
+      "limits": "A model agreeing with itself or its implementation-derived oracle is weak independent evidence."
+    },
+    {
+      "method": "Demonstration and functional testing",
+      "use_when": "A defined action or task should work under specified conditions.",
+      "procedure": "Check preconditions, execute the main path, relevant boundaries, and plausible negative/recovery cases. Observe outputs and side effects against independent expected behavior.",
+      "tradeoffs": "Direct evidence for the examined path; incomplete coverage and unrealistic conditions limit inference.",
+      "limits": "Do not turn a small demonstration into a reliability or deployment-wide claim."
+    },
+    {
+      "method": "Intended-use or field validation",
+      "use_when": "The decision concerns whether intended people/system can achieve outcomes in a relevant context.",
+      "procedure": "Use representative tasks/users/operators/materials and relevant environments, comparing intended outcomes and important harms. Record selection, training/support, context, and missing coverage.",
+      "tradeoffs": "Stronger use-context evidence; collection is costlier and can be affected by observation, selection, or unrepresentative settings.",
+      "limits": "A limited pilot supports a bounded scope. It does not prove all populations, regions, devices, or uses."
+    },
+    {
+      "method": "Measurement/performance or reliability study",
+      "use_when": "The claim concerns tolerance, throughput, accuracy, reliability, uncertainty, or a quantitative effect.",
+      "procedure": "Define measures, independent units, envelope, comparison, repetitions/design, uncertainty, and decision rule. Account for calibration, dependence, missing/failed runs, and practical consequences.",
+      "tradeoffs": "Can quantify a scoped claim; adequate design and relevant uncertainty treatment are required.",
+      "limits": "No universal sample count, coverage fraction, confidence threshold, or pass rate applies to every claim."
+    },
+    {
+      "method": "Reproduction, replication, or independent review",
+      "use_when": "The question concerns whether computations can be rerun, results hold with new data, or the argument/test design withstands independent scrutiny.",
+      "procedure": "Specify which activity is intended; provide data/code/procedures and compare results under stated tolerances, or design a new-data study. Use a reviewer with appropriate independence and expertise.",
+      "tradeoffs": "Different activities find different errors; disagreement can reveal context or method issues.",
+      "limits": "A second agent rephrasing the same evidence is not independent measurement. A failed replication does not alone diagnose its cause."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Decision, artifact/change, existing requirements",
+      "action": "Define what is being verified or validated, intended use, owner, relevant version/conditions, claim strength, and execution boundary. Separate receiving-owner acceptance from empirical evidence.",
+      "output": "Bounded validation brief",
+      "owner": "AI drafts; requirement/domain and receiving owners review material scope",
+      "dependency": "Accessible artifacts and existing authority",
+      "review_checkpoint": "The claim and the next decision are unambiguous.",
+      "reopen_when": "Purpose, version, requirement, population, or conditions change."
+    },
+    {
+      "step": 2,
+      "input": "Brief and evidence inventory",
+      "action": "Map each material claim/requirement to needed evidence, suitable method, relevant condition, expected behavior, and remaining gap. Prioritize by failure consequence and uncertainty.",
+      "output": "Claim-to-evidence/test matrix",
+      "owner": "Test lead with domain owner",
+      "dependency": "Step 1",
+      "review_checkpoint": "Critical claims have a path to evidence; harmless changes do not trigger unused bureaucracy.",
+      "reopen_when": "A missing failure mode or dependency could change the decision."
+    },
+    {
+      "step": 3,
+      "input": "Evidence matrix and known methods",
+      "action": "Specify cases, selection/design, input versions, environment, measures, oracle, criteria/decision rule, uncertainty, anomaly handling, and stop/retest conditions. Choose independent checks proportionate to stakes.",
+      "output": "Test/validation specification",
+      "owner": "AI proposes; technical/domain reviewer checks consequential methods",
+      "dependency": "Step 2 and meaningful criteria",
+      "review_checkpoint": "Criteria are interpretable before results; procedure could support the intended claim.",
+      "reopen_when": "A criterion is ambiguous, a measurement is invalid, or required resources are unavailable."
+    },
+    {
+      "step": 4,
+      "input": "Specification and test environment",
+      "action": "Confirm identity/configuration, data, fixtures, calibration, access, harness discovery, relevant positive/negative controls, and authority. Record differences from intended use.",
+      "output": "Readiness record or blocked/not-run reason",
+      "owner": "Authorized executor with relevant specialist",
+      "dependency": "Step 3",
+      "review_checkpoint": "The harness can detect an expected failure and evidence collection is fit for purpose.",
+      "reopen_when": "Environment, harness, instrumentation, permissions, or configuration changes."
+    },
+    {
+      "step": 5,
+      "input": "Ready specification and authorized execution",
+      "action": "Perform the scoped checks, preserving raw outcomes, errors, deviations, failed/aborted cases, and actual conditions. Do not conceal failed attempts or substitute planned logs.",
+      "output": "Versioned run records and artifacts",
+      "owner": "Authorized human/AI executor as allowed",
+      "dependency": "Step 4 and required execution authority",
+      "review_checkpoint": "Every reported case links to what actually ran or was inspected.",
+      "reopen_when": "A run is invalidated by procedure, data, or equipment problems."
+    },
+    {
+      "step": 6,
+      "input": "Raw outcomes and decision rules",
+      "action": "Compare expected and actual behavior; inspect failures and uncertainty. Separate product failure, test/harness error, measurement problem, unsupported criterion, and insufficient evidence. Reproduce decisive calculations and review relevant counterevidence.",
+      "output": "Interpreted results and discrepancy log",
+      "owner": "Test lead; independent reviewer where warranted",
+      "dependency": "Step 5",
+      "review_checkpoint": "Pass/fail/inconclusive conclusions follow the actual rule and evidence without expanding scope.",
+      "reopen_when": "Independent review fails or a reasonable sensitivity changes the decision."
+    },
+    {
+      "step": 7,
+      "input": "Checked results and unresolved issues",
+      "action": "Recommend continue, fix, retest, narrower use, defer, or reject. Present evidence, critical gaps, residual limits, and conditions to a named receiving owner. Record their actual decision separately.",
+      "output": "Validation report and acceptance decision/status",
+      "owner": "AI recommends; receiving owner decides within their authority",
+      "dependency": "Step 6",
+      "review_checkpoint": "The receiver can explain what is supported, untested, and accepted for which use.",
+      "reopen_when": "Decision conditions, evidence validity, or unresolved-risk handling changes."
+    },
+    {
+      "step": 8,
+      "input": "Decision and linked evidence",
+      "action": "Preserve requirements, artifact/procedure/data versions, reproduction instructions, known failures, and retest triggers. Correct defects and rerun affected checks within authority; expand only when impact warrants it.",
+      "output": "Handoff/evidence package and retest plan",
+      "owner": "Test lead and receiving owner",
+      "dependency": "Step 7; repairs may return to prior steps",
+      "review_checkpoint": "A future owner can locate the evidence and identify which change invalidates it.",
+      "reopen_when": "Any recorded retest trigger occurs."
+    }
+  ],
+  "quality_checks": {
+    "testability": [
+      "State observable behavior/outcome, conditions, reference criterion, and method for every material claim. Qualitative review can use an explicit rubric; not all criteria need arbitrary numeric cutoffs.",
+      "Keep requirement ID/version and source separate from the derived test. Show bidirectional coverage so untested requirements and orphan tests are visible.",
+      "Use an oracle, meaning the basis for expected behavior: independently checked calculation, trusted reference, reviewed requirement, or domain judgment. Explain its limits."
+    ],
+    "harness_and_evidence": [
+      "Confirm the expected cases/artifacts were discovered and actually examined; exit code alone is insufficient.",
+      "Record skipped, not-run, blocked, invalid, and inconclusive cases separately from passes and failures. Do not remove them from denominators silently.",
+      "Use known-answer, positive/negative, or reference checks where they can expose harness, measurement, or grading errors.",
+      "For AI graders, assess rubric and grader behavior against appropriate human/domain judgments; disclose conflicts, data reuse, and unknown validity."
+    ],
+    "representativeness": [
+      "State user/operator/material selection, environment, version, data origin, workload, exposure window, and important excluded conditions.",
+      "Distinguish component/local/synthetic/connected/field/operational evidence. Passing lower-level checks does not automatically establish higher-level outcomes.",
+      "Check relevant main paths, boundaries, plausible failures, recovery, and harms; choose additional cases from actual risk rather than a universal checklist."
+    ],
+    "uncertainty_and_statistics": [
+      "Define independent units and dependence, measurement uncertainty, sampling uncertainty, missing/failed runs, and uncertainty method where needed.",
+      "For near-limit physical measurements, apply the agreed conformity decision rule and its assumptions. Do not invent a tolerance-to-uncertainty ratio or default guard band.",
+      "Report effect size and practical meaning where relevant. A p-value alone does not determine importance or truth; an inconclusive estimate should remain inconclusive.",
+      "Preserve negative results and distinguish failure of a product/claim from insufficient evidence or failure of the test method."
+    ],
+    "reproducibility_and_independence": [
+      "Record input/code/configuration/model/prompt/data/tool versions and actual conditions, parameters, seeds when used, and manual steps.",
+      "Distinguish a same-data rerun, independent reanalysis, new-data replication, and validation in a new setting. Define terminology where the domain differs.",
+      "Choose independence appropriate to consequences: peer readback, separate calculation/reviewer, domain expert, or independent lab/study as needed. No formal independent program is required for every small task."
+    ],
+    "acceptance": [
+      "Keep test outcome, recommendation, receiving-owner decision, waiver, and permission to release/operate distinct.",
+      "Record bounded use, residual limitations, unresolved issues, decision owner/date, and required follow-up. A conditional decision must state what conditions remain.",
+      "No signature or positive opinion creates empirical evidence or permits an action outside that person's authority."
+    ],
+    "retest_triggers": [
+      "Requirement, threshold, intended-use, user/population, or operating-envelope change.",
+      "Code, dependency, data schema/source, model/prompt/retrieval corpus, configuration, supplier, material, or process change relevant to a claim.",
+      "Instrumentation/calibration, fixture, procedure, grader, environment, or test-oracle change.",
+      "Defect correction, failed reproduction, anomalous field outcome, distribution drift, new credible counterevidence, or expired evidence under an actual applicable rule."
+    ],
+    "stopping": "Finish the defined checks and report remaining gaps. Do not run the same passing suite repeatedly without a change, failure, or unresolved concern. Broaden testing when new evidence or consequences warrant it, not to make a report appear exhaustive."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Structural conformance becomes factual or user-effectiveness proof",
+      "symptom": "Valid JSON, full field coverage, or a green linter is described as validated research/usefulness.",
+      "consequence": "The user relies on a stronger claim than was checked.",
+      "prevention": "Record the assertion set and evidence setting.",
+      "recovery": "Relabel the result structural-only and specify factual/intended-use checks that remain."
+    },
+    {
+      "mistake": "No tests ran but the task is called passed",
+      "symptom": "A green exit status or empty report replaces case discovery and actual results.",
+      "consequence": "The claim has no executed evidence.",
+      "prevention": "Check expected artifact/case discovery and raw outputs.",
+      "recovery": "Mark not run or invalid, fix discovery/access, and execute the intended bounded check."
+    },
+    {
+      "mistake": "Acceptance is silently granted by the AI",
+      "symptom": "The report says approved or ready without a recorded authorized owner decision.",
+      "consequence": "An analytical recommendation is mistaken for release/adoption authority.",
+      "prevention": "Separate outcomes, recommendations, decision, and execution permission.",
+      "recovery": "Correct the status to pending/recommended and present the concrete evidence package."
+    },
+    {
+      "mistake": "Changed criterion after seeing a failure",
+      "symptom": "A threshold or excluded case changes without a versioned rationale.",
+      "consequence": "The test favors a preferred outcome and hides uncertainty.",
+      "prevention": "Set criteria before relevant outcomes and preserve amendments.",
+      "recovery": "Report both original and revised interpretations and classify new choices appropriately."
+    },
+    {
+      "mistake": "Identical implementation and oracle reproduce the same error",
+      "symptom": "Expected output is copied from the system under test or one model grades its own claims without checks.",
+      "consequence": "Agreement provides false confidence.",
+      "prevention": "Use an independent reference/check where warranted.",
+      "recovery": "Test known answers and obtain a separate calculation or domain review."
+    },
+    {
+      "mistake": "Passing examples become broad readiness",
+      "symptom": "A local demo or few examples are said to prove production reliability or real-world value.",
+      "consequence": "Untested dependencies, conditions, and people are ignored.",
+      "prevention": "Keep version, setting, coverage, and claim scope explicit.",
+      "recovery": "Narrow the claim and plan evidence for the intended broader use."
+    },
+    {
+      "mistake": "Near-limit measured value is treated as exact",
+      "symptom": "A result marginally within tolerance passes without an uncertainty-aware rule.",
+      "consequence": "False acceptance/rejection risk is hidden.",
+      "prevention": "Define measurement method, uncertainty, and appropriate decision rule.",
+      "recovery": "Reinterpret under the agreed rule; collect better evidence or report inconclusive where the rule permits."
+    },
+    {
+      "mistake": "Null result, failed replication, or test failure gets one explanation",
+      "symptom": "Nonsignificance means no effect, or failed replication is called proof of misconduct.",
+      "consequence": "The team ignores precision, context, measurement, or procedural explanations.",
+      "prevention": "Report estimates, uncertainty, methods, deviations, and rival explanations.",
+      "recovery": "State what the evidence actually excludes and choose a discriminating next check."
+    },
+    {
+      "mistake": "Excessive tests for low-impact work",
+      "symptom": "A tiny reversible edit triggers an unrelated full program.",
+      "consequence": "Effort and delay grow without reducing meaningful uncertainty.",
+      "prevention": "Tie every check to a changed claim, plausible failure, or actual requirement.",
+      "recovery": "Stop after proportionate checks and document material deferred gates."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "VAL-C1",
+      "statement": "NASA recommends tailoring verification to project risk/context, tracing results to requirements, recording discrepancies, and reverifying affected work after changes.",
+      "source_ids": [
+        "VAL-S1"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Requirement-oriented verification across engineering and software.",
+      "limitations": "Aerospace formality and qualification/acceptance terminology are context-specific; do not impose flight processes on every task."
+    },
+    {
+      "claim_id": "VAL-C2",
+      "statement": "NASA distinguishes requirement conformance from validation against intended stakeholder use and operational conditions, involving anticipated operators/users where possible.",
+      "source_ids": [
+        "VAL-S2"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Intended-use validation and integrated-system evidence.",
+      "limitations": "Passing validation in examined conditions does not justify unbounded generalization; the handbook's process context remains NASA-specific."
+    },
+    {
+      "claim_id": "VAL-C3",
+      "statement": "NASA transition guidance includes receiving-site readiness, accompanying evidence/documentation, post-installation functional/acceptance checks, and captured acceptance documentation.",
+      "source_ids": [
+        "VAL-S3"
+      ],
+      "evidence_class": "Official systems-engineering handbook",
+      "applicability": "Evidence handoff, integration, and receiving-owner acceptance.",
+      "limitations": "The kit's generic decision-record format is a design recommendation, not a statement of universal contractual acceptance requirements."
+    },
+    {
+      "claim_id": "VAL-C4",
+      "statement": "NASEM defines computational reproducibility using the same data and computational procedures, and replication using studies collecting new data; it acknowledges conflicting terminology across fields.",
+      "source_ids": [
+        "VAL-S4"
+      ],
+      "evidence_class": "National Academies consensus study",
+      "applicability": "Reproduction/replication labels in scientific and analytical work.",
+      "limitations": "Use the stated convention and domain-specific clarification; identical reruns do not alone establish empirical validity."
+    },
+    {
+      "claim_id": "VAL-C5",
+      "statement": "JCGM106 explains that conformity assessment combines measurement with a chosen decision rule, considering measurement uncertainty and the risks of false acceptance and false rejection.",
+      "source_ids": [
+        "VAL-S5"
+      ],
+      "evidence_class": "Joint metrology committee guidance",
+      "applicability": "Engineering/scientific tolerance and conformity decisions.",
+      "limitations": "Foundational 2012 guidance; current contractual/domain requirements and appropriate expertise still govern the actual rule. No universal numerical guard band is inferred."
+    },
+    {
+      "claim_id": "VAL-C6",
+      "statement": "NIST AI RMF1.0 calls for documented test sets/metrics/tools, evaluation in deployment-like conditions, generalization limits, and evaluation of the measurement processes themselves.",
+      "source_ids": [
+        "VAL-S6"
+      ],
+      "evidence_class": "Official voluntary AI risk-management framework",
+      "applicability": "AI evaluation design and bounded claims.",
+      "limitations": "A voluntary framework does not supply one complete test suite, universal metric, or readiness threshold. Record the framework version used."
+    },
+    {
+      "claim_id": "VAL-C7",
+      "statement": "JSON Schema2020-12 validation checks asserted constraints on instance structure; support for format assertion is distinct from format annotation.",
+      "source_ids": [
+        "VAL-S7"
+      ],
+      "evidence_class": "Original technical specification",
+      "applicability": "Understanding exactly what structural validators check.",
+      "limitations": "Specification/dialect and implementation settings matter. The inference that structural conformance does not prove source truth or user benefit is a claim-boundary recommendation."
+    },
+    {
+      "claim_id": "VAL-C8",
+      "statement": "W3C states that evaluation tools cannot check all accessibility aspects automatically and require human judgment; automated results may be misleading.",
+      "source_ids": [
+        "VAL-S8"
+      ],
+      "evidence_class": "Official accessibility guidance",
+      "applicability": "Combining automated checks with appropriate manual/contextual evaluation.",
+      "limitations": "This guidance concerns web accessibility, not a universal numeric estimate of automated coverage or a complete compliance assessment."
+    },
+    {
+      "claim_id": "VAL-C9",
+      "statement": "ASA principles distinguish p-values from hypothesis probabilities, effect size, and practical importance, and reject sole reliance on a threshold for decisions.",
+      "source_ids": [
+        "VAL-S9"
+      ],
+      "evidence_class": "Professional association statement release",
+      "applicability": "Interpreting empirical test evidence and inconclusive results.",
+      "limitations": "The inspected release summarizes principles; it does not provide a full statistical design or prohibit correctly used tests."
+    },
+    {
+      "claim_id": "VAL-C10",
+      "statement": "The Magenta Book distinguishes process, impact, and value-for-money evaluation and recommends proportionate designs aligned with the question; attribution requires evidence addressing alternative explanations.",
+      "source_ids": [
+        "VAL-S10"
+      ],
+      "evidence_class": "Official evaluation guidance",
+      "applicability": "Business/service outcomes and intervention validation.",
+      "limitations": "Government evaluation guidance; it does not make every business task require all evaluation types or establish a causal design from operational metrics alone."
+    },
+    {
+      "claim_id": "VAL-R1",
+      "statement": "Recommendation: maintain separate outcome, evidence-setting, claim-strength, and acceptance-authority records, with explicit not-run and inconclusive states.",
+      "source_ids": [
+        "VAL-S1",
+        "VAL-S2",
+        "VAL-S3",
+        "VAL-S4",
+        "VAL-S7"
+      ],
+      "evidence_class": "Kit design recommendation synthesized from primary guidance",
+      "applicability": "Portable testing/validation prompt and evidence review.",
+      "limitations": "The combined template has not been empirically tested with the team."
+    }
+  ],
+  "source_url": "https://www.nasa.gov/reference/5-4-product-validation/",
+  "research_gaps": [
+    {
+      "gap": "[uncertain] No actual product, test suite, dataset, protocol, or acceptance owner was supplied for this methodological research. Readiness and usefulness remain unassessed.",
+      "next_check": "Inspect the actual version and claims, then choose the smallest evidence-producing checks."
+    },
+    {
+      "gap": "[uncertain] The kit's combined labels, templates, and beginner usability remain unvalidated with the team.",
+      "next_check": "Pilot a low-impact software case and an engineering/scientific case; review whether users distinguish execution, conformance, intended use, and acceptance."
+    },
+    {
+      "gap": "No universal pass rate, test count, coverage target, confidence threshold, or guard band is established by these sources.",
+      "next_check": "Derive criteria from intended use, known failure consequences, measurement/design, and actual applicable requirements."
+    },
+    {
+      "gap": "Terminology and formal obligations differ across domains, contracts, institutions, and jurisdictions.",
+      "next_check": "Define terms and check current applicable guidance before claiming certification, compliance, or formal acceptance."
+    },
+    {
+      "gap": "The AI RMF source is version1.0 (2023), JCGM106 is from2012, and some specification/handbook sources are foundational.",
+      "next_check": "Confirm current source status and relevant changes before formal use; retain the version actually applied."
+    }
+  ],
+  "artifact_templates": {
+    "validation_brief": [
+      "ID/version/date/owner",
+      "artifact and configuration identity",
+      "decision/intended use/population/environment",
+      "claims/requirements with origin/version",
+      "verification/validation/acceptance question",
+      "evidence already available and limits",
+      "execution authority, resources, domain oversight, and stop boundary"
+    ],
+    "claim_test_matrix_columns": [
+      "claim/requirement ID/version/source",
+      "testable statement and conditions",
+      "evidence needed and setting",
+      "method/test IDs",
+      "criterion/decision rule and rationale",
+      "oracle/reference and limits",
+      "coverage gap",
+      "executor/reviewer/receiving owner",
+      "status and retest trigger"
+    ],
+    "test_case": {
+      "test_id": "T-001",
+      "claim_ids": [],
+      "type": "inspection | analysis | demonstration | test | intended-use evaluation",
+      "artifact_version": "actual build/specimen/model/configuration",
+      "preconditions": "state, access, data, calibration/training as relevant",
+      "inputs_and_procedure": "repeatable steps or procedure version",
+      "expected_behavior": "independent oracle and criterion",
+      "conditions_and_measurement": "units/environment/population/instrument/grader",
+      "decision_rule": "criterion, uncertainty handling, and inconclusive treatment",
+      "authority": "existing source/scope or specific missing operation",
+      "stop_and_retest": "conditions"
+    },
+    "run_record": {
+      "run_id": "RUN-001",
+      "test_id": "T-001",
+      "time_and_executor": "actual",
+      "artifact_environment_data_versions": "actual identities",
+      "procedure_and_deviations": "what ran",
+      "raw_evidence": "log/result/file/measurement/session locators",
+      "observed_result": "actual value/behavior or not run",
+      "status": "pass | fail | inconclusive | invalid | blocked | not run | not applicable with reason",
+      "uncertainty_and_limits": "scope and assumptions",
+      "discrepancies": "linked IDs",
+      "review_status": "actual review or pending"
+    },
+    "discrepancy_record": [
+      "ID/affected claim and run",
+      "expected versus actual",
+      "severity/consequence and uncertainty",
+      "product/test/harness/data/measurement/criterion issue or unresolved",
+      "owner/corrective action/version",
+      "retest evidence and closure status"
+    ],
+    "acceptance_record": {
+      "decision_id": "ACC-001",
+      "receiving_owner": "named person/role and authority",
+      "artifact_version_and_intended_use": "bounded scope",
+      "evidence_reviewed": "run/report IDs",
+      "decision": "accepted | conditional | rejected | pending",
+      "rationale": "what is supported and residual limits",
+      "conditions_waivers_followup": "actual authorized conditions; preserve failures",
+      "date": "actual decision date or pending",
+      "release_or_operation_authority": "separate status/source",
+      "reopen_triggers": []
+    },
+    "reproduction_record": [
+      "input/code/configuration/model/prompt/data/tool versions",
+      "extraction/parameters/seeds/manual steps where relevant",
+      "reproduction target and tolerance/rationale",
+      "same-data rerun versus independent reanalysis versus new-data study",
+      "actual execution/results/differences",
+      "access constraints and limitations"
+    ],
+    "report_outline": [
+      "scope/claim/version and intended decision",
+      "methods/criteria/oracles and rationale",
+      "actual executed evidence versus planned/deferred checks",
+      "results, uncertainty, negative cases, and discrepancies",
+      "supported claim boundaries and untested conditions",
+      "recommendation and actual receiving-owner decision",
+      "next actions/retest triggers/owners",
+      "provenance and reproduction/audit instructions"
+    ],
+    "small_task_option": "Combine brief, results, limits, and next action into one memo/table. Separate artifacts are optional unless scale, domain obligations, or handoff requires them."
+  },
+  "worked_examples": [
+    {
+      "domain": "Software/AI research artifact",
+      "status": "Illustrative only; no actual validation result or user study claimed.",
+      "weak_input": "The research JSON passes its schema, so the findings and prompt are validated.",
+      "useful_output_fragment": {
+        "structural_claim": "A correctly executed schema check can establish only the assertions encoded for the inspected file/version.",
+        "remaining_checks": "Verify decisive source passages and citations; examine contrary evidence; inspect claim limits; try the prompt on a relevant authorized user task if effectiveness matters.",
+        "record_status": "Structural result: actual status only if run. Factual validity: evidence review required. User usefulness: unassessed. Acceptance: pending named owner."
+      },
+      "unproven": "Factual correctness, completeness, beginner effectiveness, broad reliability, and permission to adopt/release."
+    },
+    {
+      "domain": "Engineering physical performance",
+      "status": "Illustrative criterion and plan; no physical measurement claimed.",
+      "weak_input": "The sensor reading is just inside tolerance, so accept the device.",
+      "useful_output_fragment": {
+        "specification": "Identify the device/configuration, measurand, tolerance, operating conditions, and calibration.",
+        "decision_rule": "Use an agreed uncertainty-aware conformity rule, including treatment of near-limit evidence and consequences of false acceptance/rejection.",
+        "outcome": "Until the measurement, uncertainty, and rule are known, conformity remains unresolved. The receiving owner separately decides bounded acceptance within their authority."
+      },
+      "unproven": "Physical conformity, system fitness, reliability across conditions, and acceptance authority."
+    },
+    {
+      "domain": "Scientific and business outcomes",
+      "status": "Illustrative interpretation; no experiment or measured effect claimed.",
+      "weak_input": "The study was nonsignificant and our rerun matched, so the intervention has no value.",
+      "useful_output_fragment": {
+        "distinctions": "Same-data computational agreement addresses reproducibility. New-data consistency requires replication. Practical value depends on effect magnitude, relevant uncertainty, costs/harms, and intended use.",
+        "status": "If evidence cannot distinguish meaningful benefit from harm or trivial effect, report inconclusive and name the limiting design/measurement/precision issue.",
+        "next_check": "Choose a better measurement, more informative design, or bounded decision under uncertainty; do not promise a favored effect."
+      },
+      "unproven": "No effect, equivalence, generalizability, causal benefit, and commercial value."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Draft claim/evidence matrices and cases, inspect available artifacts, execute authorized tool checks, organize records, flag contradictions, and recommend bounded conclusions. Never create observations or owner approvals.",
+    "test_or_research_lead": "Own testability, design, traceability, procedure validity, anomalies, measurement/grading suitability, and report interpretation.",
+    "domain_or_independent_reviewer": "Review consequential engineering/scientific/statistical/AI/accessibility claims with suitable independence and expertise; state what was actually reviewed.",
+    "receiving_owner": "Accept, conditionally accept, defer, or reject a particular version for a stated purpose within actual authority. Record tolerable residual limits and follow-up.",
+    "execution_owner": "Confirm operational, participant, physical, payment, or release authority when a proposed action genuinely needs it. Existing authorization remains effective.",
+    "stop_conditions": [
+      "Do not execute unsafe, unauthorized, or uninterpretable tests merely to fill a report.",
+      "Pause dependent work when required authority, valid measurement, essential criterion, or domain oversight is missing; continue independent inspection/planning.",
+      "Do not claim acceptance, certification, factual validity, or broad readiness without the corresponding evidence and actual authorized decision."
+    ]
+  },
+  "handoffs": [
+    {
+      "from": "Planning/requirements/experiments",
+      "to": "Testing and validation",
+      "contract": "Claim/requirement versions, intended use, artifact/protocol, baseline/criteria, data, failure consequences, existing authority, and unresolved assumptions.",
+      "acceptance": "Test lead confirms testability, suitable evidence, and plan-only versus executable status.",
+      "provenance": "Retain origin artifact/requirement IDs, configuration, criteria changes, and prior exposure.",
+      "reopen": "Claim, criterion, artifact, environment, or authority changes."
+    },
+    {
+      "from": "Testing and validation",
+      "to": "Implementation/problem solving",
+      "contract": "Reproducible discrepancy, expected/actual behavior, raw evidence, context, severity, and narrowed causal hypotheses.",
+      "acceptance": "Implementer can locate the failure and knows whether product, harness, measurement, or criterion is at issue.",
+      "provenance": "Preserve failed runs; link corrections and affected claims.",
+      "reopen": "The repair changes another requirement or the failure cannot be reproduced."
+    },
+    {
+      "from": "Testing and validation",
+      "to": "Data analysis",
+      "contract": "Protocol/criteria, actual units/assignment, raw results, missing/failed/aborted runs, measurement/grading uncertainty, and deviations.",
+      "acceptance": "Analyst confirms the design supports the requested quantity/claim or reports a narrower/inconclusive result.",
+      "provenance": "Link tables/figures to runs and versions; distinguish planned/exploratory analysis.",
+      "reopen": "Data quality, precision, dependence, or design invalidates interpretation."
+    },
+    {
+      "from": "Testing and validation",
+      "to": "Evidence decision/technology transfer",
+      "contract": "Bounded report, traceability, actual results, unresolved issues, claim limits, reproduction instructions, retest triggers, and recommendation.",
+      "acceptance": "Receiving owner records their actual bounded decision and outstanding conditions; release authority remains separate.",
+      "provenance": "Acceptance links to artifact and evidence versions; preserve waivers and dissent.",
+      "reopen": "Recorded conditions change, new failures appear, or reproduction/relevant-use checks fail."
+    }
+  ],
+  "prompt_design": {
+    "entry_modes": [
+      "Change/artifact to check",
+      "Existing test or validation plan",
+      "Supplied results/evidence to review",
+      "Failure, disputed result, or inconclusive study",
+      "No runnable artifact/access: concrete plan-only mode"
+    ],
+    "intake": "Inspect available materials first; ask at most three material questions per round. Ask about claim/conditions, actual evidence/criteria, and receiving owner/authority only where missing.",
+    "depth": "Quick: changed claim/main path and plausible failures when useful. Working: traceable cases, actual records, criteria, discrepancies, and receiving-owner review. Formal: appropriate domain methods, independence, uncertainty, and required oversight. Depth is not proof of validity.",
+    "tool_behavior": "Use available authorized tools and execute actual scoped checks when possible. Confirm test discovery and what ran; preserve originals/unrelated work. Record exact versions and tool limitations.",
+    "no_tools_behavior": "Analyze supplied records and prepare cases, evidence requests, and review criteria. Mark execution not run and acceptance pending unless an actual decision is supplied. Do not invent logs or treat a plan as proof.",
+    "outputs": [
+      "Validation brief and claim-to-evidence matrix",
+      "Actual test/run evidence and discrepancy log",
+      "Results with evidence setting, uncertainty, and claim boundaries",
+      "Supported versus untested claims and negative/inconclusive findings",
+      "Recommendation versus actual receiving-owner decision",
+      "Reproduction instructions, retest triggers, and handoff owner"
+    ],
+    "coaching": "Explain verification, validation, acceptance, oracle, and reproduction/replication in plain language when first needed. Show one small filled record and the stronger claims it cannot support.",
+    "portable_rule": "Put claim boundaries, proportionality, tools/no-tools handling, authority, case/result structures, decision roles, and stopping/retest rules inside the master prompt; do not assume hidden files or a particular stack."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "type": "Kit design recommendation",
+      "action": "Separate verification, intended-use validation, structural checks, and receiving-owner acceptance in every material conclusion.",
+      "reason": "They answer different questions and prevent a passing validator or AI recommendation from becoming readiness or approval.",
+      "claim_links": [
+        "VAL-C1",
+        "VAL-C2",
+        "VAL-C3",
+        "VAL-C7",
+        "VAL-R1"
+      ],
+      "limits": "Respect local terminology while defining exactly what was checked."
+    },
+    {
+      "priority": 2,
+      "type": "Kit design recommendation",
+      "action": "Trace claims to procedures, actual run records, conditions, oracles, and explicit outcome states.",
+      "reason": "A receiver can identify missing coverage, unexecuted work, false passes, and evidence invalidated by change.",
+      "claim_links": [
+        "VAL-C1",
+        "VAL-C2",
+        "VAL-C6"
+      ],
+      "limits": "A one-table memo can be sufficient for a small task."
+    },
+    {
+      "priority": 3,
+      "type": "Kit design recommendation",
+      "action": "Derive thresholds and uncertainty decision rules from intended use and consequences.",
+      "reason": "Near-limit measurements and statistical outputs do not justify an arbitrary universal pass rule.",
+      "claim_links": [
+        "VAL-C5",
+        "VAL-C9",
+        "VAL-C10"
+      ],
+      "limits": "Use actual applicable requirements and domain expertise for formal decisions."
+    },
+    {
+      "priority": 4,
+      "type": "Kit design recommendation",
+      "action": "Keep reproducibility, replication, generalization, and review independence explicit.",
+      "reason": "Repeated computations and repeated assertions supply different evidence from new observations or appropriate independent review.",
+      "claim_links": [
+        "VAL-C4",
+        "VAL-C6"
+      ],
+      "limits": "Terminology varies; high formality is unnecessary for every reversible choice."
+    },
+    {
+      "priority": 5,
+      "type": "Kit design recommendation",
+      "action": "Preserve negative and inconclusive results and report the specific reason a claim remains unresolved.",
+      "reason": "The useful next action depends on whether the limitation is the product, test, measurement, coverage, precision, or design.",
+      "claim_links": [
+        "VAL-C1",
+        "VAL-C5",
+        "VAL-C9",
+        "VAL-C10"
+      ],
+      "limits": "An acceptance decision can tolerate uncertainty within authority without changing the evidence claim."
+    },
+    {
+      "priority": 6,
+      "type": "Kit design recommendation",
+      "action": "Use proportionate scope and retest only affected/at-risk work when changes or new evidence justify it.",
+      "reason": "The aim is decision-relevant evidence rather than exhaustive counts or repeated unchanged suites.",
+      "claim_links": [
+        "VAL-C1",
+        "VAL-C6",
+        "VAL-C10"
+      ],
+      "limits": "Mandatory domain checks and high-consequence dependencies can require wider testing."
+    }
+  ],
+  "sources": [
+    {
+      "id": "VAL-S1",
+      "title": "5.3 Product Verification",
+      "url": "https://www.nasa.gov/reference/5-3-product-verification/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-09-29 web page update",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C1",
+        "VAL-R1"
+      ],
+      "limitations": "Aerospace process and terminology; scale formality to the task.",
+      "note": "Inspected tailored verification, requirement tracing, versions/results, discrepancies, and reverification.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S2",
+      "title": "5.4 Product Validation",
+      "url": "https://www.nasa.gov/reference/5-4-product-validation/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C2",
+        "VAL-R1"
+      ],
+      "limitations": "NASA context; page update not retrieved. Validation remains bounded by examined conditions.",
+      "note": "Inspected intended-use distinction, operational context, user/operator involvement, and evidence outputs.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S3",
+      "title": "5.5 Product Transition",
+      "url": "https://www.nasa.gov/reference/5-5-product-transition/",
+      "publisher": "NASA",
+      "published_or_updated": "2023-07-26 web page update",
+      "evidence_class": "Official systems-engineering handbook",
+      "supported_claim_ids": [
+        "VAL-C3",
+        "VAL-R1"
+      ],
+      "limitations": "Context-specific transition requirements; no universal contractual acceptance rule inferred.",
+      "note": "Inspected receiving readiness, documentation, installation checks, and acceptance record.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S4",
+      "title": "Reproducibility and Replicability in Science: Executive Summary and Chapter3 definitions",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK547535/?report=printable",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019-05-07",
+      "evidence_class": "National Academies consensus study",
+      "supported_claim_ids": [
+        "VAL-C4",
+        "VAL-R1"
+      ],
+      "limitations": "Terms vary across disciplines; definitions are the report's stated convention.",
+      "note": "Inspected original report summary definitions; publisher chapter confirms terminology variation.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S5",
+      "title": "JCGM106:2012 Evaluation of measurement data: The role of measurement uncertainty in conformity assessment",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25",
+      "publisher": "Joint Committee for Guides in Metrology / BIPM",
+      "published_or_updated": "2012",
+      "evidence_class": "Official metrology guidance",
+      "supported_claim_ids": [
+        "VAL-C5"
+      ],
+      "limitations": "Foundational document; current domain/contract rules and expertise determine applicability.",
+      "note": "Inspected decision rules, uncertainty, near-limit decisions, and false acceptance/rejection tradeoffs.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S6",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF1.0)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+      "publisher": "NIST",
+      "published_or_updated": "2023-01",
+      "evidence_class": "Official voluntary AI framework",
+      "supported_claim_ids": [
+        "VAL-C6"
+      ],
+      "limitations": "Framework version1.0; not a prescriptive universal test suite or threshold.",
+      "note": "Inspected MEASURE2.1-2.5,2.13 and context/measurement feedback provisions.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S7",
+      "title": "JSON Schema Validation: A Vocabulary for Structural Validation of JSON",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "publisher": "JSON Schema specification authors",
+      "published_or_updated": "2022-06-16; Draft2020-12 dialect",
+      "evidence_class": "Original technical specification",
+      "supported_claim_ids": [
+        "VAL-C7",
+        "VAL-R1"
+      ],
+      "limitations": "Draft/dialect and implementation options matter; structural assertions do not independently establish external truth.",
+      "note": "Inspected structural assertion scope and separate format annotation/assertion vocabularies.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S8",
+      "title": "Selecting Web Accessibility Evaluation Tools",
+      "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/",
+      "publisher": "W3C Web Accessibility Initiative",
+      "published_or_updated": "First published2006-03; list interface updated2023-12; tool records updated separately",
+      "evidence_class": "Official accessibility guidance",
+      "supported_claim_ids": [
+        "VAL-C8"
+      ],
+      "limitations": "Guidance is about web accessibility; no universal automated coverage percentage inferred.",
+      "note": "Inspected limits of automation, human judgment, scope, and page date notes.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S9",
+      "title": "American Statistical Association Releases Statement on Statistical Significance and P-Values",
+      "url": "https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf",
+      "publisher": "American Statistical Association",
+      "published_or_updated": "2016-03-07",
+      "evidence_class": "Official association statement release",
+      "supported_claim_ids": [
+        "VAL-C9"
+      ],
+      "limitations": "Inspected summary release, not a complete statistical method guide; does not ban tests.",
+      "note": "Read six principles distinguishing p-values, effect magnitude, importance, and decision context.",
+      "accessed_on": "2026-10-17"
+    },
+    {
+      "id": "VAL-S10",
+      "title": "Magenta Book: Central Government guidance on evaluation",
+      "url": "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html",
+      "publisher": "HM Treasury and Evaluation Task Force",
+      "published_or_updated": "2026-05-15",
+      "evidence_class": "Official evaluation guidance",
+      "supported_claim_ids": [
+        "VAL-C10"
+      ],
+      "limitations": "Government context; choose relevant evaluation types/methods proportionately.",
+      "note": "Inspected process/impact/value distinctions, intended questions, proportionality, and causal alternative explanations.",
+      "accessed_on": "2026-10-17"
+    }
+  ],
+  "uncertain": [
+    "research_gaps"
+  ]
+}

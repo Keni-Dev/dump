@@ -1,0 +1,1310 @@
+{
+  "title": "UI and UX design workflow",
+  "date": "2026-11-15",
+  "version": "1.4.1",
+  "audience": "You and teammates learning UI and UX",
+  "evidence_status": "Source-backed workflow proposal; not yet tested with beginner teams or a real product's users",
+  "chapters": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "intro": "Begin with an idea, a PRD or an existing interface. Choose a useful task, research online examples and select references from a visual board. Compare screen families, choose a direction, then save its system and build the required states. AI prepares the options; a person reviews consequential choices.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "title": "One workflow for people and AI",
+          "text": "Use SKILL.md when an AI agent can read this folder. Use the copyable prompts below when it cannot. This revision adds explicit reference-to-design decisions and whole-screen checks for visual load, padding, spacing, typography and icons. Small fixes reuse settled choices."
+        },
+        {
+          "type": "paragraph",
+          "text": "This kit works for a solo designer or a small team. Your UX teammate owns the task, information and evidence. Your UI teammate owns hierarchy, visual direction and the component system. Both review the same prototype. An engineer joins early enough to catch feasibility and state problems."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Copy Start here from the Prompt kit and paste it into a new conversation in your chosen AI or agent tool.",
+            "Provide an idea, a PRD or an existing interface. Give the agent access to relevant kit files and available brand, emotional and research material. Choose one task at the first checkpoint.",
+            "Continue with the stage prompts when their inputs are ready. Keep the visual notebook, project JSON, tokens and prototype together.",
+            "At each checkpoint, explain the choice in your own words. Revise an earlier decision when research or a task attempt contradicts it."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "This HTML guide lets you read, copy and export the kit. Run the copied prompts in your chosen AI or agent tool. Copying a prompt does not give the agent the saved research. Provide accessible paths, attach relevant files or paste the needed excerpts; start with the files for the current task."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Starting input",
+            "First agent action",
+            "First checkpoint"
+          ],
+          "rows": [
+            [
+              "Idea",
+              "Ask focused questions and draft a provisional brief with labeled assumptions",
+              "Choose a task and what to learn; a full PRD can come later"
+            ],
+            [
+              "PRD",
+              "Audit requirements, use answered questions and identify consequential gaps",
+              "Choose a critical task and its scope"
+            ],
+            [
+              "Existing interface",
+              "Inspect accessible screenshots, links, prototypes or code; clarify goals and what must remain or may change",
+              "Review the audit and choose a task to improve"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Reuse the questions, records and checkpoints across projects. Adapt the task flow, references, platform conventions, content density, brand and visual direction to each project. The workflow does not select one fixed style for every product."
+        },
+        {
+          "type": "callout",
+          "title": "Research first, then choose through screens",
+          "text": "For new design or substantial redesign, inspect online references and show a visual choice board before generation. After the person selects references, compare two or three screen families using the same content and states. Save the chosen design kit and reviewed assets before expanding the full screen set. Reuse settled decisions for narrow fixes and approved-system additions."
+        },
+        {
+          "type": "callout",
+          "title": "Begin with one complete flow",
+          "text": "For a first practice run, choose a task with a clear outcome and a plausible error. A booking, invitation or submission can work. This is a scope recommendation: a product with several roles or consequential mistakes may need more coverage."
+        },
+        {
+          "type": "paragraph",
+          "text": "The emotional prompts remain useful inputs. They help name intent and concrete values. Their builder answers are hypotheses about users, and their inherited choices can change. Add actual user evidence, task flows, state coverage and evaluation around them.",
+          "links": [
+            {
+              "label": "Design Council process",
+              "url": "https://www.designcouncil.org.uk/resources/framework-for-innovation/"
+            },
+            {
+              "label": "GOV.UK user needs guidance",
+              "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "What this first version establishes",
+          "text": "The research, templates and guide are saved and reviewable. Their effectiveness for your friends still needs an observed practice session. The worked example uses authored demonstration data; it is not a usability study."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "The guided workflow",
+      "intro": "Move between stages as evidence changes. Research, content and visual exploration can overlap; the checkpoints keep the team from committing to an unexplained direction.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For new or materially changed patterns: understand the task and constraints, inspect relevant references, then design the flow and screen. Early task discovery may describe the current journey; do not commit to a new navigation or interaction pattern before reference inspection. Reuse inspected approved references for narrow repairs; a chosen style does not remove the need to inspect an unresolved interaction."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "1. Read the brief and evidence",
+              "owner": "UX owner and team lead",
+              "input": "Idea or provisional brief, PRD or interface audit; available research and constraints",
+              "action": "Separate requirements from proposed solutions. Label observations, statements and assumptions. Choose priority tasks and decide what must be learned.",
+              "output": "Brief, evidence ledger, assumptions, tasks",
+              "checkpoint": "Explain the task, intended outcome and largest uncertainty. Ask one clear question only where a missing answer changes the work."
+            },
+            {
+              "title": "2. Research online and choose references",
+              "owner": "UI and UX owners together",
+              "input": "A task or design question",
+              "action": "Inspect actual screens and flows from the category, adjacent products and official platform guidance. Present a numbered visual board with images, links, observations, transfer ideas and limitations. Use public official examples when paid access is unavailable.",
+              "output": "Reference-choice board, source records and human reference selection",
+              "checkpoint": "Which references or specific parts should guide the comparison? Record the person's choice before dependent visual work."
+            },
+            {
+              "title": "3. Design the task, information and recovery",
+              "owner": "UX owner; engineer checks feasibility",
+              "input": "Chosen task, realistic content and inspected relevant references",
+              "action": "Map the journey, content objects, navigation, permissions, main path, completion and failure recovery. Specify focus and announcements alongside visible states.",
+              "output": "IA, flow, content and state/transition matrix",
+              "checkpoint": "Walk through the goal and a failure. Check what data changes and how the person recovers."
+            },
+            {
+              "title": "4. Compare screen families and select one",
+              "owner": "UI owner; UX owner reviews clarity",
+              "input": "Same task, content, state and viewport",
+              "action": "Build two or three materially different families from the chosen references, using the same content, task states and viewport. Include a difficult content or recovery case. Show actual HTML or other suitable screen studies.",
+              "output": "Comparable screens and a human direction decision",
+              "checkpoint": "Choose a family or named principles, with reasons. Preserve unchosen studies; do not expand the whole screen set before the choice."
+            },
+            {
+              "title": "5. Save the system and produce its assets",
+              "owner": "UI owner with UX owner and engineer",
+              "input": "Chosen direction and behavior contract",
+              "action": "Extract the chosen screens into tokens, typography, spacing, components and a readable specimen. Brief needed raster assets, use built-in ImageGen, inspect results at their placement/size and save prompts, references, versions, hashes and selection. Reuse good approved assets.",
+              "output": "Reusable design kit, reviewed assets and state specifications",
+              "checkpoint": "Review normal, error and dense cases plus the actual art placement. Font licenses and unperformed checks remain explicit."
+            },
+            {
+              "title": "6. Build a complete prototype",
+              "owner": "Team with AI; engineer checks implementation boundaries",
+              "input": "Approved flow, system and content",
+              "action": "Build working main and recovery paths. Identify simulated actions and data. Keep interactions and visuals traceable to the records.",
+              "output": "Versioned interactive prototype",
+              "checkpoint": "Attempt the task without coaching. An internal walkthrough remains internal evidence."
+            },
+            {
+              "title": "7. Critique and observe use",
+              "owner": "UX owner runs sessions; UI owner observes",
+              "input": "Version, questions, tasks and participant criteria",
+              "action": "Recruit or contact participants, arrange sessions, or collect recordings only when explicitly authorized. Otherwise prepare task scenarios and a testing plan, perform authorized internal checks, and mark observed usability NOT_TESTED. Separate visual critique, accessibility evaluation and likely-user task attempts. Capture behavior before interpretation, fix consequential problems and retest changed interactions.",
+              "output": "Findings, revisions and separate evidence statuses",
+              "checkpoint": "Accept the bounded evidence or choose the next revision. Missing checks stay not tested."
+            },
+            {
+              "title": "8. Handoff and review the working build",
+              "owner": "Engineer implements; UI and UX owners verify",
+              "input": "Chosen design, records, prototype and findings",
+              "action": "Handoff behavior, content, tokens and reasons. Compare the implementation and repeat critical task, state and platform checks.",
+              "output": "Design bundle and built-interface acceptance record",
+              "checkpoint": "Identify exactly which version/environment was checked and what remains open."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Checkpoint",
+            "Human choice",
+            "Reopen when"
+          ],
+          "rows": [
+            [
+              "Scope",
+              "First task, audience and evidence plan",
+              "A requirement, role or observed need changes"
+            ],
+            [
+              "References",
+              "Reference examples and the principles to explore",
+              "The chosen examples do not fit the actual task, platform or content"
+            ],
+            [
+              "UX structure",
+              "Task sequence, content and recovery",
+              "Navigation or task attempts reveal confusion"
+            ],
+            [
+              "Visual direction",
+              "Organizing idea and tradeoffs",
+              "Content, accessibility, brand or user evidence conflicts"
+            ],
+            [
+              "Component system",
+              "Tokens and state behavior",
+              "Realistic data or the working build exposes a mismatch"
+            ],
+            [
+              "Evaluation",
+              "Accepted evidence and next revision",
+              "A new version changes a critical interaction"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Discovery includes contact with affected people; testing can send the team back to its problem definition. The stage structure here is a practical adaptation of an iterative process, not evidence that eight fixed steps guarantee a good design.",
+          "links": [
+            {
+              "label": "Design Council Double Diamond",
+              "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Adapt to the surface",
+          "headers": [
+            "Surface",
+            "Prioritize"
+          ],
+          "rows": [
+            [
+              "Staff tools and dashboards",
+              "Scan, compare, act, recover; retain useful density and identifiers."
+            ],
+            [
+              "Public websites",
+              "Understand the offer, relevant evidence and clear next action."
+            ],
+            [
+              "Consumer/native mobile",
+              "Platform conventions, touch, interruptions and text scaling."
+            ],
+            [
+              "Transactions and services",
+              "Accurate completion, visible consequences, validation and receipts."
+            ],
+            [
+              "Reading and creative surfaces",
+              "Comprehension or the work itself, with reachable navigation."
+            ],
+            [
+              "AI-assisted features",
+              "Judging, correcting or rejecting suggestions and understanding uncertainty."
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Completion checklist for the current scope",
+          "items": [
+            "References: name the sources actually inspected or reused, the relevant state, the proposed transfer and any access limits.",
+            "Spacing and hierarchy: record whole-row/card/screen findings, including padding, alignment, text roles, competing emphasis and relevant wrapped/open states.",
+            "UX: list the actual task and recovery paths exercised, viewport/platform, keyboard behavior and outcomes; distinguish internal checks from authorized participant observations.",
+            "Remaining gaps: list unresolved findings, unrun checks and next steps. Use passed, failed, not tested, or not applicable with a reason; unrun checks cannot pass."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Keep the checklist brief for small fixes. Record only work actually done. Research-only work can mark rendered checks not applicable; unavailable required checks remain not tested."
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": "What good design requires",
+      "intro": "Judge the interface through the job it helps someone complete. Visual distinction, usable behavior, accessible interaction and implementation quality each need their own evidence.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Question",
+            "What to inspect",
+            "Useful evidence"
+          ],
+          "rows": [
+            [
+              "Is the task useful?",
+              "Real need, context, outcome and current alternatives",
+              "Recent-episode research, observation, support or relevant analytics"
+            ],
+            [
+              "Is the UX understandable?",
+              "Terminology, grouping, sequence, feedback and recovery",
+              "Task walkthroughs, navigation checks and observed attempts"
+            ],
+            [
+              "Is the UI clear?",
+              "Attention order, hierarchy, reading, density and states",
+              "Real-content critique and comprehension/task checks"
+            ],
+            [
+              "Does the identity fit?",
+              "Voice, imagery, type, visual system and domain detail",
+              "Comparable direction studies and contextual preference research"
+            ],
+            [
+              "Is it accessible?",
+              "Semantics, keyboard, focus, text growth, contrast and assistive behavior",
+              "Relevant automated plus manual/user evaluation"
+            ],
+            [
+              "Does the build preserve the design?",
+              "Behavior, states, content, responsive layout and system values",
+              "Review of the actual version and environment"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Visual polish can influence perceived usability. A meta-analysis found a small average objective-performance effect with substantial variation across studies. That supports evaluating appearance and performance separately; it does not support a universal conversion claim.",
+          "links": [
+            {
+              "label": "Visual aesthetics and performance meta-analysis",
+              "url": "https://www.uni-muenster.de/imperia/md/content/owms/2019_thielsch_et_al.pdf"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Replace the banned-style list with a reason test",
+          "text": "A font, purple accent, card or standard button can be appropriate. Ask what it helps this user notice, read or do. Keep familiar behavior where it reduces effort. Use product-specific content and intentional composition where expression helps."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Write the intended attention order. If every element has the same emphasis, inspect grouping, placement and contrast before adding decoration.",
+            "Use realistic names, dates, numbers, long labels and crowded/empty data. Placeholder content hides layout and comprehension problems.",
+            "Choose typography for its role, language coverage, license and reading conditions. An unusual typeface does not establish good hierarchy.",
+            "Use semantic colors for text, surfaces, actions and states. A unique hue is not a substitute for a readable error and recovery path.",
+            "Give motion a purpose and a reduced-motion behavior. Frequent interactions may work best without custom animation.",
+            "Make visual differences at the level of organizing idea and hierarchy. Keep critical controls recognizable."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Apple permits system body fonts and familiar components alongside intentional branding. Carbon distinguishes productive and expressive typography and motion for different usage contexts.",
+          "links": [
+            {
+              "label": "Apple branding",
+              "url": "https://developer.apple.com/design/human-interface-guidelines/branding"
+            },
+            {
+              "label": "Carbon typography",
+              "url": "https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets"
+            },
+            {
+              "label": "Carbon motion",
+              "url": "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Observable symptom",
+            "Possible cause",
+            "Next action"
+          ],
+          "rows": [
+            [
+              "Copy fits any product",
+              "The domain/task was underspecified",
+              "Use the actual objects, decisions, constraints and useful outcomes"
+            ],
+            [
+              "Rows of equally prominent cards",
+              "No explicit priority or relationship",
+              "Try task grouping, a table, a list or another justified structure"
+            ],
+            [
+              "Every direction is the same layout with new colors",
+              "Fixation on the first candidate",
+              "Reframe the organizing idea and diversify reference families"
+            ],
+            [
+              "Beautiful main screen, unclear errors",
+              "States were designed late",
+              "Prototype an interruption and recovery before selection"
+            ],
+            [
+              "Novel controls require explanation",
+              "Expression displaced conventions",
+              "Compare a familiar control for the same task"
+            ],
+            [
+              "Polished output repeats Open Design seeds",
+              "The selected template imposes a skeleton",
+              "Inspect its actual instructions and choose a compatible/custom route"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Experiments have found fixation and convergence in specific AI-assisted creative tasks. Those results do not establish that all AI UI work is generic. Independently framed alternatives and varied references are proposed mitigations to test in this workflow.",
+          "links": [
+            {
+              "label": "CHI design-fixation experiment",
+              "url": "https://qiushi-zhou.github.io/PDF/CHI-2024-AI.pdf"
+            },
+            {
+              "label": "AI creativity and collective diversity experiment",
+              "url": "https://doi.org/10.1126/sciadv.adn5290"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Design needed information into the interface",
+          "text": "State what the person must notice, decide and do. Remove process labels, implementation explanations and filler. Give each necessary status, privacy, permission or freshness fact a component, location, level of emphasis and action where needed. Do not default to loose cautionary or technical paragraphs beneath headings, progress or lists. Shorten the visible summary only when its meaning remains clear. Keep consequential uncertainty visible before the affected decision; place secondary explanation in discoverable details. Useful task instructions and necessary explanations still belong in the interface."
+        },
+        {
+          "type": "table",
+          "title": "Choose a treatment for the information",
+          "headers": [
+            "Information",
+            "Starting treatment",
+            "Meaning to preserve"
+          ],
+          "rows": [
+            [
+              "Freshness or saved content",
+              "Compact contextual status with a labelled details entry",
+              "Current versus saved; use an age only when a real relevant timestamp exists"
+            ],
+            [
+              "Refresh or service failure with usable saved content",
+              "Brief contextual notice and an available recovery action",
+              "What could not complete, what is still usable, and any relevant uncertainty"
+            ],
+            [
+              "Device permission or feature preference",
+              "One named setting row with current value, chevron or appropriate control, and a working permission/settings route",
+              "Device permission, app/channel restrictions and an individual preference are different states"
+            ],
+            [
+              "Item-specific pending, failed or uncertain action",
+              "Feedback grouped inside the affected row, with details or recovery nearby",
+              "Queued, sending, received, rejected and unknown outcomes must not collapse into success"
+            ],
+            [
+              "Diagnostics, identifiers and exact technical times",
+              "Clearly labelled details or a technical section",
+              "Keep the evidence available without making it the main reading path"
+            ],
+            [
+              "Privacy, safety limits or simulation context",
+              "Visible context before the affected decision; secondary explanation in details",
+              "Never conceal a consequence the person needs to understand before acting"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Review the state treatment",
+          "items": [
+            "Record the fact, backing evidence, affected decision, timing, component/location, short summary, detail route, action and accessible behavior in the existing screen/state record.",
+            "Research actual state patterns and explain the transfer. A good-looking healthy screen does not demonstrate a usable failed or permission-denied state.",
+            "Check whether placement, grouping and styling communicate the intended meaning at normal and enlarged text. A wording change alone cannot repair a detached setting value or ambiguous control.",
+            "Keep historical acknowledgment separate from data freshness and partial steps separate from completion. Preserve actual user content and never invent reassuring evidence.",
+            "Use readable text with semantic controls and accessible state/change announcements. Icons, color and unlabeled tooltips cannot carry the whole explanation.",
+            "Keep ordinary task instructions when needed. This rule does not ban paragraphs or require every message to become a badge, card or disclosure."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use progressive disclosure for secondary explanations while keeping frequent tasks and consequential information easy to find. For web status changes, preserve programmatic notification without forcing focus; use the platform accessibility equivalent in native apps. Permission actions should match the actual permission state. These sources inform the design method; they do not establish that a particular screen has passed usability or accessibility testing.",
+          "links": [
+            {
+              "label": "NN/g: Progressive disclosure",
+              "url": "https://www.nngroup.com/articles/progressive-disclosure/"
+            },
+            {
+              "label": "W3C: Understanding status messages",
+              "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+            },
+            {
+              "label": "Android: Notification permission",
+              "url": "https://developer.android.com/develop/ui/views/notifications/notification-permission"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Inspect these as one composition",
+          "headers": [
+            "Area",
+            "Check",
+            "Common mistake"
+          ],
+          "rows": [
+            [
+              "Padding and spacing",
+              "Define page/card insets, row padding, field gaps and section gaps. Check all intended edges and wrapped content.",
+              "Use explicit gaps; account for inherited padding and removed text."
+            ],
+            [
+              "Visual hierarchy",
+              "State what should draw attention first, second and third across the whole viewport.",
+              "Avoid competing badges, bold labels and repeated containers. Keep important warnings visible."
+            ],
+            [
+              "Font family",
+              "Check readability, language coverage, license, numerals, loading and available weights.",
+              "A familiar approved font is allowed; novelty is not a quality test."
+            ],
+            [
+              "Font size and line height",
+              "Define readable roles for titles, body, metadata and controls. Measure final sizes after scaling.",
+              "Do not hide information by making it too small. The kit flags functional text below 11px; this is not a WCAG minimum."
+            ],
+            [
+              "Font weight",
+              "Use a coherent set of weights to separate roles. Check the loaded face and fallback.",
+              "Everything bold creates competing emphasis."
+            ],
+            [
+              "Icons and initials",
+              "Use icons for recognition or meaning. Keep style, optical weight and alignment consistent.",
+              "A title icon may align to one line or a whole block; test both collapsed and expanded states."
+            ],
+            [
+              "Color and dividers",
+              "Separate meaning, emphasis, selection and focus. Check contrast for the actual role.",
+              "Quiet separators can be subtle; controls must remain clear. Routine status may be plain text."
+            ],
+            [
+              "Whole component",
+              "Inspect all row cells, card body/footer, warnings and actions together.",
+              "A corrected name or title does not prove that its neighboring cells align."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Use references/visual-craft.md during visual work. REFRESH02–REFRESH08 provide official color, spacing, type, icon, button and table guidance. Values from one design system are examples to adapt, not universal rules."
+        }
+      ]
+    },
+    {
+      "id": "references",
+      "title": "Learn from references",
+      "intro": "Search for the task and state you need to understand. Save the reasoning behind an example so another person can adapt it without copying its identity.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Start with a small selection you can inspect carefully. More scraping is useful when it answers an unresolved question; an unannotated image dump gives the agent more material without explaining what matters. Compare complete flows for interaction questions and screens/sections for visual questions."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Board item",
+            "Show it clearly"
+          ],
+          "rows": [
+            [
+              "Visual option",
+              "A readable image or linked official example, number, product and platform"
+            ],
+            [
+              "Observed move",
+              "What is visible in that screen or flow"
+            ],
+            [
+              "Proposed transfer",
+              "The task, state or content it could improve"
+            ],
+            [
+              "Limitation",
+              "Hidden behavior, promotional compositing, unavailable states or different audience"
+            ],
+            [
+              "Choice",
+              "The human-selected references or specific parts, with date and source IDs"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Reference record",
+            "Write this"
+          ],
+          "rows": [
+            [
+              "Context",
+              "Product, platform, task, state, source URL and access date"
+            ],
+            [
+              "Visible observation",
+              "What the actual screen or flow shows"
+            ],
+            [
+              "Interpretation",
+              "Why the move might help, clearly marked as inference"
+            ],
+            [
+              "Transfer",
+              "The principle and proposed adaptation"
+            ],
+            [
+              "Limit",
+              "What is hidden, untested or different about this audience"
+            ],
+            [
+              "Do not copy",
+              "Brand identity, irrelevant steps, unsupported tactics or domain details"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Public example",
+            "Principle to inspect",
+            "Boundary of transfer"
+          ],
+          "rows": [
+            [
+              "GOV.UK check answers",
+              "Let people inspect and change supplied information before committing",
+              "Useful for consequential submissions; an extra review step may burden frequent reversible actions"
+            ],
+            [
+              "Carbon data table",
+              "Use row/column structure for comparison and consistent repeated data actions",
+              "Useful for operations with comparable records; a table may be poor for image-first browsing"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These are source-guidance examples, not Mobbin screenshots or observed user results for a new product. Inspect the official examples before adapting them.",
+          "links": [
+            {
+              "label": "GOV.UK check answers",
+              "url": "https://design-system.service.gov.uk/patterns/check-answers/"
+            },
+            {
+              "label": "Carbon data table guidelines",
+              "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Mobbin access in this research run",
+          "text": "Two bounded flow searches were attempted. The connector required a paid plan and returned no flows, so no Mobbin screens were inspected or saved. If your team later has access, use it for task-specific screen and flow analysis. Keep a public-reference route available."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Look for references within the category, a useful adjacent category and the platform/design system. Diversity should serve the question.",
+            "Inspect errors, empty states, permission requests and completed outcomes when available. A single polished screen cannot reveal the full behavior.",
+            "Keep source links and image provenance. A reference library is evidence of what you inspected, not proof that the pattern will work for your users.",
+            "When AI describes an unseen screen or invents a hidden interaction, remove that statement or mark it as an unverified hypothesis."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Publisher App Store images can help a person compare style and hierarchy, but they may scale, crop or composite the interface. Label them promotional; do not infer exact runtime button dimensions or claim an independently tested flow. Save source URLs and use terms, and keep third-party reference imagery out of the product's own asset bundle."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Component research",
+            "Evidence boundary"
+          ],
+          "rows": [
+            [
+              "Official platform/component guidance",
+              "Record the source and applicable version; distinguish recommendations from requirements"
+            ],
+            [
+              "Measured interface value",
+              "State the actual tool, viewport, element and measurement method"
+            ],
+            [
+              "Screenshot observation",
+              "Describe what is visibly present without inventing hidden behavior or scale"
+            ],
+            [
+              "Proposed token",
+              "Label a starting design judgment, then test it in the chosen screens"
+            ],
+            [
+              "Font choice",
+              "Check the actual binary, license, language coverage, weights and figures"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Make the reference choice visible",
+          "text": "Ask the person to choose from the visual board before generating the full design. A list of app names alone is too little when images are available. If a specific style or existing system is already pinned, inspect it and reuse the settled choice rather than opening a redundant selection round."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the bundled Research and Development master prompts to investigate UI/UX questions: 01 frames the question, 02 examines evidence, 03 compares alternatives, 08 plans comparable prototypes, 09 checks claims and 12 reviews the decision. Read references/research-prompts/ROUTING.md and only the modules the current question needs. Pinterest can provide visual leads; verify consequential claims from actual publisher examples or official sources."
+        },
+        {
+          "type": "table",
+          "title": "Carry the reference into the build",
+          "headers": [
+            "Before generation",
+            "During implementation",
+            "Before accepting the result"
+          ],
+          "rows": [
+            [
+              "Name the user task and inspect relevant actual screens or flows.",
+              "Record the reference, observed pattern, proposed adaptation and reason for each important decision.",
+              "Compare the rendered screen at the same state and viewport, then exercise the task."
+            ],
+            [
+              "Mark screenshots, live observations, measurements and published guidance separately.",
+              "Coordinate hierarchy, spacing, type, controls, colors and motion into one system.",
+              "A famous product or large assumed budget is not proof that this pattern works for our users."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The detailed method is in references/reference-led-workflow.md. REFRESH01 explains task-focused competitive evaluation; REFRESH11 explains observing participants. New reference research is summarized in references/research-notes-2026-11.md."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Use a visual and structured bundle",
+      "intro": "Use HTML for people to inspect design and structured files for agents and implementation. Keep one set of records behind the views so decisions do not drift.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Format",
+            "Best use",
+            "What it does not establish"
+          ],
+          "rows": [
+            [
+              "HTML notebook",
+              "Reference images, annotations, flow diagrams, specimens and review controls",
+              "Editable design-tool components, native behavior or usability validation"
+            ],
+            [
+              "JSON project records",
+              "Tasks, evidence, decisions, states, provenance and version links",
+              "A readable visual experience on its own"
+            ],
+            [
+              "DTCG token JSON",
+              "Named typed design values and aliases for tool exchange",
+              "Compatibility with every tool or an entire component/interaction system"
+            ],
+            [
+              "HTML/CSS/JS or native prototype",
+              "Testable interactions and actual rendered behavior at the stated scope",
+              "Connected or production behavior unless it is implemented and checked"
+            ],
+            [
+              "Editable design-tool source",
+              "Collaborative visual editing, components and prototype links",
+              "Implementation fidelity or user success"
+            ],
+            [
+              "Markdown/text",
+              "Portable prose, checklists and prompts; images and links where supported",
+              "Rich interaction across ordinary Markdown renderers"
+            ],
+            [
+              "Raster image/PDF",
+              "A fixed visual review reference",
+              "Semantic controls, responsive behavior or complete editable structure"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Markdown can include images and link to prototypes. The reason to choose HTML here is its consistent support for visual specimens, local controls and richer navigation. This kit's HTML embeds its reading data, so it can open locally. The original JSON remains available for edits and agents."
+        },
+        {
+          "type": "paragraph",
+          "text": "DTCG defines a typed JSON exchange format. Its stable 2025.10 report is a Community Group specification, not a W3C Standard. Check a small real import/export before relying on a particular tool mapping.",
+          "links": [
+            {
+              "label": "DTCG format specification",
+              "url": "https://www.designtokens.org/TR/2025.10/format/"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bundle file",
+            "Canonical responsibility"
+          ],
+          "rows": [
+            [
+              "project.json",
+              "Brief, evidence, tasks, flows, states, references, decisions and evaluation records"
+            ],
+            [
+              "tokens.json",
+              "Typed values and semantic roles"
+            ],
+            [
+              "assets/ and asset records",
+              "Files, origin, use terms, alt text and created/accessed date"
+            ],
+            [
+              "design-notebook.html",
+              "Human review view generated from the records, with source and decision IDs"
+            ],
+            [
+              "prototype/",
+              "Interactive behavior and a clear simulation/connection boundary"
+            ],
+            [
+              "editable design source when needed",
+              "The team's visual editing artifact, with version and mappings"
+            ],
+            [
+              "reference-board/ and direction-studies/",
+              "Inspected references, source links, comparable screens and human choices"
+            ],
+            [
+              "design-kit/",
+              "Chosen tokens, typography, component rules, visual specimen and reusable asset references"
+            ],
+            [
+              "preferences/",
+              "Personal examples and reuse limits, kept separate from product requirements"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Edit canonical records, then regenerate the notebook. A manual change to generated HTML needs to be carried back to the source records.",
+            "Use stable task, screen, state, component, source and decision IDs. A screenshot name alone is a weak dependency link.",
+            "Keep the chosen direction and rejected alternatives with the reason and a reopening condition.",
+            "After HTML-to-design-tool capture, inspect text, layout, components, variants, token/style mappings and constraints. The current existence of editable-layer capture does not prove a faithful round trip for your project.",
+            "Treat responsive/native behavior and accessibility as properties to check in the actual implementation, not attributes inferred from a file extension."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Fit the tools to the method",
+      "intro": "Use the tools you already have. Choose a tool or skill for its current capability and the task, then check the output; adding another style instruction does not resolve a wrong workflow.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Tool or route",
+            "Use in this workflow",
+            "Check before relying on it"
+          ],
+          "rows": [
+            [
+              "Existing ChatGPT Pro and Local Codex",
+              "Research synthesis, alternatives, records, code and critique",
+              "The selected tool's actual sign-in route, available capabilities and account limits"
+            ],
+            [
+              "Open Design local workspace",
+              "Visual/prototype work with project context and a design system",
+              "Installed version, selected skill/template, forced skeletons and provider route"
+            ],
+            [
+              "Built-in ImageGen",
+              "Create needed authored raster illustrations, photographs or textures from a deliberate brief",
+              "Inspect exact output, true alpha where needed, small-size placement and unintended markings; keep prompts, references and selected versions"
+            ],
+            [
+              "Figma or another editable tool",
+              "Visual collaboration and component editing when needed",
+              "Current free-plan limits, import fidelity and whether editable source is required"
+            ],
+            [
+              "Impeccable",
+              "Contextual product/read/marketing design, critique, states and bounded review",
+              "Read the specific command and current local skill; its process still needs real user evidence"
+            ],
+            [
+              "Design taste skills",
+              "Visual direction where their stated scope fits",
+              "The local v2 taste skill excludes dashboards/data tables/multi-step product UI from its main scope"
+            ],
+            [
+              "Public design systems and examples",
+              "Learn principles, states and platform conventions without paid reference access",
+              "Applicability to the actual task, audience and platform"
+            ],
+            [
+              "Browser and accessibility tools",
+              "Inspect rendered behavior, viewport changes and accessibility issues",
+              "Automated checks need relevant manual evaluation and human judgment"
+            ],
+            [
+              "Scrapling",
+              "Optional focused extraction of selected public pages",
+              "Fetching/parser configuration, provenance and upkeep"
+            ],
+            [
+              "ScrapeGraphAI",
+              "Optional schema extraction through an LLM pipeline",
+              "Provider or local-model setup and its real costs; a subscription is not arbitrary API entitlement"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Make the Open Design route explicit",
+          "text": "The inspected product quickstart describes Local CLI, while a current Codex plugin entry can default toward Cloud. Tell the agent to use Local Codex with existing ChatGPT sign-in when available and to ask before switching provider/billing routes. This is source inspection, not a test of your account or installed build."
+        },
+        {
+          "type": "paragraph",
+          "text": "Open Design's inspected prototype skills impose seeds, skeletons and layout rules. A dashboard or mobile seed may be useful for its intended task and restrictive for another. Before generation, inspect the active template and record which rules fit or conflict with the PRD. Prefer a compatible custom route over another universal ban list.",
+          "links": [
+            {
+              "label": "Open Design repository",
+              "url": "https://github.com/nexu-io/open-design"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI documents eligible ChatGPT-plan usage in participating sign-in integrations. API-key usage and other provider routes have their own authorization and billing. Verify the integration rather than assuming every tool calling an OpenAI model uses the subscription.",
+          "links": [
+            {
+              "label": "Official Sign in with ChatGPT documentation",
+              "url": "https://developers.openai.com/siwc/quickstart"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Knowledge extraction step",
+            "Saved result"
+          ],
+          "rows": [
+            [
+              "Name a design question",
+              "A task, state or principle to investigate"
+            ],
+            [
+              "Choose a few relevant sources",
+              "Primary documentation/research and useful counterexamples"
+            ],
+            [
+              "Read or extract selected passages",
+              "Source URL, access date and passage/page context"
+            ],
+            [
+              "Make a claim record",
+              "Paraphrase, evidence class, study/task context and limitation"
+            ],
+            [
+              "Map the implication",
+              "Where it applies, proposed design choice and what could overturn it"
+            ],
+            [
+              "Retrieve for a current task",
+              "Tagged records plus the applicable constraints, rather than the whole corpus"
+            ],
+            [
+              "Review drift",
+              "Recheck tool capabilities, versions and sources before consequential reuse"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For this first version, browsing and source-linked synthesis produced the knowledge library without installing a scraping stack. Scrapling and ScrapeGraphAI were evaluated through their official materials. A larger crawler is optional infrastructure; begin when repeated extraction has a clear target and maintenance owner.",
+          "links": [
+            {
+              "label": "Scrapling official repository",
+              "url": "https://github.com/D4Vinci/Scrapling"
+            },
+            {
+              "label": "ScrapeGraphAI official repository",
+              "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai"
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "title": "Give assets the same care as screens",
+          "items": [
+            "Reuse an approved asset that already fits. Create a new one when its subject, composition or scale needs to change.",
+            "Generate authored raster art with ImageGen. Use code or native components for icons, maps, charts, text and controls; do not approximate a picture with decorative CSS or a fake SVG scene.",
+            "Specify subject, use, style reference, framing, display size, transparency and prohibited text/marks before generation.",
+            "Inspect the output itself, including alpha/edges on light and dark grounds when relevant, and its actual placement. A tool success response is not art acceptance.",
+            "Retain the exact prompt, actual reference images, tool/provider, original, selected version, export settings and file hashes. Keep rejected variants labeled instead of silently treating every generation as selected.",
+            "Keep backgrounds plain unless an image or texture helps the chosen composition. Asset effort does not require more decoration.",
+            "Put research provenance and process labels outside the product screens. Retain the source age, simulation, privacy or delivery state that changes a user's decision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompts",
+      "title": "Copy a prompt",
+      "intro": "Start with the orchestrator. Use a stage prompt separately when its required inputs exist. Each prompt names its output and the human checkpoint before dependent work.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You can use the same prompt with different products because it asks about the context before choosing patterns. It does not prescribe one visual style. Provide the actual artifacts and ask the agent to save their outputs as linked HTML and structured records."
+        },
+        {
+          "type": "callout",
+          "title": "When to open another conversation",
+          "text": "Open a separate stage conversation when a fresh critique or clean context would help. Include the current brief, chosen decisions, input versions and open questions. Do not let a fresh agent turn an old unverified assumption into a fact."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Keep the design records",
+      "intro": "Download a blank project, record shapes and a token example. Nulls are deliberately unfilled fields; they are not evidence. Fill only what the current task requires.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Record",
+            "Why it exists"
+          ],
+          "rows": [
+            [
+              "Evidence and assumption",
+              "Preserve the difference between what was observed and what is proposed"
+            ],
+            [
+              "Task and flow",
+              "Keep the user's outcome connected to steps and transitions"
+            ],
+            [
+              "Screen state",
+              "Define visible content, action, data consequence, focus and recovery"
+            ],
+            [
+              "Reference",
+              "Explain what was seen, inferred and proposed for transfer"
+            ],
+            [
+              "Reference board and screen study",
+              "Preserve inspected images, human reference choices, equal content/state comparisons and selected direction"
+            ],
+            [
+              "Direction and decision",
+              "Keep comparable alternatives, reasons, ownership and reopening conditions"
+            ],
+            [
+              "Component and asset",
+              "Preserve behavior, values, mappings and provenance"
+            ],
+            [
+              "Evaluation and finding",
+              "Tie observations and revisions to a particular version and task"
+            ],
+            [
+              "Gate",
+              "Name the method, actual checks, bounded result and unresolved gap"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "An evidence-to-decision record",
+          "text": "Authored teaching example: during a task attempt, a participant edits a date and then loses previously entered details. Record the observed sequence first. Interpret the loss as a recovery problem, propose preserving valid fields on return, and retest the changed path. Do not convert the participant's frustration into a universal preference for a particular layout.",
+          "points": [
+            "Observation: entered details disappeared after returning from date editing.",
+            "Interpretation: the recovery path adds avoidable re-entry effort.",
+            "Decision: preserve valid details and restore focus to the changed field.",
+            "Reopen if: the actual service cannot preserve data safely or a later test shows another failure."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "The token example is illustrative",
+          "text": "It demonstrates typed values and semantic roles. It is not your product's brand kit. Choose values from the selected direction and check the actual component combinations, states and platform."
+        },
+        {
+          "type": "paragraph",
+          "text": "The downloadable preference example records the user's selection of QuakeResQ direction 03 on 26 October 2026. Its Commissioner type, pale slate/white surfaces, coral actions and supporting illustrations are a personal example to inspect. The reusable kit remains product-agnostic; another product's brand, platform and task can require a different visual system."
+        },
+        {
+          "type": "paragraph",
+          "text": "The optional reference_transfer, composition_review and regression_case records connect observations to decisions and checks. Use only the records the task needs; a small repair can use a compact note."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Build judgment through practice",
+      "intro": "Use a small shared brief so your friends can compare decisions and learn from the same content. These exercises are proposed training, not an empirically validated curriculum.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Exercise",
+            "Action",
+            "Demonstration of understanding"
+          ],
+          "rows": [
+            [
+              "Explain a reference",
+              "Inspect one complete task or official pattern; fill a reference record",
+              "Name the observed move, transferable principle and a context where it could fail"
+            ],
+            [
+              "Map a recovery path",
+              "Design the same task's main path and one plausible interruption",
+              "Explain what the user sees, what data changes and how they resume"
+            ],
+            [
+              "Change hierarchy before color",
+              "Use identical content in two different arrangements",
+              "Explain which information becomes easier to notice and how you would check it"
+            ],
+            [
+              "Compare directions",
+              "Create materially different directions for the same task and dense-content case",
+              "Choose one for contextual reasons and name its tradeoff"
+            ],
+            [
+              "Observe an attempt",
+              "Have another person attempt the prototype with a neutral goal",
+              "Write behavior and statements before interpretation; avoid coaching"
+            ],
+            [
+              "Check the build",
+              "Review long content, a small viewport, keyboard and an error",
+              "State exactly what worked, what failed and what was not checked"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The UX friend can begin with interviews, notes, content and flow sketches. The UI friend can begin with hierarchy, typography and annotated reference comparisons. Both should attempt the prototype and read the other's records. Figma knowledge helps with editing; it is not a prerequisite for understanding the task."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Short review",
+            "Discussion"
+          ],
+          "rows": [
+            [
+              "UX owner",
+              "What is the goal, uncertainty and hardest recovery path?"
+            ],
+            [
+              "UI owner",
+              "What should be noticed first, and why does this direction fit?"
+            ],
+            [
+              "Engineer",
+              "Which behavior or state needs a feasibility change?"
+            ],
+            [
+              "Reviewer",
+              "Show a concrete issue, affected task/state and consequence"
+            ],
+            [
+              "Team lead",
+              "Choose the next action and record the bounded evidence"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For the first kit evaluation, watch each friend use Start here with the same brief. Record where they need explanations, where prompts overproduce, and whether they can explain a choice without repeating the agent. Revise the guide around those observations. This tests the learning workflow; a separate task study tests the product they design."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use neutral, believable tasks and observe actual or likely users. A small qualitative session finds problems and explanations; it does not estimate a population conversion rate.",
+          "links": [
+            {
+              "label": "Moderated usability guidance",
+              "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "Lessons from a real prototype revision",
+          "headers": [
+            "Observed problem or preference",
+            "Applied change",
+            "Reusable lesson"
+          ],
+          "rows": [
+            [
+              "Count and link touched after text removal",
+              "Explicit card layout gap",
+              "Review layout after copy removal."
+            ],
+            [
+              "Only the position name aligned",
+              "Centered all relevant cells",
+              "Review the complete row."
+            ],
+            [
+              "Avatar sat too high in preview",
+              "Centered across title and metadata",
+              "Check both open and closed layouts."
+            ],
+            [
+              "Training badge interrupted the card",
+              "Plain footer status",
+              "Use emphasis appropriate to context."
+            ],
+            [
+              "Reason list overwhelmed a summary",
+              "Named reasons disclosure",
+              "Preserve optional detail without making it compete."
+            ],
+            [
+              "An 11px label shrank under 95% scaling",
+              "Protected computed minimum",
+              "Check rendered values."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "These HRIS examples combine verified defects and user-selected refinements. They are not real-user testing or mandatory style rules. See references/hris-lessons.md for scope and references/verification.md for the review method."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Read the deeper research",
+      "intro": "The three reports preserve source-linked findings, practical methods, templates, context branches and uncertainty. Field coverage checks structure; it does not establish that every claim is correct.",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Product context",
+            "Adapt the workflow"
+          ],
+          "rows": [
+            [
+              "Marketing or content",
+              "Check message comprehension, information order, proof and the primary action"
+            ],
+            [
+              "B2B operations",
+              "Consider expert repetition, data density, comparison, bulk actions, keyboard and roles"
+            ],
+            [
+              "Consumer mobile",
+              "Consider reach, interruptions, first-use help, user control and meaningful completion"
+            ],
+            [
+              "Transaction or service",
+              "Inspect prerequisites, data validation, review, commitment, confirmation and recovery"
+            ],
+            [
+              "Native platform",
+              "Verify native text scaling, navigation, touch and assistive behavior in the platform implementation"
+            ],
+            [
+              "AI feature",
+              "Explain capabilities and uncertainty, allow correction/dismissal, and provide useful feedback/control"
+            ],
+            [
+              "Localization and constrained access",
+              "Use actual scripts, long text, formats, reading direction, devices and connectivity conditions"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Read the evidence class",
+          "text": "A standard defines requirements; official guidance supplies a contextual pattern; a study reports results for its method and population; a vendor source describes its product; a workflow recommendation is a proposal. None automatically validates the next product."
+        },
+        {
+          "type": "paragraph",
+          "text": "The supplied emotional prompts are preserved. The claim audit identifies unsupported conversion wording, universal style bans and missing evidence steps. Do not reuse a source's number after dropping the population, comparison or caveat."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Find a source",
+      "intro": "Search titles, publishers, evidence classes and notes. Source IDs connect findings to the material actually inspected. Check current tool capabilities again before a future integration.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This library contains concise source records and synthesized guidance, not copies of entire third-party books or sites. The local research files retain source details and uncertainty. For further work, retrieve records relevant to the current task and verify the original passage."
+        }
+      ]
+    }
+  ]
+}

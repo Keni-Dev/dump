@@ -1,0 +1,647 @@
+{
+  "item_name": {
+    "name": "Technology transfer and implementation handoff",
+    "researched_on": "2026-10-17",
+    "scope": "Preparing and assessing knowledge/technology transfer, recipient capability, reproducible packages, versions and dependencies, rights inputs, training, independent recipient evidence, support, monitoring, and bounded acceptance across software, engineering, science, and business. Desk research only."
+  },
+  "decision_scope": {
+    "supported_decisions": [
+      "What must a named recipient receive, understand, reproduce, operate, and support for a specified use?",
+      "Which technical, resource, manufacturing, operational, rights, and adoption gaps prevent the next transfer step?",
+      "What bounded evidence will let the recipient accept, conditionally accept, or reject a specific version?",
+      "What responsibilities, support, monitoring, and change triggers should continue after the initial handoff?"
+    ],
+    "modes": {
+      "prepare": "Inventory actual artifacts, evidence, limits, and permissions; assemble a reviewable transfer package and acceptance plan.",
+      "recipient_trial": "If actually authorized, a recipient uses the delivered package in a defined environment and records results, assistance, failures, and deviations.",
+      "operational_adoption": "Assess intended-use performance, responsibilities, recovery/support, capacity, and monitoring before claiming sustained operational acceptance.",
+      "retransfer_or_reassessment": "A changed version, recipient, facility, material, workload, agreement, or use reopens the relevant transfer conditions. Preserve previous acceptance scope."
+    },
+    "separate_statuses": [
+      "Package prepared and sender checked.",
+      "Recipient received and can access the specified artifacts/materials.",
+      "Recipient completed a defined reproduction or task, with assistance and conditions recorded.",
+      "Recipient accepted the version for a bounded intended use.",
+      "Applicable rights/access/agreement conditions are actually settled.",
+      "Operations, maintenance, support, and monitoring are functioning in the real setting.",
+      "External adoption, commercial transaction, or market uptake is observed."
+    ],
+    "cannot_establish": "Prepared documents, an archive, repository access, a sender's demo, a technical-readiness score, a license template, training attendance, or a planned acceptance test cannot by themselves establish successful recipient reproduction, legal agreement, operational readiness, scientific replication, or commercial uptake.",
+    "prerequisites": "Name sender, recipient, intended use, artifact/version, actual evidence, receiving environment/capability, resource envelope, action authority, and the person accountable for acceptance.",
+    "smallest_adequate_path": "For a low-impact internal handoff, provide the artifact/version, purpose, prerequisites, short instructions, known limits, one receiving check, support owner, acceptance status, and a reopening trigger. Expand only for material uncertainty, stakes, coupling, or external/institutional transfer.",
+    "formal_rd_boundary": "Transfer can move research outputs, engineering prototypes, software, knowledge, or process improvements. Adoption work can be adjacent to formal R&D; do not declare every handoff research or infer legal/commercial status from that label."
+  },
+  "domain_adaptations": {
+    "software_research_to_production": {
+      "package": "Source and executable/model identifiers, environment and dependency versions, configuration schema, data/model provenance, interfaces, setup/run instructions, tests and expected outputs, known limitations, and relevant license/access inputs.",
+      "recipient_conditions": "Actual platform, workload, permissions, integration surface, resource/cost capacity, reliability needs, observability, security responsibilities, support, recovery, and change ownership.",
+      "acceptance_evidence": "Recipient reconstructs the environment and performs the specified task. Integration, workload, failure recovery, deployment, and operational ownership need separate evidence as required by intended use. Record assistance rather than presenting a sender-operated demo as independent recipient execution.",
+      "limits": "Successful local rerun is computational/local evidence. It does not establish production reliability, user outcomes, rights clearance, or demand."
+    },
+    "engineering_prototype_to_operations": {
+      "package": "Drawings, bill of materials, configuration/serial identifiers, units/tolerances, interfaces, material specifications, calibration status, operating envelope, assembly/setup, inspection/test records, maintenance/spares, and handling requirements that apply.",
+      "recipient_conditions": "Facilities, utilities, equipment, tools, operator competence, environmental conditions, supply chain, manufacturing capability, failure consequences, and actual safety/oversight requirements.",
+      "acceptance_evidence": "Receiving-site checks and intended tasks under agreed conditions, including installation effects, relevant measurements, operator actions, and recovery/maintenance where needed.",
+      "limits": "A prototype can meet a technical function while repeatable manufacture, yield, cost, facility readiness, long-term use, or commercial supply remain unresolved."
+    },
+    "lab_to_lab_and_lab_to_industry": {
+      "package": "Methods/protocols, samples/material identifiers and preparation/storage details, data/code versions, instrument settings/calibration, controls, analysis procedures, expected variability, negative results, known limits, and actual access/material-use terms.",
+      "recipient_conditions": "Staff expertise, instrument/facility comparability, material availability, quality controls, study context, and relevant institutional, ethics, biosafety, or regulated-manufacturing review.",
+      "acceptance_evidence": "Specify whether the receiver reruns original data/code, applies the procedure to new data/materials, or adopts a production process. Define relevant criteria before execution, record deviations, and preserve null/inconclusive outcomes.",
+      "limits": "Computational reproduction and a new-data scientific replication are different claims. A method transfer can succeed for its agreed task without establishing the original scientific theory or suitability for a different population, product, or manufacturing setting."
+    },
+    "business_process_adoption": {
+      "package": "Process/version, purpose, roles, rules and exceptions, templates/tools, inputs/outputs, decision authority, baseline and intended outcomes, training, escalation, support, and records to monitor.",
+      "recipient_conditions": "Workload/capacity, staffing, incentives, system access, skills, downstream owners, resources, and actual policy/contract constraints.",
+      "acceptance_evidence": "The receiving team performs representative tasks and exceptions, records problems and assistance, accepts responsibilities, and later checks actual outcome and burden within a defined window.",
+      "limits": "A delivered procedure or completed training session does not demonstrate behavior change, sustained adoption, causal savings, or customer uptake."
+    },
+    "tailoring": "Select relevant branches. Lab-to-industry, prototype-to-operations, and software-to-production often add recipient constraints beyond the original demonstration. Keep every conclusion tied to version, use, environment, and evidence."
+  },
+  "input_requirements": {
+    "required": [
+      "What is being transferred, which version, from whom to whom, and for what bounded intended use.",
+      "Actual artifacts/materials/evidence, known limits, recipient environment and skills, and available resources.",
+      "Acceptance owner and criteria, relevant rights/access/disclosure conditions, and existing authority for actual transfer or recipient activity."
+    ],
+    "optional": [
+      "Requirements and decisions, source/data/model/material manifests, tests, calibration, drawings, operating procedures, agreements/licenses actually available, prior transfer failures, and support records.",
+      "Target workloads, production/manufacturing expectations, reliability or quality targets, staffing, facilities, training needs, cost constraints, and planned monitoring windows."
+    ],
+    "inspect_before_asking": "Read authorized existing artifacts, versions, instructions, evidence, acceptance records, agreements/permissions, and recipient information before asking. Determine whether the request is preparation, an actual transfer, a recipient trial, or an adoption assessment.",
+    "maximum_three_intake_questions": [
+      "What version or capability is moving to which recipient, for what intended use and environment?",
+      "What can the recipient already access and perform, and which evidence or capability gap could block acceptance?",
+      "Who accepts and supports the transfer, what resources are available, and which transfer/use actions are already authorized?"
+    ],
+    "missing_data": "Prepare a useful conditional package and list material gaps. Do not invent recipient agreement, access, signatures, reproduction results, calibration, licenses, training completion, support commitments, production checks, or commercial outcomes.",
+    "authority": "Preparation and internal analysis can proceed within scope. Actual external sharing, shipment, access changes, agreement execution, live adoption, participant activity, purchases, deployment, or recurring monitoring require their applicable authority. Honor permission already supplied and pause only genuinely dependent actions."
+  },
+  "method_selection": [
+    {
+      "method": "Minimal internal handoff",
+      "use_when": "Low-impact, reversible transfer to a known team using compatible resources.",
+      "procedure": "Deliver the version, purpose, prerequisites, instructions, evidence/limits, receiving check, support owner, and acceptance status in one note.",
+      "tradeoff": "Low overhead; inadequate for consequential site, rights, environment, or capability differences.",
+      "basis": "Kit design recommendation informed by TRN-C01 and TRN-C02."
+    },
+    {
+      "method": "Recipient gap assessment",
+      "use_when": "Original and receiving conditions differ materially or recipient capability is unknown.",
+      "procedure": "Compare required versus available people, environment, equipment, data/materials, interfaces, permissions, operations, and support. Identify blocking versus tolerable differences and an owner/check for each.",
+      "tradeoff": "Exposes missing prerequisites; a long checklist without a named use can become irrelevant bureaucracy.",
+      "basis": "TRN-C01 and TRN-C03; generalization across domains is a kit recommendation."
+    },
+    {
+      "method": "Reproducible package and manifest",
+      "use_when": "Another person must reconstruct analysis, a procedure, or a system from the delivered artifacts.",
+      "procedure": "Record exact versions/identifiers, environment, dependencies, inputs/materials, steps, expected outputs and variation, evidence, limitations, permissions, and provenance. Use integrity checks where material and feasible.",
+      "tradeoff": "Supports repeatable use and diagnosis; package completeness is not proof that a receiver can perform the work.",
+      "basis": "TRN-C05 and TRN-C08; proposed manifest fields are kit design."
+    },
+    {
+      "method": "Recipient-led trial and acceptance",
+      "use_when": "The decision requires evidence that the receiver can reproduce or use the transferred capability.",
+      "procedure": "Agree task, version, conditions, criteria, assistance policy, records, and stop conditions. The recipient executes within authority, records differences/failures, and accepts or rejects a bounded use.",
+      "tradeoff": "Finds gaps a sender demo can hide; a single task may not establish sustained operating capability.",
+      "basis": "TRN-C01, TRN-C02, and TRN-C03; independence and assistance record are kit recommendations."
+    },
+    {
+      "method": "Progressive operational adoption",
+      "use_when": "Responsibility, workload, or consequences warrant a staged transition and support period.",
+      "procedure": "Set operational responsibilities, training/practice, escalation, recovery, change control, resource limits, and monitoring. Transfer responsibilities progressively where appropriate and record when the receiver takes ownership.",
+      "tradeoff": "Reduces abrupt ownership gaps but consumes sender/receiver capacity; avoid a fixed support period without context.",
+      "basis": "TRN-C02; tailored operational workflow is a kit recommendation."
+    },
+    {
+      "method": "Rights and agreement input preparation",
+      "use_when": "External use, institutional materials, software/data restrictions, or licensing are relevant.",
+      "procedure": "Inventory actual owners, licenses/agreements, access conditions, permitted uses, unresolved questions, and the authorized reviewer. Distinguish template, draft, reviewed, executed, and verified permission.",
+      "tradeoff": "Makes legal/organizational conditions visible; cannot determine legal clearance from technical readiness or a model agreement.",
+      "basis": "TRN-C04 and TRN-C05; fact-specific interpretation belongs to the relevant owner/reviewer."
+    },
+    {
+      "method": "Separate maturity and adoption profile",
+      "use_when": "A technical milestone might be mistaken for manufacturing, operational, or commercial readiness.",
+      "procedure": "Describe demonstrated technical function, repeatable production capability, recipient task performance, support/resources, rights status, and observed adoption separately. Use formal scales only when defined and appropriate.",
+      "tradeoff": "Prevents an aggregate score from hiding blockers; each dimension still needs evidence and scope.",
+      "basis": "TRN-C06 and TRN-C07."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Request, intended recipient/use, actual artifacts, constraints, and authority.",
+      "action": "Define the transfer boundary, version, sender/receiver, intended conditions, owner, resources, and present status. Select the smallest useful route.",
+      "output": "Transfer brief and status ledger.",
+      "owner": "AI drafts; sending and receiving owners confirm consequential scope.",
+      "dependency": "Accessible context.",
+      "review_checkpoint": "What must the receiver actually be able to do, and what action is authorized now?",
+      "reopen_when": "Recipient, use, version, environment, or resource envelope changes."
+    },
+    {
+      "step": 2,
+      "input": "Source artifacts and demonstrated evidence.",
+      "action": "Inventory versions/configurations, dependencies, data/materials, methods, units, calibration where relevant, limits, licenses/access facts, and missing records. Preserve failures and claims not demonstrated.",
+      "output": "Manifest, evidence map, and unresolved-condition list.",
+      "owner": "AI organizes; technical owners verify factual contents; rights owners check actual permission inputs.",
+      "dependency": "Step 1 and authorized record access.",
+      "review_checkpoint": "Could the recipient identify and obtain the exact required resources without hidden sender knowledge?",
+      "reopen_when": "An artifact, dependency, material, calibration, permission, or source record changes."
+    },
+    {
+      "step": 3,
+      "input": "Required capability and actual receiving conditions.",
+      "action": "Compare facilities/environment, skills, instruments/tools, data/material access, interfaces, operations, capacity, and relevant oversight. Assign each material gap an owner and check; keep hard blockers visible.",
+      "output": "Recipient gap assessment and bounded remediation/training plan.",
+      "owner": "Receiving owner confirms capability; sender explains essential tacit knowledge; domain reviewers handle consequential differences.",
+      "dependency": "Steps 1 and 2.",
+      "review_checkpoint": "Does the proposed transfer assume capabilities or rights the receiver does not have?",
+      "reopen_when": "A recipient constraint or site difference makes the agreed task infeasible or changes its evidence requirements."
+    },
+    {
+      "step": 4,
+      "input": "Manifest, evidence/limits, receiving gaps, and accepted scope.",
+      "action": "Prepare the actual package and instructions in the authorized destination. Include setup/task/exception steps, provenance, expected outcomes/variation, support/recovery, and untested conditions. Perform safe sender checks already in scope and record what happened.",
+      "output": "Versioned reviewable package and actual sender-check record.",
+      "owner": "AI prepares; technical owner checks fidelity and essential documentation.",
+      "dependency": "Step 3; actual sharing or shipment waits only for applicable missing authority.",
+      "review_checkpoint": "Is the package sufficient for the intended task without implying recipient success?",
+      "reopen_when": "A sender check fails or the recipient needs undocumented information."
+    },
+    {
+      "step": 5,
+      "input": "Package and intended recipient task.",
+      "action": "Agree recipient criteria, conditions, allowed assistance, evidence, resource/stop bounds, and acceptance owner before evaluating results. If authorized, the recipient performs the task and preserves results, deviations, questions, and help received.",
+      "output": "Actual recipient evidence, or a clearly labeled acceptance plan if no recipient activity occurred.",
+      "owner": "Recipient executes; sender supports transparently; reviewer checks consequential evidence.",
+      "dependency": "Step 4 and actual recipient access/authority/necessary review.",
+      "review_checkpoint": "Did the receiver perform the task, at what scope, and with how much assistance?",
+      "reopen_when": "Criteria fail, measurement is invalid, variation exceeds its justified bounds, or unplanned assistance reveals a package gap."
+    },
+    {
+      "step": 6,
+      "input": "Recipient evidence and remaining conditions.",
+      "action": "Record accepted, conditionally accepted, rejected, or not assessed for the specific use/version. Separate technical reproduction, rights/agreement, operations, and commercial evidence. Assign support, escalation, monitoring, maintenance, and change responsibilities where adoption is in scope.",
+      "output": "Recipient acceptance decision and ownership/support record.",
+      "owner": "Named recipient/accountable person decides acceptance; relevant legal/technical/operational owners decide their respective conditions.",
+      "dependency": "Step 5 evidence; no invented acceptance when the receiver is absent.",
+      "review_checkpoint": "Does each claimed status have its own actual evidence and accountable owner?",
+      "reopen_when": "A support or rights condition fails, intended use expands, or operational evidence contradicts acceptance assumptions."
+    },
+    {
+      "step": 7,
+      "input": "Accepted scope, actual use, and agreed review triggers.",
+      "action": "When authorized and available, review actual use and burden, failures, resource consumption, changes, and support needs. Update the package and acceptance scope. A proposed review schedule is not an installed automation.",
+      "output": "Dated monitoring/review record or explicit planned/not performed status.",
+      "owner": "Operational/receiving owner monitors; sender/support owner handles agreed follow-up; decision owner chooses expansion or rollback.",
+      "dependency": "Actual adoption and monitoring authority; otherwise finish the plan and handoff.",
+      "review_checkpoint": "Is the capability still usable and supported under current conditions?",
+      "reopen_when": "Version/dependency, site/material, workload, owner, agreement, or outcome changes materially."
+    }
+  ],
+  "quality_checks": {
+    "package": [
+      "Identify exact artifact/data/model/material/configuration versions and integrity evidence when useful; avoid mutable links as the sole identity of a consequential package.",
+      "Check that instructions name dependencies, access conditions, units, preparation/calibration, environment, and expected outcomes or variation relevant to the task.",
+      "Keep credentials, personal data, confidential material, and controlled resources within the actual sharing boundary; provide authorized access instructions rather than casually copying sensitive values.",
+      "Record known failures, unsupported conditions, source provenance, and how to find the current owner/version."
+    ],
+    "recipient_evidence": [
+      "Define the intended task and meaningful criteria before evaluating success; use domain-appropriate tolerances and uncertainty rather than a universal pass percentage.",
+      "Distinguish sender checks, recipient observation, recipient execution with help, and independent recipient execution. Record assistance honestly.",
+      "Preserve environment, instrument/data/material differences, deviations, failures, and inconclusive results. Do not hide a failed transfer by replacing it with the sender's run.",
+      "A successful task supports that scope and conditions; later stability, scale, reliability, or market uptake require their own observations."
+    ],
+    "scientific_terms": "Use explicit definitions. For example, the National Academies report uses computational reproducibility for consistent results using the same data/code/conditions and replicability for studies using their own data. Other communities may use terms differently; specify what the receiving activity actually did.",
+    "readiness": "Keep technical principle, component/integration maturity, manufacturing/process capability, operational support, rights/agreement status, recipient adoption, and commercial evidence separate. A framework label does not override a hard blocker or prove success in another dimension.",
+    "training_and_ownership": "Assess task/exception performance where needed, not attendance alone. Name who operates, maintains, supports, authorizes changes, pays for resources, and handles failures. Record the actual scope and duration of sender support rather than a generic promise.",
+    "verification_validation_acceptance": {
+      "verification": "Does the delivered package match the specified version/contents, and were the defined checks executed accurately?",
+      "validation": "Can the receiver achieve the intended task/use under relevant conditions with evidence appropriate to the claim?",
+      "acceptance": "Did the named receiving/accountable person accept this version for this use with stated conditions and responsibilities?"
+    },
+    "stopping_and_adoption": "Stop the dependent transfer/use when a binding safety, rights, resource, access, or acceptance condition is unresolved or fails. Continue unaffected preparation. Adopt only within supported scope and actual authority; do not infer a release, agreement, commercial transaction, or continuing automation from a prepared plan.",
+    "status": "These are original kit design checks informed by the inspected sources. Formal domain requirements remain specific to the product, institution, jurisdiction, and date."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Treat delivered documents as a completed transfer.",
+      "symptom": "The status says transferred when no recipient task or acceptance record exists.",
+      "consequence": "Capability and ownership gaps remain hidden.",
+      "prevention": "Use separate prepared, received, recipient-tested, accepted, operational, rights, and commercial statuses.",
+      "recovery": "Correct the status and identify the smallest missing recipient check."
+    },
+    {
+      "mistake": "Assume the receiver has the sender's tacit knowledge or environment.",
+      "symptom": "Instructions omit a dependency, instrument setting, material preparation, access role, or exception rule.",
+      "consequence": "The package works only with the original developer or lab present.",
+      "prevention": "Perform recipient gap assessment and record essential setup and assistance.",
+      "recovery": "Document the discovered prerequisite, revise the version, and rerun only affected checks."
+    },
+    {
+      "mistake": "Call a sender-operated demonstration independent reproduction.",
+      "symptom": "The producer makes unrecorded fixes while the recipient watches.",
+      "consequence": "The handoff overstates the recipient's ability to perform or support the task.",
+      "prevention": "Record who executed each action and what help was required.",
+      "recovery": "Label the result assisted, update training/docs, and define an appropriate recipient-led check."
+    },
+    {
+      "mistake": "Use one readiness score for all dimensions.",
+      "symptom": "A technical or adoption rubric is described as production-ready, manufacturable, legally cleared, or commercially proven.",
+      "consequence": "A blocking condition can be averaged away.",
+      "prevention": "Report evidence and unknowns separately by relevant dimension and intended use.",
+      "recovery": "Narrow the conclusion and name missing manufacturing, operating, rights, or market evidence."
+    },
+    {
+      "mistake": "Confuse accessible artifacts with permission to reuse.",
+      "symptom": "A repository link, sample delivery, or model agreement is treated as a completed license or unrestricted use.",
+      "consequence": "The receiver may act beyond the actual terms or authority.",
+      "prevention": "Inventory inspected licenses/access/agreements and unresolved permitted-use questions.",
+      "recovery": "Stop only the affected use and route the concrete record to the authorized rights/institutional owner."
+    },
+    {
+      "mistake": "Treat training attendance as operating competence.",
+      "symptom": "Everyone attended an orientation but nobody can perform an exception or recovery task.",
+      "consequence": "Operational support returns unexpectedly to the sender.",
+      "prevention": "Use task-appropriate practice and named responsibilities; assess effectiveness when stakes warrant it.",
+      "recovery": "Close the specific skill gap and agree support rather than declare the entire package complete."
+    },
+    {
+      "mistake": "Ignore changes after acceptance.",
+      "symptom": "A dependency, material batch, facility, owner, or workload changes while the acceptance statement remains unconditional.",
+      "consequence": "Old evidence is applied to a materially different setting.",
+      "prevention": "Version the package and declare reopening triggers and change ownership.",
+      "recovery": "Reassess affected conditions and preserve which prior claims still hold."
+    },
+    {
+      "mistake": "Apply regulated-industry bureaucracy to every handoff.",
+      "symptom": "A small internal analysis needs a pharmaceutical-style protocol and extensive signoff.",
+      "consequence": "Overhead exceeds the risk and obscures the actual task.",
+      "prevention": "Use domain guidance only in its applicable context and tailor the smallest useful contract.",
+      "recovery": "Reduce the package to purpose/version, prerequisites, one receiving check, limits, owner, and update trigger."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "TRN-C01",
+      "statement": "NASA's product-transition guidance addresses receiving-site readiness, documentation/configuration and test evidence, enabling resources, training, installation checks, and acceptance records. It includes hardware, software, models, and prototypes.",
+      "source_ids": ["TRN-S01"],
+      "evidence_class": "Official systems-engineering guidance; desk research.",
+      "applicability": "Transfer beyond a file delivery, especially integrated engineering products.",
+      "limitations": "NASA process guidance is normative and requires tailoring; it does not prove a general AI transfer prompt effective."
+    },
+    {
+      "claim_id": "TRN-C02",
+      "statement": "Google's SRE engagement model combines production-readiness review with training and progressive transfer of responsibilities, while the development team remains available during onboarding. Its review includes dependencies, monitoring, capacity, change management, and response needs.",
+      "source_ids": ["TRN-S02"],
+      "evidence_class": "First-party operational method guidance; desk research.",
+      "applicability": "Software-to-operations handoffs and explicit ongoing responsibility.",
+      "limitations": "Google's staffing and support model is not a universal requirement for small teams; no fixed support duration follows."
+    },
+    {
+      "claim_id": "TRN-C03",
+      "statement": "WHO's 2022 pharmaceutical transfer guidance distinguishes sending and receiving units, uses gap assessment and agreed criteria, evaluates training, and expects documented evidence that the receiver can perform the transferred process. It calls for recorded deviations and review/closeout.",
+      "source_ids": ["TRN-S03"],
+      "evidence_class": "Official domain-specific transfer guidance, selected PDF passages inspected; desk research.",
+      "applicability": "Directly relevant to pharmaceutical process transfer; provides a concrete example of recipient capability evidence.",
+      "limitations": "Do not transplant pharmaceutical quality/regulatory requirements into unrelated handoffs. A general kit is not a compliant pharmaceutical transfer protocol."
+    },
+    {
+      "claim_id": "TRN-C04",
+      "statement": "NIH lists separate models for material transfer, confidentiality, collaboration, and different license uses. The existence of such models shows that technical delivery and the relevant institutional agreement are different work products.",
+      "source_ids": ["TRN-S04"],
+      "evidence_class": "Official institutional agreement index; desk research.",
+      "applicability": "Recognizing actual rights/use inputs for lab, material, and institutional transfer.",
+      "limitations": "Only the index and stated uses were inspected; no model terms, suitability, executed agreement, or permission for a real transfer are established. The final sentence is a workflow inference."
+    },
+    {
+      "claim_id": "TRN-C05",
+      "statement": "GO FAIR's principle reference includes persistent identity, descriptive metadata, provenance, clear usage licenses, relevant community standards, and access protocols that can include authorization.",
+      "source_ids": ["TRN-S05"],
+      "evidence_class": "Primary FAIR implementation guidance; desk research.",
+      "applicability": "Reusable data and metadata packages with explicit access and provenance.",
+      "limitations": "FAIR principles do not prove a dataset is correct, reproduced, unrestricted, or fit for every recipient."
+    },
+    {
+      "claim_id": "TRN-C06",
+      "statement": "DOE's adoption framework complements technical readiness by addressing value proposition, market acceptance, resources, and nontechnical conditions that can affect deployment.",
+      "source_ids": ["TRN-S06"],
+      "evidence_class": "Official commercialization framework; desk research.",
+      "applicability": "Separating technical transfer from commercial/adoption conditions.",
+      "limitations": "A framework assessment is not observed market uptake. First-party success accounts are not treated as independent effectiveness evidence."
+    },
+    {
+      "claim_id": "TRN-C07",
+      "statement": "DOE describes its ARL tool as a simple way to identify adoption barriers rather than rigorous quantitative analysis of each dimension, and distinguishes other frameworks such as manufacturing readiness levels.",
+      "source_ids": ["TRN-S07"],
+      "evidence_class": "Official framework applicability guidance; desk research.",
+      "applicability": "Avoiding a single score for technical, manufacturing, and market readiness.",
+      "limitations": "No specific manufacturing-level definition or required threshold is adopted from this overview."
+    },
+    {
+      "claim_id": "TRN-C08",
+      "statement": "The National Academies' research brief distinguishes computational reproducibility using the same data/code/conditions from replication using new data, and recommends clear reporting of methods, instruments, materials, analysis decisions, generality limits, and uncertainty.",
+      "source_ids": ["TRN-S08"],
+      "evidence_class": "Official summary of consensus reports; desk research.",
+      "applicability": "Defining what a recipient rerun or new-lab study actually establishes.",
+      "limitations": "The brief summarizes the 2019 report and related reports. Terms differ across fields; a successful rerun does not guarantee a scientific conclusion or intended-use performance."
+    },
+    {
+      "claim_id": "TRN-C09",
+      "statement": "NIST SSDF 1.1 describes secure-development practices and a common vocabulary that purchasers/consumers can use in supplier communication.",
+      "source_ids": ["TRN-S09"],
+      "evidence_class": "Official software framework summary; desk research.",
+      "applicability": "Relevant software transfer should include actual security responsibilities and supplier/dependency questions suited to the intended use.",
+      "limitations": "The inspected abstract does not establish implementation, compliance, security, or readiness of any software package. This is a named 2022 version, not a claim that no later revision exists."
+    },
+    {
+      "claim_id": "TRN-C10",
+      "statement": "Recommendation: use a proportionate sender-recipient contract with versioned artifacts, actual evidence/limits, capability gaps, receiving checks, acceptance owner, support, and reopening triggers. Report prepared, received, reproduced, accepted, rights-settled, operational, and commercial states separately.",
+      "source_ids": ["TRN-S01", "TRN-S02", "TRN-S03", "TRN-S04", "TRN-S05", "TRN-S06", "TRN-S08"],
+      "evidence_class": "Kit design synthesis and recommendation.",
+      "applicability": "The proposed cross-domain transfer master prompt.",
+      "limitations": "No empirical test of the combined kit, universal contract, support duration, or acceptance threshold is established."
+    }
+  ],
+  "sources": [
+    {
+      "id": "TRN-S01",
+      "title": "NASA Systems Engineering Handbook, 5.5 Product Transition",
+      "url": "https://www.nasa.gov/reference/5-5-product-transition/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official engineering guidance, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C01", "TRN-C10"],
+      "limitations": "NASA process context; adapt the detail to the actual product and consequence.",
+      "note": "Read preparation, receiving site/enabling resources, training, documentation, installation, acceptance, and transition outputs."
+    },
+    {
+      "id": "TRN-S02",
+      "title": "Site Reliability Engineering, Chapter 32: The Evolving SRE Engagement Model",
+      "url": "https://sre.google/sre-book/evolving-sre-engagement-model/",
+      "publisher": "Google SRE",
+      "published_or_updated": "unknown; original SRE book chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "First-party operational guidance, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C02", "TRN-C10"],
+      "limitations": "Large-service SRE context; not a mandatory team structure or universal onboarding schedule.",
+      "note": "Read readiness concerns, training, progressive ownership transfer, development-team support, and continuous improvement."
+    },
+    {
+      "id": "TRN-S03",
+      "title": "WHO TRS 1044, Annex 4: Technology transfer in pharmaceutical manufacturing",
+      "url": "https://cdn.who.int/media/docs/default-source/medicines/norms-and-standards/guidelines/production/trs1044-annex4-technology-transfer-in-pharmaceutical-manufacturing.pdf?download=true&sfvrsn=9a174f1a_1",
+      "publisher": "World Health Organization",
+      "published_or_updated": "2022; landing page dated 2022-04-30",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official domain guidance, selected PDF passages directly inspected.",
+      "supported_claim_ids": ["TRN-C03", "TRN-C10"],
+      "limitations": "Pharmaceutical manufacturing scope, not a universal handoff requirement; selected passages are not a full regulatory review.",
+      "note": "Read sender/receiver roles, gap assessment, recipient capability, training effectiveness, agreed criteria, execution records, and closeout."
+    },
+    {
+      "id": "TRN-S04",
+      "title": "Forms and Model Agreements",
+      "url": "https://www.techtransfer.nih.gov/partnerships/forms-model-agreements",
+      "publisher": "NIH Technology Transfer",
+      "published_or_updated": "unknown; individual model dates vary",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official institutional model index, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C04", "TRN-C10"],
+      "limitations": "Index inspected, not the terms of individual agreements; no legal permission or agreement suitability inferred.",
+      "note": "Identifies distinct material, confidentiality, collaboration, and license model categories."
+    },
+    {
+      "id": "TRN-S05",
+      "title": "The FAIR Guiding Principles",
+      "url": "https://www.gofair.foundation/fair-principles",
+      "publisher": "GO FAIR Foundation",
+      "published_or_updated": "unknown; reference to the 2016 principles",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary framework implementation guidance, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C05", "TRN-C10"],
+      "limitations": "Implementation/reference page; the original journal full text was inaccessible during this run. No claim of unrestricted openness follows.",
+      "note": "Read identifiers, metadata, authorized access, usage license, provenance, and community standards."
+    },
+    {
+      "id": "TRN-S06",
+      "title": "Adoption Readiness Levels",
+      "url": "https://www.energy.gov/arl/adoption-readiness-levels",
+      "publisher": "U.S. Department of Energy",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official commercialization framework, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C06", "TRN-C10"],
+      "limitations": "Technology-commercialization context; reported success narratives were not used as independent effectiveness evidence.",
+      "note": "Read complementary technical/adoption framing and value, market, resource, and nontechnical risk areas."
+    },
+    {
+      "id": "TRN-S07",
+      "title": "Who Should Use ARL?",
+      "url": "https://www.energy.gov/technologycommercialization/who-should-use-arl",
+      "publisher": "U.S. Department of Energy",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official framework-use guidance, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C07"],
+      "limitations": "Not a manufacturing-readiness manual or rigorous quantitative validation of each risk dimension.",
+      "note": "Read intended simplicity, limits of quantitative interpretation, and distinction from manufacturing-focused frameworks."
+    },
+    {
+      "id": "TRN-S08",
+      "title": "Improving Reproducibility and Replicability in Research: Highlights from three National Academies reports",
+      "url": "https://nap.nationalacademies.org/resource/25303/Combined%20Reproducibility%20Brief%20vs2.pdf",
+      "publisher": "National Academies of Sciences, Engineering, and Medicine",
+      "published_or_updated": "2019",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official report brief, directly inspected PDF text.",
+      "supported_claim_ids": ["TRN-C08", "TRN-C10"],
+      "limitations": "Brief rather than full report; report-specific computational terminology needs explicit definition in cross-domain use.",
+      "note": "Read same-data/code versus new-data distinction and documentation of methods, materials, decisions, limits, and uncertainty."
+    },
+    {
+      "id": "TRN-S09",
+      "title": "NIST SP 800-218: SSDF Version 1.1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "publisher": "NIST",
+      "published_or_updated": "2022-02-03",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official framework abstract/metadata, directly inspected HTML.",
+      "supported_claim_ids": ["TRN-C09"],
+      "limitations": "Only overview/metadata read for this item. Named version is not asserted to be the newest or implemented by any project.",
+      "note": "Supports context-appropriate supplier/consumer communication about secure-development responsibilities."
+    }
+  ],
+  "source_url": "https://www.nasa.gov/reference/5-5-product-transition/",
+  "research_gaps": [
+    "[uncertain] No actual sender/recipient pair, artifact, environment, license/agreement, training record, reproduction, acceptance, operation, or commercial result was supplied. This research establishes no completed real transfer.",
+    "[uncertain] The proposed package and contract have not been tested with intended team recipients. Trial a small software/data handoff and a nonsoftware procedure before claiming usability or effectiveness.",
+    "[uncertain] No universal acceptance tolerance, support duration, readiness score, review cadence, or number of recipient trials is established. Derive them from intended use, variation, consequences, resources, and domain requirements.",
+    "ACM's current artifact-badging page returned 403, the original FAIR journal page redirected to inaccessible authorization, and the National Academies full chapter rate-limited. These were not cited as inspected full sources; accessible primary FAIR guidance and the official Academies brief supplied the relevant evidence.",
+    "The reviewed WHO guidance is pharmaceutical-specific. Its requirements are examples of rigorous recipient evidence, not defaults for every lab or internal team.",
+    "Laws, policies, licenses, agreements, export/material rules where relevant, tool versions, dependencies, and institutional requirements may change. Refresh the actual applicable primary source before consequential use."
+  ],
+  "artifact_templates": {
+    "minimal_handoff": "Transfer ID/version/date:\nSender and recipient/acceptance owner:\nArtifact/version and bounded intended use:\nPrerequisites/access and instructions:\nActual evidence and known limits:\nReceiving task/check and criteria:\nPrepared/received/executed/accepted/rights/operational/commercial statuses with evidence:\nSupport owner and next action:\nChange/reopen trigger:",
+    "transfer_manifest": "Item ID | artifact/data/material/configuration version | location or delivery/access method | origin/provenance | dependency/environment | integrity/identity check where useful | rights/access condition | actual availability/check status | owner",
+    "recipient_gap_record": "Capability/condition | required for intended task | sender baseline | recipient actual state/evidence | material difference/blocker | action/check | owner/resources | review/status",
+    "acceptance_plan_and_record": {
+      "scope": "Transfer/package/version, recipient, intended task/use, environment, data/materials, relevant constraints, and reviewing owner.",
+      "criteria": "Evidence and context-specific tolerance/decision rule agreed before evaluating results; include negative/inconclusive outcomes and stop conditions.",
+      "execution": "Who actually performed each task, dates, environment/version, records/results, deviations, failures, and sender assistance.",
+      "decision": "Not assessed / rejected / conditionally accepted / accepted for stated use, with actual person, date, rationale, remaining conditions, and support responsibilities.",
+      "separate_status": "Rights/agreement, operational deployment, sustained adoption, and commercial evidence each retain their own record."
+    },
+    "support_and_monitoring_record": "Operational owner | sender/support role and actual commitment | training/practice evidence | escalation/failure/recovery procedure | resource/cost owner | measurement/source/window | review trigger | change owner | planned/actually operating status",
+    "package_structure": "transfer_package.md contains the brief, manifest, instructions, evidence/limits, capability gaps, acceptance plan/status, support, authority, sources, and update triggers. Add recipient_acceptance.md and domain files only when useful. A small handoff can keep everything in one note.",
+    "proportionality": "Use only records needed for the intended recipient and consequences. Do not create legal forms, regulated protocols, or elaborate tracking for a trivial internal transfer."
+  },
+  "worked_examples": [
+    {
+      "domain": "Software research-to-production",
+      "label": "Illustrative only; no repository, deployment, recipient run, or acceptance is claimed.",
+      "weak_input": "The notebook works on my laptop; hand it to engineering as production-ready.",
+      "useful_output_fragment": "Package a named code/data/environment version, input schema, execution steps, expected outputs and variation, provenance, dependencies, and known limits. Status: preparation only. A recipient trial should reconstruct the analysis in a defined environment and record assistance. Production integration, workload/cost, monitoring, failure recovery, security responsibilities, and ownership remain separate checks.",
+      "remains_unproven": "Recipient reproduction, intended-use performance, operating readiness, rights clearance, user value, and market demand.",
+      "reopen_trigger": "A dependency, input distribution, workload, infrastructure, permission, or support owner changes."
+    },
+    {
+      "domain": "Engineering prototype-to-operations",
+      "label": "Illustrative only; no built device, calibration, recipient inspection, or test is asserted.",
+      "weak_input": "The prototype passed our bench test; send it to the plant and close the project.",
+      "useful_output_fragment": "Identify the actual configuration, drawing/BOM versions, operating envelope, interface and calibration records, setup/maintenance instructions, and bench evidence limits. Compare receiving-site utilities, environment, tools, operators, supply and support. Agree an installation/functional acceptance task and applicable qualified review before calling the plant transfer accepted.",
+      "remains_unproven": "Recipient operation, relevant-site performance, repeatable manufacturing, reliability, legal/oversight conditions, and commercial supply.",
+      "reopen_trigger": "A site, part, material, process, tolerance, calibration state, or intended duty changes."
+    },
+    {
+      "domain": "Lab-to-lab or lab-to-industry",
+      "label": "Illustrative only; no material shipment, experiment, agreement, or replication occurred.",
+      "weak_input": "Send the protocol and samples; the receiving lab can reproduce it.",
+      "useful_output_fragment": "Record exact protocol/material/data versions, preparation/storage, instrument/control conditions, analysis, expected variability, known failures, and actual use/access terms. Clarify whether the goal is rerunning original data or obtaining consistent results with new samples. The receiving lab confirms resources and criteria, then records its own authorized execution and deviations; a sent protocol remains preparation/delivery evidence.",
+      "remains_unproven": "Recipient task success, scientific replication, broader generality, executed material-use terms, and industrial production readiness.",
+      "reopen_trigger": "Material batch, instrument/site, preparation, protocol, analysis, intended product, or use terms change."
+    },
+    {
+      "domain": "Business-process adoption",
+      "label": "Illustrative only; no team training, behavior change, or cost outcome is observed.",
+      "weak_input": "The new approval guide is emailed; the process is adopted.",
+      "useful_output_fragment": "Provide the process version, responsibilities, normal/exception paths, templates/access, escalation, and support owner. Have the receiving team perform representative authorized tasks and exceptions, record help needed, and accept its responsibilities. Plan a proportionate review of actual use and burden; delivery and training attendance do not establish sustained adoption or savings.",
+      "remains_unproven": "Task competence, operational ownership, persistent adoption, causal savings, and downstream effects.",
+      "reopen_trigger": "Roles, workload, policy, tool behavior, exception mix, or downstream acceptance changes."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inventory and prepare authorized artifacts, identify gaps, draft instructions and criteria, check consistency, and report actual status. Do not impersonate a recipient, fabricate acceptance, sign agreements, or infer a successful transfer from its own review.",
+    "sender": "Provide the correct version, provenance, actual evidence/limits, essential know-how, applicable rights/access facts, and the support agreed with the recipient.",
+    "recipient": "Confirm capabilities and access, perform actual receiving tasks, record outcomes/assistance, ask for missing information, and accept or reject the bounded use.",
+    "technical_domain_reviewers": "Assess relevant methods, measurements, manufacturing/site differences, intended-use evidence, hazards, and domain requirements within competence.",
+    "rights_and_institutional_owners": "Determine actual agreement/access/disclosure conditions and authorize external material/data/software uses within their scope.",
+    "operational_and_commercial_owners": "Accept real operating/support responsibilities and resource commitments; assess observed adoption or commercial outcomes separately.",
+    "authority_and_stopping": "Use existing authorization for preparation and safe analysis. Obtain only genuinely missing authority for dependent external transfer, shipment, access changes, signing, spending, live adoption, or monitoring. Complete unaffected work and name the exact unresolved action."
+  },
+  "handoffs": {
+    "upstream": [
+      "Planning supplies accepted scope, intended use, requirements, resources, decision owner, and authority.",
+      "Feasibility supplies dimension-specific evidence, limitations, blockers, and conditions.",
+      "Experiments/analysis/validation supply actual methods, data/material/software versions, results, deviations, uncertainty, and what was not demonstrated.",
+      "Invention/documentation work supplies technical records, contribution/provenance, disclosure boundaries, and actual rights/agreement inputs or unresolved questions."
+    ],
+    "transfer_contract": "The sending owner provides a versioned package and evidence; the receiving owner confirms prerequisites, performs or commissions the defined check, records assistance/results, and explicitly accepts a bounded use. Technical, institutional, operational, and commercial conditions retain separate accountable owners.",
+    "downstream": [
+      {
+        "module": "Recipient execution/validation",
+        "contract": "Package identity, intended task, environment, prerequisites, criteria, expected variation, actual evidence/limits, assistance/stop rules, and authority.",
+        "acceptance": "Receiver confirms that it can perform the check and understands its scope; actual outcome is recorded later."
+      },
+      {
+        "module": "Operations and support",
+        "contract": "Accepted use/version, operating/maintenance instructions, capacity, access, recovery/escalation, training evidence, support roles, and update responsibilities.",
+        "acceptance": "Operational owner explicitly accepts responsibility and identifies residual conditions rather than inheriting an implied unlimited commitment."
+      },
+      {
+        "module": "Rights/contract or institutional review",
+        "contract": "Actual asset/material/data/software identity, intended use/recipient, owner/license/agreement records, disclosure constraints, and unresolved terms.",
+        "acceptance": "Authorized reviewer confirms the applicable route and facts; a prepared template is not an executed permission."
+      },
+      {
+        "module": "Commercial/adoption analysis",
+        "contract": "Actual recipient/use outcomes, support burden, costs, rights status, remaining production/resource barriers, and evidence limits.",
+        "acceptance": "Commercial owner distinguishes operational trial evidence from observed customer purchase, market uptake, or viable scale."
+      }
+    ],
+    "provenance": "Pass artifact IDs/versions/dates, exact source/dependency/environment/material identifiers, producer/receiver, access boundary, actual checks/results, status, assistance, limits, and superseded acceptance scope.",
+    "reopen_conditions": "Changed intended use, recipient/site, code/model/data/material/configuration, calibration, interface, dependency, workload, supplier, skills, ownership/support, agreement, resource cost, or observed outcome. Recheck affected claims and preserve unaffected evidence."
+  },
+  "prompt_design": {
+    "standalone_goal": "Prepare and assess a bounded technology/knowledge handoff that a named recipient can actually use, with honest status and independent receiving evidence.",
+    "entry_modes": ["Transfer idea or request", "Existing project/prototype/protocol/process", "Supplied package/data/materials/docs", "Failed or incomplete transfer"],
+    "minimum_rules": [
+      "Read supplied materials and ask at most three material questions per round.",
+      "Name sender, recipient, acceptance owner, version, intended use, environment, resources, and existing authority.",
+      "Prepare a proportionate manifest and instructions from actual artifacts and evidence, including limitations.",
+      "Compare recipient capabilities and dependencies with required conditions; name blockers and owners.",
+      "Define receiving tasks, meaningful criteria, allowed assistance, evidence, and stop conditions before assessing success.",
+      "Separate package preparation, delivery/access, recipient execution, bounded acceptance, rights, operations, and commercial evidence.",
+      "Name training, support, change, monitoring, and maintenance responsibilities where relevant.",
+      "Complete authorized preparation/checks; report unperformed recipient or live activities as planned, not completed."
+    ],
+    "depth": {
+      "quick": "One handoff note with version/use, prerequisites/instructions, evidence/limits, receiving check, owner, status, support, and update trigger.",
+      "standard": "Add manifest, capability gaps, recipient trial/acceptance record, and operational/support conditions.",
+      "deep": "Add formal domain transfer protocols, site/process comparability, qualified reviews, reproduction/validation evidence, and staged adoption when justified by stakes and resources."
+    },
+    "tools": "With access, inspect exact artifacts and primary guidance, prepare files in the authorized destination, and perform safe authorized checks. Record what actually happened and preserve unrelated work. Do not infer external sharing, account changes, signing, deployment, or scheduled monitoring authority from tools.",
+    "no_tools": "Return a conditional package/manifest and receiving checklist inline using supplied evidence. Identify inaccessible inputs and explicitly state that no recipient execution, agreement, shipment, adoption, or monitoring occurred.",
+    "output_checklist": [
+      "Transfer brief and separate status ledger.",
+      "Actual versioned manifest, provenance, dependencies, access/rights facts, and limits.",
+      "Instructions and recipient capability gaps with owners.",
+      "Receiving task/criteria and actual results or explicit not-run plan.",
+      "Actual bounded acceptance status and person, with remaining conditions.",
+      "Support/training/operations/change/monitoring responsibilities and authority.",
+      "Next action, receiving handoff, sources, and reopening triggers."
+    ],
+    "beginner_coaching": "Explain a term briefly when first used, such as a manifest being the list of exact items and versions in the package. Show one example status or acceptance row. Ask what the recipient must do rather than whether the documents look complete.",
+    "skill_route": "Use transfer when capability, knowledge, or responsibility moves to another person/team/site or into sustained use. Route missing feasibility to problem solving, actual claims to validation, rights questions to the institutional/professional owner, and market uptake to commercial analysis. Avoid recursive orchestration."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Make the receiving task and acceptance owner the center of the handoff.",
+      "reason": "A package is useful only in relation to the capability the recipient needs and the conditions under which it will be used.",
+      "grounding": ["TRN-C01", "TRN-C02", "TRN-C03", "TRN-C10"],
+      "status": "Kit design recommendation; actual criteria depend on the domain and intended use."
+    },
+    {
+      "priority": 2,
+      "recommendation": "Use separate evidence statuses for preparation, recipient performance, acceptance, rights, operations, and commerce.",
+      "reason": "A sender demonstration or legal template cannot support the other claims.",
+      "grounding": ["TRN-C03", "TRN-C04", "TRN-C06", "TRN-C08", "TRN-C10"],
+      "status": "Synthesis; the status scheme is original kit design, not an external universal standard."
+    },
+    {
+      "priority": 3,
+      "recommendation": "Preserve exact versions, provenance, recipient differences, and assistance.",
+      "reason": "Later failures or changed conditions need a record of what was transferred and what the receiver actually did.",
+      "grounding": ["TRN-C01", "TRN-C03", "TRN-C05", "TRN-C08"],
+      "status": "Kit design recommendation; use the smallest adequate record for low-impact work."
+    },
+    {
+      "priority": 4,
+      "recommendation": "Include support and change ownership when sustained use is in scope.",
+      "reason": "Capabilities and dependencies change after the first receiving test, and responsibility gaps can invalidate a nominal handoff.",
+      "grounding": ["TRN-C01", "TRN-C02", "TRN-C03"],
+      "status": "Kit design recommendation; do not impose a fixed support window or automated follow-up without context/authority."
+    },
+    {
+      "priority": 5,
+      "recommendation": "Report manufacturing, operational, adoption, and market conditions separately from technical maturity.",
+      "reason": "A successful technical transfer can still leave the resources, repeatable production, receiving operation, rights, or demand needed for broader deployment unresolved.",
+      "grounding": ["TRN-C06", "TRN-C07", "TRN-C10"],
+      "status": "Kit design synthesis; no universal readiness score or threshold is established."
+    }
+  ],
+  "uncertain": ["research_gaps"]
+}

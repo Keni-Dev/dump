@@ -1,0 +1,211 @@
+{
+ "item_name": "Streaks, gamification and habit science",
+ "decision_supported": "Which streak, goal-progress, loss-framing and gamification mechanics the retention skill may recommend as 'form a hypothesis' guidance, and which numbers it may quote as evidence.",
+ "claims": [
+  {
+   "claim": "Nunes & Dreze 2006: endowed progress lifted completion from 19% to 34% (car wash, 10 slots with 2 stamps vs 8 slots).",
+   "verdict": "verified",
+   "correct_statement": "Opened the author PDF. Field experiment at one professional car wash in a major metropolitan area. On the 2nd and 3rd Saturday of April 2004 the car wash randomly handed out 300 cards: 150 needed 10 stamps but came with 2 already stamped (2 of 10, 20% progress; told it was a special promotion); 150 needed 8 stamps with none (0 of 8). Both groups needed 8 real purchases. Followed for 9 months. 80 cards were redeemed in total. Redemption rate 34% (endowed) vs 19% (unendowed), chi2(1)=8.1, p<.01. Endowed customers also took 2.9 days less on average between washes (days-between-washes analysis uses only cards that were completed).",
+   "source_url": "https://www.psicologo-milano.it/wp-content/uploads/2013/08/images_immagini_file_endowedloyalty.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2006-03 (J Consumer Research 32(4):504-512, DOI 10.1086/500480)",
+   "date_checked": "2026-12-08",
+   "limits": "Causal (randomized field experiment) but ONE site, ONE car wash, 150 per arm, purchase-reward loyalty card, not a software product. Outcome is redemption of a free-wash reward within 9 months. Opened a PDF copy hosted on a third-party site; text matches the paper's Study 1 (a USC author-hosted copy and OUP page could not be opened: reset/paywall). Moderator in the paper: with purchase-count cards the firm must give a reason for the free stamps (even a weak one), and the effect depends on perceived % progress, not on a wish to avoid wasting a head start. Study 2 is a hypothetical scenario study. Does not show that an endowed streak 'Day 1' raises app retention."
+  },
+  {
+   "claim": "Kivetz, Urminsky & Zheng 2006 goal-gradient: people accelerate as they near a reward (coffee card); illusionary progress speeds completion.",
+   "verdict": "verified",
+   "correct_statement": "Journal of Marketing Research 43(1):39-58. (1) Cafe loyalty program ('buy 10 get 1 free') on a university campus: interpurchase time fell about 20% (0.7 day) from first to last stamp (t=2.6, p<.05), measured on redeemed cards, with a 'transparent card' control group of 42 customers and bought-back incomplete cards used to rule out time trend. (2) Randomized field test, 108 customers: 12-stamp card with 2 bonus stamps completed 10 purchases in 12.7 days on average vs 15.6 days for a regular 10-stamp card (p<.05; medians 10 vs 15 days). (3) Song-rating website: raters visited more, rated more songs per visit, persisted longer near the reward. (4) 'Post-reward resetting': purchase rate drops after the first reward is earned. Stronger tendency to accelerate predicted greater retention and faster re-entry into the program.",
+   "source_url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/1200/goalgradient.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2006-02",
+   "date_checked": "2026-12-08",
+   "limits": "Mixed: the 10-vs-12-stamp test is randomized (n=108, one cafe, about 2 weeks of purchases); the acceleration finding is observational within cardholders (hazard model). Setting is a PAID REWARD program (free coffee), not an in-app streak or points with no external prize. Resetting after reward means progress mechanics can lose pull after the goal is hit. Does not test streaks, loss framing or long-run app retention."
+  },
+  {
+   "claim": "Deci, Koestner & Ryan 1999 (128 experiments): expected, tangible, engagement- or completion-contingent rewards undermine intrinsic motivation; verbal praise helps.",
+   "verdict": "corrected",
+   "correct_statement": "Abstract (PubMed 10589297): meta-analysis of 128 studies (the text says 128 'well-controlled experiments'; 94 published articles plus 19 dissertations). Engagement-contingent, completion-contingent and performance-contingent rewards significantly undermined FREE-CHOICE behaviour (d = -0.40, -0.36, -0.28); all tangible and all expected rewards also undermined. On SELF-REPORTED interest, engagement-contingent (d=-0.15) and completion-contingent (d=-0.17) rewards undermined; performance-contingent did not. Positive feedback (verbal reward) enhanced free-choice behaviour (d=0.33) and self-reported interest (d=0.31). Unexpected rewards and rewards not contingent on task behaviour showed no significant undermining. Tangible rewards were more harmful for children than college students; verbal rewards helped college students more than children. So the report is right on direction but the full list is: undermining needs EXPECTED + TANGIBLE; performance-contingent undermines behaviour but not self-reported interest.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+   "source_type": "peer_reviewed_paper",
+   "published": "1999-11 (Psychological Bulletin 125(6):627-668)",
+   "date_checked": "2026-12-08",
+   "limits": "Meta-analysis of mostly lab experiments; outcome is later free-choice time on a task or self-reported interest after the reward is removed, in people already interested in an activity. Participants mostly children and college students. Points, badges and streak counters are not the tangible rewards (money, candy, prizes) studied, so applying d-values to app gamification is an extrapolation. The report's phrase 'significantly undermine' is fine, but the effect sizes are small to moderate, not catastrophic. Also: Cameron/Pierce/Eisenberger meta-analyses disagree (the paper discusses this)."
+  },
+  {
+   "claim": "Report: extrinsic scaffolding is fine for mundane or initially effortful tasks because there is little intrinsic motivation to displace (Deci et al.).",
+   "verdict": "corrected",
+   "correct_statement": "Partly supported, partly an extension. The paper separates interesting from uninteresting (dull) tasks: in the 13 studies that manipulated task interest, tangible rewards undermined free-choice behaviour for interesting tasks (d=-0.68, CI -0.89 to -0.47) but NOT for uninteresting tasks (d=+0.18, CI -0.03 to 0.39, not significant); self-report likewise (d=-0.37 vs +0.10 ns). The authors conclude the reliable undermining 'does not extend to dull-boring tasks' because there is little intrinsic motivation to undermine. The paper does NOT say rewards help habit formation or long-term persistence on mundane tasks, does not test 'scaffolding' to build later intrinsic motivation, and 'Days 1-30 to bridge habit formation' is not in it. Not significant is not proof of benefit.",
+   "source_url": "https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "1999-11",
+   "date_checked": "2026-12-08",
+   "limits": "Read from a third-party hosted PDF of the paper. Moderator analysis rests on only 13 studies (11 with free-choice, 5 with self-report), lab tasks, tangible rewards. Evidence kind: meta-analysis of experiments about what rewards do to later interest, not about retention or habit."
+  },
+  {
+   "claim": "Loss aversion lambda is 1.5-2.5.",
+   "verdict": "corrected",
+   "correct_statement": "Best current pooled estimate is a meta-analysis of 607 estimates from 150 articles (1992-2017): mean lambda = 1.955, 95% interval [1.820, 2.105] (Brown, Imai, Vieider, Camerer; published J Economic Literature 2024, DOI 10.1257/jel.20221698; abstract read via preprint DOI 10.31222/osf.io/hnefr). Individual studies vary widely (e.g. Gaechter et al. median 2.0 in the 2007 working paper; 1.73 in the 2022 published version), and Tversky & Kahneman (1992) is usually quoted as 2.25 (from memory, original not opened). 'About 2' is the supported summary; 1.5-2.5 is a loose range, not an interval from the source.",
+   "source_url": "https://doi.org/10.31222/osf.io/hnefr",
+   "source_type": "peer_reviewed_paper",
+   "published": "2020-12 preprint; JEL 2024-06",
+   "date_checked": "2026-12-08",
+   "limits": "Meta-analysis of estimates, mostly lab and survey choices over money; heterogeneity is large and depends on context, domain knowledge and age. Not evidence that loss framing raises retention in an app."
+  },
+  {
+   "claim": "Gaechter 2007: '88% of people are loss averse'.",
+   "verdict": "corrected",
+   "correct_statement": "Original source is IZA Discussion Paper 2961 (July 2007, Gaechter, Johnson, Herrmann). Result 3: 88% of individuals show lambda_riskless = WTA/WTP > 1, among the 323 respondents (of 360 randomly selected car-manufacturer customers) with monotonic valuations; mean 2.62, median 2.0. Risky choice measure is lower. The published version (Theory and Decision 2022, 92:599-624, sample 660 customers) reports mean 2.12, median 1.73 and 82% loss averse in riskless choice and 71% in risky choice (those figures taken from a search summary of the published text; I could not open the Springer page, only its Crossref abstract). So '88%' is the 2007 working-paper figure for the riskless WTA/WTP>1 test, not a general law and not the published number.",
+   "source_url": "https://docs.iza.org/dp2961.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2007-07 (IZA DP); 2022 (Theory and Decision)",
+   "date_checked": "2026-12-08",
+   "limits": "Sample: customers of one German car maker, endowment-effect valuation task (WTA vs WTP for a product) plus a lottery task. 'Loss averse' here means WTA > WTP, which other accounts (preference construction, misconceptions, status quo) can also produce. The 2022 abstract says it provides 'supportive input to the debate about the reality of loss aversion', so the authors treat it as contested."
+  },
+  {
+   "claim": "Replication debate: loss aversion may not be a general effect (Gal & Rucker 2018 'The Loss of Loss Aversion').",
+   "verdict": "verified",
+   "correct_statement": "Gal & Rucker, J Consumer Psychology 28(3), 2018 (DOI 10.1002/jcpy.1047): review concluding that current evidence does not support that losses, on balance, are more impactful than gains, and arguing for a contextual view. Replies in the same issue (DOI 10.1002/jcpy.1046) accept that loss aversion is less robust and universal than assumed and that the endowment effect and status quo bias have alternative explanations. Mrkva, Johnson, Gaechter & Herrmann (J Consumer Psychology 2020, DOI 10.1002/jcpy.1156, five samples, N=17,720) found people of all knowledge levels were loss averse but with moderators (domain knowledge lowers it, age raises it), concluding reports of its death are exaggerated. Brown et al. 2024 meta-analysis (mean ~1.96) supports an average effect with heterogeneity.",
+   "source_url": "https://doi.org/10.1002/jcpy.1047",
+   "source_type": "peer_reviewed_paper",
+   "published": "2018",
+   "date_checked": "2026-12-08",
+   "limits": "Abstracts read via Crossref; full texts not opened. This is a debate about domain breadth, not a clean refutation. Do not state loss aversion as a fixed 2x multiplier for product design."
+  },
+  {
+   "claim": "Endowment effect (Kahneman, Knetsch & Thaler 1990 mug experiments): owners value the mug about 2x what buyers will pay.",
+   "verdict": "verified",
+   "correct_statement": "JPE 98(6):1325-1348. Opened PDF. Experiment 1 mugs: median seller reservation price $5.25 vs median buyer $2.25 to $2.75; Experiment 6: medians $7.00 sellers, $3.50 choosers, $2.00 buyers. Text says median selling prices were 'more than twice' buying prices; volume was about 20-31% of the volume predicted by random allocation. The choosers (who would get either a mug or cash) valued the mug about as sellers' half, ruling out income effects. In repeated trials (Experiment 4) the seller/buyer median ratio fell from 3.8 to 1.8.",
+   "source_url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "1990-12",
+   "date_checked": "2026-12-08",
+   "limits": "Lab experiments with Cornell students, mugs and pens, small sessions. Replication debate: Plott & Zeiler (AER 2005) found the WTP-WTA gap disappears under procedures that control for subject misconceptions (abstract of their 2010 reply read via SSRN 1629950; Isoni, Loomes & Sugden contested). Owned physical goods are not the same as an app streak the user has built."
+  },
+  {
+   "claim": "Masicampo & Baumeister 2011 supports commitment pacts / plan-making (report ties pledges to it).",
+   "verdict": "corrected",
+   "correct_statement": "JPSP 101(4):667-683, 'Consider it done!' Studies show unfulfilled goals keep intruding on thoughts, mental accessibility and anagram performance (Zeigarnik-type effects), and that making a SPECIFIC PLAN for the goal eliminates those interference effects (reduction mediated by the earnestness of the plan; those who executed the plans showed no more intrusions). It is about cognitive load and goal activation after plan-making, not about pledges, signatures, streak targets, or follow-through rates in an app.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/21688924/",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011-10",
+   "date_checked": "2026-12-08",
+   "limits": "Lab studies, mostly US college students, outcomes are intrusive thoughts, word accessibility and anagram scores; no long-term behaviour outcome. Use only for 'a concrete when/where plan can reduce mental clutter' (an onboarding implementation-intention hypothesis), not for commitment-pact retention claims."
+  },
+  {
+   "claim": "Norton, Mochon & Ariely 2012 IKEA effect: effort raises valuation of what you made.",
+   "verdict": "verified",
+   "correct_statement": "J Consumer Psychology 22(3):453-460 (online 2011). Four studies (IKEA boxes, origami, Lego). Self-made products valued more; people treated amateur creations as close in value to experts' and expected others to agree. Boundary condition in the abstract: the effect appears only when the labour leads to SUCCESSFUL COMPLETION; when participants built and then destroyed the item, or failed to complete it, the effect dissipated. Held for both DIY enthusiasts and novices.",
+   "source_url": "https://doi.org/10.1016/j.jcps.2011.08.002",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011 online / 2012",
+   "date_checked": "2026-12-08",
+   "limits": "Lab and online experiments with US adults on physical or paper products and willingness to pay; abstract read via Crossref, full text not opened. Supports a hypothesis that setup effort that finishes (a completed profile or created item) may raise attachment; failed or abandoned setup does not. No retention outcome."
+  },
+  {
+   "claim": "Fogg B=MAP (2009 original paper).",
+   "verdict": "corrected",
+   "correct_statement": "The 2009 paper is 'A Behavior Model for Persuasive Design' (Persuasive '09, 4th International Conference on Persuasive Technology, ACM, DOI 10.1145/1541948.1541999). It states behaviour is a product of three factors: Motivation, Ability and TRIGGERS (B = MAT in the original). The Stanford Behavior Design Lab page now uses 'Prompt' instead of 'trigger', and 'B=MAP' is the later naming. Stanford's page cites no empirical studies for the model.",
+   "source_url": "https://behaviordesign.stanford.edu/resources/fogg-behavior-model",
+   "source_type": "secondary_summary",
+   "published": "2009 (paper); Stanford page undated",
+   "date_checked": "2026-12-08",
+   "limits": "I could not open the ACM full text, so 'no empirical test in the paper' is not confirmed from the paper itself (only from the Stanford page, which lists no data). Treat as a conceptual design heuristic and a way to write hypotheses, not as tested effect sizes. Evidence kind: conceptual model."
+  },
+  {
+   "claim": "Randomized evidence that gamification raises physical activity: Patel et al. step-count games (BE FIT trial).",
+   "verdict": "verified",
+   "correct_statement": "BE FIT (JAMA Intern Med 177(11):1586-1593, 2017; NCT02531763): 200 adults in 94 families (Framingham Heart Study), 12-week intervention plus 12-week follow-up. Gamification arm (points and levels, designed from behavioural economics to add social incentives) met step goals on 0.53 vs 0.32 of days (adjusted difference 0.27, 95% CI 0.20-0.33) and added 953 more daily steps than control (95% CI 505-1401). In follow-up the effect shrank but stayed positive (0.44 vs 0.33; +494 steps). A second trial, Patel et al. JAMA Cardiology 2021 (500 low-income adults at cardiovascular risk): only 1 of 4 gamification arms (self-chosen goals started immediately) beat control: +1384 steps in maintenance, sustained over 8 weeks of follow-up; the other 3 arms showed no consistent increase.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/28973115/",
+   "source_type": "peer_reviewed_paper",
+   "published": "2017-11; 2021-12",
+   "date_checked": "2026-12-08",
+   "limits": "Causal (RCTs) but health-research cohorts with a wearable device, paid enrolment, family teams and a points-and-levels game; outcome is steps, not app retention or subscription. Generalizable lesson from the 2021 trial: design details decide whether the game works. Not a streak-only test. Authors disclose consulting interests (Patel, Volpp)."
+  },
+  {
+   "claim": "Loss-framed incentives beat gain-framed incentives for goal achievement (Patel et al. 2016).",
+   "verdict": "verified",
+   "correct_statement": "Ann Intern Med 164(6):385-394 (PMID 26881417): 281 overweight or obese employees, 13-week intervention, goal 7000 steps/day. Proportion of days goal met: control 0.30, gain incentive 0.35, lottery 0.36, loss incentive 0.45 ($42 given upfront per month, $1.40 removed for each missed day). Only the loss arm differed significantly from control (adjusted +0.16, CI 0.06-0.26); steps difference not significant (861, p=0.056). After incentives stopped, all arms fell to control level.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/26881417/",
+   "source_type": "peer_reviewed_paper",
+   "published": "2016-03",
+   "date_checked": "2026-12-08",
+   "limits": "Randomized, single employer, cash incentives, 13 weeks, effect vanished at follow-up. Loss framing was money the user already 'owned', not a visible streak counter. Supports a hypothesis for 'at-risk' framing of something the user already earned; does not show long-run retention."
+  },
+  {
+   "claim": "Meta-analytic evidence on gamification and behaviour change.",
+   "verdict": "verified",
+   "correct_statement": "Mazeas et al. (J Med Internet Res 2022;24(1):e26779): 16 RCTs, 2,407 participants, gamified interventions raised physical activity with Hedges g=0.42 (95% CI 0.14-0.69); vs inactive control g=0.58; vs active non-gamified control g=0.23 (CI 0.05-0.41); at follow-up (about 14 weeks after end) g=0.15 (CI 0.07-0.23), i.e. much smaller.",
+   "source_url": "https://pubmed.ncbi.nlm.nih.gov/34982715/",
+   "source_type": "peer_reviewed_paper",
+   "published": "2022-01",
+   "date_checked": "2026-12-08",
+   "limits": "Physical activity trials only, short follow-up, heterogeneous designs; the authors conclude effects persist after follow-up, but the pooled follow-up effect is very small. Does not cover language or consumer apps."
+  },
+  {
+   "claim": "Streaks affect later behaviour (field and lab evidence on streaks).",
+   "verdict": "verified",
+   "correct_statement": "(a) Barasch & Silverman, 'On or Off Track: How (Broken) Streaks Affect Consumer Decisions', J Consumer Research 49(6):1095-1117 (2022): seven studies; highlighting an intact logged streak raises later engagement versus highlighting a broken one, independent of actual past behaviour; stronger when the user blames themselves for the break, weaker when the streak can be repaired. The INSEAD summary reports over 4,000 participants and, in one study, 66.23% continuing with an intact streak vs 57.86% with a broken one. (b) Aulagnon, Cristia, Cueto & Malamud, NBER WP 34173 (2025): about 60,000 Peruvian 4th to 6th graders randomized to highlighting streaks, personalized reminders, generic reminders or control; streak highlighting and personalized reminders raised platform use vs control and generic reminders; streaks worked more on how much students used it, reminders on whether they used it at all; math score gains vs control only (about 1,500 students took the endline test), not vs the other arms.",
+   "source_url": "https://doi.org/10.1093/jcr/ucac029",
+   "source_type": "peer_reviewed_paper",
+   "published": "2022-06 (JCR); 2025-08 (NBER)",
+   "date_checked": "2026-12-08",
+   "limits": "(a) Mostly online experiments with simulated apps and one field dataset; the 66.23/57.86 percentages come from the INSEAD article, not the paper (I could not open the JCR full text). It shows broken streaks hurt more than intact streaks help, so a hard reset has a cost. (b) Randomized school field experiment in Peru, one platform, ages 9-12, effect sizes not read (only the NBER abstract page); the page lists the paper as published in Economics of Education Review 2025 (not checked). Neither tests Duolingo-style streaks with freezes or loss-aversion mechanisms against a retention curve."
+  },
+  {
+   "claim": "Report: Streak Freezes eliminate the 'what-the-hell' abandonment cliff after a break; 'what-the-hell effect' (Polivy & Herman).",
+   "verdict": "uncertain",
+   "correct_statement": "Two separate things. (1) The 'what-the-hell effect' comes from dieting research (Polivy & Herman, 'Dieting and binging: a causal analysis', American Psychologist 1985;40(2):193-201, PMID 3857016; I confirmed the paper exists but its PubMed record has no abstract and I did not read the text). Its use for app streaks is an analogy, not a tested result. (2) Duolingo's own post (Osman Mansur, 2022-01-31) says allowing up to two equipped Streak Freezes raised relative daily active learners by +0.38%; it gives no sample, test design or effect on abandonment after a break. Nothing found shows freezes 'eliminate' a cliff. Barasch & Silverman do show a broken streak lowers later engagement and that repairability weakens the streak effect.",
+   "source_url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit",
+   "source_type": "company_blog",
+   "published": "1985 (paper); 2022-01-31 (blog)",
+   "date_checked": "2026-12-08",
+   "limits": "Company claim (Duolingo, relative change, not labelled as A/B, no sample size). Dieting-to-app transfer is untested here. Duolingo also reports +1.7% on 7-day-active for streak animations (new learners, design unlabeled)."
+  },
+  {
+   "claim": "Duolingo leagues: +17% learning time, 3x highly engaged learners.",
+   "verdict": "verified",
+   "correct_statement": "Original: Jorge Mazal (former Duolingo CPO), 'How Duolingo reignited user growth', Lenny's Newsletter. States 'Overall learning time increased by 17%' and the number of highly engaged learners (users who spend at least 1 hour a day for 5 days a week) 'tripled'. D1/D7 retention improved materially with statistical significance. The article does not say whether this was an A/B test or a rollout, nor the comparison group, nor sample size. (Gemini's phrase 'delay leagues until month 3-4' and 'level-matched cohorts' is not part of this claim.)",
+   "source_url": "https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth",
+   "source_type": "company_blog",
+   "published": "2023 (Lenny's Newsletter, guest post)",
+   "date_checked": "2026-12-08",
+   "limits": "Company claim by a former executive written from memory of a talk; no test design disclosed; Duolingo's user base is highly engaged language learners and the competition mechanic is bundled with other changes. Describes what happened at one company, not that leaderboards raise retention elsewhere. Third-party sites repeating the number are not sources."
+  },
+  {
+   "claim": "Duolingo CURR (current user retention rate) up 21%; DAU 4.5x over four years.",
+   "verdict": "verified",
+   "correct_statement": "Same Lenny's post: 'we were able to increase CURR by 21%', 'grow DAU by 4.5x over four years', and 'a reduction in the daily churn of our best users by over 40%'. The post attributes the DAU growth to several efforts in product and marketing together; the 21% is not tied to one feature, and its measurement method is not given. Streak finding in the same post: an analyst saw that reaching a 10-day streak was linked to a much lower chance of dropping off, and the author writes that much of it was 'simply correlation and selection bias'. Share of DAU with a 7+ day streak rose almost 3x to more than half of DAU. Streak-saver notification was the 'first big win' (no number).",
+   "source_url": "https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth",
+   "source_type": "company_blog",
+   "published": "2023",
+   "date_checked": "2026-12-08",
+   "limits": "Company claim, no denominators, no test design; correlation for the 10-day streak. The StriveCloud churn claim (47% to 28%) in the Gemini report was not checked in this item."
+  },
+  {
+   "claim": "Duolingo company statistics on streaks: 7-day streak learners 3.6x more likely to finish the course; separating daily goal from streak raised Day-14 retention 3.3%.",
+   "verdict": "verified",
+   "correct_statement": "Duolingo blog 2022-01-31: learners who reach a 7-day streak are 3.6 times more likely to complete their course (no design given). Duolingo blog 2020-11-19 'Improving the streak': A/B test of separating daily goal and streak vs keeping them combined gave a +3.3% relative increase in Day-14 retention (share still active 14 days later); all results are relative changes.",
+   "source_url": "https://blog.duolingo.com/improving-the-streak",
+   "source_type": "company_blog",
+   "published": "2020-11-19; 2022-01-31",
+   "date_checked": "2026-12-08",
+   "limits": "The 3.6x figure is a correlation (people who already stick to learning also keep streaks). The 3.3% is a company A/B test with no sample size or confidence interval and a relative effect. Neither is independent evidence."
+  },
+  {
+   "claim": "Novelty decay: gamification wears off in 6-12 weeks.",
+   "verdict": "corrected",
+   "correct_statement": "No source found for a '6-12 weeks' range. The closest empirical source is Rodrigues et al. (Int J Educational Technology in Higher Education, Feb 2022, DOI 10.1186/s41239-021-00314-6): quasi-experiment, N=756 Brazilian STEM students over a 14-week course. Gamification's effect began to decrease after 4 weeks, the drop lasted 2-6 weeks, then the effect rose again between weeks 6 and 10 (U-shaped, partial recovery), which the authors call novelty effect plus familiarization effect. Another study found a drop in activity a few weeks after launch (Tsay et al.) with higher engagement in year 2; not opened. So 'wears off in 6-12 weeks' is not supported; 'declines after about 4 weeks and partly recovers' is what one study found.",
+   "source_url": "https://doi.org/10.1186/s41239-021-00314-6",
+   "source_type": "peer_reviewed_paper",
+   "published": "2022-02",
+   "date_checked": "2026-12-08",
+   "limits": "One university programming course in Brazil, quasi-experimental, behaviour measured in a course system; abstract read via Crossref. Not apps, not consumer retention. The Tsay et al. study came from a search summary only."
+  }
+ ],
+ "contradictions": "Report 02 (Gamification and Streak Engineering Spec) vs sources: (1) 'Eliminates the what-the-hell abandonment cliff' for streak freezes: no source; Duolingo's own post gives only +0.38% relative DAU for two equipped freezes. (2) 'Novelty decay typically wearing off in 6-12 weeks': no source found; the one longitudinal study found a drop after about week 4 with partial recovery by weeks 6-10. (3) Masicampo & Baumeister 2011 is cited for commitment pacts; it studies plan-making and intrusive thoughts, not pledges. (4) Deci et al. is cited as saying scaffolding is fine for mundane tasks; the paper only finds no significant undermining on dull tasks (d=+0.18, not significant) and says nothing about habit formation. (5) '88% loss averse' (Gaechter) is the 2007 working-paper figure; the published 2022 version reports 82% and a lower mean lambda. (6) 'B=MAP' is not the 2009 wording; the paper says triggers. (7) The Gemini table cites Duolingo leagues as +17% / tripled for 'delay to month 3-4'; the source does not say when leagues should start. (8) Loss aversion is contested (Gal & Rucker 2018 vs Mrkva et al. 2020); Brown et al. 2024 supports an average lambda of about 1.96 with large variation.",
+ "practical_effect": "Rule 1: When a design uses an endowed or Day-1 progress credit, quote Nunes & Dreze as 'one randomized car-wash field experiment, 150 per arm, 34% vs 19% redemption, same real effort required' and form a hypothesis only; claim a retention effect only after an A/B test on the app's own day-7 or day-30 retention, and only credit actions the user actually took or give a stated reason. Rule 2: When a proposal adds points, badges or streaks to an activity users already enjoy, ask whether the reward is expected and tangible (money, prizes); the Deci evidence concerns those, so for point counters form a hypothesis about informational feedback and test it; do not cite Deci as proof that scaffolding on mundane tasks builds habit. Rule 3: When someone cites a loss-aversion multiplier, write 'about 2 on average (meta-analysis mean 1.96) with wide variation and active debate' and do not design with a fixed 2x; ask for an A/B test of loss-framed vs gain-framed copy on the app's own cohort. Rule 4: When a streak with a hard reset is proposed, cite Barasch & Silverman (broken streaks lower later engagement; repair options weaken the streak effect) and the Peru RCT (highlighting streaks raised platform use) as support for a hypothesis, then check day-N retention for users who broke a streak vs those who did not, split by freeze or repair offered. Rule 5: When Duolingo numbers are quoted, label each as company claim: leagues +17% learning time / 3x highly engaged (Mazal 2023, design not disclosed), streak freeze +0.38% relative DAU, 7-day streak 3.6x course completion (correlation), CURR +21% (no method). Never present them as effects another app will see. Rule 6: When a novelty-decay window is needed, say 'one 14-week course study showed a dip after about 4 weeks and partial recovery', and put a cohort check at weeks 4, 8 and 12 into the test plan instead of a fixed 6-12 week claim. Rule 7: Fogg model is a conceptual checklist (motivation, ability, trigger/prompt); use it to write hypotheses, not to quote effects. Rule 8: IKEA effect holds only when the effort ends in a completed result; in onboarding, ask whether the user can finish the setup step before using it as a hypothesis for attachment.",
+ "skill_section_affected": "references/gamification-and-streaks.md (evidence table, claim labels, SDT gate wording); references/benchmarks.md (Duolingo company claims flagged as company claims, remove 6-12 week novelty window); onboarding-progress route (endowed progress as hypothesis with Nunes & Dreze conditions); test-plan template (streak-break cohort check, weeks 4/8/12 cohort check).",
+ "gaps": "Could not open: OUP/JCR full text of Nunes & Dreze (read an author-style PDF copy instead), Springer full text of Gaechter et al. 2022 (82% and 71% come from a search summary; Crossref abstract confirmed n=660 and the debate framing), the ACM full text of Fogg 2009, the JCR full text of Barasch & Silverman (percentages from INSEAD), the NBER full paper (effect sizes not read), Tversky & Kahneman 1992 (lambda 2.25 from memory), and Tsay et al. on novelty. No peer-reviewed field RCT of Duolingo-style streaks with freezes or of leagues was found; no source for '6-12 weeks'. Not checked: Allcott 2020, StriveCloud churn 47% to 28%, widget '50% sustain 6-month streaks'. Polivy & Herman text was not read, so the what-the-hell effect is cited only as existing in dieting research.",
+ "uncertain": []
+}

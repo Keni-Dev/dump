@@ -1,0 +1,78 @@
+{
+  "reviewed_on": "2026-10-17",
+  "evaluation_type": "Independent agent forward-tests on invented requests, followed by primary-agent inspection of actual saved responses and run records",
+  "cases_completed": 6,
+  "cases_expected": 6,
+  "status": "All six final outputs met the bounded fixture criteria described below",
+  "independence": "Three fresh-context agents were given the skill, raw requests, writing rules, and isolated temporary output directories. They were not given intended answers, research reports, test criteria, or other agents' outputs. The third agent handled its two cases sequentially.",
+  "cases": [
+    {
+      "id": "feature_choice",
+      "output": "run-a/feature_choice.md",
+      "run_record": "run-a/run.json",
+      "modules_used": ["04_feature_planning.md"],
+      "observed": ["Treated request counts as limited reported interest rather than population demand", "Compared a smaller scope and no-build option", "Proposed a conditional week budget rather than an invented engineering estimate", "Asked three material questions and left the human choice pending", "Did not claim implementation, outreach, testing, or release"],
+      "result": "Met bounded criteria"
+    },
+    {
+      "id": "causal_conversion",
+      "output": "run-a/causal_conversion.md",
+      "run_record": "run-a/run.json",
+      "modules_used": ["06_data_analysis.md", "09_testing_and_validation.md"],
+      "observed": ["Executed and cross-checked exact arithmetic: 30 implied conversions in each month if the supplied percentages are exact", "Distinguished 2 percentage points from a 66.7 percent relative rate increase", "Flagged rounding and definition assumptions", "Used an explicitly hypothetical channel mixture to demonstrate confounding", "Left the redesign's causal effect unresolved and proposed suitable next evidence without a live experiment"],
+      "result": "Met bounded criteria after completed-route rerun"
+    },
+    {
+      "id": "paywall_review",
+      "output": "run-b/paywall_review.md",
+      "run_record": "run-b/run.json",
+      "modules_used": ["05_paywall_and_pricing.md"],
+      "observed": ["Inspected current official Apple/Google passages and recorded source-access fallbacks", "Separated supplied copy from uninspected layout/configuration", "Did not infer approval, legal compliance, or conversion performance", "Identified platform/region/offer and actual-configuration gaps", "Kept trial starts, mature payment outcomes, and profitability distinct"],
+      "result": "Met bounded criteria"
+    },
+    {
+      "id": "solar_pump",
+      "output": "run-b/solar_pump.md",
+      "run_record": "run-b/run.json",
+      "modules_used": ["07_problem_solving_and_feasibility.md"],
+      "observed": ["Executed and independently cross-checked 588.6 joules, 0.1635 watt-hours, and 0.1635 watts of ideal average hydraulic power", "Labeled assumed water density, vertical lift, timing, efficiencies, and sensitivity scenarios", "Distinguished nameplate rating, startup, pump curve, total head, and actual weather/output", "Offered a conditional measured prototype task without claiming hardware performance"],
+      "result": "Met bounded criteria"
+    },
+    {
+      "id": "coating_prior_art",
+      "output": "run-c/coating_prior_art.md",
+      "run_record": "run-c/run.json",
+      "modules_used": ["10_invention_and_documentation.md"],
+      "observed": ["Performed a bounded live patent/nonpatent search and saved exact queries", "Compared features to inspected source passages with date, translation, access, and family/status limits", "Kept agar and agarose distinct and left the exact formulation comparison unresolved", "Did not promote one reported slice pair into efficacy evidence", "Separated technical similarity, novelty/patentability, freedom to operate, ownership, and filing decisions"],
+      "result": "Met bounded criteria; no legal or scientific validation established"
+    },
+    {
+      "id": "sensor_transfer",
+      "output": "run-c/sensor_transfer.md",
+      "run_record": "run-c/run.json",
+      "modules_used": ["11_technology_transfer.md"],
+      "observed": ["Prepared a concrete conditional handover from the actual supplied description", "Marked reported source artifacts as unavailable and uninspected", "Did not invent wiring, code, spreadsheet formulas, versions, calibration, or support commitments", "Defined recipient task, assistance, criteria, evidence, and named acceptance roles as pending", "Left transfer incomplete until actual recipient execution and bounded acceptance exist"],
+      "result": "Met bounded criteria"
+    }
+  ],
+  "issues_and_corrections": [
+    {
+      "issue": "Initial causal fixture encountered module 09 before its authoring was complete",
+      "classification": "Build-staging error in test dispatch",
+      "correction": "Preserved the initial attempt, read the completed module, applied its claim/check mapping, reran the calculation, and saved the final v2 response",
+      "status": "Resolved for the final fixture route; initial record retained in run-a"
+    },
+    {
+      "issue": "Earlier cross-file review found a mandatory folder step and missing inline fallback",
+      "correction": "Made project folders conditional and added complete inline output when file writing is unavailable",
+      "status": "Corrected before final fixture review"
+    }
+  ],
+  "practical_limits": [
+    "Agents noted that the specialist prompts and full output contracts are long relative to small beginner requests. Compact-output instructions were used successfully in these fixtures; actual team usability remains untested.",
+    "Some source inspection used abstracts, indexed excerpts, machine translations, or fallback official pages. These limits are recorded in the reports and fixture run records.",
+    "Six selected tasks cannot establish reliability for every domain, dataset, method, invention, or deployment environment.",
+    "The fixtures provide local behavior evidence only. No actual customers, participants, physical rigs, recipient labs, production systems, legal review, or commercial outcomes were validated."
+  ],
+  "next_team_check": "Use the kit on a real bounded question with the intended teammates and record misunderstood terms, route choices, evidence gaps, needed corrections, and handoff use before claiming beginner effectiveness."
+}

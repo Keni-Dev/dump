@@ -1,0 +1,79 @@
+topic: Brand kit and typography skill (font pairing, color palette, brand token file)
+generated: "2026-12-07"
+decision: >
+  Should the library get a new standalone brand-kit skill (font pairing + color palette +
+  token file read by the later logo and UI skills), or should v2/02_emotional_spec.md be
+  upgraded instead? Which report claims are safe to turn into rules?
+input_report: ../gemini-reports-2026-12/10-brand-kit-typography.md (read in full, lines 1-616, on 2026-12-07)
+compared_against:
+  - ../../master-prompts/SKILL-MAP.md
+  - ../../master-prompts/v2/02_emotional_spec.md
+  - ../../master-prompts/v2/README.md
+  - ../emotional-design/results/ (Typography_Tone_of_Voice, Color_Psychology, AI_Slop_Tells, Jungian_Brand_Archetypes)
+  - ../ai-design-workflow/ (SKILL.md, tokens.example.json, references/visual-craft.md)
+  - ~/.agents/skills/brandkit/SKILL.md (image-board generator; not a token tool)
+scope:
+  platforms: [iPhone apps in SwiftUI, React Native / Expo (iOS + Android), websites and web apps]
+  out_of_scope: [Flutter, Jetpack Compose-only material, logo design, motion]
+  freshness: Prefer sources current as of December 2026; licence pages must be read live.
+  rule: Verify only claims that would become a rule in the skill. Mark unreachable sources uncertain.
+items:
+  - name: Fontshare ITF free font licence
+    description: >
+      Report says Fontshare fonts (Satoshi, General Sans, Cabinet Grotesk, Clash Display, Switzer)
+      use "ITF FFL v2.0" - free commercial web use, no modifying or subsetting, app embedding unclear.
+      Read the live licence. Can a solo dev bundle these in an iOS / Expo app? Can they subset?
+  - name: SIL OFL and reserved font names
+    description: >
+      Report says OFL fonts may be bundled in apps and served on the web; subsetting an OFL font
+      with a Reserved Font Name needs renaming unless functionally equivalent. Check OFL FAQ and the
+      SIL webfont/RFN guidance. Also check that Google Sans Flex, Atkinson Hyperlegible Next,
+      Newsreader, Hanken Grotesk, Figtree, Fraunces, Schibsted Grotesk and IBM Plex are really OFL,
+      and whether Google Fonts copies carry an RFN.
+  - name: Apple system font licence
+    description: >
+      Report says SF Pro / New York may only be used through Apple OS APIs, never bundled for web
+      or Android. Check Apple's font licence and the right way to reach the system font in SwiftUI,
+      React Native and CSS (system-ui / -apple-system).
+  - name: Paid boutique foundry licences
+    description: >
+      Report says Pangram Pangram trials are non-commercial and a SaaS web app needs an App licence,
+      not a Web licence; Atipo desktop licence forbids webfont conversion and excludes app embedding.
+      Read the live licence pages. Also check the existing 02_emotional_spec claim
+      "Cabinet Grotesk via Pangram Pangram".
+  - name: Design token format status
+    description: >
+      Report says DTCG reached a first stable version 2025.10 on 28 Oct 2025, supports oklch and
+      display-p3 colours, has a schema at designtokens.org/schemas/2025.10/format.json, and that
+      Terrazzo and Style Dictionary v4 support it. Check each part, and whether output to SwiftUI
+      and React Native is supported.
+  - name: Contrast rules WCAG and APCA
+    description: >
+      Report proposes a dual gate - WCAG 2.2 AA plus APCA Lc thresholds - and says EN 301 549 v4.1.1
+      (Sept 2026) moved to WCAG 2.2 AA. Check WCAG 2.2 thresholds, APCA's real standing in WCAG 3
+      drafts, the #6B7280-on-white figures, and the EN 301 549 claim.
+  - name: Tailwind v4 theme and OKLCH
+    description: >
+      Report says Tailwind v4 uses CSS @theme, ships OKLCH default colours, lets you remove default
+      colour namespaces with --color-indigo-*: initial, and recommends @theme inline for variables.
+      Check the official docs. Also check browser support for oklch() (hex fallback still needed?).
+  - name: Figma variables and handoff
+    description: >
+      Report says Figma Variables should use Primitives + Semantics collections, pasting oklch into
+      Display P3 files is buggy, and the Figma MCP server exposes get_variable_defs. Check Figma's
+      official docs, and whether Figma natively supports OKLCH or DTCG import/export in 2026.
+  - name: Legibility research findings
+    description: >
+      Report cites MIT AgeLab / NN/g glanceable fonts (lowercase 26% slower? condensed 11.2% slower),
+      Wallace et al. TOCHI 2022 (font choice changes reading speed per person, preference does not
+      predict speed), and Cooreman & Beier on x-height. Check the original papers and what they do
+      and do not support.
+  - name: Mobile text scaling and font loading
+    description: >
+      Report says custom iOS fonts must use relativeTo: so Dynamic Type works up to AX5, and Android
+      should be tested at font scale 2.0. Check Apple docs for Font.custom(_:size:relativeTo:) and
+      React Native / Expo font scaling (allowFontScaling, maxFontSizeMultiplier, expo-font).
+execution:
+  batch_size: 3
+  items_per_agent: 3
+  output_dir: ./results

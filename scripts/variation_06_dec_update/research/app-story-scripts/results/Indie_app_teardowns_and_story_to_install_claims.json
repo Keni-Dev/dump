@@ -1,0 +1,101 @@
+{
+  "item_name": "Indie app teardowns and story-to-install claims",
+  "decision_supported": "How much weight the skill may give to indie app case studies and craft books when it explains why a story-led video should turn into installs. These are illustrations and craft ideas, not proof that a script caused a result.",
+  "claims": [
+    {
+      "claim": "RevenueCat 'Write the Tweet First' says Cal AI, ElevenLabs and one sec scaled by shipping demonstrable features, uses David Barnard's 'Would this make a good TikTok video?' filter, and Cal AI was at $800K MRR.",
+      "verdict": "corrected",
+      "correct_statement": "The RevenueCat post (21 Apr 2026) says Cal AI, ElevenLabs and one sec grew by shipping features that could be demonstrated in seconds, and quotes Barnard's filter 'Would this make a good TikTok video?'. It does NOT state $800K MRR for Cal AI and gives no growth figures. It argues that algorithmic feeds reward products whose value can be shown visually, and says Cal AI's photo-to-macros hook fuelled UGC and paid-ad performance. That is an argument about demonstrability, not a measured effect of video.",
+      "source_url": "https://www.revenuecat.com/blog/growth/write-the-tweet-first",
+      "source_type": "vendor blog (RevenueCat)",
+      "published": "2026-04-21",
+      "date_checked": "2026-12-11",
+      "limits": "Vendor commentary and anecdote. The page was read through a page-summary fetch, not a full manual read. The $800K MRR figure comes from some other practitioner source the report did not name. Shows what these apps shipped, not that a video or script caused growth."
+    },
+    {
+      "claim": "CalBuddy grew from a March 2025 Cursor prototype to $81K/month by April 2026, via a podcast timeline, using demonstrable meal tracking, paid ads and influencers.",
+      "verdict": "uncertain",
+      "correct_statement": "Could not find the podcast or any page with a March 2025 Cursor prototype or an April 2026 date. Starter Story's auto-generated CalBuddy page lists about $80K/mo in Aug 2026 and $65K in Jan 2026, lists Cursor only as one tool in the stack, and lists paid social ads and revenue-share influencers as channels. An '81k' quote sits in a YouTube source dated Aug 2026 whose speaker is not clearly the founder. The report's timeline is not confirmed.",
+      "source_url": "https://www.starterstory.com/businesses/calbuddy",
+      "source_type": "third-party aggregator (Starter Story, automated research)",
+      "published": "2026-08",
+      "date_checked": "2026-12-11",
+      "limits": "Anecdote, self-reported revenue, aggregator marks its own figures best-effort. No original podcast opened. Does not show a script caused anything."
+    },
+    {
+      "claim": "TheViralApp portfolio: Knowt used 24 creators, 864 videos, a top performer with 6M+ views; Clicked reached 26.9M views across 2,198 videos.",
+      "verdict": "corrected",
+      "correct_statement": "Knowt page: 24 student creators, 864 videos, 7.8M total views (TikTok + Instagram), CPM $0.93; one creator (@learnwithjina) has 6M+ views, which is 77% of the total. So the 6M+ is one creator, not a spread result. Clicked page: 26.9M views over 3 campaign cycles but '2,000+ videos', not 2,198. The 'bi-weekly App Store Connect audits' detail was not checked.",
+      "source_url": "https://theviralapp.com/portfolio/knowt/",
+      "source_type": "agency's own marketing page about its own client work (TheViralApp); Clicked: https://theviralapp.com/portfolio/clicked/",
+      "published": "undated",
+      "date_checked": "2026-12-11",
+      "limits": "Agency claim about its own work, with no outside check and no control group. Views are not installs. Does not show a script caused any result."
+    },
+    {
+      "claim": "TheViralApp portfolio: Swyped reached $0.25 CPM and 37.7% App Store conversion; VibeCode cut CPM from $50+ to $2 with 40 creators.",
+      "verdict": "corrected",
+      "correct_statement": "Portfolio page lists Swyped (AI dating coach, '0 to 18.4M Views in 45 Days') with CPM $0.25 and App Store conversion 37.7%; there is no separate Swyped page (404). The '3 formats in 10 days' detail was not confirmed. VibeCode page: 40 UGC creators, earlier influencer CPMs 'over $50', and now 'sub-$1 on top-performing content', not '$2'; the page also shows 36M+ views in 2.5 months. The report's '$50+ to $2 (25x)' is not what the page says.",
+      "source_url": "https://theviralapp.com/portfolio/vibecode/",
+      "source_type": "agency's own marketing page about its own client work (TheViralApp); Swyped figures from https://theviralapp.com/portfolio/",
+      "published": "undated",
+      "date_checked": "2026-12-11",
+      "limits": "Agency claim about its own work, not independently checked. CPM is a cost of reach, not a measure of installs. 37.7% has no stated denominator or time window."
+    },
+    {
+      "claim": "Admiral Media marketplace-app case study: +731% user growth, +146% user activity, -18% CPI for creator ads versus regular brand ads.",
+      "verdict": "corrected",
+      "correct_statement": "Admiral Media's kaufDA case study (a German deals app, not described as a marketplace) reports 731% overall user growth, 146% user activity growth and an 18% CPI decrease, comparing creator ads with regular ads, over almost 70M impressions in one month in Germany. The headline stat shows '-731%' but the body says '+731%', so the sign is likely a typo. No campaign year, baseline or sample size is given.",
+      "source_url": "https://admiral.media/case-studies/kaufda-case-study/",
+      "source_type": "agency's own case study (Admiral Media)",
+      "published": "undated",
+      "date_checked": "2026-12-11",
+      "limits": "Agency claim about its own work, no baseline, no outside check. It compares ad types (creator vs brand), not scripts or story structure."
+    },
+    {
+      "claim": "'Mastercrafted' sold a $400 course, spent six figures on cinematic trailers and viral TikTok hooks, got millions of views and 0% conversion.",
+      "verdict": "uncertain",
+      "correct_statement": "Searched and found no original or independent page about Mastercrafted with these figures. The claim is known only through the report's secondary sources (Ngital, ReUGC, Influee), none of which were opened or traced to the original. Treat as unverified.",
+      "source_url": "",
+      "source_type": "none found",
+      "published": "unknown",
+      "date_checked": "2026-12-11",
+      "limits": "At best an anecdote. Do not cite the 0% or six-figure numbers. The general point (views are not installs) is better supported by the Knowt page, where one creator gave 77% of views, but that is not a conversion measure either."
+    },
+    {
+      "claim": "Craft ideas: Dicks's 5-second moment and 'start at the opposite' (Storyworthy, 2018); Olson's ABT (And, But, Therefore); Parker and Stone's 'but/therefore' NYU talk.",
+      "verdict": "corrected",
+      "correct_statement": "Parker and Stone: the Speakola page confirms the idea ('therefore' or 'but' between beats instead of 'and then'); it dates the NYU talk 6 March 2014 (other sites say 2011 or 2017), and it is an excerpt, not a full transcript. Olson: an NCSE article quotes him on ABT and credits Parker; his University of Chicago Press book (2015) is confirmed by reviews. His own AAA/DHY terms were not seen on an opened page. Dicks: his own site could not be opened; only third-party summaries describe the 5-second moment and opening at the opposite of the ending. Treat Dicks as uncertain on the original wording.",
+      "source_url": "https://speakola.com/arts/matt-stone-trey-parker-nyu-writing-class-2014",
+      "source_type": "transcript excerpt (Speakola); NCSE article https://ncse.ngo/and-therefore-randy-olson-and-art-science-storytelling-part-1; Dicks via third-party summaries only",
+      "published": "2014 (talk), 2015 (Olson book), 2018 (Storyworthy)",
+      "date_checked": "2026-12-11",
+      "limits": "Craft ideas from practitioners, not tested evidence. None shows that using them raises installs."
+    },
+    {
+      "claim": "Donald Miller 'Building a StoryBrand 2.0' (Jan 2025) and April Dunford 'Sales Pitch' exist as described.",
+      "verdict": "verified",
+      "correct_statement": "StoryBrand 2.0: HarperCollins Leadership, on sale 7 Jan 2025 (publisher listing via search, ISBN 9781400248872; press release Nov 2024); the publisher page itself returned 403 when opened, so the SB7 detail was not read there. Sales Pitch: Page Two catalog page confirms 4 Oct 2023 and an eight-part pitch structure; the page does not name 'Setup / Follow-Through' phases, so that wording is unconfirmed. Dunford's own site was not found (404).",
+      "source_url": "https://pagetwo.com/book/sales-pitch/",
+      "source_type": "publisher pages and press release",
+      "published": "2025-01-07 (StoryBrand 2.0); 2023-10-04 (Sales Pitch)",
+      "date_checked": "2026-12-11",
+      "limits": "Confirms the books exist with these dates only. Frameworks are craft ideas, not tested evidence. Report's sentence is also off by one detail: Dunford's date is 2023, which the report left blank."
+    },
+    {
+      "claim": "App Store benchmark analyses show that scaling broad viral traffic can raise conversion in every segment while lowering blended conversion (Simpson's paradox).",
+      "verdict": "uncertain",
+      "correct_statement": "No App Store-specific source found. The statistical mechanism is real and documented in general A/B-testing and analytics writing: a rate can rise in every segment yet fall overall when traffic shifts toward a lower-converting segment. The report's App Store benchmark source was not found, so the App Store claim is unconfirmed. Safe wording: blended conversion can fall when traffic mix changes, so read conversion by traffic source.",
+      "source_url": "https://mixpanel.com/blog/avoiding-data-fallacies-and-biases-simpsons-paradox-and-the-importance-of-segmenting-data/",
+      "source_type": "general analytics explainers (not App Store data)",
+      "published": "unknown",
+      "date_checked": "2026-12-11",
+      "limits": "General statistics idea, not App Store evidence. Search results only, one explainer not opened in full."
+    }
+  ],
+  "contradictions": "Report says Cal AI had $800K MRR in RevenueCat; RevenueCat does not state it. Report says VibeCode went '$50+ to $2'; the agency page says sub-$1 on top content. Report says Clicked had 2,198 videos; the page says 2,000+. Report calls Knowt's 6M+ views a top performer within a 24-creator program; that one creator is 77% of 7.8M views. kaufDA is a deals app, not described as a marketplace. Parker/Stone talk date differs by source (2011, 2014, 2017).",
+  "practical_effect": "Use the case studies only as illustrations of a pattern (demonstrable features, creator formats), labelled as agency or vendor claims, with no numbers presented as proof. Do not cite Mastercrafted, CalBuddy's timeline or the Simpson's paradox App Store claim. Describe craft frameworks as craft ideas. None of these sources shows that a script caused an install result.",
+  "skill_section_affected": "Bridging story to product utility (hollow virality and four conversion mechanisms); narrative craft frameworks table; Simpson's paradox note in the measurement section.",
+  "gaps": "Dicks's own site and Dunford's own site could not be opened; Olson's own book/site not opened (AAA/DHY unconfirmed); no full Parker/Stone transcript or video; publisher page for StoryBrand returned 403. Marc Lou build-in-public was not confirmed from his own posts or site: search returned only third-party profiles (not checked as instructed for numbers). Swyped '10 days' detail and Clicked 'bi-weekly audits' not checked. RevenueCat page read via summary fetch.",
+  "uncertain": []
+}

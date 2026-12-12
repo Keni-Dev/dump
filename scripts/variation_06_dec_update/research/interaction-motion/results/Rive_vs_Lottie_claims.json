@@ -1,0 +1,270 @@
+{
+  "item_name": "Rive vs Lottie claims (checked 2026-12-08)",
+  "claims_checked": [
+    {
+      "claim_id": "C1",
+      "report_claim": "Yokaify web build: Rive runtime 80-100KB, Lottie runtime 130-150KB compressed",
+      "verdict": "verified",
+      "corrected_statement": "Yokaify (practitioner blog, published 2026-05-25, updated 2026-07-06) tables Rive runtime ~80-100KB and Lottie ~130-150KB 'compressed', a 40-50KB delta. Packages named: @rive-app/react-canvas vs lottie-web + interactivity. Bundler and gzip vs brotli are NOT stated; the page says results vary with design and build configuration.",
+      "source_ids": [
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Single practitioner blog, no reproducible build config, no independent benchmark. Prior Rive_Deep_Dive says web runtime ~200KB gzipped; the two numbers differ and neither build is documented, so do not use either as a hard budget."
+    },
+    {
+      "claim_id": "C2",
+      "report_claim": "Total with complex character: Rive 160-250KB, Lottie 250-370KB",
+      "verdict": "corrected",
+      "corrected_statement": "Table says Rive total ~160-250KB (complex file ~80-150KB) and Lottie ~250-370KB (complex file ~120-220KB). A later passage on the same page gives Rive as 160-240KB with an 80-140KB mascot file, so the page contradicts itself slightly. The ~100KB total advantage for Rive is the page's own summary.",
+      "source_ids": [
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Internal inconsistency on the source page. Treat as rough ranges from one example character, not a rule."
+    },
+    {
+      "claim_id": "C3",
+      "report_claim": "Rive .riv is 10-15x smaller than Lottie JSON",
+      "verdict": "verified",
+      "corrected_statement": "[vendor] Rive blog says files are 'often 10 to 15 times smaller than equivalent Lottie JSON files'. The wording is 'often', not a guarantee. Not independently measured.",
+      "source_ids": [
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor claim. Page dating is inconsistent (byline 2025-02-20, 'Updated October 2026', metadata 2026-12-04)."
+    },
+    {
+      "claim_id": "C4",
+      "report_claim": "Duolingo got a 15x reduction",
+      "verdict": "corrected",
+      "corrected_statement": "[vendor] Rive blog: Duolingo achieved 'a 15x reduction in file size while improving performance and interactivity'. The page does not name what it was compared against; it is a customer example on Rive's own page, not a measured benchmark.",
+      "source_ids": [
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor customer example; baseline unnamed."
+    },
+    {
+      "claim_id": "C5",
+      "report_claim": "CARS24 150KB to 15KB",
+      "verdict": "verified",
+      "corrected_statement": "[vendor] Rive blog says CARS24 'cut animation file sizes by up to 90% (from about 150KB to about 15KB) after switching to Rive'. Note 'up to' and 'about'. The same page also shows a 240KB Lottie recreated at 16KB, which matches the example already in Rive_Deep_Dive.",
+      "source_ids": [
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor customer example."
+    },
+    {
+      "claim_id": "C6",
+      "report_claim": ".lottie is up to 80% smaller than raw .json",
+      "verdict": "verified",
+      "corrected_statement": "[vendor] LottieFiles comparison table says .lottie is 'up to 80% smaller than .json; bundles all assets & logic in one'. Matches the 'dotLottie shaves 50-80%' already in Lottie_Deep_Dive. Because it is an upper bound, do not plan on 80%.",
+      "source_ids": [
+        "S3"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor claim, 'up to' only; savings depend on file content (images compress little)."
+    },
+    {
+      "claim_id": "C7",
+      "report_claim": "ThorVG gives 80% faster rendering and 70% lower memory on iOS",
+      "verdict": "corrected",
+      "corrected_statement": "[vendor] LottieFiles wording: '80% faster rendering and 70% lower memory usage compared to the previous rendering engine', limited to iOS. It compares ThorVG with LottieFiles' OLD renderer, not with Rive or other Lottie players. The report's phrasing puts it in a Rive-vs-Lottie matrix, which implies a cross-vendor result it does not support.",
+      "source_ids": [
+        "S3"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor claim; benchmark method, device and file set not given on the page."
+    },
+    {
+      "claim_id": "C8",
+      "report_claim": "dotLottie adds visual State Machines",
+      "verdict": "verified",
+      "corrected_statement": "Official LottieFiles docs describe dotLottie state machines (JSON in the s/ folder of the .lottie, spec 2.0 linked, players e.g. dotlottie-web >= 0.30.0). No beta label on the page. They are a different, lighter system than Rive state machines (Rive also has editor-authored layout and data binding).",
+      "source_ids": [
+        "S4",
+        "S3"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Support varies by runtime; docs list partial support in some places (e.g. React Native gradient override)."
+    },
+    {
+      "claim_id": "C9",
+      "report_claim": "dotLottie adds Lottie slots theming",
+      "verdict": "uncertain",
+      "corrected_statement": "Docs confirm runtime 'dynamic theming' (color overrides for fills, strokes, gradients) and the dotlottie-web README lists slot types (color, scalar, vector, gradient, text, image). The interactivity doc page never uses the word 'slots'. Themes cannot override layers inside precomps by default. Existence of slots is likely but this check did not read the slots page itself. [uncertain]",
+      "source_ids": [
+        "S4",
+        "S5"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Slots page not opened directly; relied on README listing via search result."
+    },
+    {
+      "claim_id": "C10",
+      "report_claim": "Rive 'higher graphics memory' (community summaries)",
+      "verdict": "corrected",
+      "corrected_statement": "The Rive blog does not state graphics-memory figures or an FPS benchmark. It says Rive draws with Metal in the app process, so its memory shows up in app-only profiling and 'can make Rive look higher', while Core Animation Lottie work happens in the render server and is not in the app profile. So the profiling-visibility caveat is vendor-supported; the 'higher graphics memory' claim is not on that page. The earlier Android figures (Rive 25MB native + 184MB graphics vs Lottie 49MB + 123MB) come from the prior Rive_Deep_Dive source, not this report.",
+      "source_ids": [
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "No independent benchmark found. Profile on target devices."
+    },
+    {
+      "claim_id": "C11",
+      "report_claim": "Rive CLI exists and is coding-agent friendly",
+      "verdict": "verified",
+      "corrected_statement": "[vendor] Rive docs describe the Rive CLI: create, preview, inspect and publish graphics from the command line, writing Rive Markup Language (RML) and Luau, building .riv and .rev files; rive create scaffolds an AGENTS.md; no sign-in needed to build and preview, sign-in needed to publish. Platforms per rive.app/cli: macOS Apple Silicon, Linux x86_64, Windows.",
+      "source_ids": [
+        "S6",
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Overview page gives no beta/GA status or release date. Not yet checked: output quality of agent-written RML."
+    },
+    {
+      "claim_id": "C12",
+      "report_claim": "Rive RN/Expo runtime is @rive-app/react-native on Nitro",
+      "verdict": "verified",
+      "corrected_statement": "Rive docs call @rive-app/react-native 'the recommended Rive runtime for React Native'. It needs react-native-nitro-modules (>= 0.35.10; >= 0.36.2 on RN 0.87+), RN 0.78+ (0.79+ recommended), Expo SDK 53+, iOS 15.1+, Android SDK 24+, Xcode 16.4+, JDK 17+. Legacy rive-react-native is still supported but is the old path. It contains custom native code, so it needs an Expo development build and will not run in Expo Go. This report section does not mention RN at all, so the prior Rive_Deep_Dive RN note stands.",
+      "source_ids": [
+        "S7",
+        "S8"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Expo guide page (adding-rive-to-expo) read via search summary only; the /expo URL I tried returned 404."
+    },
+    {
+      "claim_id": "C13",
+      "report_claim": "prefers-reduced-motion fallback: Rive static SVG, Lottie poster image",
+      "verdict": "corrected",
+      "corrected_statement": "This is Yokaify's own advice, not vendor guidance. Yokaify says neither runtime respects prefers-reduced-motion by default, so check matchMedia('(prefers-reduced-motion: reduce)') on mount and render a static frame. The Rive blog page has no reduced-motion or accessibility text. The rule agrees with the already-recorded advice in both Deep Dives (static first/idle frame); a static SVG vs PNG is a free choice, not a requirement.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "WCAG-level support for the rule is not part of this check; see the accessibility items elsewhere in the wave."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Rive vs Lottie (2026): Performance, File Size & When to Use Each",
+      "url": "https://yokaify.com/blog/rive-vs-lottie",
+      "publisher": "Yokaify",
+      "published_or_updated": "published 2026-05-25; updated 2026-07-06",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "Runtime and total size ranges, package names, reduced-motion wrapper advice",
+      "limitations": "Single blog; bundler and compression unstated; internal range inconsistency"
+    },
+    {
+      "id": "S2",
+      "title": "Rive vs Lottie: A Lottie Alternative for Interactive UI",
+      "url": "https://rive.app/blog/rive-as-a-lottie-alternative",
+      "publisher": "Rive",
+      "published_or_updated": "byline 2025-02-20; 'Updated October 2026'; metadata 2026-12-04",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "10-15x claim, Duolingo 15x, CARS24 150KB to 15KB, 240KB to 16KB, Metal memory profiling note, Rive CLI mention",
+      "limitations": "Vendor marketing; dates inconsistent; no benchmark, no reduced-motion text"
+    },
+    {
+      "id": "S3",
+      "title": "LottieFiles or Rive: Which One Fits Your Needs Better?",
+      "url": "https://lottiefiles.com/blog/lottie-animations/lottiefiles-or-rive",
+      "publisher": "LottieFiles",
+      "published_or_updated": "published 2025-11-19; updated 2026-03-20",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "up to 80% smaller .lottie; ThorVG 80%/70% iOS vs previous engine; state machines; Motion Tokens; WebGL/WebGPU in progress",
+      "limitations": "Vendor marketing; no method for ThorVG numbers; no slots mention"
+    },
+    {
+      "id": "S4",
+      "title": "dotLottie Interactive & Themed Animations",
+      "url": "https://docs.lottiefiles.com/en/format/dotlottie/interactivity",
+      "publisher": "LottieFiles docs",
+      "published_or_updated": "accessed 2026-12-08 (page undated)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "State machines and dynamic theming exist, spec 2.0, min player versions, no beta label",
+      "limitations": "Page does not use the word slots; partial support in some runtimes"
+    },
+    {
+      "id": "S5",
+      "title": "dotlottie-web README and State Machines wiki",
+      "url": "https://github.com/LottieFiles/dotlottie-web",
+      "publisher": "LottieFiles (GitHub)",
+      "published_or_updated": "wiki last edited 2026-02-12",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Slot types listed (color, scalar, vector, gradient, text, image)",
+      "limitations": "Read only through a search summary"
+    },
+    {
+      "id": "S6",
+      "title": "Rive CLI overview",
+      "url": "https://rive.app/docs/cli/overview",
+      "publisher": "Rive docs",
+      "published_or_updated": "accessed 2026-12-08 (page undated)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "CLI builds .riv/.rev from RML in the terminal; agent workflow with AGENTS.md",
+      "limitations": "No status or date; platform list via rive.app/cli search summary"
+    },
+    {
+      "id": "S7",
+      "title": "Rive React Native runtime",
+      "url": "https://rive.app/docs/runtimes/react-native/react-native",
+      "publisher": "Rive docs",
+      "published_or_updated": "accessed 2026-12-08 (page undated)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "@rive-app/react-native recommended, Nitro dependency, min versions, legacy runtime still supported",
+      "limitations": "Page does not mention Expo Go"
+    },
+    {
+      "id": "S8",
+      "title": "Adding Rive to Expo",
+      "url": "https://rive.app/docs/runtimes/react-native/adding-rive-to-expo",
+      "publisher": "Rive docs",
+      "published_or_updated": "accessed 2026-12-08 (page undated)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Needs development build; not compatible with Expo Go",
+      "limitations": "Read via search summary only"
+    }
+  ],
+  "skill_rule_effects": [
+    "When a plan chooses between Rive and Lottie on file size, ask for the actual exported files (.riv, .json, .lottie) and the build's compressed runtime size, then check the totals against the earlier targets in Lottie_Deep_Dive and Rive_Deep_Dive. Do not cite 10-15x, 15x or 80% as expected savings; they are vendor 'often' and 'up to' figures.",
+    "When a report or brief quotes 'ThorVG 80% faster / 70% lower memory', label it a LottieFiles claim that compares against its previous iOS renderer, then check that no rule implies Lottie beats or loses to Rive on that basis.",
+    "When a web page ships a Rive or Lottie animation, take a size reading from a real production build of that page (bundler, gzip or brotli stated) and compare runtime plus file against the budget. Treat Yokaify's 80-100KB vs 130-150KB runtime numbers as one practitioner example only.",
+    "When the animation must react to input state (pointer, hover, app or agent state) with several states, choose Rive state machines; for simple tap or hover reactions on an After Effects or Figma pipeline, a dotLottie state machine can be enough, then check that the target runtime lists state-machine support (dotlottie-web >= 0.30.0 for web; check RN separately).",
+    "When a Lottie needs runtime color or content changes (brand theming, dark mode), ask whether dotLottie themes or slots are supported on the target runtime, then test one override on the real device, noting that themes cannot reach inside precomps by default and the React Native gradient override is partial.",
+    "When profiling Rive against Lottie on iOS, measure whole-device GPU and memory, not app-process memory only, then check the result; Rive's own page says Rive's Metal use shows in the app profile while Core Animation Lottie work does not.",
+    "When an Expo or React Native app uses Rive, use @rive-app/react-native with react-native-nitro-modules, Expo SDK 53+ and a development build (not Expo Go), then check the pinned Nitro version against the Rive docs.",
+    "When an app or site shows a looping Rive or Lottie animation, add an on-mount prefers-reduced-motion check that swaps in a static idle or first frame (web: matchMedia; React Native: the reduce-motion setting), then check that no loop runs with the setting on. This is a design rule from the practitioner source and the earlier Deep Dives, not a vendor requirement.",
+    "When a brief says the Rive CLI will let a coding agent author the asset, mark it as a vendor workflow with unknown maturity, ask for a .riv produced by the CLI, then open it in the Rive runtime and check states and size before relying on it."
+  ],
+  "conflicts_with_kit": [
+    "Agrees with research/asset-creation Lottie_Deep_Dive and Rive_Deep_Dive on the size targets (Lottie icon <50KB, character <100KB; Rive icon <30KB, mascot <150KB), 10-15x Rive claim, dotLottie 50-80% savings (now 'up to 80%' on the vendor page), the 240KB to 16KB example, @rive-app/react-native with Nitro, and the static-frame reduced-motion rule. No new size target is added.",
+    "Slight conflict: Rive_Deep_Dive gives web runtime as ~200KB gzipped, while Yokaify says 80-100KB. The evidence does not settle which is right (different builds, renderers and compression); keep the 200KB figure as the cautious budget and treat Yokaify as a lower example. The report's 'higher graphics memory' is not on the page it cites; the prior Deep Dive's Android figures are the only source and stay unchanged.",
+    "New rules beyond the earlier results are only: label the ThorVG number as comparing against LottieFiles' old renderer, the dotLottie state machine versus Rive state machine choice, the profiling-visibility caveat, and the Rive CLI maturity warning. No older master prompt was read for conflicts in this check."
+  ],
+  "research_gaps": [
+    "Yokaify bundler and compression (gzip vs brotli) are not stated; ask the author or reproduce a build to settle the 80-100KB vs 200KB difference.",
+    "Slots: the dedicated dotLottie slots page was not opened; existence rests on the dotlottie-web README via a search summary. [uncertain]",
+    "ThorVG benchmark method and device set are not published on the cited page; no independent Rive vs Lottie CPU/GPU benchmark was found.",
+    "Rive CLI status (beta vs stable) and release date are not stated on the overview page. Expo guide page read through a search summary; the /expo URL I guessed returned 404.",
+    "Rive blog dating is inconsistent (2025-02-20 byline, 'Updated October 2026', 2026-12-04 metadata), so 'current as of' cannot be pinned exactly."
+  ],
+  "uncertain": [
+    "claims_checked",
+    "research_gaps"
+  ]
+}

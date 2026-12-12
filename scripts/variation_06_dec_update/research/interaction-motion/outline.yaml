@@ -1,0 +1,70 @@
+topic: "Interaction and motion skill: verify rule-worthy claims from the Gemini motion report"
+generated: "2026-12-08"
+status: "complete (proposal written 2026-12-08)"
+decision: >-
+  Decide whether a new standalone motion skill is justified, and which numeric, API and
+  accessibility rules it may state.
+input_report: "research/gemini-reports-2026-12/04-interaction-motion.md (316 lines, read in full 2026-12-08)"
+prior_investigation: >-
+  research/emotional-design/results/ (Micro_Interactions, Haptic_Feedback, Loading_States, Sound_Design)
+  and research/asset-creation/results/ (Animation_Principles_For_App_UX, Lottie_Deep_Dive, Rive_Deep_Dive)
+  hold practitioner-level guidance (several fields marked uncertain). research/ui-visual-craft/results/
+  already checked Apple 44pt, Android 48dp, M3 Expressive component facts and WCAG 2.3.3 = AAA. Not redone;
+  read them first and cite rather than repeat.
+platforms: "iPhone apps in SwiftUI; React Native/Expo (iOS and Android); websites. Flutter out of scope (ignore Flutter claims)."
+boundary: "Dropped-frame diagnosis belongs to master-prompts/performance-audit-prompt.md. Brand fonts/colors belong to brand-tokens. Static screen craft belongs to ui-visual-craft."
+time_range: "Platform/API facts: current as of 2026-12-08. Studies: any year."
+items:
+  - name: Spring maths and cross-platform conversion
+    file: Spring_maths_and_conversion.json
+    description: >-
+      SwiftUI duration/bounce definition and the k=(2π/duration)^2 relation, .smooth/.snappy/.bouncy defaults,
+      bounce range; Material 3 Expressive spring tokens (stiffness/damping ratio values, the 0.2 floor, spatial vs
+      effect); Reanimated withSpring parameters (mass/stiffness/damping, duration+dampingRatio mode, Reanimated 4
+      changes); the report's conversion table (response, damping coefficient) recomputed; the Learn UI snappy config;
+      the repo's own v2 spring profiles (stiffness 220/damping 25 etc.) checked against the same maths.
+  - name: SwiftUI and Core Haptics API by iOS version
+    file: SwiftUI_and_haptics_API_by_version.json
+    description: >-
+      sensoryFeedback (iOS 17), PhaseAnimator and KeyframeAnimator (iOS 17), withAnimation completion (iOS 17),
+      zoom navigation transition (iOS 18), visualEffect, scrollTransition, contentMargins, iOS 26 animation
+      additions, UIFeedbackGenerator, Core Haptics requirements (CHHapticEngine, supportsHaptics), HIG haptics
+      guidance, accessibilityReduceMotion and Prefer Cross-Fade Transitions.
+  - name: Reanimated 4 and Gesture Handler 2
+    file: Reanimated4_and_Gesture_Handler.json
+    description: >-
+      Reanimated 4 CSS animations/transitions, New Architecture requirement, worklets package split, removed
+      spring options, Expo SDK compatibility, ReduceMotion config and useReducedMotion, AccessibilityInfo reduce
+      motion, scrollEventThrottle claim, Gesture Handler composition (Simultaneous, Exclusive, Race, waitFor),
+      expo-haptics API.
+  - name: Web motion platform support
+    file: Web_motion_platform_support.json
+    description: >-
+      View Transitions same-document and cross-document support (Baseline status, Firefox, Safari), scroll-driven
+      animations support, CSS linear() support, compositor-only properties (transform, opacity, and which others),
+      prefers-reduced-motion, the 0.01ms trick, Interop 2026 claims, WAAPI/Motion claims.
+  - name: Timing thresholds and perception studies
+    file: Timing_thresholds_and_studies.json
+    description: >-
+      Nielsen 0.1/1/10 s limits; Harrison et al. progress bar studies (the 11 percent figure, speed-up bars,
+      backward ribbing); 2022 arXiv progress bar study; Hohenstein interactive loading; Gatech music waiting
+      study; Fitts and steering law; the 0.8 percent per year motor decline; the duration table (100-160 ms
+      buttons, 200-300 ms modals, never over 1000 ms) and who really said it; 120 Hz frame budget 8.33 ms;
+      Heer and Robertson animated transitions.
+  - name: Reduced motion and WCAG rules
+    file: Reduced_motion_and_WCAG.json
+    description: >-
+      WCAG 2.3.3 (AAA) vs 2.2.2 (Level A, the 5 second condition), 2.3.1/2.3.2 flashing; whether prefers-reduced-motion
+      satisfies 2.2.2; what counts as motion (opacity fades safe?); Apple, Android (animator duration scale) and
+      React Native reduce-motion signals; Android haptics API facts (VibrationEffect.Composition API level, primitives);
+      Material 3 Expressive reduced-motion claim.
+  - name: Rive vs Lottie claims
+    file: Rive_vs_Lottie_claims.json
+    description: >-
+      Only the new numbers in the report: Yokaify web build sizes, Rive 10-15x smaller, LottieFiles 80 percent
+      smaller dotLottie and ThorVG 80 percent faster / 70 percent lower memory, Rive state machines vs dotLottie
+      state machines, reduced-motion fallbacks. Prior Lottie/Rive results are not redone.
+execution:
+  batch_size: 7
+  items_per_agent: 1
+  output_dir: ./results

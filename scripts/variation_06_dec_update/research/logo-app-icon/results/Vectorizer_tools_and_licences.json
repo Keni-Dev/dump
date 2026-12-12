@@ -1,0 +1,315 @@
+{
+ "item_name": "Vectorizer tools and licences (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "C1",
+   "report_claim": "Potrace is C, GPL, the engine behind Inkscape Trace Bitmap",
+   "verdict": "verified",
+   "corrected_statement": "Potrace is GPL v2 or later (Potrace Professional is sold under a non-GPL licence). Inkscape's trace code includes potracelib.h and is GPL-2.0-or-later. The Potrace site says nothing about the licence of traced output files. Latest Potrace is 1.16 (2019). Inkscape also ships other tracers, so 'the engine' is true for Trace Bitmap's Potrace-based modes.",
+   "source_ids": [
+    "S1",
+    "S2"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Potrace page and man page are silent on output licence. GNU GPL FAQ (general rule that output is not covered unless it embeds program code) could not be fetched (blocked), so that point is background knowledge, not verified. Inkscape licence page returned 403."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "Potrace is the leanest free CLI tracer for pure black and white",
+   "verdict": "uncertain",
+   "corrected_statement": "Potrace works on bilevel bitmaps and is a long-standing standard. 'Leanest' is a judgement. Only the vendor benchmark compares it, and that benchmark favours the vendor.",
+   "source_ids": [
+    "S1",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No neutral benchmark found."
+  },
+  {
+   "claim_id": "C3",
+   "report_claim": "VTracer 1.0 is MIT, installed with cargo install vtracer-cli",
+   "verdict": "verified",
+   "corrected_statement": "MIT licence. Crate name vtracer-cli is correct. Version 1.0.0 is dated 2026-11-30 (CHANGELOG), 8 days before today, so it is brand new. Earlier 1.0.0-alpha builds exist (vendor page cites alpha.4, Aug 2026). Other installs: pip install vtracer, npm install @visioncortex/vtracer.",
+   "source_ids": [
+    "S3",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "1.0.0 is days old, expect fast changes; pin the version."
+  },
+  {
+   "claim_id": "C4",
+   "report_claim": "VTracer flags: --hierarchical cutout, --simplify, --palette, --clustering watershed",
+   "verdict": "verified",
+   "corrected_statement": "All four exist in vtracer-cli source: --hierarchical stacked|cutout, --simplify <TOLERANCE> (pixels, off by default, try 1 to 2.5), --palette '#112233,#445566' (also --palette-file), --clustering color-cluster|bw|watershed. Palette snapping is measured in OKLab (colorfit source). Other real flags: --preset bw|poster|photo, --mode pixel|polygon|spline, --filter-speckle, --color-precision, --max-colors, --path-precision, --optimize, --threshold, --adaptive, --watershed-detail.",
+   "source_ids": [
+    "S3",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Read from the repo at HEAD (commit dated 2026-12-01), not from a --help run, because the binary was not built."
+  },
+  {
+   "claim_id": "C5",
+   "report_claim": "--simplify 'typically halves file size'",
+   "verdict": "corrected",
+   "corrected_statement": "The changelog says 'roughly halves file size' for one sample photo (229 to 138 KB stacked, 103 to 36 KB watershed cutout). That is one photo, not a typical logo result. --simplify is off by default.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No logo-specific measurement."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "--hierarchical cutout gives gapless tessellation preventing hairline seams",
+   "verdict": "verified",
+   "corrected_statement": "README describes cutout as a seam-free mosaic; changelog says shared boundaries stay seam-free.",
+   "source_ids": [
+    "S3",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Seam-free in vector terms; renderer anti-aliasing is not tested."
+  },
+  {
+   "claim_id": "C7",
+   "report_claim": "JPEG edge noise caused VTracer to emit 164 to 3,320 spurious colours",
+   "verdict": "uncertain",
+   "corrected_statement": "Numbers come only from the vendor benchmark. The direction (JPEG noise creates stray colours) is plausible but the figures are unverified. Feeding lossless PNG is still safe advice.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Vendor-run, not independently reproduced."
+  },
+  {
+   "claim_id": "C8",
+   "report_claim": "Vectorizer.AI: AI shape-reconstruction vectorizer",
+   "verdict": "verified",
+   "corrected_statement": "Vendor site describes fitting circles, ellipses, arcs and Beziers, with a REST API, SDKs, CLI client and OpenAPI spec. Max input 3 megapixels / 30 MB. 'Deep learning' wording is the report's, not checked.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Marketing page."
+  },
+  {
+   "claim_id": "C9",
+   "report_claim": "Vectorizer.AI terms: user owns output, commercial use allowed (user question)",
+   "verdict": "corrected",
+   "corrected_statement": "Terms say the company 'makes no claims to these Results' but also state rights to use Assets are 'governed solely by the license presented' at download or purchase. No blanket commercial grant in the terms. Commercial or institutional AI/ML use needs written consent; no using results to train or benchmark models; uploader must own the rights to the input. Check the licence shown at download before shipping a paid product.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The separate download licence page was not reachable. Not legal advice."
+  },
+  {
+   "claim_id": "C10",
+   "report_claim": "Vectorizer.AI price basics",
+   "verdict": "uncertain",
+   "corrected_statement": "Pricing page (shown in PHP for this visitor): web app unlimited at PHP 549/month, no API; API credits from 50 per month at PHP 549 up to 100,000. Free interactive preview, download needs a subscription. The report gives no price, so nothing to contradict.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Currency is localised; USD figure not read."
+  },
+  {
+   "claim_id": "C11",
+   "report_claim": "SVGO strips metadata, comments and precision while strictly preserving viewBox",
+   "verdict": "corrected",
+   "corrected_statement": "Current npm svgo is 4.1.0 (MIT, published 2026-08-24). Since v4.0.0 (2025-06-21) removeViewBox is no longer in preset-default, so viewBox is kept by default. In v3 and earlier it was default-on and removed viewBox. Do not enable removeViewBox. CLI: npm install -g svgo, then svgo in.svg -o out.svg. 'Strictly preserving' is true only for v4 defaults or when the config does not add removeViewBox.",
+   "source_ids": [
+    "S8",
+    "S9"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The report does not state the SVGO version, so an older global install may still strip viewBox."
+  },
+  {
+   "claim_id": "C12",
+   "report_claim": "Illustrator Image Trace shows live Path, Anchor, Color counts",
+   "verdict": "verified",
+   "corrected_statement": "Adobe help (Advanced section of the Image Trace panel) reports Paths, Anchors and Colors of the result. Adobe also advises matching the Colors count to the source.",
+   "source_ids": [
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Adobe pages blocked direct fetch (403); confirmed through search results that quote the Adobe pages. A reader should re-open the page once."
+  },
+  {
+   "claim_id": "C13",
+   "report_claim": "PerfectVector benchmark: 7,751 vs 117,391 vs 166,094 anchors, 93%+ reduction",
+   "verdict": "corrected",
+   "corrected_statement": "Source is PerfectVector's own page (Rastrix Inc.), which sells subscriptions and ranks its own tool first. Eight images, chosen and generated by the authors, JPEG compression applied on purpose, all tools at defaults, tested 2026-11-17 against VTracer 1.0.0-alpha.4. Inputs and SVGs are published, which helps checking. The report does call it vendor-run; do not turn the numbers into rules.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not independently reproduced."
+  },
+  {
+   "claim_id": "C14",
+   "report_claim": "Deep-learning vectorizers not byte-identical across runs",
+   "verdict": "not-found",
+   "corrected_statement": "No primary evidence. Vectorizer.AI terms/site do not claim determinism either way; PerfectVector page makes no nondeterminism claim. The Git-pinning advice stands on its own: saving the output once is sensible whatever the tool does.",
+   "source_ids": [
+    "S5",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Could test by running the same file twice and diffing; not done."
+  },
+  {
+   "claim_id": "C15",
+   "report_claim": "Free route for a solo developer (Inkscape Trace Bitmap; Figma licence not needed)",
+   "verdict": "verified",
+   "corrected_statement": "Free routes with no per-image fee: Potrace CLI, Inkscape Trace Bitmap (GPL), VTracer (MIT). GPL concerns distribution of the program, not the user's traced SVG (general GPL position, unverified here). Figma/Illustrator not needed for tracing. Vectorizer.AI and Illustrator are paid.",
+   "source_ids": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Output-licence point rests on the GNU FAQ, which was unreachable."
+  },
+  {
+   "claim_id": "C16",
+   "report_claim": "QA gate 4: zero image/base64, zero live text, valid viewBox, passes SVGO, under 30 paths and under 10 KB for marks",
+   "verdict": "uncertain",
+   "corrected_statement": "Structural checks (no image element, no text, viewBox present) are testable. The thresholds (30 paths, 10 KB, more than 100 tracer paths = fail) have no primary source; treat as house heuristics. Only run SVGO v4 so viewBox survives.",
+   "source_ids": [
+    "S8",
+    "S9"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No source found for the numeric thresholds."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Potrace home page",
+   "url": "https://potrace.sourceforge.net/",
+   "publisher": "Peter Selinger",
+   "published_or_updated": "v1.16, 2019-09-17",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "GPL v2+, Potrace Professional alternative, no statement on output licence",
+   "limitations": "Silent on output; FAQ page 404"
+  },
+  {
+   "id": "S2",
+   "title": "Inkscape source: inkscape-potrace.cpp",
+   "url": "https://gitlab.com/inkscape/inkscape/-/raw/master/src/trace/potrace/inkscape-potrace.cpp",
+   "publisher": "Inkscape project",
+   "published_or_updated": "master, read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Inkscape includes potracelib.h; file is GPL-2.0-or-later",
+   "limitations": "One file; licence page 403"
+  },
+  {
+   "id": "S3",
+   "title": "visioncortex/vtracer repository (README, CLI source)",
+   "url": "https://github.com/visioncortex/vtracer",
+   "publisher": "visioncortex",
+   "published_or_updated": "commit 2026-12-01",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "MIT, cargo install vtracer-cli, flag names",
+   "limitations": "Read from source, not --help"
+  },
+  {
+   "id": "S4",
+   "title": "vtracer CHANGELOG.md",
+   "url": "https://github.com/visioncortex/vtracer/blob/master/CHANGELOG.md",
+   "publisher": "visioncortex",
+   "published_or_updated": "1.0.0 on 2026-11-30",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Release date, --simplify behaviour, cutout seam-free, alpha history",
+   "limitations": "Self-reported"
+  },
+  {
+   "id": "S5",
+   "title": "Vectorizer.AI home page and terms",
+   "url": "https://vectorizer.ai/policies/terms",
+   "publisher": "Vectorizer.AI",
+   "published_or_updated": "read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Output ownership wording, licence-at-download, AI/ML restriction, API",
+   "limitations": "Download licence page not read"
+  },
+  {
+   "id": "S6",
+   "title": "Vectorizer.AI pricing",
+   "url": "https://vectorizer.ai/pricing",
+   "publisher": "Vectorizer.AI",
+   "published_or_updated": "read 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Plans and credit basics",
+   "limitations": "Localised currency"
+  },
+  {
+   "id": "S7",
+   "title": "PerfectVector: Potrace vs VTracer benchmark",
+   "url": "https://perfectvector.com/potrace-vs-vtracer",
+   "publisher": "Rastrix Inc. (PerfectVector)",
+   "published_or_updated": "tested 2026-11-17",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Source of the anchor numbers; vendor sells competing product",
+   "limitations": "Vendor-run, small author-chosen set"
+  },
+  {
+   "id": "S8",
+   "title": "SVGO v3 to v4 migration guide and preset-default",
+   "url": "https://svgo.dev/docs/migrations/migration-from-v3-to-v4/",
+   "publisher": "SVGO project",
+   "published_or_updated": "v4.0.0 2025-06-21",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "removeViewBox no longer default",
+   "limitations": "None material"
+  },
+  {
+   "id": "S9",
+   "title": "svgo on npm registry",
+   "url": "https://registry.npmjs.org/svgo/latest",
+   "publisher": "npm",
+   "published_or_updated": "4.1.0, 2026-08-24",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Current version, MIT, CLI bin",
+   "limitations": "None"
+  },
+  {
+   "id": "S10",
+   "title": "Adobe Illustrator: Image Trace panel options",
+   "url": "https://helpx.adobe.com/lv/illustrator/using/tracing-artwork-live-trace-or.html",
+   "publisher": "Adobe",
+   "published_or_updated": "read via search 2026-12-08",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Paths, Anchors, Colors counts",
+   "limitations": "Page fetch blocked (403); seen via search summary"
+  }
+ ],
+ "skill_rule_effects": [
+  "When the input is a clean black-and-white silhouette, run Potrace (or Inkscape Trace Bitmap), then check the SVG has few nodes and no stray specks. Web and SwiftUI/Expo asset use are not blocked by Potrace's GPL on the program (output licence not verified).",
+  "When the input is multi-colour, run vtracer-cli from a lossless PNG with --hierarchical cutout, --simplify 1 to 2 and, if brand colours matter, --palette '#hex,...', then check seams, colour count and path count. Pin the version because 1.0.0 is dated 2026-11-30.",
+  "When using Vectorizer.AI for a shipped brand mark, ask the user to read the licence shown at download, then check it permits commercial use. Do not claim 'you own the output' from the terms alone.",
+  "When optimising web SVG, ask which SVGO version is installed, run svgo --version, then check the viewBox attribute survives. v4 keeps it; v3 and older strip it unless removeViewBox is disabled.",
+  "When citing anchor-count comparisons, label them vendor-run (PerfectVector) and do not set numeric thresholds from them. Instead run the user's own mark through each tool and count paths.",
+  "When a pipeline relies on a deep-learning vectorizer, save the SVG once in Git, then diff only if regeneration is needed. Do not assert non-determinism as fact.",
+  "When the QA gate checks an SVG, test structure (no image or base64, no text node, viewBox present) as hard rules and treat 30 paths / 10 KB as soft guidance for simple marks."
+ ],
+ "conflicts_with_kit": "Not compared: asset-creation results and master-prompts v2 04/05/06 were not opened for this item. Report claim that SVGO strictly preserves viewBox is only true for v4+; any kit rule that tells users to untick or enable removeViewBox needs the version check.",
+ "research_gaps": "Unreached: GNU GPL FAQ on output (429/blocked), Adobe help pages (403, seen via search only), Inkscape licence page (403), Vectorizer.AI download licence page, Potrace FAQ (404). vtracer flags read from source, not --help. Determinism of AI vectorizers untested; a double run plus diff would settle it. Thresholds in QA gate 4 have no source.",
+ "uncertain": []
+}

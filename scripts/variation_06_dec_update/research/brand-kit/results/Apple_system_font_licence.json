@@ -1,0 +1,80 @@
+{
+  "report_claims": [
+    "SF Pro and New York may only be used through Apple OS APIs, never bundled for web or Android",
+    "SwiftUI, React Native and CSS can reach the system font without bundling"
+  ],
+  "verdict": [
+    {
+      "claim": "Apple fonts cannot be bundled in apps, websites or non-Apple platforms",
+      "status": "verified",
+      "correction": "The developer.apple.com/fonts page shows the San Francisco licence (EA1370) text: for mock-ups of UIs for Apple OS software only; 'You may not embed the Apple Font in any software programs'; no website content; no mock-ups for non-Apple operating systems; no modification or redistribution. Caveat: the page shows licence text only for SF (EA1370) and SF Compact (EA1371); it shows no licence text for SF Pro, New York, SF Mono, so those terms were not read. Treat the same restrictions as applying until the download licence is read."
+    },
+    {
+      "claim": "SwiftUI reaches the system font and New York without bundling",
+      "status": "verified",
+      "correction": "Apple HIG Typography: 'use .default to get the system font on all platforms; use .serif to get the New York font'; Font.system(size:weight:design:) is the documented API. Apple also says the SF and NY fonts are provided by the system."
+    },
+    {
+      "claim": "React Native default font on iOS is the system font; fontFamily 'System'",
+      "status": "uncertain",
+      "correction": "RN docs text-style-props state only: generic families system-ui, ui-sans-serif, ui-serif, ui-monospace, ui-rounded are supported on iOS. The page does not state the default font or a 'System' name, nor Android behaviour. 'System' as a value was not confirmed in official docs. On Android the system font is Roboto/vendor font, not SF."
+    },
+    {
+      "claim": "CSS reaches the system font via system-ui / -apple-system / ui-serif",
+      "status": "verified",
+      "correction": "WebKit blog: -apple-system gives the system font on Apple platforms and falls back to the next family elsewhere. MDN: system-ui is the platform default UI font; ui-serif, ui-sans-serif, ui-rounded are 'the default user interface' fonts. Per-browser support of ui-serif was not confirmed (MDN calls ui-* keywords not fully implemented everywhere). On Android and Windows the result is not SF/New York."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://developer.apple.com/fonts/",
+      "title": "Fonts - Apple Developer",
+      "publisher": "Apple",
+      "date_checked": "2026-12-07",
+      "supports": "SF (EA1370) licence text: mock-ups only; no embedding in software; no website content; no non-Apple OS; no modification."
+    },
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "title": "Typography - HIG (via Apple JSON feed)",
+      "publisher": "Apple",
+      "date_checked": "2026-12-07",
+      "supports": "New York (NY) and SF downloadable from fonts page; use .default for system font and .serif for New York in SwiftUI."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/font/system(size:weight:design:)",
+      "title": "Font.system(size:weight:design:)",
+      "publisher": "Apple",
+      "date_checked": "2026-12-07",
+      "supports": "Specifies a system font with style, weight and design."
+    },
+    {
+      "url": "https://reactnative.dev/docs/text-style-props",
+      "title": "Text Style Props",
+      "publisher": "Meta / React Native",
+      "date_checked": "2026-12-07",
+      "supports": "Generic families system-ui, ui-sans-serif, ui-serif, ui-monospace, ui-rounded supported on iOS."
+    },
+    {
+      "url": "https://webkit.org/blog/3709/using-the-system-font-in-web-content/",
+      "title": "Using the System Font in Web Content",
+      "publisher": "WebKit",
+      "date_checked": "2026-12-07",
+      "supports": "-apple-system, falls back on other platforms."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/font-family",
+      "title": "font-family - CSS",
+      "publisher": "MDN",
+      "date_checked": "2026-12-07",
+      "supports": "system-ui and ui-* generic definitions."
+    }
+  ],
+  "limits": "Licence text for SF Pro / New York downloads not read; the fonts page only reproduced SF and SF Compact terms. The licence permits mock-ups only, so the pairing 'Apple font in a shipped web page' is not allowed even for screenshots on non-Apple platforms. RN 'System' string and Android behaviour not confirmed from official docs. ui-serif browser support not checked.",
+  "skill_rule": "When a brand kit wants SF Pro or New York, do not copy the font files into any app or site; use SwiftUI Font.system(..., design: .default/.serif) on iOS, RN fontFamily system-ui / ui-serif on iOS (or omit fontFamily for the default), and a CSS stack like ui-serif, system-ui, -apple-system with explicit fallbacks, then check on Android and non-Apple browsers that the fallback font is also acceptable because SF/NY will not appear there.",
+  "platform_scope": "SwiftUI: use the system APIs, Dynamic Type works automatically. Expo/RN: iOS gets SF via default or system-ui; Android never gets SF/NY, so name an Android fallback or bundle an OFL font for cross-platform consistency. Web: system-ui stack only on Apple devices; licence forbids hosting the files.",
+  "existing_library_conflict": "02_emotional_spec.md lines 82-117 says avoid 'system-ui-only'; this is a design opinion and does not conflict with the licence. Nothing in the spec recommends bundling SF/New York, so no licence conflict. The spec's cross-platform pairing logic does not note that SF/NY look different on Android.",
+  "uncertain": [
+    "verdict",
+    "limits"
+  ]
+}

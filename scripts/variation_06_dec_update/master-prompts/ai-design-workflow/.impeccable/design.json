@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-14T09:38:55.941984+00:00",
+  "title": "Design System: UI and UX design workflow",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.06756 260.37)",
+          "oklch(27% 0.06756 260.37)",
+          "oklch(38% 0.06756 260.37)",
+          "oklch(50% 0.06756 260.37)",
+          "oklch(61% 0.06756 260.37)",
+          "oklch(73% 0.06756 260.37)",
+          "oklch(84% 0.06756 260.37)",
+          "oklch(95% 0.06756 260.37)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.05931 257.67)",
+          "oklch(27% 0.05931 257.67)",
+          "oklch(38% 0.05931 257.67)",
+          "oklch(50% 0.05931 257.67)",
+          "oklch(61% 0.05931 257.67)",
+          "oklch(73% 0.05931 257.67)",
+          "oklch(84% 0.05931 257.67)",
+          "oklch(95% 0.05931 257.67)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "tonalRamp": [
+          "oklch(15% 0.22293 263.94)",
+          "oklch(27% 0.22293 263.94)",
+          "oklch(38% 0.22293 263.94)",
+          "oklch(50% 0.22293 263.94)",
+          "oklch(61% 0.22293 263.94)",
+          "oklch(73% 0.22293 263.94)",
+          "oklch(84% 0.22293 263.94)",
+          "oklch(95% 0.22293 263.94)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.19072 264.14)",
+          "oklch(27% 0.19072 264.14)",
+          "oklch(38% 0.19072 264.14)",
+          "oklch(50% 0.19072 264.14)",
+          "oklch(61% 0.19072 264.14)",
+          "oklch(73% 0.19072 264.14)",
+          "oklch(84% 0.19072 264.14)",
+          "oklch(95% 0.19072 264.14)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(27% 0.00000 89.88)",
+          "oklch(38% 0.00000 89.88)",
+          "oklch(50% 0.00000 89.88)",
+          "oklch(61% 0.00000 89.88)",
+          "oklch(73% 0.00000 89.88)",
+          "oklch(84% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.00740 260.73)",
+          "oklch(27% 0.00740 260.73)",
+          "oklch(38% 0.00740 260.73)",
+          "oklch(50% 0.00740 260.73)",
+          "oklch(61% 0.00740 260.73)",
+          "oklch(73% 0.00740 260.73)",
+          "oklch(84% 0.00740 260.73)",
+          "oklch(95% 0.00740 260.73)"
+        ]
+      },
+      "annotation": {
+        "role": "neutral",
+        "displayName": "Annotation",
+        "tonalRamp": [
+          "oklch(15% 0.01733 264.49)",
+          "oklch(27% 0.01733 264.49)",
+          "oklch(38% 0.01733 264.49)",
+          "oklch(50% 0.01733 264.49)",
+          "oklch(61% 0.01733 264.49)",
+          "oklch(73% 0.01733 264.49)",
+          "oklch(84% 0.01733 264.49)",
+          "oklch(95% 0.01733 264.49)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.02196 256.73)",
+          "oklch(27% 0.02196 256.73)",
+          "oklch(38% 0.02196 256.73)",
+          "oklch(50% 0.02196 256.73)",
+          "oklch(61% 0.02196 256.73)",
+          "oklch(73% 0.02196 256.73)",
+          "oklch(84% 0.02196 256.73)",
+          "oklch(95% 0.02196 256.73)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.22293 263.94)",
+          "oklch(27% 0.22293 263.94)",
+          "oklch(38% 0.22293 263.94)",
+          "oklch(50% 0.22293 263.94)",
+          "oklch(61% 0.22293 263.94)",
+          "oklch(73% 0.22293 263.94)",
+          "oklch(84% 0.22293 263.94)",
+          "oklch(95% 0.22293 263.94)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "tonalRamp": [
+          "oklch(15% 0.15412 18.50)",
+          "oklch(27% 0.15412 18.50)",
+          "oklch(38% 0.15412 18.50)",
+          "oklch(50% 0.15412 18.50)",
+          "oklch(61% 0.15412 18.50)",
+          "oklch(73% 0.15412 18.50)",
+          "oklch(84% 0.15412 18.50)",
+          "oklch(95% 0.15412 18.50)"
+        ]
+      },
+      "error-bg": {
+        "role": "neutral",
+        "displayName": "Error Bg",
+        "tonalRamp": [
+          "oklch(15% 0.01517 12.42)",
+          "oklch(27% 0.01517 12.42)",
+          "oklch(38% 0.01517 12.42)",
+          "oklch(50% 0.01517 12.42)",
+          "oklch(61% 0.01517 12.42)",
+          "oklch(73% 0.01517 12.42)",
+          "oklch(84% 0.01517 12.42)",
+          "oklch(95% 0.01517 12.42)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "tonalRamp": [
+          "oklch(15% 0.07994 165.79)",
+          "oklch(27% 0.07994 165.79)",
+          "oklch(38% 0.07994 165.79)",
+          "oklch(50% 0.07994 165.79)",
+          "oklch(61% 0.07994 165.79)",
+          "oklch(73% 0.07994 165.79)",
+          "oklch(84% 0.07994 165.79)",
+          "oklch(95% 0.07994 165.79)"
+        ]
+      },
+      "success-bg": {
+        "role": "neutral",
+        "displayName": "Success Bg",
+        "tonalRamp": [
+          "oklch(15% 0.01583 166.73)",
+          "oklch(27% 0.01583 166.73)",
+          "oklch(38% 0.01583 166.73)",
+          "oklch(50% 0.01583 166.73)",
+          "oklch(61% 0.01583 166.73)",
+          "oklch(73% 0.01583 166.73)",
+          "oklch(84% 0.01583 166.73)",
+          "oklch(95% 0.01583 166.73)"
+        ]
+      },
+      "action-active": {
+        "role": "primary",
+        "displayName": "Action Active",
+        "tonalRamp": [
+          "oklch(15% 0.16921 264.49)",
+          "oklch(27% 0.16921 264.49)",
+          "oklch(38% 0.16921 264.49)",
+          "oklch(50% 0.16921 264.49)",
+          "oklch(61% 0.16921 264.49)",
+          "oklch(73% 0.16921 264.49)",
+          "oklch(84% 0.16921 264.49)",
+          "oklch(95% 0.16921 264.49)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "tonalRamp": [
+          "oklch(15% 0.05018 258.36)",
+          "oklch(27% 0.05018 258.36)",
+          "oklch(38% 0.05018 258.36)",
+          "oklch(50% 0.05018 258.36)",
+          "oklch(61% 0.05018 258.36)",
+          "oklch(73% 0.05018 258.36)",
+          "oklch(84% 0.05018 258.36)",
+          "oklch(95% 0.05018 258.36)"
+        ]
+      },
+      "secondary-border": {
+        "role": "neutral",
+        "displayName": "Secondary Border",
+        "tonalRamp": [
+          "oklch(15% 0.05291 263.71)",
+          "oklch(27% 0.05291 263.71)",
+          "oklch(38% 0.05291 263.71)",
+          "oklch(50% 0.05291 263.71)",
+          "oklch(61% 0.05291 263.71)",
+          "oklch(73% 0.05291 263.71)",
+          "oklch(84% 0.05291 263.71)",
+          "oklch(95% 0.05291 263.71)"
+        ]
+      },
+      "secondary-hover": {
+        "role": "neutral",
+        "displayName": "Secondary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.02027 264.47)",
+          "oklch(27% 0.02027 264.47)",
+          "oklch(38% 0.02027 264.47)",
+          "oklch(50% 0.02027 264.47)",
+          "oklch(61% 0.02027 264.47)",
+          "oklch(73% 0.02027 264.47)",
+          "oklch(84% 0.02027 264.47)",
+          "oklch(95% 0.02027 264.47)"
+        ]
+      },
+      "nav-hover": {
+        "role": "neutral",
+        "displayName": "Nav Hover",
+        "tonalRamp": [
+          "oklch(15% 0.01616 262.75)",
+          "oklch(27% 0.01616 262.75)",
+          "oklch(38% 0.01616 262.75)",
+          "oklch(50% 0.01616 262.75)",
+          "oklch(61% 0.01616 262.75)",
+          "oklch(73% 0.01616 262.75)",
+          "oklch(84% 0.01616 262.75)",
+          "oklch(95% 0.01616 262.75)"
+        ]
+      },
+      "nav-current": {
+        "role": "neutral",
+        "displayName": "Nav Current",
+        "tonalRamp": [
+          "oklch(15% 0.02876 266.37)",
+          "oklch(27% 0.02876 266.37)",
+          "oklch(38% 0.02876 266.37)",
+          "oklch(50% 0.02876 266.37)",
+          "oklch(61% 0.02876 266.37)",
+          "oklch(73% 0.02876 266.37)",
+          "oklch(84% 0.02876 266.37)",
+          "oklch(95% 0.02876 266.37)"
+        ]
+      },
+      "annotation-ink": {
+        "role": "neutral",
+        "displayName": "Annotation Ink",
+        "tonalRamp": [
+          "oklch(15% 0.07666 258.50)",
+          "oklch(27% 0.07666 258.50)",
+          "oklch(38% 0.07666 258.50)",
+          "oklch(50% 0.07666 258.50)",
+          "oklch(61% 0.07666 258.50)",
+          "oklch(73% 0.07666 258.50)",
+          "oklch(84% 0.07666 258.50)",
+          "oklch(95% 0.07666 258.50)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ordinary subsection headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sustained reading."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Chapter introductions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Action text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Supporting notes."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "Selectable prompt text."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "reduced-motion-scroll",
+        "value": "scroll-behavior:auto!important",
+        "purpose": "Applied under prefers-reduced-motion:reduce; no custom transition tokens are present."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-process",
+        "value": "1100px"
+      },
+      {
+        "name": "wide-gutters",
+        "value": "1500px"
+      },
+      {
+        "name": "stacked-masthead",
+        "value": "1050px"
+      },
+      {
+        "name": "chapter-disclosure",
+        "value": "850px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Named local actions such as copying a prompt.",
+      "html": "<button class=\"ds-primary\">Copy starter prompt</button>",
+      "css": ".ds-primary{border:1px solid transparent;min-height:44px;padding:9px 15px;border-radius:5px;cursor:pointer;font-size:.9rem;font-weight:600;line-height:1.35;text-align:center;font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;background:var(--action, #174cda);color:#fff}.ds-primary:hover{background:var(--action-hover, #113bb0)}.ds-primary:active{background:#0b2c91}.ds-primary:focus-visible{outline:3px solid var(--focus, #174cda);outline-offset:4px}.ds-primary:disabled{cursor:default;background:#e6edf8;color:#546985;border-color:#cbd6e7}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined alternatives and utility actions.",
+      "html": "<button class=\"ds-secondary\">Select starter text</button>",
+      "css": ".ds-secondary{border:1px solid transparent;min-height:44px;padding:9px 15px;border-radius:5px;cursor:pointer;font-size:.9rem;font-weight:600;line-height:1.35;text-align:center;font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;color:var(--action, #174cda);background:#fff;border-color:#b9cbee}.ds-secondary:hover{background:#eaf1ff;border-color:var(--action, #174cda)}.ds-secondary:focus-visible{outline:3px solid var(--focus, #174cda);outline-offset:4px}"
+    },
+    {
+      "name": "Source search",
+      "kind": "input",
+      "refersTo": "source-input",
+      "description": "Persistent-label source filtering field.",
+      "html": "<label class=\"ds-label\" for=\"ds-search\">Find a source</label><input class=\"ds-search\" id=\"ds-search\" type=\"search\" placeholder=\"Search sources\">",
+      "css": ".ds-label{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;font-size:.9rem;font-weight:650;display:block;margin-bottom:9px;color:var(--ink, #172b4d)}.ds-search{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;font-size:16px;display:block;background:#fff;border:1px solid #8397b5;min-height:47px;width:100%;padding:10px 13px;border-radius:4px;color:var(--ink, #172b4d);caret-color:var(--action, #174cda)}.ds-search::placeholder{color:#526886;opacity:1}.ds-search:focus-visible{outline:3px solid var(--focus, #174cda);outline-offset:4px}"
+    },
+    {
+      "name": "Chapter navigation",
+      "kind": "nav",
+      "refersTo": "chapter-link",
+      "description": "Chapter links with an explicit current-page state.",
+      "html": "<nav aria-label=\"Guide chapters\"><a class=\"ds-chapter\" href=\"#start\" aria-current=\"page\">Start here</a><a class=\"ds-chapter\" href=\"#workflow\">The guided workflow</a></nav>",
+      "css": ".ds-chapter{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;display:block;color:var(--secondary, #415777);text-decoration:none;border-radius:4px;padding:10px 12px;font-size:.92rem;font-weight:500;line-height:1.35}.ds-chapter:hover{background:#e8eef9;color:var(--ink, #172b4d)}.ds-chapter[aria-current=\"page\"]{color:var(--action, #174cda);background:#e2ebff;font-weight:650}.ds-chapter:focus-visible{outline:3px solid var(--focus, #174cda);outline-offset:4px}"
+    },
+    {
+      "name": "Inline source reference",
+      "kind": "custom",
+      "refersTo": "source-reference",
+      "description": "Compact links to source records.",
+      "html": "<a class=\"ds-source\" href=\"#source\">S01</a>",
+      "css": ".ds-source{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;display:inline-block;background:var(--annotation, #edf3ff);color:var(--action, #174cda);font-size:.78rem;font-weight:600;line-height:1.6;padding:0 4px;border-radius:2px;text-decoration:none;vertical-align:baseline}.ds-source:hover{background:#dce8ff}.ds-source:focus-visible{outline:3px solid var(--focus, #174cda);outline-offset:4px}"
+    },
+    {
+      "name": "Reading sheet",
+      "kind": "card",
+      "refersTo": "reading-sheet",
+      "description": "Flat bordered chapter container.",
+      "html": "<section class=\"ds-sheet\"><h2 class=\"ds-heading\">Read the deeper research</h2><p class=\"ds-prose\">Inspect the evidence and its limits before choosing a direction.</p></section>",
+      "css": ".ds-sheet{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;background:var(--paper, #fff);color:var(--ink, #172b4d);border:1px solid var(--rule, #d8e2f0);border-radius:2px;padding:clamp(25px,3.5vw,46px);line-height:1.6}.ds-heading{font-size:clamp(1.65rem,2.5vw,2.15rem);font-weight:650;line-height:1.2;letter-spacing:-.025em;margin:0 0 19px;text-wrap:balance}.ds-prose{max-width:70ch;margin:0 0 18px}"
+    },
+    {
+      "name": "Annotation panel",
+      "kind": "custom",
+      "refersTo": "annotation",
+      "description": "Pale explanatory panel within a reading sheet.",
+      "html": "<aside class=\"ds-annotation\"><h3 class=\"ds-note-heading\">Begin with one complete flow</h3><p class=\"ds-note-text\">Choose a task with a clear outcome and a plausible error.</p></aside>",
+      "css": ".ds-annotation{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;background:var(--annotation, #edf3ff);padding:22px 25px;max-width:76ch}.ds-note-heading{color:var(--ink, #172b4d);font-size:1.03rem;font-weight:650;line-height:1.2;margin:0 0 9px}.ds-note-text{margin:0;color:#304b74;font-size:.94rem;line-height:1.65}"
+    },
+    {
+      "name": "Prompt block",
+      "kind": "custom",
+      "refersTo": "prompt-block",
+      "description": "Selectable wrapping prompt text.",
+      "html": "<pre class=\"ds-prompt\">Read the PRD. Choose one task and record the evidence you need.</pre>",
+      "css": ".ds-prompt{font-family:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif;font-size:.88rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 5px;padding:22px 25px;background:var(--canvas, #f4f7fc);color:var(--ink, #172b4d);max-width:100%;tab-size:2}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Annotated studio guide",
+    "overview": "The Annotated studio guide places white reading sheets on a cool canvas. Ink-blue text carries the research; clear blue identifies actions and references. Pale annotation panels and thin rules separate explanations from the material they explain.\n\nThe interface supports sustained reading with a restrained type hierarchy and short control labels. Native disclosures, form fields and visible focus outlines keep navigation and teaching examples recognizable. Copy feedback provides immediate confirmation without entrance animation.",
+    "keyCharacteristics": [
+      "White reading sheets with thin blue-gray rules.",
+      "Blue actions and references with pale explanatory surfaces.",
+      "Readable prose, native controls and responsive chapter navigation."
+    ],
+    "rules": [
+      {
+        "name": "The Action Blue Rule",
+        "body": "Use action blue for interactive text, controls and current navigation; use ink and secondary ink for reading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Measure Rule",
+        "body": "Keep ordinary prose within the established 70ch measure; wider structures serve tables and structured records.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Surface Rule",
+        "body": "Separate content with thin rules, surface color and spacing. The shipped system has no box shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve visible persistent labels and the three-pixel focus outline with its four-pixel offset.",
+      "Do pair teaching-example errors and success colors with explicit text and a recovery or completion state.",
+      "Do preserve native disclosure behavior, current-chapter indication and a selectable copy fallback.",
+      "Do keep diagrams, teaching examples and source identifiers as inspectable HTML structures."
+    ],
+    "donts": [
+      "Don't replace ruled reading structures with shadowed floating cards.",
+      "Don't encode error, success or the current chapter through color alone.",
+      "Don't make long prompt text or source URLs force horizontal page overflow."
+    ]
+  }
+}

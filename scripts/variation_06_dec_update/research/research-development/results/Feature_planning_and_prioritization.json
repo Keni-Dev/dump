@@ -1,0 +1,671 @@
+{
+  "item_name": {
+    "name": "Feature planning and prioritization",
+    "researched_on": "2026-10-17",
+    "scope": "Outcome framing, capability alternatives, requirements, uncertain estimates, prioritization, dependencies, bounded plans, decision records, and acceptance criteria across software, engineering, science, and business. This is desk research for a reusable prompt library."
+  },
+  "decision_scope": {
+    "supported_decisions": [
+      "Which problem, outcome, capability, investigation, or business change deserves the next bounded allocation of effort?",
+      "Should the team continue current practice, make a smaller change, gather evidence, prototype an option, or plan a larger intervention?",
+      "Which conditions must be met before work can start, and which outcome and delivery criteria will later support acceptance?",
+      "What should be sequenced first given technical, evidence, people, equipment, calendar, and funding dependencies?"
+    ],
+    "modes": {
+      "exploratory": "Frame the question and compare plausible directions. Use learning objectives and explicit unknowns when impact and feasibility cannot yet be estimated. The next planned item may be an investigation rather than a feature.",
+      "confirmatory": "Plan work against a sufficiently specified claim or capability with predeclared criteria and evidence requirements. Scientific confirmation requires an appropriate study design; a prioritization table cannot supply it.",
+      "existing_project": "Read current requirements, decisions, evidence, commitments, capacity, interfaces, and unresolved failures before proposing changes. Trace recommendations to the current artifact versions.",
+      "replanning": "When a failed test, new constraint, changed objective, or dependency invalidates the current plan, reopen the affected decision and record what changed. Preserve prior rationale."
+    },
+    "cannot_establish": [
+      "A score or roadmap does not establish user value, technical feasibility, scientific truth, commercial demand, or a causal effect.",
+      "A recommended option does not itself record the person's choice or grant authority to spend, run experiments, build, release, or adopt.",
+      "A plan with milestones is a forecast under stated assumptions. It is not evidence that the work occurred or that its outcome was accepted."
+    ],
+    "prerequisites": "Identify the decision owner, intended outcome, affected stakeholders or system, binding constraints, available evidence, and current resource envelope. Unknown inputs can remain explicit assumptions if a conditional plan is still useful.",
+    "smallest_adequate_path": "For a low-impact reversible choice, produce a short decision note with the outcome, two plausible options including continuation or a smaller option, the reason for the next step, one check, and a review trigger. Add scoring, a dependency graph, or formal reviews only when they resolve a material decision.",
+    "formal_rd_boundary": "OECD treats formal R&D as work meeting novelty, creativity, uncertainty, systematic conduct, and transferability or reproducibility criteria. Routine feature implementation and business improvement can belong in this library as adjacent development or innovation work without being declared formal R&D. This distinction is descriptive; the kit should not determine tax or legal eligibility."
+  },
+  "domain_adaptations": {
+    "software_and_products": {
+      "planning_unit": "An outcome-oriented product change, user workflow, enabling capability, reliability improvement, or learning task.",
+      "inputs_and_constraints": "User evidence, behavior baselines, existing architecture, accessibility needs, data handling, integration contracts, maintenance burden, support work, and delivery capacity.",
+      "adaptation": "Compare a workflow or content fix, reuse/configuration, a small implementation, and a larger capability where relevant. Include discovery, instrumentation, migration, support, and retirement effort. Distinguish local implementation completion from connected verification and real-user outcome evidence.",
+      "oversight": "The product or project owner chooses the scope within their authority; implementers estimate delivery work and identify technical dependencies. Release and production permissions follow the existing project rules."
+    },
+    "engineering_and_physical_systems": {
+      "planning_unit": "A measurable system function, subsystem capability, interface, manufacturing change, or technology-maturation activity.",
+      "inputs_and_constraints": "Operating environment, loads, interfaces, lifecycle, tolerances, suppliers, test facilities, maintenance, failure consequences, and applicable standards already identified by the project.",
+      "adaptation": "Keep mandatory performance and safety requirements as feasibility screens. Plan evidence for integration and relevant operating conditions. Account for procurement lead times, destructive tests, physical rework, and lifecycle costs; a successful component demo does not settle integrated-system readiness.",
+      "oversight": "A qualified engineering reviewer assesses high-consequence requirements and test plans. The kit recommends the review required by the actual context and does not invent certification status."
+    },
+    "scientific_inquiry": {
+      "planning_unit": "A research question, specific aim, discriminating experiment, measurement improvement, replication, or analysis.",
+      "inputs_and_constraints": "Prior evidence and its weaknesses, competing explanations, available methods and materials, measurement validity, equipment time, sample access, expertise, and applicable ethics or institutional approvals.",
+      "adaptation": "Rank questions by relevance, tractability, ability to distinguish explanations, and value of learning. Use study-design and analysis review for confirmatory work. Milestones can include a valid null or inconclusive result and a documented dataset; do not define scientific success as obtaining the desired result.",
+      "oversight": "The investigator owns scientific choices. Statistical, methodological, ethics, or safety review depends on the study. Sample size and stopping rules require a justified design rather than a generic prompt threshold."
+    },
+    "business_and_organizational_work": {
+      "planning_unit": "An operational change, service redesign, process capability, market question, or investment option.",
+      "inputs_and_constraints": "Current process performance, customer or employee evidence, total cost, opportunity cost, capacity, training, incentives, affected groups, and owners of the processes that must change.",
+      "adaptation": "Compare continuation, removal of a bottleneck, policy or training changes, purchase/reuse, and automation when relevant. Separate financial assumptions from observed cash flows. Surface who gains, who bears costs, and who must accept a process handoff.",
+      "oversight": "The accountable business owner makes tradeoffs; finance, operations, legal, or workforce review is scoped to the actual proposal. A benefit forecast does not authorize budget or deployment."
+    },
+    "cross_domain_rule": "Increase planning detail with stakes, irreversibility, uncertain dependencies, and stakeholder disagreement. Use the relevant domain's evidence and authority model rather than imposing software sprints or financial scoring on every task."
+  },
+  "input_requirements": {
+    "required": [
+      "Decision to be supported and the outcome or question it serves.",
+      "Current state, affected users/system/population, and available evidence or artifacts.",
+      "Constraints, available people/time/budget/equipment, and the person accountable for the choice."
+    ],
+    "optional": [
+      "Existing feature requests, study aims, requirements, architecture, process maps, past estimates and actuals, known commitments, baseline metrics, and stakeholder disagreements.",
+      "Existing decision and requirement IDs, current versions, accepted terminology, and organizational review rules."
+    ],
+    "inspect_before_asking": "Read supplied documents, source/data descriptions, current project instructions, previous choices, and resource limits. Extract what is already answered and identify contradictions. Access only artifacts and services available within the task's authority.",
+    "maximum_three_intake_questions": [
+      "What decision must this plan support, for whom, and what result would make the next step worthwhile?",
+      "What is already known from the supplied evidence, and which constraint or unknown could change the choice?",
+      "Who chooses the scope, what resources are available, and what actions are already authorized?"
+    ],
+    "missing_data": "Ask only questions whose answers change the method, recommendation, or next action. For other gaps, name the assumption and give a conditional plan. Leave unknown estimates blank or use clearly labeled ranges; never fabricate reach, cost, confidence, effect size, capacity, or deadlines.",
+    "permissions": "Reading, analysis, and drafting can continue within the existing request. Identify any genuinely missing authority for implementation, experiments, purchases, external communication, or operational changes without requesting approval again for authority already granted."
+  },
+  "method_selection": [
+    {
+      "method": "Short qualitative option comparison",
+      "use_when": "Few alternatives, modest stakes, reversible consequences, and one or two material tradeoffs.",
+      "procedure": "Compare each option against the same outcome, constraints, evidence, downside, and next check. Name the reason for preferring one and the evidence that would change the choice.",
+      "tradeoff": "Quick and readable; weaker when interactions, uncertainty, or conflicting stakeholder values cannot be explained in a short note.",
+      "avoid_or_escalate": "Escalate if the choice has costly irreversible consequences or if unresolved uncertainty could reverse the recommendation.",
+      "status": "Kit design recommendation informed by PLN-C01."
+    },
+    {
+      "method": "Outcome roadmap with near-term detail",
+      "use_when": "Several linked increments must deliver an outcome over time and the plan will change as evidence arrives.",
+      "procedure": "Group work by intended result or question, show dependencies and review points, and distinguish committed work from forecasts. Use dates only when supported by constraints and capacity.",
+      "tradeoff": "Communicates direction and coordination; distant detail can imply certainty that the evidence does not support.",
+      "avoid_or_escalate": "Do not convert every candidate into a promised dated feature. Add a resource-loaded schedule when procurement, shared equipment, or a fixed deadline makes it necessary.",
+      "status": "Kit design recommendation informed by PLN-C05."
+    },
+    {
+      "method": "Requirements and dependency tracing",
+      "use_when": "Multiple capabilities, system interfaces, stakeholders, or tests must align.",
+      "procedure": "Connect need to requirement to delivery item to verification/validation evidence. Mark hard versus preferred constraints and technical, evidence, external, and resource dependencies.",
+      "tradeoff": "Makes missing conditions visible; an exhaustive matrix is wasteful for a trivial choice.",
+      "avoid_or_escalate": "Do not make implementation details mandatory without a reason. Use engineering or domain review for consequential requirements.",
+      "status": "Kit design recommendation informed by PLN-C02 and PLN-C07."
+    },
+    {
+      "method": "RICE as an optional rough product comparison",
+      "use_when": "Product changes share a meaningful time horizon and goal, with usable estimates for reach, impact, confidence, and effort.",
+      "procedure": "If requested, calculate reach × impact × confidence ÷ effort with units, source/rationale, and an explicit estimate label for every input. Show the unaggregated inputs and record dependency or strategy overrides.",
+      "tradeoff": "Makes assumptions discussable; ordinal impact ratings and subjective confidence are not calibrated probabilities or measured effects.",
+      "avoid_or_escalate": "Do not require RICE for research aims, safety constraints, or incomparable objectives. If inputs are unsupported or rankings are unstable, prefer qualitative comparison and evidence gathering.",
+      "status": "Original method describes product use and overrides in PLN-C04; cautions and portability limits are kit design judgments."
+    },
+    {
+      "method": "Formal multi-criteria decision analysis",
+      "use_when": "A consequential choice involves several material, difficult-to-compare criteria and stakeholder preferences.",
+      "procedure": "Use defined performance scales, explicit preferences, appropriate weighting, and sensitivity analysis with qualified method support. Explain the weighting model rather than asking an AI to invent weights.",
+      "tradeoff": "Can expose tradeoffs and disagreement but consumes resources and depends on valid elicitation and assumptions.",
+      "avoid_or_escalate": "Do not label a casual weighted spreadsheet as formal MCDA. Apply specific appraisal rules only in their jurisdiction and organizational context.",
+      "status": "Method guidance and context limits in PLN-C03 and PLN-C06; use in the kit is conditional."
+    },
+    {
+      "method": "Uncertainty-first investigation or prototype",
+      "use_when": "The ranking depends on an untested assumption whose resolution may change the next investment.",
+      "procedure": "Identify the decision-changing unknown, choose the smallest discriminating check, bound its resources, and state how each plausible result changes the plan.",
+      "tradeoff": "Preserves options and reduces avoidable commitment; additional research can delay delivery and may fail to resolve the uncertainty.",
+      "avoid_or_escalate": "Stop research when further information is unlikely to change the choice within the available time and cost. Escalate study design or technology-readiness assessment when the claim requires it.",
+      "status": "Kit design recommendation informed by PLN-C01, PLN-C07, and PLN-C08."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Task, supplied artifacts, prior choices, and existing authority.",
+      "action": "State the decision, outcome, affected parties/system, mode, resource envelope, and requested deliverable. Resolve material contradictions before dependent analysis.",
+      "output": "A short planning brief with evidence and assumption IDs.",
+      "owner": "AI drafts; the accountable person corrects consequential framing when needed.",
+      "dependency": "None beyond accessible context.",
+      "review_checkpoint": "Does this describe the choice the person needs to make?",
+      "reopen_when": "The intended outcome, system boundary, authority, or constraint changes."
+    },
+    {
+      "step": 2,
+      "input": "Planning brief and current evidence.",
+      "action": "Separate known observations, sourced claims, hypotheses, constraints, and preferences. Define a small set of outcome and guardrail measures with baseline availability and intended evidence level.",
+      "output": "Outcome and evidence map, with missing baseline or validity checks visible.",
+      "owner": "AI organizes; domain owner checks whether the measures represent the real need.",
+      "dependency": "Step 1.",
+      "review_checkpoint": "Could a metric improve while the underlying problem gets worse?",
+      "reopen_when": "The measure is invalid, a baseline is wrong, or another affected group is discovered."
+    },
+    {
+      "step": 3,
+      "input": "Outcome, constraints, and evidence map.",
+      "action": "Generate materially different options, including continuation and a smaller intervention where meaningful. Screen binding constraints before comparing desirable benefits. Record why any option is excluded.",
+      "output": "Option table with evidence, assumptions, resource ranges, downside, and exclusions.",
+      "owner": "AI proposes; stakeholders and technical reviewers supply missing options and constraints.",
+      "dependency": "Steps 1 and 2.",
+      "review_checkpoint": "Are these genuine choices, and is the smaller option represented fairly?",
+      "reopen_when": "A rejected option becomes feasible or a preferred option fails a binding constraint."
+    },
+    {
+      "step": 4,
+      "input": "Viable option table and consequential unknowns.",
+      "action": "Choose the least complex adequate comparison method. Use ranges and scenarios for uncertain estimates. Identify whether plausible changes in costs, impact, preferences, or dependencies would change the preference; report close alternatives together.",
+      "output": "Recommendation, tradeoffs, sensitivity explanation, and any recommended evidence task.",
+      "owner": "AI performs traceable analysis; qualified reviewers check methods when stakes warrant it.",
+      "dependency": "Step 3.",
+      "review_checkpoint": "Can the reader reproduce the reasoning from inputs, and does the chosen method fit the decision?",
+      "reopen_when": "A key assumption moves outside its considered range or a ranking changes under a credible scenario."
+    },
+    {
+      "step": 5,
+      "input": "Recommendation and affected stakeholder positions.",
+      "action": "Record the person's actual choice, rationale, dissent, conditions, and existing or missing action authority. If the user requested planning only, finish a reviewable conditional plan without treating it as permission to execute.",
+      "output": "Decision record with separate recommendation, choice, and authorization status.",
+      "owner": "The accountable person chooses; AI records what was explicitly decided.",
+      "dependency": "Step 4; an actual choice is needed only for downstream work that depends on it.",
+      "review_checkpoint": "Does the record distinguish a proposal from a human decision and from authority to act?",
+      "reopen_when": "The owner changes the choice or its stated conditions fail."
+    },
+    {
+      "step": 6,
+      "input": "Chosen or clearly conditional option, capacity, interfaces, and constraints.",
+      "action": "Write necessary requirements and a bounded sequence. Include owners, prerequisite evidence, resource limits, interfaces, and acceptance/stop criteria. Allocate shared resources explicitly and avoid assuming dependencies can run in parallel.",
+      "output": "Near-term work package plus a lightweight roadmap or dependency graph when needed.",
+      "owner": "AI drafts; implementers estimate and accept technical work; resource owners confirm availability.",
+      "dependency": "Step 5 or a stated conditional assumption.",
+      "review_checkpoint": "Can the receiving owner explain what is included, what evidence is required, and what would stop the work?",
+      "reopen_when": "Capacity, lead time, interface, requirement, or evidence feasibility changes."
+    },
+    {
+      "step": 7,
+      "input": "Plan, later results, and review triggers.",
+      "action": "Hand off the versioned plan and assumptions. Review actual evidence against verification, validation, and acceptance separately. Continue, revise, defer, or stop using the declared criteria; preserve negative and inconclusive results.",
+      "output": "Receiving-owner acceptance and a dated decision update or next question.",
+      "owner": "Execution owner supplies results; domain reviewer assesses evidence; accountable person decides adoption.",
+      "dependency": "Execution and review authority where relevant; this research task performs no execution.",
+      "review_checkpoint": "What was demonstrated, at what evidence level, and what remains unproven?",
+      "reopen_when": "A predeclared trigger, unexpected harm, failed criterion, or changed external condition occurs."
+    }
+  ],
+  "quality_checks": {
+    "measurement_and_evidence": [
+      "For each outcome measure, record construct, unit, population/system, time window, baseline source, and collection method. Do not compare estimates with different denominators or horizons as though they were equivalent.",
+      "Check whose needs and data are absent. User requests, convenient samples, sponsor preferences, and selected success stories can misrepresent the affected population.",
+      "Keep estimates and simulations separate from measurements. Label source claims, direct observations, assumptions, hypotheses, recommendations, and decisions.",
+      "Include alternative explanations for an apparent benefit. A planning estimate cannot establish causality, and a competitor feature cannot demonstrate demand for the user's context."
+    ],
+    "comparison_checks": [
+      "Apply the same baseline and outcome definition to comparable alternatives. Preserve effects that cannot reasonably be converted into one unit.",
+      "Check double counting among criteria and whether a hard constraint was incorrectly treated as a negotiable weighted benefit.",
+      "Show how credible estimate ranges or different stakeholder preferences affect the recommendation. Name unresolved disagreements and avoid averaging them away without explanation.",
+      "Have another person check consequential assumptions, estimates, interfaces, and arithmetic using the recorded inputs."
+    ],
+    "reproducibility": "Keep source IDs and artifact versions, dates, estimate rationales, formulas where used, excluded alternatives, and reasoning sufficient for another reviewer to reconstruct the choice. A one-page note may be enough for a small decision.",
+    "verification_validation_acceptance": {
+      "verification": "Does the delivered artifact or system satisfy its specified requirements under the stated conditions? Plan the check and evidence before delivery.",
+      "validation": "Does the requirement set or delivered intervention address the intended need or scientific question in its relevant context? A passed local check may still leave this unanswered.",
+      "acceptance": "Has the accountable receiving person reviewed the required evidence and accepted the work for the stated use? Record who, what version, scope, and unresolved conditions."
+    },
+    "stopping_and_adoption": "Declare proportionate continue/revise/stop conditions before the next bounded work package. Adopt only at the evidence level and scope actually supported. A valid null scientific result can complete a study without supporting a proposed intervention. Further research should have a plausible path to changing the decision and fit the remaining resources.",
+    "status": "These are kit design recommendations. Formal statistical, regulatory, or system acceptance rules remain specific to the project."
+  },
+  "failure_modes": [
+    {
+      "mistake": "Start with a requested feature and assume its benefit.",
+      "symptom": "The brief says build a dashboard, model, device, or automated process without defining the underlying outcome.",
+      "consequence": "The team plans a solution before testing whether it addresses the need.",
+      "prevention": "Frame the decision and compare continuation or a smaller change.",
+      "recovery": "Reopen the problem framing and retain the original feature as one option."
+    },
+    {
+      "mistake": "Invent inputs to complete a scoring table.",
+      "symptom": "Precise reach, impact, confidence, or cost numbers appear without sources or rationale.",
+      "consequence": "Arithmetic disguises guesswork and can reverse priorities.",
+      "prevention": "Require input provenance; allow unknown values, ranges, and qualitative comparison.",
+      "recovery": "Remove unsupported totals, label affected conclusions conditional, and request only decision-changing evidence."
+    },
+    {
+      "mistake": "Treat preferences as measurements or confidence percentages as probabilities.",
+      "symptom": "An ordinal score is described as a validated prediction or two similar totals imply a meaningful difference.",
+      "consequence": "The team overstates certainty and conceals disagreement.",
+      "prevention": "State scale meaning, estimate status, stakeholder perspective, and sensitivity.",
+      "recovery": "Present close options together and explain the actual tradeoff."
+    },
+    {
+      "mistake": "Optimize a proxy or infer causality from an association.",
+      "symptom": "More clicks, throughput, experiments, or publications are assumed to imply better outcomes.",
+      "consequence": "The plan can reward behavior that harms users, scientific validity, or the system.",
+      "prevention": "Define outcome and guardrail measures and identify alternative explanations.",
+      "recovery": "Revise the measure and route the causal question to a suitable validation design."
+    },
+    {
+      "mistake": "Rank items independently and ignore dependencies or capacity.",
+      "symptom": "A high-ranked item starts before its interface, evidence, materials, or receiving team is ready.",
+      "consequence": "Rework, blocked work, missed commitments, or unsafe integration.",
+      "prevention": "Sequence prerequisite work and confirm shared resources before committing dates.",
+      "recovery": "Replan affected work and document why execution order differs from benefit rank."
+    },
+    {
+      "mistake": "Call a recommendation approved or a roadmap authorized.",
+      "symptom": "The agent starts building, spending, testing with people, or publishing because it wrote a plan.",
+      "consequence": "Execution exceeds the user's request or the owner's authority.",
+      "prevention": "Record recommendation, human choice, and action authority separately; honor authority already supplied.",
+      "recovery": "Stop only the unauthorized action and complete unaffected analysis and reviewable artifacts."
+    },
+    {
+      "mistake": "Define research success as proving the favored hypothesis.",
+      "symptom": "The roadmap rewards a positive result while excluding null or inconclusive outcomes.",
+      "consequence": "Biased design, selective reporting, and premature adoption.",
+      "prevention": "Plan discriminating evidence and valid completion conditions for every plausible result.",
+      "recovery": "Preserve observed results and revise the downstream decision without rewriting the original hypothesis."
+    },
+    {
+      "mistake": "Force every decision through a full framework.",
+      "symptom": "A reversible small change requires a weighted matrix, formal roadmap, and many approval rounds.",
+      "consequence": "Analysis consumes more resources than the choice warrants.",
+      "prevention": "Offer a short path and add artifacts only when they answer a material question.",
+      "recovery": "Collapse the work into a short decision note and one useful check."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "PLN-C01",
+      "statement": "NASA's decision-analysis guidance scales rigor to the consequence and uncertainty of a choice, includes mandatory criteria and alternatives, and separates analytical recommendations from the decision-maker's selection. It recommends considering uncertainty reduction when it could change the ranking.",
+      "source_ids": ["PLN-S01"],
+      "evidence_class": "Official systems-engineering method guidance; desk research.",
+      "applicability": "Strong basis for proportionate option analysis and explicit ownership of consequential engineering decisions; useful planning analogy elsewhere.",
+      "limitations": "NASA guidance does not validate a general AI planning prompt or establish a universal scoring method."
+    },
+    {
+      "claim_id": "PLN-C02",
+      "statement": "NASA's requirements guidance includes functional, performance, interface, and crosscutting requirements. It calls for stakeholder traceability, recorded assumptions and rationale, feasibility, verifiability, and checks for redundancy or overspecification.",
+      "source_ids": ["PLN-S02"],
+      "evidence_class": "Official requirements-engineering guidance; desk research.",
+      "applicability": "Requirements and acceptance planning, especially integrated or consequential systems.",
+      "limitations": "The full NASA baseline and review process should not be imposed on low-impact team decisions."
+    },
+    {
+      "claim_id": "PLN-C03",
+      "statement": "The 2026 UK Green Book includes business-as-usual and do-minimum comparisons, discusses sensitivity and switching values, and warns that simple weighting and scoring lacks an objective basis. It distinguishes formal MCDA from that practice.",
+      "source_ids": ["PLN-S03"],
+      "evidence_class": "Official UK public-investment appraisal guidance; desk research.",
+      "applicability": "Directly relevant to UK government appraisal; supports fair baselines and caution about numeric prioritization in the kit.",
+      "limitations": "Its required appraisal stages and social-value framework are jurisdictional and institutional, not universal product-planning rules."
+    },
+    {
+      "claim_id": "PLN-C04",
+      "statement": "Intercom's original RICE article uses reach, impact, confidence, and effort to compare product projects and explicitly allows lower-scoring work to precede higher-scoring work because of dependencies or other needs.",
+      "source_ids": ["PLN-S04"],
+      "evidence_class": "First-party practitioner method description; desk research.",
+      "applicability": "Optional product backlog discussion when inputs share a useful horizon and objective.",
+      "limitations": "The article is not an independent evaluation; its rough scales are not a calibrated predictive model. It provides no evidence that the method is suitable for every R&D domain."
+    },
+    {
+      "claim_id": "PLN-C05",
+      "statement": "The GOV.UK roadmap guidance centers user value, transparent priority, team and stakeholder input, and changing intent. It states that more distant work is more uncertain and can be added or removed.",
+      "source_ids": ["PLN-S05"],
+      "evidence_class": "Official service-delivery guidance; desk research.",
+      "applicability": "Outcome roadmaps and coordination for services or similar iterative work.",
+      "limitations": "Published in 2017; still accessible as guidance, but its delivery context does not establish the best roadmap horizon for a lab or physical-engineering program."
+    },
+    {
+      "claim_id": "PLN-C06",
+      "statement": "HM Treasury's MCDA supplement describes swing weighting in relation to performance differences and stakeholder preferences, addresses sensitivity and disagreement, and calls for proportionate expert support. Its use is scoped to the Green Book longlist stage rather than substituting for shortlist appraisal.",
+      "source_ids": ["PLN-S06"],
+      "evidence_class": "Official methodological guidance; desk research.",
+      "applicability": "Clarifies why formal multi-criteria analysis differs from arbitrary weights in a spreadsheet.",
+      "limitations": "The 2024 supplement has a specific UK economic-case scope; an AI should not claim to perform compliant formal MCDA without the required process and competence."
+    },
+    {
+      "claim_id": "PLN-C07",
+      "statement": "GAO treats technology readiness assessment as evidence about maturity and demonstrated readiness for system integration. Its guide describes immature technology as a source of acquisition delay and cost increases.",
+      "source_ids": ["PLN-S07"],
+      "evidence_class": "Official acquisition and technology-assessment guidance; desk research.",
+      "applicability": "Engineering capability planning and evidence milestones for technology maturation.",
+      "limitations": "The inspected page summarizes the guide; no specific readiness-level threshold or claimed quantitative effect is adopted here."
+    },
+    {
+      "claim_id": "PLN-C08",
+      "statement": "NIH defines scientific rigor through unbiased, controlled design and through methodology, analysis, interpretation, and reporting. Its resources connect planning quality with reproducibility and scientific review.",
+      "source_ids": ["PLN-S08"],
+      "evidence_class": "Official biomedical-research guidance; desk research.",
+      "applicability": "Scientific planning should include design and evidence quality rather than prioritize only hoped-for impact.",
+      "limitations": "Biomedical guidance does not supply the design, sample size, ethics status, or acceptance criteria for an unspecified study."
+    },
+    {
+      "claim_id": "PLN-C09",
+      "statement": "OECD distinguishes R&D from wider innovation activities using five criteria: novelty, creativity, uncertain outcome, systematic work, and transferability or reproducibility.",
+      "source_ids": ["PLN-S09"],
+      "evidence_class": "International statistical classification guidance; desk research.",
+      "applicability": "Prevents the library from calling every routine feature or organizational change formal R&D.",
+      "limitations": "Statistical definitions do not determine patentability, local tax eligibility, or project-specific legal treatment."
+    },
+    {
+      "claim_id": "PLN-C10",
+      "statement": "The 2020 Scrum Guide connects an ordered, evolving backlog with a Product Goal, assigns sizing to the people doing the work, and bases planning on capacity and previous performance. Scrum is presented as a framework for complex work.",
+      "source_ids": ["PLN-S10"],
+      "evidence_class": "Original framework definition; desk research.",
+      "applicability": "Useful when an existing team uses Scrum; supports explicit goals and implementer involvement in estimates.",
+      "limitations": "It is prescriptive framework guidance rather than comparative evidence that Scrum is best for all R&D; the kit should not require its roles or events."
+    },
+    {
+      "claim_id": "PLN-C11",
+      "statement": "Recommendation: make qualitative option comparison the default and numeric ranking optional. Preserve criteria, evidence, estimates, sensitivity, and recorded overrides when a team uses scores. Require the accountable person to choose consequential tradeoffs.",
+      "source_ids": ["PLN-S01", "PLN-S03", "PLN-S04", "PLN-S06"],
+      "evidence_class": "Kit design recommendation synthesized from differing method contexts.",
+      "applicability": "Portable beginner-friendly planning across the library's four domains.",
+      "limitations": "This recommendation is a design judgment. The research did not empirically test the proposed prompt or establish a universal best method."
+    }
+  ],
+  "sources": [
+    {
+      "id": "PLN-S01",
+      "title": "NASA Systems Engineering Handbook, 6.8 Decision Analysis",
+      "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official method guidance, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C01", "PLN-C11"],
+      "limitations": "Aerospace systems context; normative guidance rather than a trial of prioritization methods.",
+      "note": "Inspected sections on decision scope, alternatives, constraints, uncertainty, recommendation, and decision records."
+    },
+    {
+      "id": "PLN-S02",
+      "title": "NASA Systems Engineering Handbook, 4.2 Technical Requirements Definition",
+      "url": "https://www.nasa.gov/reference/4-2-technical-requirements-definition/",
+      "publisher": "NASA",
+      "published_or_updated": "unknown; handbook-derived web chapter",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official requirements guidance, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C02"],
+      "limitations": "Formal baselines and reviews need tailoring to the project's scale and stakes.",
+      "note": "Inspected requirement categories, rationale and assumption records, stakeholder tracing, and requirement-validation checks."
+    },
+    {
+      "id": "PLN-S03",
+      "title": "The Green Book (2026)",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "publisher": "HM Treasury",
+      "published_or_updated": "2026 edition; exact day not captured",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official appraisal guidance, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C03", "PLN-C11"],
+      "limitations": "UK public-sector social-value appraisal context. Do not transplant institutional requirements as general rules.",
+      "note": "Inspected alternative baselines, weighting cautions, and sensitivity-analysis sections."
+    },
+    {
+      "id": "PLN-S04",
+      "title": "RICE: Simple prioritization for product managers",
+      "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers",
+      "publisher": "Intercom; Sean McBride",
+      "published_or_updated": "2018-01-05",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "First-party practitioner method, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C04", "PLN-C11"],
+      "limitations": "One company's practice; no controlled evidence of general superiority.",
+      "note": "Inspected inputs, estimate scales, effort units, formula explanation, and dependency exceptions."
+    },
+    {
+      "id": "PLN-S05",
+      "title": "Developing a roadmap",
+      "url": "https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap",
+      "publisher": "Government Digital Service / GOV.UK Service Manual",
+      "published_or_updated": "2017-11-16",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official service-delivery guidance, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C05"],
+      "limitations": "Older public-service guidance; no universal roadmap horizon is inferred.",
+      "note": "Inspected user-value, stakeholder input, priority transparency, uncertainty, and roadmap-maintenance principles."
+    },
+    {
+      "id": "PLN-S06",
+      "title": "Use of Multi-Criteria Decision Analysis in options appraisal of economic cases",
+      "url": "https://www.gov.uk/government/publications/green-book-supplementary-guidance-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases",
+      "publisher": "HM Treasury",
+      "published_or_updated": "2024-05-16",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official MCDA supplement, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C06", "PLN-C11"],
+      "limitations": "Introductory supplement, not a complete practitioner manual; UK longlist-appraisal scope.",
+      "note": "Inspected when-to-use guidance, performance scales, swing weighting, sensitivity, and treatment of disagreement."
+    },
+    {
+      "id": "PLN-S07",
+      "title": "Technology Readiness Assessment Guide, GAO-20-48G",
+      "url": "https://www.gao.gov/products/gao-20-48g",
+      "publisher": "U.S. Government Accountability Office",
+      "published_or_updated": "2020-01-07; reissued with revisions 2020-02-11",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official guide summary, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C07"],
+      "limitations": "Inspected summary and stated objectives; the full 149-page guide was not read for this item.",
+      "note": "Supports demonstrated maturity as a planning concern for integration; no numeric readiness threshold adopted."
+    },
+    {
+      "id": "PLN-S08",
+      "title": "Enhancing Reproducibility through Rigor and Transparency",
+      "url": "https://www.grants.nih.gov/policy-and-compliance/policy-topics/reproducibility",
+      "publisher": "U.S. National Institutes of Health",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official scientific-method guidance, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C08"],
+      "limitations": "Biomedical grant and research context; no study-specific design is provided.",
+      "note": "Inspected the definition of scientific rigor, stated goals, and links to application and design resources."
+    },
+    {
+      "id": "PLN-S09",
+      "title": "Oslo Manual 2018, Measuring business innovation activities, section 4.2.1",
+      "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-10.html",
+      "publisher": "OECD / Eurostat",
+      "published_or_updated": "2018",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official statistical manual, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C09"],
+      "limitations": "Business innovation measurement context; not legal or tax advice.",
+      "note": "Paragraph 4.10 restates the Frascati R&D criteria; surrounding sections distinguish wider innovation activities."
+    },
+    {
+      "id": "PLN-S10",
+      "title": "The Scrum Guide, November 2020",
+      "url": "https://scrumguides.org/scrum-guide.html",
+      "publisher": "Ken Schwaber and Jeff Sutherland / Scrum Guides",
+      "published_or_updated": "2020-11",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original framework specification, directly inspected HTML.",
+      "supported_claim_ids": ["PLN-C10"],
+      "limitations": "Framework-specific roles and rules; no comparison proving universal fitness.",
+      "note": "Inspected product-goal, backlog, sizing, capacity, inspection, and adaptation passages."
+    }
+  ],
+  "source_url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+  "research_gaps": [
+    "[uncertain] The proposed master prompt's usability and decision quality have not been tested with this team. A small trial using a real planning case from each domain should assess missing inputs, unnecessary questions, and whether a reviewer can follow the reasoning.",
+    "[uncertain] No common prioritization formula was established as best across software, physical engineering, scientific inquiry, and business change. The inspected sources describe different contexts and aims rather than a directly comparable benchmark.",
+    "[uncertain] Project-specific capacity, estimate calibration, measurement validity, resource lead times, standards, and review authority are unknown until a real task supplies them.",
+    "The evidence base contains official and original method guidance, not proof that adopting these artifacts improves outcomes. Community commentary was not treated as authoritative support for technical method claims.",
+    "Source currency is bounded to inspection on 2026-10-17. For consequential use, check the relevant institution's current guidance and the project's accepted method version."
+  ],
+  "artifact_templates": {
+    "minimal_decision_note": "Decision ID / date / version:\nQuestion and outcome:\nCurrent state and evidence IDs:\nOptions, including continuation or smaller change:\nConstraints and material unknowns:\nRecommendation and reason:\nPerson's choice: pending / chosen [option + who + date]\nAction authority: planning only / already authorized [scope + evidence] / missing [specific action]\nNext bounded step, owner, resource limit, check, and reopen trigger:\nSources and artifact versions:",
+    "option_record": {
+      "option_id": "OPT-01",
+      "description": "How this option addresses the stated outcome.",
+      "evidence": "Evidence IDs and evidence level, or assumption IDs.",
+      "binding_constraints": "Pass / fail / unknown, with reason.",
+      "benefits_and_harms": "Who or what is affected, how, and what remains estimated.",
+      "effort_cost_and_schedule": "Range, unit, horizon, rationale, and resource owner; unknown is allowed.",
+      "dependencies": "Prerequisite evidence, capability, interface, supplier, people, or equipment.",
+      "uncertainties": "Which plausible change would affect the choice?",
+      "status": "Proposed / screened out / recommended / chosen / deferred, with rationale."
+    },
+    "requirement_and_work_package": {
+      "requirement_id": "REQ-01",
+      "need_and_decision_links": "Need ID, decision ID, and selected option version.",
+      "requirement": "Necessary function, performance, interface, or constraint; specify conditions and units where relevant.",
+      "rationale_and_status": "Why required; proposed or accepted by the named owner.",
+      "delivery_item": "WORK-01, owner, included scope, exclusions, resources, dependencies, and forecast assumptions.",
+      "verification": "Method, environment, expected evidence, and pass criterion.",
+      "validation": "How the intended need or question is assessed, and what evidence level is required.",
+      "acceptance": "Receiving owner, artifact version, conditions, and explicit status.",
+      "stop_or_reopen": "Condition that pauses dependent execution or revisits the choice."
+    },
+    "optional_prioritization_record": "Method and why it fits:\nCommon objective and horizon:\nCriteria and scale definitions:\nEvery input with source/rationale, unit, and estimate range:\nMandatory screens applied first:\nFormula, weights, and assumptions if used:\nResults alongside unaggregated evidence:\nSensitivity, unresolved disagreement, and overrides:\nRecommendation / human decision / authorization recorded separately:\nVersion and reviewer:",
+    "proportionality": "Use only the minimal note for a small choice. Add option, requirement, or scoring records when they reduce ambiguity or support a material handoff."
+  },
+  "worked_examples": [
+    {
+      "domain": "Software/product",
+      "label": "Illustrative scenario; no observed user data or measured effects.",
+      "weak_input": "Add an AI assistant because competitors have one.",
+      "useful_output_fragment": "Decision DEC-01 asks which next step could reduce difficulty completing setup. Available evidence has not established where users struggle. Options are continue current setup, improve existing guidance, add a conventional helper, or prototype an AI helper. Recommend a bounded review of supplied setup evidence before assigning reach or impact scores. The proposed outcome is successful task completion with an appropriate guardrail for incorrect guidance; baseline and target remain unset pending evidence.",
+      "remains_unproven": "Problem prevalence, causality, demand, AI accuracy, expected benefit, cost, and authorization to implement.",
+      "reopen_trigger": "Evidence shows the main barrier is unrelated to guidance, or a cheaper option resolves the same need."
+    },
+    {
+      "domain": "Engineering/physical system",
+      "label": "Illustrative scenario; no component or field test has occurred.",
+      "weak_input": "Upgrade the sensor to the most precise model.",
+      "useful_output_fragment": "Decision DEC-02 compares recalibrating the current sensor, using a different operating procedure, and replacing the sensor. Requirement REQ-02 must specify needed measurement performance under the intended temperature, vibration, interface, and lifecycle conditions. Obtain the system owner's performance need before scoring precision. The next work package is a bounded interface and calibration feasibility check, subject to actual test authority.",
+      "remains_unproven": "System-level improvement, compatibility, relevant-environment performance, total lifecycle cost, and safe installation.",
+      "reopen_trigger": "Integration or calibration evidence shows that the proposed replacement cannot meet an interface or operating constraint."
+    },
+    {
+      "domain": "Scientific inquiry",
+      "label": "Illustrative scenario; no hypothesis, sample, or result is claimed as observed.",
+      "weak_input": "Plan experiments to show treatment A works.",
+      "useful_output_fragment": "Decision DEC-03 asks which study would distinguish the treatment hypothesis from plausible alternatives. Compare a measurement-validation study, a pilot for feasibility, and a confirmatory study. If measurement validity and variability are unresolved, recommend resolving those inputs before selecting a definitive design. Completion means a documented valid procedure and interpretable evidence, including null or inconclusive results; it does not require a positive effect.",
+      "remains_unproven": "Effect existence, sample-size requirements, generalizability, study readiness, and ethics or safety permission.",
+      "reopen_trigger": "The measurement method is invalid, the expected study is infeasible, or preliminary evidence changes the scientific question."
+    },
+    {
+      "domain": "Business/process",
+      "label": "Illustrative scenario; no financial return or employee behavior is observed.",
+      "weak_input": "Automate invoice approval to save money.",
+      "useful_output_fragment": "Decision DEC-04 compares continuation, clarifying approval rules, reallocating an existing queue, buying an existing tool, and custom automation. Identify where elapsed time and rework occur before assigning benefits to automation. Include process-owner acceptance, exception handling, training, ongoing operations, and a guardrail for incorrect approval. Draft a conditional pilot plan within the stated resource envelope.",
+      "remains_unproven": "The bottleneck, causal savings, error reduction, employee impact, and budget or operational authorization.",
+      "reopen_trigger": "Baseline process evidence shows waiting for policy decisions rather than manual entry dominates delay."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Inspect authorized artifacts, explain terms, frame options, trace requirements, compare evidence, calculate only from supplied or clearly labeled assumed inputs, draft plans and decision records, and surface contradictions. Do not invent human choices or completed checks.",
+    "accountable_person": "Choose consequential objectives and tradeoffs, confirm the resource envelope, make the actual decision, and accept residual uncertainty. The person may delegate choices within an explicit scope.",
+    "implementers_and_resource_owners": "Estimate their work, identify constraints, confirm dependency readiness and capacity, and accept the work package.",
+    "domain_reviewers": "Check consequential requirements, scientific methods, statistical plans, engineering safety, or business assumptions within their competence and the project's needs.",
+    "authorization": "A planning request permits analysis and a reviewable plan. Use existing authorization where it already covers the next action. Ask only when a material dependent action lacks authority; complete unaffected work first.",
+    "stop_conditions": "Stop the affected action when authority is absent, a binding constraint fails, the evidence is misrepresented, or the plan requires resources outside the agreed envelope. Return the usable artifacts and the specific unresolved decision."
+  },
+  "handoffs": {
+    "upstream": [
+      "Exploratory research supplies the question map, current knowledge, competing explanations, source IDs, and unresolved assumptions.",
+      "Feature, paywall, data, or market analysis supplies current-state evidence, validity limits, affected groups, and candidate opportunities.",
+      "Existing project artifacts supply current versions, commitments, actual capacity, accepted requirements, and prior decisions."
+    ],
+    "downstream": [
+      {
+        "module": "Feasibility and problem solving",
+        "contract": "Receive option IDs, binding constraints, decision-changing unknowns, resource envelope, and what evidence would alter the choice.",
+        "receiving_acceptance": "Owner confirms the question is answerable and the proposed check fits resources and authority."
+      },
+      {
+        "module": "Prototyping and experimentation",
+        "contract": "Receive chosen or conditional option, assumptions to test, relevant environment, success/failure interpretations, resource limits, and existing or missing experiment authority.",
+        "receiving_acceptance": "Owner confirms the prototype or experiment addresses the named uncertainty and can produce the required evidence."
+      },
+      {
+        "module": "Implementation or development",
+        "contract": "Receive versioned requirements, boundaries, dependencies, owners, estimates, interfaces, and verification/validation/acceptance criteria with authorization status.",
+        "receiving_acceptance": "Implementers and resource owners accept the work package; unresolved assumptions remain visible."
+      },
+      {
+        "module": "Testing and validation",
+        "contract": "Receive intended need, requirement IDs, evidence level, test conditions, criteria, known risks, and claims not yet demonstrated.",
+        "receiving_acceptance": "Reviewer confirms the planned evidence can support the claimed level of completion or identifies a gap."
+      },
+      {
+        "module": "Documentation and technology transfer",
+        "contract": "Receive accepted decisions, rationale, source and version history, limits, ownership, operating assumptions, and unresolved conditions.",
+        "receiving_acceptance": "Receiving owner confirms that the intended use and remaining limitations are understandable."
+      }
+    ],
+    "provenance": "Every handoff records artifact ID/version/date, producing and receiving owner, status, evidence links, assumptions, and any inherited decisions. Preserve superseded versions or link to them.",
+    "reopen_rule": "The receiving module returns evidence against the original assumption or requirement ID. A failed criterion, invalid measurement, new constraint, changed capacity, or observed downside reopens the affected decision rather than silently rewriting the whole plan."
+  },
+  "prompt_design": {
+    "standalone_prompt_goal": "Help a beginner turn a research or development question into a proportionate, evidence-aware decision and bounded plan.",
+    "entry_modes": ["Rough idea or request", "Existing project or roadmap", "Supplied study/data/artifact", "Failed, blocked, or inconclusive work"],
+    "minimum_behavior": [
+      "Read supplied context, state the decision and current authority, and ask at most three material questions per round.",
+      "Explain an unfamiliar term briefly when first used, such as a guardrail being a measure of harm to avoid.",
+      "Separate evidence, assumptions, recommendations, human choices, and action authority in plain language.",
+      "Offer continuation or a smaller alternative where meaningful and make comparison criteria visible.",
+      "Use a short qualitative comparison by default. Offer numeric methods only when their inputs and assumptions fit.",
+      "Show the next work package, responsible owner, resource limit, required evidence, and decision-reopening condition.",
+      "End with the concrete handoff and unresolved conditions; do not imply execution has occurred."
+    ],
+    "depth_options": {
+      "quick": "A short brief, options, recommendation, next check, and decision/authority status.",
+      "standard": "Add evidence and assumption IDs, requirements, dependency sequence, rough ranges, and acceptance criteria.",
+      "deep": "Add source verification, stakeholder tradeoffs, independent review, sensitivity/scenario analysis, and a formal method only if justified."
+    },
+    "tools_available": "Inspect actual authorized sources and project artifacts; cite inspected passages, dates, and versions. Use calculations and graphs when they clarify the decision. Do not access accounts or change services merely because tools exist.",
+    "no_tools": "Work from the user's supplied text, state that external and project facts are unverified, produce a conditional plan, and list the few checks that could change the decision.",
+    "output_checklist": [
+      "Decision and intended outcome.",
+      "Current evidence and material unknowns.",
+      "Options and constraints, including a meaningful smaller or continuation option.",
+      "Recommendation, tradeoffs, estimate ranges, and sensitivity where relevant.",
+      "Human choice and action authority with honest status.",
+      "Bounded plan: requirements, owners, dependencies, resources, criteria, and review triggers.",
+      "Sources, artifact versions, receiving handoff, and claims still unproven."
+    ],
+    "skill_route": "Route planning requests here after framing the need. Route an unknown that blocks comparison to research, feasibility, or experimentation; route apparent data support to data analysis; route an actual outcome claim to validation. Do not force unrelated modules or recursive orchestration.",
+    "beginner_coaching": "Show one filled example row or a compact decision note when the user needs a model. Explain why a missing input affects the next decision, and avoid asking for information that an artifact already supplies."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Make outcome framing and actual evidence precede feature ranking.",
+      "reason": "The same requested capability can have cheaper alternatives or require learning before implementation.",
+      "grounding": ["PLN-C01", "PLN-C02", "PLN-C05"],
+      "status": "Kit design recommendation; adjust detail to the task."
+    },
+    {
+      "priority": 2,
+      "recommendation": "Keep recommendation, human choice, plan, and action authority as separate statuses.",
+      "reason": "A reusable agent prompt must not infer that drafting a roadmap permits execution.",
+      "grounding": ["PLN-C01"],
+      "status": "Kit design recommendation consistent with the user's human-review requirement; authority handling is a kit rule rather than a claim about a universal external standard."
+    },
+    {
+      "priority": 3,
+      "recommendation": "Offer optional prioritization methods and preserve their assumptions and limits.",
+      "reason": "RICE, roadmap planning, engineering trade studies, and public appraisal answer different questions. A universal default score would conceal those differences.",
+      "grounding": ["PLN-C03", "PLN-C04", "PLN-C06", "PLN-C11"],
+      "status": "Synthesis and kit design judgment; no universal method superiority was established."
+    },
+    {
+      "priority": 4,
+      "recommendation": "Treat evidence-producing work as a legitimate priority.",
+      "reason": "A short investigation may be the best next step when a decision-changing unknown blocks a larger commitment.",
+      "grounding": ["PLN-C01", "PLN-C07", "PLN-C08"],
+      "status": "Conditional recommendation; compare the cost and delay of further information with the decision at hand."
+    },
+    {
+      "priority": 5,
+      "recommendation": "Include domain-specific planning examples and reusable handoff records.",
+      "reason": "Lab work, physical systems, products, and process changes need different resources and evidence. A common decision structure can connect them while preserving those differences.",
+      "grounding": ["PLN-C02", "PLN-C07", "PLN-C08", "PLN-C09", "PLN-C10"],
+      "status": "Kit design judgment; test with real team cases before claiming usability or effectiveness."
+    }
+  ],
+  "uncertain": ["research_gaps"]
+}

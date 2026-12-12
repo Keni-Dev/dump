@@ -1,0 +1,70 @@
+topic: "Reusable research and development master prompts"
+generated: "2026-10-17"
+research_rules:
+  context: "Read context.json beside this file before researching."
+  shape: "Flat JSON object containing every field name below, plus uncertain. Lists and nested records inside field values are welcome."
+  evidence: "Inspect actual source passages. Prefer primary sources and distinguish source claims, observations, interpretations, and recommendations. Include contrary findings and applicability limits."
+  sources: "Each sources record: id, title, url, publisher, published_or_updated (or unknown), accessed_on, evidence_class, supported_claim_ids, limitations, and a brief paraphrased note. Access date: 2026-10-17. Use stable item-prefixed source IDs."
+  claims: "Each evidence_findings record: claim_id, statement, source_ids, evidence_class, applicability, and limitations. Workflow recommendations must be labeled as recommendations."
+  uncertainty: "Mark uncertain values with [uncertain] and list their top-level field names in uncertain. Explicit not-applicable entries need a reason."
+  quality: "Detailed means useful procedures, decision criteria, and artifacts, not repetitive prose. Seek approximately 6 to 10 directly inspected primary sources per topic when relevant; source quality and coverage take precedence over a quota."
+fields:
+  framing:
+    - name: item_name
+      description: "Exact item name, date, and concise scope."
+      detail_level: brief
+    - name: decision_scope
+      description: "Decisions supported, exploratory versus confirmatory modes, what this method cannot establish, prerequisites, and smallest adequate path. Distinguish formal R&D from adjacent product/business analysis when relevant."
+      detail_level: detailed
+    - name: domain_adaptations
+      description: "Concrete adaptations across software/products, engineering/physical systems, scientific inquiry, and business work; account for stakes, reversibility, maturity, resources, and domain-specific oversight."
+      detail_level: detailed
+    - name: input_requirements
+      description: "Required and optional inputs, what can be inspected before asking, at most three high-value intake questions, missing-data handling, permissions, and constraints."
+      detail_level: moderate
+  methods:
+    - name: method_selection
+      description: "Available methods, when each applies, tradeoffs, assumptions, qualitative/quantitative choices, and reasons to avoid or escalate a method."
+      detail_level: detailed
+    - name: step_by_step_method
+      description: "Practical steps with input, action, output, owner, dependency, review checkpoint, and condition for reopening a decision. Keep low-stakes work proportionate."
+      detail_level: detailed
+    - name: quality_checks
+      description: "Measurement validity, sampling/selection, alternative explanations, uncertainty, independent checks, negative results, reproducibility, and appropriate stopping/adoption criteria. Separate verification, validation, and acceptance."
+      detail_level: detailed
+    - name: failure_modes
+      description: "Common beginner/AI mistakes, observable symptoms, consequences, prevention, and recovery. Include false causality, invented evidence, premature certainty, and overcomplicated workflows as relevant."
+      detail_level: detailed
+  evidence:
+    - name: evidence_findings
+      description: "Traceable findings following research_rules.claims; include limitations and conflicts."
+      detail_level: detailed
+    - name: sources
+      description: "Inspected source records following research_rules.sources."
+      detail_level: detailed
+    - name: source_url
+      description: "One directly useful primary source URL for this topic."
+      detail_level: brief
+    - name: research_gaps
+      description: "Unresolved or disputed questions, unavailable evidence, date/version/region limitations, and proportionate next checks."
+      detail_level: moderate
+  outputs_and_integration:
+    - name: artifact_templates
+      description: "Copyable, practical output structures with required records, status/evidence labels, IDs, sources, versioning, and artifact handoffs. Avoid mandatory bureaucracy for trivial tasks."
+      detail_level: detailed
+    - name: worked_examples
+      description: "Clearly labeled illustrative examples across at least two different domains. Demonstrate a weak input, a useful output fragment, and what remains unproven. Never present invented data or people as observed."
+      detail_level: detailed
+    - name: human_agent_roles
+      description: "AI work, human choices, technical/domain review, authorizations, and stopping conditions; distinguish existing authority from genuinely missing approval."
+      detail_level: moderate
+    - name: handoffs
+      description: "Upstream/downstream modules, contract of what gets passed, receiving-owner acceptance, provenance/version handling, and what evidence reopens the decision."
+      detail_level: detailed
+    - name: prompt_design
+      description: "Specific recommendations for a portable standalone master prompt and optional skill route: entry modes, minimal questions, tools/no-tools behavior, depth options, output checklist, and beginner coaching."
+      detail_level: detailed
+    - name: recommendations
+      description: "Prioritized design recommendations with reasons, source/claim links where grounded, context-dependent tradeoffs, and limits. Distinguish kit design judgment from externally established facts."
+      detail_level: detailed
+uncertain: []

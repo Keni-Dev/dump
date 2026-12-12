@@ -1,0 +1,484 @@
+{
+  "item_name": "Image model existence and commercial terms (checked 2026-12-08)",
+  "claims_checked": [
+    {
+      "claim_id": "C1",
+      "report_claim": "gpt-image-1 shut down 2026-10-23",
+      "verdict": "verified",
+      "corrected_statement": "OpenAI deprecations page lists gpt-image-1: notice Apr 22, 2026, shutdown Oct 23, 2026. Its listed replacement was gpt-image-2.5-sunburst or gpt-image-2.5-flare.",
+      "source_ids": [
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C2",
+      "report_claim": "gpt-image-1.5, gpt-image-1-mini, chatgpt-image-latest removed 2026-12-01",
+      "verdict": "verified",
+      "corrected_statement": "All three (plus snapshot gpt-image-1.5-2025-12-16) show notice Jun 2, 2026 and shutdown Dec 1, 2026; replacement gpt-image-2.6-sunburst or gpt-image-2.6-flare.",
+      "source_ids": [
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C3",
+      "report_claim": "Model 'gpt-image-2' is a current routing option (table, benchmark)",
+      "verdict": "outdated-in-report",
+      "corrected_statement": "gpt-image-2 and gpt-image-2-2026-04-21 exist but are deprecated: notice Nov 10, 2026, shutdown Feb 10, 2027. It is not listed on the current models page. Do not route new work to it.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C4",
+      "report_claim": "Names 'gpt-image-2.5 (Sunburst)' and 'gpt-image-2.6 (Flare)'; route to '2.5 or 2.6 (Sunburst / Flare)'",
+      "verdict": "corrected",
+      "corrected_statement": "Sunburst and Flare are variants of BOTH versions. Exact IDs: gpt-image-2.6-sunburst, gpt-image-2.6-flare, gpt-image-2.5-sunburst, gpt-image-2.5-flare. There is no bare 'gpt-image-2.5' or 'gpt-image-2.6' ID on the models page. OpenAI's guide: Sunburst for editing precision/detailed work, Flare for fast iteration. The 2.6 pair is the replacement named for the Dec 1 removals.",
+      "source_ids": [
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Image guide page is 143k chars; only first 100k read. Max reference-image count and transparent-background support not confirmed."
+    },
+    {
+      "claim_id": "C5",
+      "report_claim": "GPT image models are raster-only",
+      "verdict": "uncertain",
+      "corrected_statement": "Model card says output modality is image. OpenAI's image guide says both Sunburst and Flare support SVG output through the Image API, but the exact parameter was not found in the part read. Do not call them raster-only until tested.",
+      "source_ids": [
+        "S3",
+        "S4"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Guide truncated; parameter name not seen."
+    },
+    {
+      "claim_id": "C6",
+      "report_claim": "OpenAI outputs: 'subject to OpenAI commercial/safety policies'",
+      "verdict": "corrected",
+      "corrected_statement": "OpenAI Terms of Use (effective Jan 1, 2026): user 'own[s] the Output' and OpenAI assigns its rights 'if any'. Caveats: output 'may not be unique'; may not present output as human-generated; may not use output to build competing models.",
+      "source_ids": [
+        "S5"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Consumer Terms of Use checked; API customers are under OpenAI's separate Services Agreement, not opened."
+    },
+    {
+      "claim_id": "C7",
+      "report_claim": "Google names: Nano Banana 2 / 2.1 / Pro, Gemini 3 Pro Image, 3.1 Flash Image",
+      "verdict": "corrected",
+      "corrected_statement": "Google AI Studio docs list: Nano Banana 2.1 = gemini-nano-banana-2.1 (recommended for new projects); Nano Banana 2 = gemini-3.1-flash-image; Nano Banana 2 Lite = gemini-3.1-flash-lite-image; Nano Banana Pro = gemini-3-pro-image; Nano Banana (legacy) = gemini-2.5-flash-image. So 'Gemini 3 Pro Image' is Nano Banana Pro, and '3.1 Flash Image' is Nano Banana 2, not 2.1.",
+      "source_ids": [
+        "S6"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Page 241k chars; first 100k read."
+    },
+    {
+      "claim_id": "C8",
+      "report_claim": "Reference limits: up to 10 object refs on 2.1; 6 object + 3 style on 3 Pro",
+      "verdict": "verified",
+      "corrected_statement": "Up to 14 references total per request. Nano Banana 2.1 and 3.1 Flash Image: 10 object + 4 character. Gemini 3 Pro Image: 6 object + 5 character + 3 style. Nano Banana 2 Lite not optimized for multiple references.",
+      "source_ids": [
+        "S6"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C9",
+      "report_claim": "Resolution 1K default; 2K/4K; 512px on 3.1 Flash Image; uppercase K",
+      "verdict": "verified",
+      "corrected_statement": "1K/2K/4K on the models; 512px only on Gemini 3.1 Flash Image (not 2.1); lowercase like '1k' 'will be rejected'. 1K-as-default not separately confirmed.",
+      "source_ids": [
+        "S6"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C10",
+      "report_claim": "SynthID: 'third-party reviews report' invisible SynthID on paid tiers",
+      "verdict": "corrected",
+      "corrected_statement": "Google's own docs state: 'All generated images include a SynthID watermark.' Not tier-dependent per that sentence.",
+      "source_ids": [
+        "S6"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C11",
+      "report_claim": "Google commercial use: 'paid tiers allow commercial use' (third-party)",
+      "verdict": "corrected",
+      "corrected_statement": "Gemini API Additional Terms (effective Mar 23, 2026): 'Google won't claim ownership' of generated content; may generate similar content for others; services are for 'professional or business purposes'; must be 18+; must follow Generative AI Prohibited Use Policy (last modified Dec 17, 2024). Unpaid services: prompts/responses used to improve products and may be human-reviewed; paid: not used to improve products. EEA/CH/UK must use Paid Services when serving users. No terms text found that limits commercial use to paid tiers; difference is data use and region.",
+      "source_ids": [
+        "S7",
+        "S8"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Consumer Gemini app terms not checked."
+    },
+    {
+      "claim_id": "C12",
+      "report_claim": "Recraft V4.1 and V4.1 Pro Vector exist",
+      "verdict": "verified",
+      "corrected_statement": "Recraft lists V4.1, V4.1 Pro, V4.1 Vector, V4.1 Pro Vector, V4.1 Utility (+Pro, +Vector), V4.1 Flash V2.",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C13",
+      "report_claim": "Recraft free-plan generations are public, owned by Recraft, non-commercial, and cannot gain ownership by upgrading",
+      "verdict": "verified",
+      "corrected_statement": "Ownership page: Free images 'are public and owned by Recraft'; commercial use 'prohibited'; FAQ on upgrading: 'No. Any images generated while subscribed to the Free plan remain public and property of Recraft.' Paid-plan assets: 'Ownership rights remain even after a subscription ends.' API: 'You own all assets you create using the API Services' (no AI-training use).",
+      "source_ids": [
+        "S9"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "No last-updated date shown."
+    },
+    {
+      "claim_id": "C14",
+      "report_claim": "Recraft paid from $12/mo monthly or $10/mo annual",
+      "verdict": "verified",
+      "corrected_statement": "Basic: $12/mo monthly or $10/mo annual ($120/yr), 1,000 credits/mo. Pro from $20 ($16 annual) for 2,000 credits. Paid-plans page says commercial rights 'while subscribed'; ownership page says ownership persists after cancellation. Record both.",
+      "source_ids": [
+        "S10"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C15",
+      "report_claim": "Recraft lowest credit cost: 4 credits for SVG",
+      "verdict": "corrected",
+      "corrected_statement": "Studio credits: V4.1 Vector = 4 credits; V4.1 Pro Vector = 12; V4.1 raster = 2; V4.1 Flash V2 = 1. So SVG is not the lowest-cost action. API (separate): V4.1 Vector $0.08, V4.1 Pro Vector $0.30 per image.",
+      "source_ids": [
+        "S11",
+        "S12"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C16",
+      "report_claim": "Recraft Nov 2026 benchmark: V4.1 Vector only model returning true SVG (23 KB, 26 paths)",
+      "verdict": "verified",
+      "corrected_statement": "Exists: 'Best AI Image Generators in 2026, Tested on Design Work', Recraft blog, Nov 27, 2026, by a Recraft designer. It discloses 'We make one of the models'. Vendor blog only; Ideogram Vector was not run.",
+      "source_ids": [
+        "S13"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor self-test; not independent evidence."
+    },
+    {
+      "claim_id": "C17",
+      "report_claim": "Ideogram 4.5 / 4.6 / Vector exist",
+      "verdict": "verified",
+      "corrected_statement": "Ideogram API pricing lists Ideogram 4.6, 4.5, 4.0, 3.0 and Ideogram Vector (API name 'Ideogram Vector 1', text-to-SVG $0.13-$0.20 per SVG). '4.0 open weights' not checked.",
+      "source_ids": [
+        "S14"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Open-weights claim not verified."
+    },
+    {
+      "claim_id": "C18",
+      "report_claim": "Ideogram ToS 'expressly disclaim commercial-use liability and take a broad license'",
+      "verdict": "corrected",
+      "corrected_statement": "ToS (last revised Aug 14, 2024) §2.1: 'We do not claim any ownership rights' in input/output; no restriction on use 'including for commercial purposes'. §4.2: 'We expressly disclaim any liability arising from your use of any User Output for a commercial purpose.' §4.1 licence is 'royalty-free, transferable, sublicensable, worldwide and irrevocable' only 'for so long as Your Content is stored with us' and 'solely as required' to operate, improve, promote and provide the Services. Report omits that commercial use is permitted and the licence is purpose-limited.",
+      "source_ids": [
+        "S15"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C19",
+      "report_claim": "Claude Design by Anthropic exists; requires eligible subscription; exports HTML/PDF/PPTX/Canva/Claude Code",
+      "verdict": "corrected",
+      "corrected_statement": "Exists. Launched Apr 17, 2026 (Anthropic Labs, research preview for Pro/Max/Team/Enterprise). Launch exports: Canva, PDF, PPTX, standalone HTML, Claude Code handoff; builds a design system from codebase and design files. Changelog Dec 1, 2026: now 'an artifact type on every plan' inside Claude; standalone claude.ai/design closes Dec 14, 2026 (export as ZIP or 'Move to Claude'). The 'requires eligible subscription' claim is outdated.",
+      "source_ids": [
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    },
+    {
+      "claim_id": "C20",
+      "report_claim": "Claude Design commercial terms: 'review Anthropic commercial terms'",
+      "verdict": "corrected",
+      "corrected_statement": "Commercial Terms (API and offerings that reference them): Customer 'owns its Outputs'; Anthropic assigns its rights; paid-use IP indemnity with exclusions. Consumer Terms (claude.ai Free/Pro/Max, effective Oct 8, 2025): Anthropic assigns 'all of our right, title, and interest—if any—in Outputs', subject to compliance. Which terms apply depends on the user's plan.",
+      "source_ids": [
+        "S19",
+        "S20"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Did not confirm which terms Team/Enterprise contracts reference."
+    },
+    {
+      "claim_id": "C21",
+      "report_claim": "QA gate 10 / line 180: never use Recraft Free plan; verify paid credentials before invoking Recraft",
+      "verdict": "verified",
+      "corrected_statement": "Consistent with C13. Rewrite as a plan check, not a credential action: ask the user which Recraft plan they are on before any generation.",
+      "source_ids": [
+        "S9",
+        "S10"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": ""
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "publisher": "OpenAI",
+      "published_or_updated": "undated; entries to Nov 10, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Shutdown dates for gpt-image-1, 1.5, 1-mini, chatgpt-image-latest, gpt-image-2",
+      "limitations": ""
+    },
+    {
+      "id": "S2",
+      "title": "Models",
+      "url": "https://developers.openai.com/api/docs/models",
+      "publisher": "OpenAI",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Current image IDs: 2.6/2.5 Sunburst and Flare",
+      "limitations": ""
+    },
+    {
+      "id": "S3",
+      "title": "GPT-Image-2.6 Sunburst model page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+      "publisher": "OpenAI",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "ID, text+image input, image output, edits endpoint",
+      "limitations": ""
+    },
+    {
+      "id": "S4",
+      "title": "Image generation guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "publisher": "OpenAI",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Sunburst vs Flare roles; SVG output mention",
+      "limitations": "Only first 100k of 143k chars read"
+    },
+    {
+      "id": "S5",
+      "title": "Terms of Use",
+      "url": "https://openai.com/policies/terms-of-use/",
+      "publisher": "OpenAI",
+      "published_or_updated": "effective Jan 1, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Output ownership and caveats",
+      "limitations": "Consumer terms; API Services Agreement not opened"
+    },
+    {
+      "id": "S6",
+      "title": "Nano Banana image generation",
+      "url": "https://aistudio.google.com/docs/image-generation",
+      "publisher": "Google",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Model names/IDs, reference limits, resolutions, SynthID",
+      "limitations": "First 100k of 241k chars read"
+    },
+    {
+      "id": "S7",
+      "title": "Gemini API Additional Terms of Service",
+      "url": "https://aistudio.google.com/docs/terms",
+      "publisher": "Google",
+      "published_or_updated": "effective Mar 23, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Ownership, paid vs unpaid data use, age, region",
+      "limitations": ""
+    },
+    {
+      "id": "S8",
+      "title": "Generative AI Prohibited Use Policy",
+      "url": "https://policies.google.com/terms/generative-ai/use-policy",
+      "publisher": "Google",
+      "published_or_updated": "last modified Dec 17, 2024",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "IP-rights and provenance misrepresentation prohibitions",
+      "limitations": ""
+    },
+    {
+      "id": "S9",
+      "title": "Ownership",
+      "url": "https://www.recraft.ai/docs/trust-and-security/ownership",
+      "publisher": "Recraft",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Free plan ownership, no transfer on upgrade, paid/API ownership",
+      "limitations": ""
+    },
+    {
+      "id": "S10",
+      "title": "Paid plans",
+      "url": "https://www.recraft.ai/docs/plans-and-billing/paid-plans",
+      "publisher": "Recraft",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Prices, credits, commercial rights wording",
+      "limitations": ""
+    },
+    {
+      "id": "S11",
+      "title": "Credits",
+      "url": "https://www.recraft.ai/docs/plans-and-billing/credits",
+      "publisher": "Recraft",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Studio credit cost per model",
+      "limitations": ""
+    },
+    {
+      "id": "S12",
+      "title": "API pricing",
+      "url": "https://www.recraft.ai/docs/api-reference/pricing",
+      "publisher": "Recraft",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "API price per model, raster vs vector",
+      "limitations": ""
+    },
+    {
+      "id": "S13",
+      "title": "Best AI Image Generators in 2026, Tested on Design Work",
+      "url": "https://www.recraft.ai/blog/best-ai-image-generators",
+      "publisher": "Recraft",
+      "published_or_updated": "Nov 27, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "Existence of benchmark and its SVG result",
+      "limitations": "Vendor tests its own model; not independent"
+    },
+    {
+      "id": "S14",
+      "title": "API pricing",
+      "url": "https://ideogram.ai/features/api-pricing",
+      "publisher": "Ideogram",
+      "published_or_updated": "undated",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Ideogram 4.6/4.5/4.0/3.0 and Vector 1 exist with prices",
+      "limitations": ""
+    },
+    {
+      "id": "S15",
+      "title": "Terms of Service",
+      "url": "https://ideogram.ai/legal/tos/",
+      "publisher": "Ideogram",
+      "published_or_updated": "last revised Aug 14, 2024",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Ownership, licence scope, commercial-use disclaimer",
+      "limitations": ""
+    },
+    {
+      "id": "S16",
+      "title": "Introducing Claude Design by Anthropic Labs",
+      "url": "https://www.anthropic.com/news/claude-design-anthropic-labs",
+      "publisher": "Anthropic",
+      "published_or_updated": "Apr 17, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Existence, launch plans, export formats, design-system import",
+      "limitations": ""
+    },
+    {
+      "id": "S17",
+      "title": "Claude Design has moved into Claude",
+      "url": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+      "publisher": "Anthropic",
+      "published_or_updated": "Dec 1, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Available on every plan; standalone site closes Dec 14, 2026",
+      "limitations": ""
+    },
+    {
+      "id": "S18",
+      "title": "Claude for Creative Work",
+      "url": "https://www.anthropic.com/news/claude-for-creative-work",
+      "publisher": "Anthropic",
+      "published_or_updated": "Apr 28, 2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Mentions Claude Design; Canva export",
+      "limitations": "Report's cited page; no plan/format detail"
+    },
+    {
+      "id": "S19",
+      "title": "Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "publisher": "Anthropic",
+      "published_or_updated": "undated version",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Customer owns Outputs; IP indemnity",
+      "limitations": ""
+    },
+    {
+      "id": "S20",
+      "title": "Consumer Terms of Service",
+      "url": "https://www.anthropic.com/legal/consumer-terms",
+      "publisher": "Anthropic",
+      "published_or_updated": "effective Oct 8, 2025",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Assignment of rights in Outputs to consumer users",
+      "limitations": ""
+    }
+  ],
+  "skill_rule_effects": [
+    "All platforms (SwiftUI, React Native/Expo, web): when the user picks any AI image tool, ask which plan or API tier they are on, record tool, exact model ID, plan and date in the brand log, then check the vendor's current terms page before generating.",
+    "When routing to OpenAI, use exact IDs gpt-image-2.6-sunburst (editing precision) or gpt-image-2.6-flare (fast iteration); never gpt-image-1, 1.5, 1-mini or chatgpt-image-latest (shut down); avoid gpt-image-2 (shuts down Feb 10, 2027). Check the deprecations page date before each project.",
+    "When the user picks Recraft, ask if they are on the Free plan. If Free, stop and say Free images are public, owned by Recraft and not for commercial use, and upgrading later does not transfer them; regenerate after upgrading. Record plan and date; check output is from a paid plan or the API.",
+    "When budgeting Recraft, use Studio credits from the credits page (V4.1 Vector 4, V4.1 Pro Vector 12, V4.1 raster 2) and API prices separately; do not claim SVG is the cheapest action.",
+    "When using Google Nano Banana, name both label and ID (e.g. Nano Banana 2.1 = gemini-nano-banana-2.1; Nano Banana Pro = gemini-3-pro-image), cap references at 14 total, use uppercase K sizes, and note every output carries SynthID. If on unpaid API tier, warn that prompts may be human-reviewed; do not upload confidential brand material.",
+    "When using Ideogram, record that the ToS allows commercial use but disclaims liability for commercial use of outputs, and grants Ideogram a purpose-limited licence while content is stored; ask if the user wants generations kept private and record the setting.",
+    "When using Claude Design for web/SaaS lockups, note it is now an artifact type on every plan; standalone claude.ai/design closes Dec 14, 2026; record which Anthropic terms apply (Consumer vs Commercial) based on the user's plan.",
+    "QA gate 10: require a log line per final asset: tool, model ID, plan, date, terms URL checked; fail if Recraft Free or a shut-down OpenAI model ID appears. Do not give legal advice; tell the user to confirm terms themselves."
+  ],
+  "conflicts_with_kit": "Conflicts with research/asset-creation/results: Free_AI_Image_Tools.json routes SVG work through 'Recraft free tier vectorize' and lists Recraft free as a baseline; Recraft's ownership page says Free outputs are owned by Recraft and non-commercial, so evidence supports flagging this for any commercial logo. Kit and master-prompts/v2/04_asset_strategy.md and 05_asset_production.md name 'Imagen 4 (Gemini Pro)' and 'DALL-E 3' as first-call tools; Google's current image docs list the Nano Banana family, and OpenAI shut down dall-e-2/dall-e-3 in the API on May 12, 2026 (consumer Bing/Microsoft Designer status not checked). Kit price 'Recraft Basic $12/mo' agrees with S10. 04_asset_strategy.md line 490 already says free-tier limits change and must be verified; this item supports that.",
+  "research_gaps": "OpenAI image guide truncated: SVG parameter, max reference images, transparent background for Sunburst/Flare not confirmed. OpenAI API Services Agreement not opened (only consumer Terms of Use). Google consumer Gemini app terms not checked; 1K default not confirmed. Recraft Free daily credit amount not stated on docs. Ideogram '4.0 open weights' and free-vs-paid privacy not checked. Which Anthropic terms govern Team/Enterprise Claude Design not confirmed. Microsoft Designer/Bing DALL-E 3 status not checked. Settle by reading full OpenAI guide and Services Agreement, Ideogram pricing/plan pages, and Anthropic plan docs.",
+  "uncertain": [
+    "claims_checked"
+  ]
+}

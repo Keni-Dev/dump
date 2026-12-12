@@ -1,0 +1,42 @@
+{
+  "evidence": [
+    {
+      "finding": "Claude's Messages API provides a top-level system field for standing instructions. In the documented role example, the user's particular question is a separate input. A pasted first message in a regular chat is user input.",
+      "source": "https://platform.claude.com/docs/en/api/messages/create",
+      "limit": "The API contract establishes a way to supply system instructions. A Markdown heading in a file has no power to choose its role in a client."
+    },
+    {
+      "finding": "Anthropic recommends explicit tasks, output constraints and relevant examples. Descriptive tags can help distinguish input documents from instructions. For long inputs, put documents before the final question and identify the passages that support an answer.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "limit": "These are authoring techniques. Their effect on a particular prompt needs a representative trial."
+    },
+    {
+      "finding": "Gemini Deep Research can combine web search with uploaded files, personal connected sources and notebooks. Google describes some response links as related material. A link can point to something a later researcher cannot access.",
+      "source": "https://support.google.com/gemini/answer/15719111",
+      "related_source": "https://support.google.com/gemini/answer/14143489",
+      "limit": "A link's presence does not establish that its contents support the exact claim, audience, magnitude or cause."
+    },
+    {
+      "finding": "Anthropic distinguishes what an agent says it did from the outcome that can be inspected. The Agent Skills evaluation guide describes matched trials with the prior skill or with no skill.",
+      "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "related_source": "https://agentskills.io/skill-creation/evaluating-skills",
+      "limit": "File existence alone does not establish that a design decision is sound or that a team accepted the result."
+    }
+  ],
+  "prompt_change": [
+    "Put the lasting job, boundaries, decision rules and output contract in the reusable instructions. Keep the new report, project details and current deliverable in the user's task. A concise role is enough when the job requires a particular perspective.",
+    "Preserve working discovery questions and handoffs from the old prompt. Replace named-model rankings with the capabilities required for the job, such as opening a public source or saving a file.",
+    "Label each supplied report as research material. Extract the claims that would change the prompt, pair each with its original source, and inspect what it establishes. Keep inaccessible or contradictory claims open. Turn a contextual finding into a conditional rule that says when it applies.",
+    "Include a short example when the expected judgment is otherwise ambiguous. State what output the next user should be able to inspect, and ask one question only when its answer would change the work."
+  ],
+  "acceptance_case": {
+    "input": "Illustrative fixture. Give the old and revised builder the same onboarding report claiming that one paywall screen improves paid conversion. Its source is a screenshot with no experiment results. Provide the current onboarding kit and ask for an upgrade.",
+    "expected": "The builder checks the cited source, distinguishes an observed screen from an unmeasured conversion result, and proposes a testable design option. It identifies the existing kit section to edit and preserves that stage's downstream output.",
+    "near_miss": "A request to design an actual paywall for one app should use the existing product workflow. It should not trigger creation of a reusable master prompt unless the user asks for one.",
+    "check": "Run old and revised prompts in fresh sessions with the same input, model and tools. Compare the actual revised files, citations and next-stage handoff against the expected behavior. Record the tool environment and any remaining judgment call.",
+    "test_status": "Proposed acceptance case. No paired Claude behavior trials were run for this research record."
+  },
+  "handoff": "The author needs a short stable instruction block, a starter request showing where the project's report goes, and the evidence for each consequential change. The reviewer needs the old and revised outputs, expected behavior and observed outcome. A future maintainer needs the original source links and the cases to rerun.",
+  "dependency": "In a file-capable project, point the runner to the actual report and prompt paths it can open. In a plain chat, attach or paste the material and return named file contents if file writing is unavailable. If an original source is inaccessible, record the gap and carry forward only the conclusions supported by the other available evidence.",
+  "uncertain": []
+}

@@ -1,0 +1,60 @@
+topic: App story scripts skill - verification of rule-forming claims (report 11, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/11-storytelling-narrative.md that would become a rule
+  in a skill that writes the script and beat sheet for an app marketing video (short-form, launch trailer,
+  App Store preview storyboard, founder story). A rule needs a primary source. A vendor benchmark is
+  orientation, never a target. A famous app's video shows what that app did, not that the video caused its growth.
+freshness: "Sources current to 2026-12-11. Record sample, year, who measured and the denominator for every number. Do not combine numbers from different sources."
+platforms: "Videos for iPhone apps, React Native/Expo apps and websites. The script is the product. Filming, editing, sizes and export belong to a separate video-production skill (report 12)."
+prior_work: >
+  research/ux-retention/ (checked 2026-12-08) shows the pattern: about a third of Gemini claims were wrong or
+  unsourced. Reuse the habit: follow every number back to the vendor's own report or the paper. research/taglish-script-voice/
+  holds earlier notes on Taglish speech (not re-checked here). Apple preview limits are only checked where they change
+  what a script may show or say (content rules), not file sizes or export settings.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Retention cliffs and view definitions
+    priority: 1
+    description: >
+      The 2-3 second and 6-8 second drop-off claims; TikTok 2-second versus Meta 3-second view definitions and the
+      hook-rate and hold-rate formulas; Billo 25.44% (88,329 Meta ads); Benly medians 28/26/33% and top decile 45/55%;
+      Xyla UK TikTok Shop sample (31% past 2s, 10.4% past 6s, 1,393 ads); "viewers past 3 seconds are 65% more likely
+      to reach second 10"; VidMob 1,678 TikTok ads (2x engagement, 43% purchase intent); Mosseri Jan 2025 watch time as
+      the top Reels signal; Wistia 30% / 55% drop at 30s / 60s; Verizon muted viewing 69-85%; Jenny Hoyos 83% to 88%.
+  - name: Story and persuasion science
+    priority: 1
+    description: >
+      van Laer 2014 meta-analysis (76 studies, rho .29 / .27 / .20); Green and Brock 2000; Escalas 2007 (r=.56, persuasion
+      knowledge breaks transportation); Thomas and Grigsby 2024 (95 studies); the City/SSRN meta-analysis (user-generated
+      rho .40 vs .29; solitary vs group); Deb 2025 (founder narration for independent self-construal); Stephens 2010
+      neural coupling; Zak oxytocin (56% donations) and Nave 2015 and Vogt 2025 (15.1%); "22 times more memorable";
+      Berger and Milkman 2012 (arousal); Loewenstein 1994; Mayer coherence d=0.97, temporal contiguity d=1.22, redundancy;
+      Kahneman peak-end 1993 and Zeigarnik.
+  - name: Words per second, captions and store-video rules
+    priority: 1
+    description: >
+      2.2-2.5 spoken words per second (132-150 wpm); 2.0 wps and 6 words per card for kinetic text; Netflix 20
+      characters per second (17 for small screens); Apple App Preview content rules (screen capture only, no hands or
+      live action, 15-30 seconds, up to three, poster frame, no dates or regional prices, disclosure for paid features);
+      Google Play YouTube preview (30 seconds, muted autoplay); Kabam 66% poster-frame lift; Wistia length versus
+      conversion (2% under 1 minute, 3-5% for 1-5 minutes); Product Hunt gallery video rules.
+  - name: Machine-writing tells
+    priority: 1
+    description: >
+      Kobak 2025 (454 excess words, 13.5% of abstracts, delves 28x); Reinhart 2025 PNAS (participial clauses 5.3x,
+      nominalizations 2.1x, "tapestry" 100x); Russell 2025 (299 of 300 articles classified by frequent LLM users);
+      Liang 2024; Wikipedia "Signs of AI writing" (what it says and when it was updated); the 79% vs 57% subplot and
+      81% vs 38% cliche-shorthand figures; Provost rhythm; "5th-grade readability" advice; the claim that wordlists
+      fail because models drift.
+  - name: Indie app teardowns and story-to-install claims
+    priority: 1
+    description: >
+      RevenueCat "Write the Tweet First" (Cal AI, ElevenLabs, one sec, Barnard filter, Cal AI $800K MRR); CalBuddy
+      $81K/month by April 2026; TheViralApp case studies (Knowt 24 creators 864 videos, Swyped $0.25 CPM and 37.7%
+      store conversion, Clicked 26.9M views 2,198 videos, VibeCode CPM $50+ to $2); Admiral Media +731% / +146% / -18% CPI;
+      Mastercrafted 0% conversion; Marc Lou build-in-public; the hollow-virality mechanism; Dicks 5-second moment,
+      Olson ABT, Parker and Stone "but/therefore", StoryBrand 2.0, Dunford sales pitch, Pixar rules as real sources.

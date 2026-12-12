@@ -1,0 +1,104 @@
+{
+  "item_name": "Benchmarks for paywall anatomy and testing",
+  "decision_supported": "Which paywall layout and experiment order the skill should recommend, and how many tests a small app can realistically run.",
+  "claims": [
+    {
+      "claim": "03 / 2a: Adapty localization '62.3% LTV win rate; 44.9% CR win rate' = share of localization tests with positive uplift, not average lift size.",
+      "verdict": "verified",
+      "correct_statement": "Confirmed. Adapty SOIS 2026 report table 'Experiment type and its impact' has columns '% of tests with LTV uplift' and '% of tests with CR uplift'; Locales 62.3% and 44.9%. Others (LTV/CR): number of plans 57.1/46.1, plan duration 58.7/37.8, price changes 45.5/28.3, trial period 59.6/39.9, visual/text only 34.6/31.4. Denominator: tests in the 105,000-paywall A/B dataset (per type; per-type test counts not given). The mobile-app-monetization blog wording 'highest LTV uplift at 62.3%' is ambiguous and can be misread as a lift size; the report table and the high-performing-paywall blog ('win rate') are the clear sources.",
+      "source_url": "https://adapty.io/state-of-in-app-subscriptions/",
+      "source_type": "original_benchmark_report",
+      "published": "2026 (blogs 2026-03-12/13)",
+      "date_checked": "2026-12-07",
+      "limits": "Win rate says nothing about size of uplift, statistical significance threshold, or how many tests per type. Self-selected tests by Adapty customers. 'Win' definition (any positive uplift vs significant) not stated on page."
+    },
+    {
+      "claim": "03 / 2b: Superwall: multi-page onboarding paywalls convert 12.41% vs 9.07% single-page across 40M+ opens Feb-May 2026.",
+      "verdict": "verified",
+      "correct_statement": "Superwall blog (2026-05-26, Michal Parizek): just over 40 million onboarding paywall opens, Feb-May 2026, onboarding placements only; single-page 9.07% vs multi-page (2+ screens) 12.41%, '37% improvement'; multi-page = 24% of opens. Denominator: conversion = users who started a trial or made a direct purchase / total users viewing the paywall at onboarding placements. Exclusions: paywalls with zero transactions removed; minimum 50 opens per paywall. Observational comparison across different apps and paywalls, not an A/B test. Selection issues: removal of zero-transaction paywalls inflates both rates and may remove more poor single-page paywalls; apps that build multi-page flows are probably more optimized; no control for category, price, traffic source or app. iOS/Android split and number of apps not stated. Superwall sells paywall builders and multi-page templates (blog links to its templates). A different study (RevenueCat multi-step paywall blog, per search summary, not opened) reports 5.2% vs 2.7% in median app; and a Superwall case study (Stompers) found single-page +16%, so the effect is not universal.",
+      "source_url": "https://superwall.com/blog/new-postmulti-page-onboarding-paywalls-convert-37-better-than-single-page-heres-why",
+      "source_type": "vendor_blog",
+      "published": "2026-05-26",
+      "date_checked": "2026-12-07",
+      "limits": "Vendor-published, observational, not causal. Number of apps and platform split missing. The RevenueCat multi-step and Stompers items were seen only in search summaries."
+    },
+    {
+      "claim": "03 / 2c: Blinkist trial-timeline A/B test: +23% trial signups, -55% complaints, push opt-in 6% to 74%.",
+      "verdict": "uncertain",
+      "correct_statement": "Original source is the Blinkist designer's own Medium/UX Planet article 'How solving our biggest customer complaint at Blinkist led to a 23% increase in conversion' (uxplanet.org; the saasreads digest links to it); a Sub Club by RevenueCat episode 'How Ethical Design at Blinkist Led to 23% Growth' with Jaycee Day covers the same project. I could not open either (uxplanet 403; podcast page 403), so the 23% and the 6% to 74% figures are traced only through secondary retellings. The SaaS Reads digest (2022) quotes the original: trial sign-ups +23%, 4% fewer users cancelled during trial, complaints -55% (goal was 10%); no 74% there. A 2024 Substack (B2B pricing insights, 2024-02-08) adds '1,200% increase in notification opt-in (6%->74%)'. Search summary says the UX Planet article reports the 6% to 74%, unconfirmed by me. Report 03's '+4% paid conversion' appears in the retellings as '4% fewer users cancelled during trial / 4% higher trial retention', which is not a paid-conversion lift. No sample size, test length or platform given in any retelling I read. Test year is about 2022. Do not use as a general benchmark: it is one company's A/B test (Blinkist, a book-summary app with 7-day trial). A replication by the Slopes app reported a 7.8% DECREASE in trial-to-paid for users who requested the reminder (per search summary, source blog.curtisherbert.com not opened).",
+      "source_url": "https://uxplanet.org/how-solving-our-biggest-customer-complaint-at-blinkist-led-to-a-23-increase-in-conversion-b60ad514134b",
+      "source_type": "secondary_summary",
+      "published": "c. 2022 (digest 2022-09)",
+      "date_checked": "2026-12-07",
+      "limits": "Primary article and podcast not opened (403). Figures partly traced to newsletters. Single-company result; no sample size. [uncertain]"
+    },
+    {
+      "claim": "03 / 2d: Adapty State of Onboarding 2026: only 16.2% of onboarding A/B tests give a clear paid-conversion winner; median variant has 43 paid conversions; 10.2% screen-1 drop-off.",
+      "verdict": "verified",
+      "correct_statement": "Adapty State of Onboarding 2026 report: 'Only 1 in 6 (16.2%) does [find a clear winner on paid conversion], against 3 in 4 on completion'; 'the median variation collects 43 paid conversions'; 'the best variation beats the worst by 15.5% in paid conversion for the median test'. Clear winner = best and worst variations differ at p < 0.05. 10.2%: 'Share of onboarding sessions that end on the very first screen' (median app); 'five times more than on any later screen'. Sample: onboarding flows built with Adapty, App Store only, Nov 2025-Oct 2026, 5 regions, 7 categories, benchmarks app-by-app medians. Number of tests analyzed not stated on the page. Only 23.5% of apps ran any onboarding A/B test; 56.5% used a single variation all year.",
+      "source_url": "https://adapty.io/state-of-onboarding/report/",
+      "source_type": "original_benchmark_report",
+      "published": "2026 (Nov 2025-Oct 2026 data)",
+      "date_checked": "2026-12-07",
+      "limits": "Tests with Adapty only, mostly small. 'No winner' mostly reflects low power, not no effect (Adapty says so). Comparison of best vs worst of several variations uses multiple comparisons; no count of tests given."
+    },
+    {
+      "claim": "03 / 2e: FunnelFox: ~3% of paid clicks become subscribers via web funnel vs ~1.5% via store path.",
+      "verdict": "corrected",
+      "correct_statement": "FunnelFox State of Web2App 2026 (published Jan 2026): 'Web funnel converts 2x better than in-app funnel. With the same product and ad spend...' App funnel 'Final conversion 1.5%'; web funnel 'Final conversion 3.0%'. The page does not say 'paid clicks' or define numerator and denominator in text; the nearby text says '13% of users reach the paywall. Just 3% complete a purchase' (users reaching each step as % of session). So 'of paid clicks' and 'subscribers' are report 03 / 08b wording, not FunnelFox's. Data: Meta Ads Library parsing, Web Funnels Club, third-party ad intelligence, plus anonymized FunnelFox platform data; 8 categories, 5 regions; sample size not stated. FunnelFox sells web funnels.",
+      "source_url": "https://funnelfox.com/state-of-web2app-2026",
+      "source_type": "vendor_blog",
+      "published": "2026-01 (press release 2026-01-20)",
+      "date_checked": "2026-12-07",
+      "limits": "Vendor industry estimate, illustrative graphic; no sample, no variance, no description of how the 1.5% store path was measured. Not a controlled comparison. Denominator unclear."
+    },
+    {
+      "claim": "03 / 2e: 82% of top-100 grossing apps run web funnels (up from 30%).",
+      "verdict": "corrected",
+      "correct_statement": "FunnelFox says '82% of top-grossing apps use Web2App in 2025', 'up from roughly 46% in 2024' ('+77% YoY adoption'). The page does not say 'top-100'; the baseline is 46%, not 30%. The chain and report 03 figure 'up from 30%' does not match the source. How 'top-grossing' is defined and the list size are not given.",
+      "source_url": "https://funnelfox.com/state-of-web2app-2026",
+      "source_type": "vendor_blog",
+      "published": "2026-01",
+      "date_checked": "2026-12-07",
+      "limits": "Definition of top-grossing set not stated; counted from funnel-library parsing, so apps using web checkout without a quiz funnel may be undercounted or overcounted."
+    },
+    {
+      "claim": "08b / 2e: 56.9% of web revenue without a free trial.",
+      "verdict": "corrected",
+      "correct_statement": "FunnelFox chart 'Revenue by trial structure': No trial 56.8%, Paid trial 28.9%, Free trial 14.3%. So 56.8% of web revenue comes from NO-trial offers (neither free nor paid). Revenue without a FREE trial is 85.7% (56.8 + 28.9), so 08b's phrase 'without a free trial' is wrong and 56.9% is a rounding drift. Denominator: share of Web2App revenue in FunnelFox's dataset.",
+      "source_url": "https://funnelfox.com/state-of-web2app-2026",
+      "source_type": "vendor_blog",
+      "published": "2026-01",
+      "date_checked": "2026-12-07",
+      "limits": "Revenue share by offer type, not conversion per offer; mix reflects what apps chose to sell. Not evidence that no-trial converts better."
+    },
+    {
+      "claim": "03 / 2f: App-to-web checkout conversion drop -5% to -12% (App Growth Summit Barcelona 2026 cohort; best flows 0 to -1%; Apple Pay +5.4%).",
+      "verdict": "uncertain",
+      "correct_statement": "Could not find any source for 'App Growth Summit Barcelona 2026', the 5% to 12% range, the 0 to -1% best flows or +5.4% Apple Pay. Searches surfaced only App Growth Summit LA (2026-02-24) and RevenueCat App Growth Annual 2026 (New York, 2026-10-21) pages, which did not contain these figures. Closest verifiable primary-ish data: Superwall (2025-05-07) 'initial conversions drop about 11.9%' with net proceeds +19.85% in an early test (test conditions: US users, in-app paywall control vs same paywall with external web checkout button; sample size not stated); RevenueCat Dipsea test (2025-05-14, updated 2025-05-28): initial conversion IAP 27.0% vs web-only 18.1% (about -33% relative), overall paid conversion 6.3% vs 5.3%, ~3,100 users per variant over 3 weeks, US-only; RevenueCat says its web variant was 'down anything like the 25-35% we saw here'. Report 03's -5% to -12% looks like a mix of Superwall's -11.9% and an unverified cohort claim.",
+      "source_url": "https://superwall.com/blog/initial-data-is-in-app-to-web-conversion-rates-after-the-app-store-ruling",
+      "source_type": "vendor_blog",
+      "published": "2025-05-07",
+      "date_checked": "2026-12-07",
+      "limits": "Cohort source not found; Apple Pay lift and 'best flows' figures have no source. [uncertain]"
+    },
+    {
+      "claim": "08b / 2f: 20-40% conversion drop for external links vs one-tap IAP.",
+      "verdict": "uncertain",
+      "correct_statement": "Report 08b cites its own reference '32' for '20%-40% conversion drop relative to one-tap Apple IAP', but no original with a 20-40% range was found. Primary-ish test data that bracket it: RevenueCat Dipsea test: initial conversion -33% relative (27.0% to 18.1%), checkout completion after tapping CTA 71% (IAP) vs 44% (web), paid conversion about -16% (6.3% to 5.3%); Superwall early test -11.9% initial conversion. So 20-40% is plausible for INITIAL (trial start) conversion in one app, but not for paid conversion. Both are single-vendor tests on mostly one app type, US only, May 2025, before Apple Pay and checkout improvements.",
+      "source_url": "https://www.revenuecat.com/blog/growth/iap-vs-web-purchases-conversion-test",
+      "source_type": "vendor_blog",
+      "published": "2025-05-14 (updated 2025-05-28)",
+      "date_checked": "2026-12-07",
+      "limits": "One app (Dipsea, owned by RevenueCat), about 12,500 participants, 3 weeks. 20-40% range itself not sourced. Different metrics (initial vs paid) are conflated in the claim."
+    }
+  ],
+  "contradictions": "Report 03 (benchmark table row 'App-to-Web Checkout Delta' and App-to-Web paragraph) says -5% to -12%; report 08b (SKILL_05 section, Apple US In-App External Link row) says 20%-40%. Neither range is traceable to an original; the only primary-ish tests are Superwall -11.9% initial (May 2025) and RevenueCat/Dipsea -33% initial, -16% paid. They differ because metrics differ (initial vs paid) and flows differ (Apple Pay, handoff). Report 03 and 08b both say 'FunnelFox ~3% of paid clicks vs ~1.5%'; FunnelFox does not use that phrase. 08b says '56.9% without a free trial'; source is 56.8% with no trial at all. Chain 'up from 30%' for web funnel adoption vs FunnelFox 46%. Report 03 Blinkist '+4% paid conversion' vs retellings '4% fewer trial cancels'. master-prompts/onboarding-v2/06_monetization_compliance.md and the 08b ORCHESTRATOR correction patch should not carry either app-to-web range as a threshold.",
+  "practical_effect": "When a rule ranks experiments by Adapty's 62.3%, state it as 'share of localization tests with LTV uplift', then check the rule does not quote it as a lift size. When a rule recommends multi-page onboarding paywalls, ask for the user's own A/B test, otherwise present Superwall's 12.41% vs 9.07% as an observational vendor comparison with zero-transaction paywalls removed, then check it is listed as 'test next', not 'will convert 37% better'. When a rule cites the Blinkist trial-timeline result, ask for the original article/podcast and label it 'one company, 7-day trial, reported c. 2022', then check 6% to 74% is not used as an expected opt-in. When a rule sets test sizing for a small app, use Adapty's finding (16.2% of onboarding tests find a paid winner; median variant 43 paid conversions), ask for the expected paid conversions per variant, then check the plan uses fewer variants and a longer run. When a rule cites web-vs-store conversion (3% vs 1.5%) or app-to-web drop, ask for the original with numerator and denominator or run the user's own test, otherwise mark 'unsourced', then check no rule hard-codes -5% to -12% or 20-40% as a break-even input. When a rule discusses web trial structure, cite FunnelFox's 56.8% as no-trial revenue share (not 'without a free trial'), then check it is not used as proof no-trial converts better.",
+  "chain_section_affected": "master-prompts/onboarding-v2/05_telemetry.md Batch 4 (experiment slate: add localization win-rate wording, test-sizing note from Adapty 16.2% / 43 conversions). master-prompts/onboarding-v2/01_psychology.md Batch 7 (paywall posture: multi-page and trial-timeline patterns as 'test', not 'rule'). master-prompts/onboarding-v2/06_monetization_compliance.md Batch 6-7 context and any web-checkout break-even input: remove -5% to -12% and 20-40% as defaults. research/gemini-reports-2026-12/08b-marketing-skillset-audit.md SKILL_05 (56.9% wording and 20-40% line) and ORCHESTRATOR.md correction patch. research/gemini-reports-2026-12/03-onboarding-paywalls.md rows 'Multi-Page vs Single-Page', 'Web2App Paid-Click Conversion', 'App-to-Web Checkout Delta', and Blinkist section.",
+  "gaps": "Blinkist original (UX Planet article by the Blinkist designer) and Sub Club episode page could not be opened (403); the 6% to 74% and complaint figures are not confirmed from the original, and test sample is unknown. Source for 'App Growth Summit Barcelona 2026' -5% to -12%, 0 to -1%, Apple Pay +5.4% not found; source for 20-40% not found. FunnelFox: 'paid clicks' wording, store-path measurement and sample size not stated; 2024 baseline 46% vs 30% unresolved beyond the page. Superwall: number of apps, platform, and per-app clustering not stated; RevenueCat multi-step paywall blog (5.2% vs 2.7%) and Stompers case study seen only in search summaries. Adapty experiment dataset: per-type test counts and the definition of a 'win' are not given on the pages read. Slopes replication seen only in a search summary.",
+  "uncertain": [
+    "claims",
+    "gaps"
+  ]
+}

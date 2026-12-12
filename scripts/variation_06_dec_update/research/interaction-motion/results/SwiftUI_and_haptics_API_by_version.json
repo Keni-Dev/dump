@@ -1,0 +1,559 @@
+{
+  "item_name": "SwiftUI and Core Haptics API by iOS version (checked 2026-12-08)",
+  "claims_checked": [
+    {
+      "claim_id": "C1",
+      "report_claim": "sensoryFeedback is iOS 17+ (macOS 14+)",
+      "verdict": "verified",
+      "corrected_statement": "SwiftUI sensoryFeedback / SensoryFeedback is iOS 17.0, macOS 14.0, watchOS 10.0, tvOS 17.0, visionOS 26.0 (per type page). Usage: .sensoryFeedback(.success, trigger: value).",
+      "source_ids": [
+        "S1",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "visionOS 26.0 is as listed on the type page; per-member versions not shown."
+    },
+    {
+      "claim_id": "C2",
+      "report_claim": "sensoryFeedback offers semantic triggers: success, warning, error, selection, impact, increase etc.",
+      "verdict": "verified",
+      "corrected_statement": "Documented members: success, warning, error, selection, impact (plus weight/flexibility variants), increase, decrease, start, stop, alignment, levelChange, pathComplete. All treated as iOS 17.0 because the type is; the page does not give per-case versions.",
+      "source_ids": [
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "[uncertain] Per-case iOS version not stated by Apple; inherited from the type."
+    },
+    {
+      "claim_id": "C3",
+      "report_claim": "Report omits touch-down feedback API",
+      "verdict": "corrected",
+      "corrected_statement": "SensoryFeedback.press(_:) and release(_:) (touch-down / touch-up feedback) are iOS 26.0+. The report's 'touch-down haptic ticks' rule needs a custom gesture or UIKit generator below iOS 26.",
+      "source_ids": [
+        "S2",
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Only press(_:) availability fetched; release assumed same, PressFeedback cases not listed."
+    },
+    {
+      "claim_id": "C4",
+      "report_claim": "PhaseAnimator is iOS 17 and steps through discrete phases via .phaseAnimator(_:trigger:content:animation:)",
+      "verdict": "verified",
+      "corrected_statement": "PhaseAnimator and the phaseAnimator modifiers are iOS 17.0+. The trigger-taking overload exists in the modifier family; the documented example fetched used the no-trigger form phaseAnimator(_:content:animation:).",
+      "source_ids": [
+        "S3",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Trigger overload signature not individually fetched."
+    },
+    {
+      "claim_id": "C5",
+      "report_claim": "KeyframeAnimator is iOS 17 and SwiftUI preserves velocity continuously across keyframes",
+      "verdict": "uncertain",
+      "corrected_statement": "KeyframeAnimator is iOS 17.0+ (verified). The 'preserves velocity continuously across keyframes' wording is not on the Apple type page. [uncertain]",
+      "source_ids": [
+        "S4",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Velocity claim unverified; the report cites a WWDC23 notes site, not fetched."
+    },
+    {
+      "claim_id": "C6",
+      "report_claim": "Use PhaseAnimator/KeyframeAnimator to replace nested withAnimation completion callbacks",
+      "verdict": "uncertain",
+      "corrected_statement": "withAnimation completion (iOS 17.0+) is itself a supported alternative for sequencing, fires once, and runs immediately if nothing animates. Choosing PhaseAnimator over completion callbacks is a design preference, not an Apple rule. [uncertain]",
+      "source_ids": [
+        "S5",
+        "S3"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "No Apple guidance comparing the two."
+    },
+    {
+      "claim_id": "C7",
+      "report_claim": "withAnimation completion closure is iOS 17",
+      "verdict": "verified",
+      "corrected_statement": "withAnimation(_:completionCriteria:_:completion:) is iOS 17.0+; criteria default .logicallyComplete; completion fires exactly once.",
+      "source_ids": [
+        "S5",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Other AnimationCompletionCriteria case (.removed) not verified from the page."
+    },
+    {
+      "claim_id": "C8",
+      "report_claim": "Since iOS 17, SwiftUI defaults to spring via withAnimation",
+      "verdict": "verified",
+      "corrected_statement": "Apple (WWDC23 10158): springs are now the default animation in SwiftUI so a plain withAnimation starts a spring. The report's 'withAnimation(.spring)' phrasing is loose; the no-argument default is what changed.",
+      "source_ids": [
+        "S15"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "The session page does not name 'iOS 17'; version inferred from the WWDC23 / June 2023 cycle."
+    },
+    {
+      "claim_id": "C9",
+      "report_claim": ".smooth, .snappy, .bouncy exist, customizable via duration: and extraBounce:",
+      "verdict": "corrected",
+      "corrected_statement": "Signatures smooth(duration:extraBounce:), snappy(...), bouncy(...) are documented. Apple's Animation page and smooth page list iOS 13.0 as availability, which conflicts with the iOS 17 cycle in S7/S15. Treat presets as iOS 17+ for rules and verify in Xcode. [uncertain]",
+      "source_ids": [
+        "S6",
+        "S7",
+        "S15"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Apple page contradiction unresolved; descriptions: smooth no bounce, snappy small bounce, bouncy higher bounce are verified."
+    },
+    {
+      "claim_id": "C10",
+      "report_claim": "contentMargins, scroll modifiers, .visualEffect are iOS 17+",
+      "verdict": "verified",
+      "corrected_statement": "contentMargins, visualEffect and scrollTransition are all iOS 17.0+. 'GPU-friendly, layout-free' for visualEffect is the report's wording; Apple says it gives layout information through a GeometryProxy.",
+      "source_ids": [
+        "S9",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Native paging behaviours (scrollTargetBehavior) not fetched in this pass; listed in S7 under June 2023."
+    },
+    {
+      "claim_id": "C11",
+      "report_claim": "Zoom transitions in navigation and presentations are available (iOS 18) and replace matchedGeometryEffect",
+      "verdict": "corrected",
+      "corrected_statement": "navigationTransition(.zoom(sourceID:in:)) is iOS 18.0+ and needs matchedTransitionSource(id:in:) on the source view and the same id and Namespace on the destination. Documented for NavigationStack and sheet content. The report omits the source marker and the iOS 18 minimum; the claim that it replaces manual matchedGeometryEffect is a practitioner opinion.",
+      "source_ids": [
+        "S8"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Fullscreen cover support not separately verified; tvOS contradiction in the page."
+    },
+    {
+      "claim_id": "C12",
+      "report_claim": "Liquid Glass Button and ToolbarSpacer should act as a concentric navigation layer, not decorate content",
+      "verdict": "uncertain",
+      "corrected_statement": "ToolbarSpacer and glassEffect are in Apple's June 2025 (iOS 26 cycle) updates. The 'strictly navigation layer, not decorating content' rule is design guidance not found in the API docs fetched. [uncertain]",
+      "source_ids": [
+        "S7",
+        "S10"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "HIG Materials / Liquid Glass guidance not fetched."
+    },
+    {
+      "claim_id": "C13",
+      "report_claim": "Report omits iOS 26 animation additions",
+      "verdict": "corrected",
+      "corrected_statement": "Apple docs: GlassEffectContainer and glassEffectID(_:in:) (morph Liquid Glass shapes between states with a shared Namespace) are iOS 26.0+; the @Animatable macro is documented with iOS 13.0+ availability but arrived in the June 2025 cycle (needs the matching Xcode); SensoryFeedback.press is iOS 26.0+.",
+      "source_ids": [
+        "S10",
+        "S11",
+        "S2",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Xcode version for @Animatable not stated by Apple page; no WWDC25 transcripts read."
+    },
+    {
+      "claim_id": "C14",
+      "report_claim": "Scope a smoother animation onto text/numbers inside a bouncy container",
+      "verdict": "uncertain",
+      "corrected_statement": "No Apple source found. WWDC23 10158 does not cover it. Practitioner pattern: put .animation(.smooth, value:) or a .transaction override directly on the Text, with .contentTransition(.numericText()) and .monospacedDigit(); Apple docs say content transitions only run inside an animation. Treat as practitioner. [uncertain]",
+      "source_ids": [
+        "S15",
+        "S24"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Not tested in a simulator."
+    },
+    {
+      "claim_id": "C15",
+      "report_claim": "iOS 26 / 27 beyond the report's range",
+      "verdict": "outdated-in-report",
+      "corrected_statement": "Report stops at iOS 26. Apple docs show an iOS 27 cycle (Xcode 27, WWDC26): NavigationTransition.crossFade is iOS 27.0+ (sheet fades in instead of sliding). An Apple engineer's forum reply also names AnyNavigationTransition for iOS 27. The WWDC26 SwiftUI guide lists no other animation, haptics or Reduce Motion items.",
+      "source_ids": [
+        "S12",
+        "S13",
+        "S14",
+        "S7"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "AnyNavigationTransition not checked on an Apple API page; guide may be incomplete vs full release notes. iOS 27 is a beta-cycle API as of this date and the shipping state was not confirmed."
+    },
+    {
+      "claim_id": "C16",
+      "report_claim": "Haptics table: .sensoryFeedback for semantic/outcome haptics; custom CHHapticEngine for continuous drag; verify hardware capability",
+      "verdict": "corrected",
+      "corrected_statement": "Core Haptics: transient events are brief taps, continuous events are sustained vibrations, with intensity and sharpness; check CHHapticEngine.capabilitiesForHardware().supportsHaptics (iOS 13+). Apple states some devices lack haptics, including iPad, iPod touch and Apple Vision Pro, so a rule must give a visual or audio fallback. Handle the engine's resetHandler and stoppedHandler. UIFeedbackGenerator (iOS 10+) is the UIKit option below iOS 17.",
+      "source_ids": [
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Report says HIG prose was inaccessible; HIG content retrieved here via JSON endpoint only."
+    },
+    {
+      "claim_id": "C17",
+      "report_claim": "UIFeedbackGenerator family and prepare()",
+      "verdict": "verified",
+      "corrected_statement": "UIFeedbackGenerator is iOS 10.0+ with Impact, Selection, Notification and Canvas subclasses; prepare() exists; init() is deprecated, use init(view:). The ~150 ms first-haptic lag claimed in Haptic_Feedback.json is not in Apple's page. [uncertain]",
+      "source_ids": [
+        "S19"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Latency number unverified."
+    },
+    {
+      "claim_id": "C18",
+      "report_claim": "HIG: use haptics consistently, complement visuals, let people turn them off, match animation intensity",
+      "verdict": "verified",
+      "corrected_statement": "HIG says: let people turn off or mute haptics and still enjoy the app; haptics complement visual and audio feedback; use system patterns per documented meaning; match haptic intensity and sharpness to the accompanying animation.",
+      "source_ids": [
+        "S16"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Quotes via summarising tool."
+    },
+    {
+      "claim_id": "C19",
+      "report_claim": "sensoryFeedback / haptics respect the System Haptics setting and accessibility settings",
+      "verdict": "uncertain",
+      "corrected_statement": "Apple pages fetched do not say whether app haptics (sensoryFeedback, UIFeedbackGenerator, Core Haptics) obey Settings > Sounds & Haptics > System Haptics. The existing Haptic_Feedback.json line 'automatically respects accessibility settings' is therefore unverified. Provide an in-app haptics toggle (HIG). [uncertain]",
+      "source_ids": [
+        "S16",
+        "S22",
+        "S1"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Needs a device test with System Haptics off, or an Apple doc/WWDC statement."
+    },
+    {
+      "claim_id": "C20",
+      "report_claim": "iOS reduced-motion detection is @Environment(\\.accessibilityReduceMotion); swap zoom/slide/spring for cross-fade",
+      "verdict": "corrected",
+      "corrected_statement": "accessibilityReduceMotion is iOS 13.0+. Apple's wording: avoid large animations, especially those that simulate the third dimension. Apple's Reduce Motion replaces zoom/slide with dissolve in system transitions. Replacing every spring with a cross-fade is a practitioner extension, not an Apple requirement; in SwiftUI the app must branch on the value itself.",
+      "source_ids": [
+        "S20",
+        "S21"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "'Live OS toggles update views' not verified."
+    },
+    {
+      "claim_id": "C21",
+      "report_claim": "Prefer Cross-Fade Transitions (not in report)",
+      "verdict": "uncertain",
+      "corrected_statement": "iOS 13 setting under Reduce Motion that can be enabled only when Reduce Motion is on (secondary source); UIAccessibility exposes it for apps. Apple's Reduce Motion support page does not mention it. [uncertain]",
+      "source_ids": [
+        "S23",
+        "S21"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Apple API page not reached; WWDC19 244 not read."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "SensoryFeedback (SwiftUI)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/sensoryfeedback.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026 (page copyright)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Type availability iOS 17.0; members success, warning, error, selection, impact, impact(weight:intensity:), impact(flexibility:intensity:), increase, decrease, start, stop, alignment, levelChange, pathComplete listed.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Per-member availability not shown; members assumed to share the type's iOS 17.0. No hardware or setting statement on the page."
+    },
+    {
+      "id": "S2",
+      "title": "SensoryFeedback.press(_:)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/sensoryfeedback/press(_:).json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "press (touch-down feedback) available from iOS 26.0.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. PressFeedback cases not listed."
+    },
+    {
+      "id": "S3",
+      "title": "PhaseAnimator",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/phaseanimator.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 17.0+ (visionOS 1.0); cycles through phases.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised."
+    },
+    {
+      "id": "S4",
+      "title": "KeyframeAnimator",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/keyframeanimator.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 17.0+; content closure runs every frame.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Does not state velocity-preservation behaviour."
+    },
+    {
+      "id": "S5",
+      "title": "withAnimation(_:completionCriteria:_:completion:)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/withanimation(_:completioncriteria:_:completion:).json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 17.0+; completion fires exactly once; runs immediately if no animation is created; default .logicallyComplete.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised."
+    },
+    {
+      "id": "S6",
+      "title": "Animation (SwiftUI)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/animation.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "smooth, snappy, bouncy and tunable (duration:extraBounce:) variants exist with the documented descriptions.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Page shows the Animation type baseline iOS 13.0 and no per-member version; the member page for smooth also showed iOS 13.0, which contradicts the iOS 17 introduction in S7, so presets' minimum version is not proven from this page."
+    },
+    {
+      "id": "S7",
+      "title": "SwiftUI updates (June 2023 to September 2026)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/updates/swiftui.md",
+      "publisher": "Apple",
+      "published_or_updated": "2026-09",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Groups withAnimation completion, PhaseAnimator, Keyframes, spring(duration:bounce:), visualEffect, scrollTransition, contentMargins, sensory feedback under the June 2023 (iOS 17 cycle) release; navigationTransition under June 2024; Animatable() macro, glassEffect, ToolbarSpacer under June 2025; NavigationTransition.crossFade under June 2026.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Headings are dates, not OS numbers; OS numbers come from the individual API pages."
+    },
+    {
+      "id": "S8",
+      "title": "navigationTransition(_:) and NavigationTransition.zoom(sourceID:in:)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/navigationtransition/zoom(sourceid:in:).json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "zoom is iOS 18.0+; source marked with matchedTransitionSource(id:in:); destination applies navigationTransition(.zoom); doc says not supported on tvOS; navigationTransition modifier works on NavigationStack and sheet content.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. The tvOS statement contradicts the listed tvOS 18.0 availability on the same page."
+    },
+    {
+      "id": "S9",
+      "title": "visualEffect(_:), scrollTransition(_:axis:transition:), contentMargins(_:_:for:)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/view/visualeffect(_:).json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "All three are iOS 17.0+ (visionOS 1.0). visualEffect gives a GeometryProxy; scrollTransition animates between phases as a view enters/leaves the scroll view's visible region; contentMargins sets margins per placement.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Three separate pages, summarised together under one id; the report's 'GPU-friendly, layout-free' wording is not in the visualEffect page."
+    },
+    {
+      "id": "S10",
+      "title": "GlassEffectContainer and glassEffectID(_:in:)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/glasseffectcontainer.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Both iOS 26.0+; the container combines Liquid Glass shapes and lets them morph; glassEffectID with a Namespace animates shapes between each other.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Example on glassEffectID page was written by the fetch tool, not Apple."
+    },
+    {
+      "id": "S11",
+      "title": "Animatable() macro",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/animatable().json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Synthesizes animatableData; page lists availability as iOS 13.0+; Apple's June 2025 SwiftUI updates list it.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised. Macro needs a newer Xcode (June 2025 cycle); the Xcode version is not stated on the page."
+    },
+    {
+      "id": "S12",
+      "title": "NavigationTransition.crossFade",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/navigationtransition/crossfade.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 27.0+ on all platforms; makes a sheet fade in instead of sliding up.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised."
+    },
+    {
+      "id": "S13",
+      "title": "Apple Developer Forums: SwiftUI navigation transition customization",
+      "url": "https://developer.apple.com/forums/thread/832759",
+      "publisher": "Apple (forum reply by an Apple Frameworks Engineer)",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "States iOS 27 adds crossfade API and AnyNavigationTransition (switch between zoom and automatic dynamically).",
+      "limitations": "Forum answer, not API documentation; AnyNavigationTransition page not checked."
+    },
+    {
+      "id": "S14",
+      "title": "What's new in SwiftUI (WWDC26 guide)",
+      "url": "https://developer.apple.com/wwdc26/guides/swiftui/",
+      "publisher": "Apple",
+      "published_or_updated": "2026-06",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 27 cycle exists (Xcode 27, session 269); guide covers toolbars, documents, presentation, performance; no animation, haptics or Reduce Motion items.",
+      "limitations": "Guide uses 'the 2027 releases' and Xcode 27, not 'iOS 27'; not a full release note."
+    },
+    {
+      "id": "S15",
+      "title": "Animate with springs (WWDC23 session 10158)",
+      "url": "https://developer.apple.com/videos/play/wwdc2023/10158/",
+      "publisher": "Apple",
+      "published_or_updated": "2023-06",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Springs are the default animation when calling withAnimation; built-in presets such as .snappy with duration/extraBounce.",
+      "limitations": "Page text fetched covers only .snappy by name; does not cover scoping a smoother animation onto text inside a bouncy container."
+    },
+    {
+      "id": "S16",
+      "title": "Playing haptics (HIG)",
+      "url": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/playing-haptics.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Let people turn off or mute haptics; haptics complement visual/audio feedback; use system patterns per documented meaning; custom haptics are transient or continuous with intensity/sharpness; match haptic to animation intensity.",
+      "limitations": "The rendered URLs /design/human-interface/playing-haptics and the report's /design/human-interface-guidelines/playing-haptics returned or were reached inconsistently (one 404); content came only via the JSON endpoint and a summarising tool. No mention of the System Haptics setting."
+    },
+    {
+      "id": "S17",
+      "title": "Preparing your app to play haptics (Core Haptics)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/corehaptics/preparing-your-app-to-play-haptics.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Some devices do not support haptics, including iPad, iPod touch and Apple Vision Pro; check CHHapticEngine.capabilitiesForHardware().supportsHaptics; resetHandler and stoppedHandler behaviour.",
+      "limitations": "Summarised; no iPhone model list, no System Haptics setting, no OS version table."
+    },
+    {
+      "id": "S18",
+      "title": "CHHapticDeviceCapability.supportsHaptics",
+      "url": "https://developer.apple.com/tutorials/data/documentation/corehaptics/chhapticdevicecapability/supportshaptics.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "supportsHaptics is iOS 13.0+.",
+      "limitations": "Code sample partly written by the fetch tool."
+    },
+    {
+      "id": "S19",
+      "title": "UIFeedbackGenerator",
+      "url": "https://developer.apple.com/tutorials/data/documentation/uikit/uifeedbackgenerator.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 10.0+; subclasses Impact, Selection, Notification, Canvas; prepare() exists; init() deprecated in favour of init(view:).",
+      "limitations": "Page text fetched has no hardware, Taptic Engine or latency discussion; the ~150 ms first-haptic lag in Haptic_Feedback.json is not on this page."
+    },
+    {
+      "id": "S20",
+      "title": "accessibilityReduceMotion (SwiftUI EnvironmentValues)",
+      "url": "https://developer.apple.com/tutorials/data/documentation/swiftui/environmentvalues/accessibilityreducemotion.json",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "iOS 13.0+; when true, 'UI should avoid large animations, especially those that simulate the third dimension'.",
+      "limitations": "Read via Apple's documentation JSON endpoint and a page-summarising fetch tool, not the rendered page; version tables are as summarised."
+    },
+    {
+      "id": "S21",
+      "title": "Reduce screen motion on your iPhone, iPad or iPod touch",
+      "url": "https://support.apple.com/en-in/111781",
+      "publisher": "Apple",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Reduce Motion: screen transitions and effects use the dissolve effect instead of zoom or slide; path Settings > Accessibility > Motion.",
+      "limitations": "Page text fetched does not mention Prefer Cross-Fade Transitions."
+    },
+    {
+      "id": "S22",
+      "title": "iPhone User Guide: change sounds and vibrations",
+      "url": "https://support.apple.com/guide/iphone/change-sounds-and-vibrations-iph07c867f28/14.0/ios",
+      "publisher": "Apple",
+      "published_or_updated": "2023-2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "System Haptics toggle is in Settings > Sounds & Haptics on supported models; when off, no vibrations for incoming calls and alerts.",
+      "limitations": "Seen only as a search-result snippet; it is about system alerts and does not say whether app haptics (UIFeedbackGenerator, Core Haptics, sensoryFeedback) obey it."
+    },
+    {
+      "id": "S23",
+      "title": "Prefer Cross-Fade Transitions coverage (9to5Mac and Apple Developer Forums bug thread)",
+      "url": "https://developer.apple.com/forums/thread/804413",
+      "publisher": "Apple Developer Forums / 9to5Mac",
+      "published_or_updated": "2019; 2025",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "Setting introduced in iOS 13, can be enabled only when Reduce Motion is on; UIAccessibility.prefersCrossFadeTransitions flag referenced in an iOS 26 bug report.",
+      "limitations": "Secondary and forum sources via search snippets only; the Apple API page for the flag returned 404 on the JSON path tried; WWDC19 session 244 not read."
+    },
+    {
+      "id": "S24",
+      "title": "Apple Developer Forums: numericText transition for normal SwiftUI View",
+      "url": "https://developer.apple.com/forums/thread/733047",
+      "publisher": "Apple Developer Forums (user answers)",
+      "published_or_updated": "2023",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "contentTransition only takes effect inside an animation; .monospacedDigit() and a per-Text .transaction override are suggested for jitter.",
+      "limitations": "Forum answers, not Apple guidance; thread was about numeric text, not bouncy containers."
+    }
+  ],
+  "skill_rule_effects": [
+    "When a SwiftUI screen needs tap-confirm, selection or outcome haptics and the minimum iOS is 17, ask for .sensoryFeedback(.success/.warning/.error/.selection/.impact, trigger:) tied to a state value (S1, iOS 17+); then check the code has no UIFeedbackGenerator call duplicating it and that the trigger value, not a view appear, fires it.",
+    "When the target includes iOS 16 or earlier, ask for UIImpactFeedbackGenerator / UISelectionFeedbackGenerator / UINotificationFeedbackGenerator (iOS 10+) behind an availability check instead of sensoryFeedback; then check the spec lists which iOS version uses which API.",
+    "When a spec asks for touch-down haptic feedback in SwiftUI, ask whether iOS 26 is the minimum: if yes use SensoryFeedback.press(_:) (iOS 26+); if not, ask for a UIKit generator fired from a gesture's onChanged first-touch; then check release/commit actions are not haptic-fired on touch-down.",
+    "When a spec asks for custom haptic patterns (continuous drag, rubber-band), ask for CHHapticEngine (iOS 13+) with a supportsHaptics check, resetHandler and stoppedHandler, and a visual or audio fallback when haptics are unsupported (iPad, iPod touch, Vision Pro); then check no feature depends on haptics alone.",
+    "When haptics are specified, ask for an in-app haptics on/off setting and one system pattern per documented meaning (success vs error), and ask for the haptic's intensity and sharpness to match the animation it accompanies (HIG); then check the same pattern is not reused for positive and negative outcomes.",
+    "When a spec states 'haptics respect System Haptics or accessibility settings', treat it as unproven: ask for a device test with Settings > Sounds & Haptics > System Haptics off; then check the result before the claim goes into a rule.",
+    "When a SwiftUI spec asks for multi-step choreography on iOS 17+, ask for PhaseAnimator (discrete steps, iOS 17+) or KeyframeAnimator (per-property tracks, iOS 17+) or withAnimation completion (iOS 17+); then check the minimum deployment target is 17.0 and the KeyframeAnimator content closure has no expensive work, since it runs every frame.",
+    "When a SwiftUI spec names .smooth, .snappy or .bouncy presets, ask for a minimum of iOS 17 and for duration/extraBounce values where the spec needs a tuned feel; then check the project builds on the stated minimum, because Apple's own availability tables disagree (iOS 13 vs iOS 17 cycle).",
+    "When a spec asks for a shared-element push or open-from-thumbnail transition and the minimum is iOS 18, ask for matchedTransitionSource(id:in:) on the source and navigationTransition(.zoom(sourceID:in:)) on the destination with the same Namespace; then check iOS 17 users get a fallback (default push) and the zoom is not specified for tvOS.",
+    "When a spec asks for scroll-linked effects on iOS 17+, ask for scrollTransition, visualEffect (geometry-aware effects) and contentMargins (peeking carousels); then check each is iOS 17.0+ and that nothing relies on iOS 18 scroll APIs.",
+    "When a spec asks for Liquid Glass morphing on iOS 26+, ask for a GlassEffectContainer around the glassEffect views, glassEffectID(_:in:) with a shared Namespace, and the state change inside withAnimation; then check an iOS 25-or-earlier fallback exists and the reduced-motion branch (see below).",
+    "When a spec asks for a custom animatable shape or property on a new project, ask for the @Animatable macro (documented in the June 2025 SwiftUI updates, Xcode of that cycle) or manual animatableData for older toolchains; then check the toolchain version.",
+    "When a spec asks for a sheet that fades in instead of sliding, ask for NavigationTransition.crossFade only if iOS 27 is the minimum (iOS 27.0+, beta-cycle as of 2026-12-08); otherwise ask for a custom presentation and check availability guards.",
+    "When a bouncy spring animates a container holding numbers or text, ask for a separate .animation or .transaction on the Text plus .contentTransition(.numericText()) and .monospacedDigit() (practitioner pattern, no Apple source); then check by simulator that digits do not jitter and mark the rule practitioner-sourced.",
+    "When any SwiftUI motion is specified, ask for @Environment(\\.accessibilityReduceMotion) (iOS 13+) and a branch that removes large, spatial, 3D-simulating animation in favour of opacity or an instant change; then check the screen with Reduce Motion on and Prefer Cross-Fade Transitions on and off, and do not claim Prefer Cross-Fade details beyond 'setting depends on Reduce Motion' until verified."
+  ],
+  "conflicts_with_kit": "Agrees: Haptic_Feedback.json on sensoryFeedback iOS 17+, UIFeedbackGenerator iOS 10+, CHHapticEngine with resetHandler/stoppedHandler. Conflicts: (1) Haptic_Feedback.json says sensoryFeedback 'automatically respects accessibility settings' and prepare() avoids a ~150 ms lag; Apple pages fetched support neither, so keep both as [uncertain]. (2) master-prompts/v2/02_emotional_spec.md section 5 maps intensity as 'heavy (notification success/warning/error)'; HIG says use system patterns per documented meaning and match intensity to the animation, so notification haptics are outcome types, not an intensity level; evidence favours the HIG wording. (3) Spec doctrine says 'Core Haptics: SwiftUI sensoryFeedback' as if one thing; they are separate APIs (sensoryFeedback is SwiftUI iOS 17, Core Haptics is iOS 13+ CHHapticEngine). (4) The spec's reduced-motion line uses prefers-reduced-motion (web); the iOS equivalent is accessibilityReduceMotion. (5) Spec says haptic redundancy is needed; HIG agrees. Not checked: research/ai-design-workflow/.",
+  "research_gaps": [
+    "HIG playing-haptics web page: the rendered URL path returned 404 for the form tried; content was obtained only via Apple's JSON data endpoint through a summarising fetch tool. Mark HIG quotes as indirectly read. [uncertain]",
+    "Per-case iOS versions inside SensoryFeedback and per-member versions of .smooth/.snappy/.bouncy are not shown by Apple pages (the preset pages show iOS 13.0, probably the type baseline). Settle by checking Xcode's availability annotations or WWDC23 10156/10158 transcripts.",
+    "Whether sensoryFeedback / UIFeedbackGenerator / Core Haptics obey the System Haptics setting: no Apple statement found. Settle with a device test or a WWDC/Core Haptics doc statement.",
+    "Prefer Cross-Fade Transitions: Apple API page for UIAccessibility.prefersCrossFadeTransitions returned 404 on the path tried; WWDC19 244 not read; only secondary sources. Settle by reading that session transcript.",
+    "KeyframeAnimator velocity-continuity claim and the text-inside-bouncy-container rule have no Apple source; need WWDC23 10157 transcript and a simulator test.",
+    "iOS 27: only NavigationTransition.crossFade is confirmed from an Apple API page; AnyNavigationTransition appears only in a forum reply. WWDC26 session 269 transcript and full iOS 27 release notes not read; anything else iOS 27 adds for animation is unknown.",
+    "@Animatable macro Xcode/OS minimum: page says iOS 13.0 availability; the required Xcode version was not confirmed.",
+    "HIG Liquid Glass / Materials guidance behind the report's 'concentric navigation layer' rule was not fetched.",
+    "Android, Reanimated and web haptics rows of the report were out of scope for this item."
+  ],
+  "uncertain": [
+    "claims_checked",
+    "research_gaps"
+  ]
+}

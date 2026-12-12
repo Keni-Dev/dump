@@ -1,0 +1,62 @@
+topic: Growth and marketing for a solo app builder - verification of rule-forming claims (reports 07, 08a, 08b, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/07-indie-growth.md, 08a-marketing-skillset.md and
+  08b-marketing-skillset-audit.md (08b audits 08a) that would change a rule in the library: store listing and search,
+  paid ads basics, communities and launches, creators and disclosure, case studies, platform rules, measurement.
+  Decide: new routing skill, upgrade of master-prompts/launch/ files, or keep as is.
+freshness: "Sources current to 2026-12-11. Vendor benchmarks and survivor stories never become targets or promises."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android), websites. Solo builder, small budget, paid ads in scope."
+prior_work: >
+  Do not redo: research/onboarding-paywalls/results/ (US auto-renewal law, EU/UK subscription law, billing recovery;
+  checked 2026-12-07) and research/ux-retention/results/ (RevenueCat/Adapty retention benchmarks, checked 2026-12-08).
+  Reuse them by name if a claim overlaps.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Store listing and search (ASO)
+    priority: 1
+    description: >
+      Report claims: Apple Custom Product Pages cap 35 vs 70 and organic keyword assignment (Oct 2025); App Store metadata
+      limits (name 30, subtitle 30, keyword field 100 bytes, description not indexed); screenshot-caption OCR indexing
+      (Appfigures Jun 2025 vs ConsultMyApp 64-phrase test vs Apple WWDC25); Product Page Optimization limits (3 treatments,
+      90 days); Google Play custom store listings (up to 50) and the 2-3% keyword density idea; AppTweak 2025 conversion
+      8.56% vs ~25% (denominators); rating floor 4.0 / 4.6 for featuring; Apple review prompt API (requestReview(in:),
+      3 per 365 days, SKStoreReviewController deprecated) and Apple/Google bans on review gating and incentivized reviews.
+  - name: Paid ads basics (Apple Ads, Meta, TikTok)
+    priority: 1
+    description: >
+      Report claims: Apple Search Ads renamed Apple Ads April 2025; second ad slot on search results (date 3 March vs
+      25 March 2026); Maximize Conversions replacing CPA cap (Feb 2026); AdServices returns attribution false for
+      age/gender-targeted campaigns from 2026-09-01; "65% of App Store downloads follow a search" and "78% of search volume
+      from users with Personalized Ads off"; AppTweak Apple Ads CPI/CPT medians; Meta attribution window removals (Jan 2026);
+      Meta Value Rules; Meta CAPI dedup (event_id); TikTok Spark Ads authorization codes (30/60/365 days) and the claim
+      "69% more conversions, 30-40% lower CPA" used in the launch kit; Meta Advantage+ concept counts (6-10 vs 15-25);
+      Adapty/FunnelFox/Meta cost-per-payer and ROAS figures (vendor).
+  - name: Communities, launches, creators and disclosure law
+    priority: 1
+    description: >
+      Report claims: Product Hunt mechanics (launch time 12:01 AM Pacific, vote counts hidden first hours, homepage top
+      20, nofollow links, 90% traffic decay, 1-3% conversion, hunters de-weighted); Hacker News Show HN rules; Reddit
+      self-promotion limits; GummySearch shutdown date; TikTok official view of "200-view jail" and account warm-up;
+      creator pay (Collabstr averages, $150-350 per UGC video, 1-2 CPM retainers); FTC Endorsement Guides and the 2024
+      fake-review rule (penalties, what counts as disclosure); Instagram paid partnership label and TikTok branded-content
+      toggle; EU AI Act Article 50 date and fine (AI-generated people in ads).
+  - name: Named indie case studies and enforcement figures
+    priority: 1
+    description: >
+      Every revenue figure in named cases: Cal AI ($40M ARR vs $60M/yr, 200+ creators, MyFitnessPal exit Mar 2026, App
+      Store 5.4 removal Apr 2026), Pushscroll $30K/mo, Marc Lou ShipFast $6K in 48h and Maker of the Year, Pieter Levels
+      Photo AI $132K MRR, Adam Lyttle $1.19M and "June 2025 ASO nerf", Mau Baron INR 17 lakh/mo, Halo AI $300K MRR in 45
+      days, JenniAI, StudyFetch. Also Apple's 2025 fraud report: 193,000 accounts terminated, 2,093,244 rejected
+      submissions, $2.2B fraud stopped. Find the founder's own post or the company's own statement for each.
+  - name: Store and platform rules, fees, measurement and email
+    priority: 1
+    description: >
+      Report claims: Google Play closed test 12 testers for 14 days for personal accounts after 2023-11-13; Google Play
+      fee change 2026-06-30 (10% service plus 5% billing); Apple Small Business 15%; Epic v Apple external-link status and
+      Ninth Circuit Dec 2025; Apple Retention Messaging "launched 2026-11-04"; Apple guideline on TestFlight links in paid
+      ads; Apple review times "7-30 days in Mar 2026"; Firebase Dynamic Links shutdown 2025-08-25; CAN-SPAM and consent
+      basics for waitlist and launch email; Google Play wake-lock vitals enforcement 2026-03-01.

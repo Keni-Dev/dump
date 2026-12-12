@@ -1,0 +1,68 @@
+{
+ "report_claims": "Section 'Legibility': (1) MIT AgeLab / NN/g glanceable fonts: lowercase 26% slower, condensed 11.2% slower; (2) Wallace et al. TOCHI 2022: font choice changes reading speed per person, preference does not predict speed (35% fastest vs slowest); (3) Cooreman & Beier on x-height.",
+ "verdict": [
+  {
+   "claim": "Lowercase took 26% more time than uppercase",
+   "status": "corrected",
+   "correction": "Numbers match NN/g, but scope is narrower: lexical-decision task on isolated pseudowords in all-lowercase vs all-uppercase, Frutiger only, 3mm vs 4mm sizes. Lowercase hurt more at the small size (case x size interaction). It does not show that mixed-case sentences are slower or that UI text should be uppercase; the authors note mixed-case and sentence context were untested."
+  },
+  {
+   "claim": "Condensed took 11.2% more time than regular",
+   "status": "verified",
+   "correction": "Matches NN/g (p<0.01). Same lab-task limits apply; one typeface (Frutiger)."
+  },
+  {
+   "claim": "Source is MIT AgeLab 2017 'glanceable fonts' study",
+   "status": "corrected",
+   "correction": "NN/g cites the 2017 study 'The Cost of Cool' (Sawyer, Dobres, Chahine, Reimer, HFES 2017). The Ergonomics paper is a different study: 'The great typography bake-off: comparing legibility at-a-glance' (Ergonomics 63(4), 391-398, 2020), which compared eight sans-serif typefaces. I could not open the original 2017 paper, so the 26%/11.2% figures are verified via NN/g only."
+  },
+  {
+   "claim": "Wallace et al. 2022 TOCHI: 35% fastest vs slowest font, preference does not predict speed",
+   "status": "verified",
+   "correction": "Paper (first author Shaun Wallace, with Sawyer, Dobres, Huang et al.) says WPM rose 35% comparing each participant's fastest and slowest fonts, no effect on comprehension; 'preference does not predict speed even when font size is controlled'. Main study: 500 MTurk recruits, 352 retained (ages 18-71, mean 33); an earlier study had 61. The 35% is a best-vs-worst gap per person, not the gain from picking a 'good' font."
+  },
+  {
+   "claim": "Cooreman & Beier 2024: x-height matters for legibility",
+   "status": "corrected",
+   "correction": "2024 SSSR conference presentation (listing on Elsevier Pure), 'A Theory of Visual Attention Based Assessment of Font Style: How important is x-height for font legibility?': three experiments, n=26, n=12, n=12, whole-report brief-exposure letter task; larger x-height fraction improved letter recognition and processing speed; longer ascenders/descenders helped only about half the letters. Not a reading-speed study of running text; a separate 2025 poster found x-height alone not significant (p=.134) for reading speed. Small samples. Only seen via search summaries."
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://www.nngroup.com/articles/glanceable-fonts/",
+   "title": "Glanceable Fonts",
+   "publisher": "Nielsen Norman Group",
+   "date_checked": "2026-12-07",
+   "supports": "26% (lowercase) and 11.2% (condensed) more time; task, sizes, Frutiger, limits; no sample size given."
+  },
+  {
+   "url": "https://jeffhuang.com/papers/Readability_TOCHI22.pdf",
+   "title": "Towards Individuated Reading Experiences: Different Fonts Increase Reading Speed for Different Individuals",
+   "publisher": "ACM TOCHI 29(4), Article 38, 2022 (author PDF)",
+   "date_checked": "2026-12-07",
+   "supports": "35% fastest vs slowest; 352 retained of 500 MTurk participants; preference does not predict speed."
+  },
+  {
+   "url": "https://agelab.mit.edu/transportation-and-livable-communities/projects/glance-based-legibility",
+   "title": "Glance-Based Legibility",
+   "publisher": "MIT AgeLab (via search result)",
+   "date_checked": "2026-12-07",
+   "supports": "Lists Sawyer, Dobres, Chahine, Reimer (2020) Ergonomics bake-off paper. Opened only as a search result."
+  },
+  {
+   "url": "https://readabilitymatters.org/?p=57664",
+   "title": "A Theory of Visual Attention Based Assessment of Font Style: x-height",
+   "publisher": "Readability Matters (via search result)",
+   "date_checked": "2026-12-07",
+   "supports": "n=26/12/12, whole-report paradigm, x-height and ascender findings. Opened only as a search result."
+  }
+ ],
+ "limits": "Original 2017 and 2020 papers not opened; NN/g is a secondary summary and gives no sample size. All findings are Latin script, adult, short-exposure or crowdsourced online tasks, not long reading or small phone UI in the wild. Wallace used fonts at perceptually normalised size; results do not rank fonts for a brand. Cooreman & Beier is conference-level with tiny samples.",
+ "skill_rule": "When choosing a font for short glanceable UI text (labels, captions under about 14px, dashboards), do prefer regular-width faces with a generous x-height and avoid all-lowercase or condensed settings at the smallest sizes, then check the result by viewing real strings at the smallest shipped size on device. When asked to justify a font by 'the research', do not cite a percentage as a general rule and do not claim a font is fastest for everyone, then check that the claim names its task and context.",
+ "platform_scope": "Same logic for SwiftUI, RN/Expo and web, but evidence is from lab glance tasks on Latin text; do not extend to long-form reading, other scripts, or to ranking specific brand fonts. Dynamic Type/user font scaling is the practical way to support per-person differences.",
+ "existing_library_conflict": "Confirms the spirit of 02_emotional_spec.md's 'compensate for size' caption rule (letter-spacing +1%) only loosely; no direct study. Does not contradict visual-craft.md's 11px review floor, but note this research does not set any px threshold. 02_emotional_spec.md caption tier uses 12px/11px with weight 500, consistent with caution at small sizes.",
+ "uncertain": [
+  "verdict",
+  "limits"
+ ]
+}

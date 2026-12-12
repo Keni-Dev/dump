@@ -1,0 +1,106 @@
+{
+ "item_name": "Words per second, captions and store-video rules",
+ "decision_supported": "Which pacing numbers and store-video constraints to put in the app-story script skill as binding rules versus craft defaults.",
+ "claims": [
+  {
+   "claim": "Apple previews may contain only video screen captures of the app: no hands tapping, no over-the-shoulder shots, no live action.",
+   "verdict": "verified",
+   "correct_statement": "Guideline 2.3.4: previews 'may only use video screen captures of the app itself' (stickers and iMessage extensions may show Messages). Apple's previews page: footage captured on device; 'Don't film people interacting with a device, such as an over-the-shoulder angle or fingers tapping the screen.' Narration and video or text overlays are allowed ('You can add narration and video or textual overlays'). Audio is advice (muted by default, voiceover optional), not a rule.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "platform documentation (binding rule)",
+   "published": "current page, checked 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Binding platform rule (App Review). Apple's 'live action' wording is the report's paraphrase; the rule is screen capture only. Page text is revised often."
+  },
+  {
+   "claim": "Apple previews: 15-30 seconds, up to three per device size and language, default poster frame at 5 seconds.",
+   "verdict": "verified",
+   "correct_statement": "App Store Connect specifications: minimum 15 s, maximum 30 s; up to three previews per supported device size and language; 'Default poster frame setting: 5 Seconds'; you can choose the poster frame. Apple's marketing page adds: if autoplay is off, the poster frame shows; changing the poster frame on an approved preview needs a new preview submission. Sizes, codec and file size are out of scope (specs exist; report figures not checked here).",
+   "source_url": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications",
+   "source_type": "platform documentation (binding rule)",
+   "published": "current page, checked 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Binding platform rule. The marketing page itself gives only 'up to 30 seconds' and does not state the 5 s default; the 5 s is on the specifications page."
+  },
+  {
+   "claim": "Apple previews must not show dates or prices or regional info, and must disclose paid features, subscriptions and login.",
+   "verdict": "verified",
+   "correct_statement": "Apple previews page: 'Avoid any seasonal or timely references that will age your video, such as new for spring or dates' (advice wording, 'avoid'); 'Don't include specific prices, as pricing and currencies vary across regions.' Disclosure: 'If you display features that are only available through in-app purchase, or if your app uses a subscription model or requires login, you must disclose this. Disclaimer copy can be included within the footage or in the end frame.' Guideline 2.3.2 requires previews to indicate clearly whether featured items or subscriptions need extra purchases; 2.3.7 says previews should not include prices. Brands, music and trademarks need licensing; there is no explicit 'no competitor logos' line, only the licensing rule.",
+   "source_url": "https://developer.apple.com/app-store/app-previews/",
+   "source_type": "platform documentation (binding rule)",
+   "published": "current page, checked 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Mixed: prices and disclosure are binding ('don't', 'must'); dates are 'avoid'. The report's 'no competitor logos' is a licensing inference, not a stated rule. 2.3.7 text read from the guidelines page (first 100k characters)."
+  },
+  {
+   "claim": "Google Play preview video: YouTube URL, 30 seconds, autoplays muted, ads disabled.",
+   "verdict": "corrected",
+   "correct_statement": "Play Console Help: one preview video via a YouTube URL (video, not playlist or channel; no timecode parameters); set to public or unlisted, not age-restricted, embeddable; ads/monetization must be off. No maximum length is stated; only the first 30 seconds can autoplay inline, with audio muted, depending on device, settings and network. So '30 seconds' is the autoplay window, not a length limit.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "platform documentation (binding rule)",
+   "published": "current page, checked 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Binding platform rules, except the 30 s autoplay, which is platform behaviour that varies. Page summarised through a fetch tool, not read in full."
+  },
+  {
+   "claim": "Netflix English reading-speed ceiling is 20 characters per second, 17 for small mobile screens.",
+   "verdict": "corrected",
+   "correct_statement": "Netflix English Timed Text Style Guide: adult programs up to 20 characters per second; children's programs up to 17 characters per second; 42 characters per line, two lines maximum. The 17 is for children's content, not small mobile screens. The guide covers US English subtitles for Netflix titles; applying it to short phone videos is the report's extrapolation (reasonable craft default, not a rule).",
+   "source_url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+   "source_type": "platform documentation (binding only for Netflix deliveries)",
+   "published": "current page, checked 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Binding for Netflix subtitle delivery only. For app videos it is craft advice by analogy. Page read via a fetch tool summary. Section numbers I.14 and II.17 as reported by the tool."
+  },
+  {
+   "claim": "Natural narration runs 2.2-2.5 words per second (132-150 wpm).",
+   "verdict": "corrected",
+   "correct_statement": "Primary research does not support 132-150 wpm as 'natural' speech. Yuan, Liberman and Cieri (Interspeech 2006), English Switchboard (2,438 phone conversations): overall 196 wpm counting both speakers over elapsed time (individual conversations 111-291); topic-dependent English averages 152-170 wpm (2.5-2.8 wps). Conversational speech is faster than the report's range. 132-150 wpm is slower than measured conversation and is better described as a deliberately paced, pause-friendly narration target (craft). Audiobook narration is commonly quoted near 150-155 wpm (ACX says about 9,300 words per hour) but I could not open that ACX page, so that figure is unverified here.",
+   "source_url": "https://www.ldc.upenn.edu/sites/default/files/interspeech2006-towards-integrated-understanding.pdf",
+   "source_type": "peer-reviewed conference paper (corpus analysis)",
+   "published": "2006",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation / descriptive corpus measurement of casual phone talk between strangers, US English; not narration, not product video. Arithmetic 132-150 wpm = 2.2-2.5 wps is correct. Tauroza and Allison 1990 (British English radio and conversation) was not opened."
+  },
+  {
+   "claim": "Kinetic title cards should run about 2.0 words per second (hard ceiling 3.0) with at most 6 words per card.",
+   "verdict": "uncertain",
+   "correct_statement": "No primary source found or opened for 2.0 wps, 3.0 wps ceiling or 6 words per card. Only related anchor: Netflix 20 cps (adults), which is roughly 3-4 words per second depending on word length (my arithmetic, not Netflix's). Treat the figures as a house rule of thumb to test.",
+   "source_url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide",
+   "source_type": "none found",
+   "published": "n/a",
+   "date_checked": "2026-12-11",
+   "limits": "Craft advice, unsourced. Not a platform rule."
+  },
+  {
+   "claim": "Kabam achieved a 66% install conversion lift from the poster frame.",
+   "verdict": "corrected",
+   "correct_statement": "The source is a StoreMaven vendor slide deck (presenter Gad Maor, CEO of StoreMaven), 'How Kabam lifted app conversion by 66% for Marvel Contest of Champions': the winning variation 'created a 66% lift in app install conversion'; separately 'just by changing the poster frame' gave a lift of 63% in instant install over control. The deck does not map the 66 and 63 to variants clearly, names no store, date or sample size (file timestamp suggests about August 2016). Variants: Gameplay, Game Artifact, Brand Logo. No Apple or Kabam source found.",
+   "source_url": "https://www.slideshare.net/slideshow/app-store-optimization-case-study-by-storemaven-lift-conversions-by-66/64577725",
+   "source_type": "vendor case study (slide deck)",
+   "published": "about 2016 (inferred)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim / case study, one game, unknown sample, store and test design not stated. Orientation only; do not present as a general poster-frame effect."
+  },
+  {
+   "claim": "Wistia: videos under 1 minute convert at about 2%, 1-5 minutes at 3-5%.",
+   "verdict": "uncertain",
+   "correct_statement": "Not found in Wistia's own material. Wistia 2026 State of Video Report (published 2026-04-22; 13M+ videos, 79M hours): engagement (share watched) rises as videos get shorter; Wistia's blog cites 52% average engagement for videos under a minute. Its conversion data is click-through on interactive elements (for example lead forms in 5-30 minute videos), not conversion by length band. No 2% or 3-5% figure found. Engagement is not conversion.",
+   "source_url": "https://wistia.com/state-of-video",
+   "source_type": "vendor report (own platform data)",
+   "published": "2026-04-22",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor benchmark, orientation only. Chart values were not available as text, so a figure inside a chart image cannot be ruled out; the stated bands were not found in text."
+  }
+ ],
+ "contradictions": [
+  "Report says 132-150 wpm is natural speech; measured English conversation is about 152-196 wpm (Yuan et al. 2006).",
+  "Report says 17 cps is for small mobile screens; Netflix says 17 cps is for children's programs.",
+  "Report says Google Play is 30 seconds; Google sets no length limit, only a 30 s muted autoplay window.",
+  "Report credits the 66% lift to the poster frame; the deck gives 63% to the poster-frame change and 66% to the winning variation, unclear mapping."
+ ],
+ "practical_effect": "Binding (Apple): screen capture only of the app (narration and text overlays allowed), 15-30 s, up to 3 per size and language, default poster frame at 5 s so choose one; no prices; avoid dates; disclose in-app purchases, subscriptions and login in footage or end frame; previews autoplay muted. Binding (Google Play): YouTube URL, public or unlisted, ads off, not age-restricted; only first 30 s autoplays muted. Craft only: 2.2-2.5 wps for narration (a slow, safe target; real speech is faster), 2.0 wps and 6 words per card (unsourced), Netflix 20 cps as an analogy for text reading speed, Kabam and Wistia numbers (orientation only).",
+ "skill_section_affected": "Pacing and word-budget table; App Store and Google Play preview format; compliance checklist; caption timing guidance.",
+ "gaps": "Sizes and codecs not checked by design. ACX audiobook narration page not opened. Tauroza and Allison 1990 not opened. No primary study on reading speed of on-screen text in short mobile video. Product Hunt gallery rules not in my claim list. Apple 2.3.x read only partly via a fetch tool summary.",
+ "uncertain": []
+}

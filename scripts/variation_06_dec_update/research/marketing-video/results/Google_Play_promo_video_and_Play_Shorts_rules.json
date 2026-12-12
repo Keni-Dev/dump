@@ -1,0 +1,190 @@
+{
+ "item_name": "Google Play promo video and Play Shorts rules",
+ "decision_supported": "Which Google Play video to make (YouTube promo video vs Play Shorts), its exact specs, and the upload and compliance checks in the marketing-video skill.",
+ "claims": [
+  {
+   "claim": "Promo video is a YouTube URL only; must be public or unlisted, never private",
+   "verdict": "verified",
+   "correct_statement": "One YouTube video URL in the preview video field; public or unlisted; do not set private. Must be a single video URL, not a playlist or channel, with no extra parameters such as timecodes.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Promo video: YouTube ads/monetisation must be off",
+   "verdict": "verified",
+   "correct_statement": "Ads must be disabled for the video to show on Google Play; turn off monetisation or use another video. Copyrighted content may still block even with monetisation off.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Promo video must not be age-restricted",
+   "verdict": "verified",
+   "correct_statement": "Do not use an age-restricted video. Video must also be embeddable on Google Play.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Promo video: landscape 16:9 recommended",
+   "verdict": "corrected",
+   "correct_statement": "Page says landscape or portrait are both supported; choose what fits the app and avoid black bars on a portrait video. 16:9 is not mandated or specifically recommended.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": "Report's 'matches Feature Graphic frame' rationale not on this page."
+  },
+  {
+   "claim": "Promo video length: no hard cap, 30s-2m recommended, core app in first 3-5s",
+   "verdict": "corrected",
+   "correct_statement": "Page gives no minimum or maximum length. It says keep videos short because only the first 30 seconds autoplays (muted, device dependent). It advises showing the real app early, ideally within 10 seconds, and 80%+ representative footage. The '2m' and '3-5s' figures are not from this page.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Promo video: Shorts URLs are not accepted",
+   "verdict": "uncertain",
+   "correct_statement": "Page says single video URL, not a playlist or channel URL. It does not mention Shorts URLs either way.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": "Not testable without Play Console access."
+  },
+  {
+   "claim": "Promo video plays over the Feature Graphic when tapped",
+   "verdict": "uncertain",
+   "correct_statement": "Not stated on this page; page only mentions inline autoplay (muted, up to 30s) depending on device and surface.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Page 18611720 is the Play Shorts page and 'Play Shorts' is an official name",
+   "verdict": "verified",
+   "correct_statement": "Page exists, titled 'Developer Guide: Getting Started with Google Play Shorts'. Play Console path is Store presence > Play Shorts.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: 9:16 mandatory; 1080x1920 recommended, 720x1280 minimum",
+   "verdict": "verified",
+   "correct_statement": "9:16 vertical portrait mandatory, landscape not allowed; 720x1280 minimum, 1080x1920 recommended.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: 10-60s allowed, 15-45s recommended, ~30s ideal, hook in first 3-5s",
+   "verdict": "verified",
+   "correct_statement": "Matches the page.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: MP4/MPG/MOV, max 1 GB, ASCII-only filename, direct upload",
+   "verdict": "verified",
+   "correct_statement": "Formats MP4, MPG, MOV; max 1 GB per file; ASCII-only filenames confirmed. 'Direct upload' is implied by file specs, not separately worded.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: en-US required at launch",
+   "verdict": "verified",
+   "correct_statement": "en-US locale required; English is the only language supported at launch; more languages recommended. Report's wording 'audio/subtitle specification' is looser than the page.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: more than 3 flashes per second disqualified",
+   "verdict": "verified",
+   "correct_statement": "Sequences exceeding 3 flashes per second are disqualified.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts safe zones: 15% / 20% / 10% (top/bottom/sides), 1080x1920 = 288/384/108/108 px",
+   "verdict": "verified",
+   "correct_statement": "Page: top 15%, bottom 20%, sides 10% each. Pixel conversion is arithmetic and correct (288, 384, 108, 108).",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": "Page links to a separate diagram, not read."
+  },
+  {
+   "claim": "Play Shorts: no third-party watermarks; no #Ad overlays; no #1 claims; Android-first (no Apple/iOS)",
+   "verdict": "verified",
+   "correct_statement": "Third-party watermarks prohibited; also no creator-platform logos, handles, sponsorship overlays like #Ad, store ranking claims, award badges, competitor devices, Apple branding, iOS features.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: no AI-generated visuals ('waxy/hallucinated AI' banned)",
+   "verdict": "corrected",
+   "correct_statement": "No blanket ban on AI visuals. Low-quality synthetic content with artifacts, unnatural motion or mismatched narration is disqualifying.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  },
+  {
+   "claim": "Play Shorts: homepage-restricted verticals are crypto trading, payday loans, compensated dating, real-money gambling",
+   "verdict": "verified",
+   "correct_statement": "Listed as excluded/restricted for homepage featuring, together with shocking imagery, real-world tragedies, disasters, military conflicts, elections. Hard-prohibited categories (hate, child endangerment, graphic violence etc.) are separate.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/18611720",
+   "source_type": "official platform help page (Google Play Console Help)",
+   "published": "no date shown on page (copyright 2026 Google)",
+   "date_checked": "2026-12-11",
+   "limits": ""
+  }
+ ],
+ "contradictions": [
+  "Report says Play promo video should be landscape 16:9 and 30s-2m. Google page allows landscape or portrait, gives no length range, only first 30s autoplays.",
+  "Report says Play Shorts bans AI visuals. Google bans only low-quality synthetic content.",
+  "Library 06_appstore_assets.md line ~42 says 'YouTube link only' for Google video: consistent with Google, but the library has no Play Shorts section, so Shorts rules are new."
+ ],
+ "practical_effect": "Promo video: one public/unlisted, embeddable, non-age-restricted YouTube watch URL, ads off, landscape or portrait with no black bars, make the first 10s show real app and treat 30s as the autoplay window. Play Shorts is a separate 9:16 upload (720x1280 min, 1080x1920 rec, 10-60s, <=1 GB, ASCII name, en-US, <=3 flashes/s, keep text out of top 15%/bottom 20%/sides 10%, no watermarks or iOS cues).",
+ "skill_section_affected": "Track B Google Play promo video and Play Shorts table; safe-zone table row for Play Shorts; compliance checklist step 4.",
+ "gaps": [
+  "No update date shown on either page; pages may change.",
+  "Safe-zone diagram not read.",
+  "Shorts URL handling for promo video not stated.",
+  "Play Console upload UI not inspected (no access)."
+ ],
+ "uncertain": []
+}

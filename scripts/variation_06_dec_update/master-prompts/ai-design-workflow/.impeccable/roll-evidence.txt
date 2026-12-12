@@ -1,0 +1,20 @@
+Recorded tool-output excerpt from the completed direction seed call.
+Command executed in this artifact folder:
+rtk proxy /Users/keni/.agents/skills/impeccable/scripts/impeccable concept-seed --scope direction --mode read --from c0bea66e --candidate-count 7
+
+The initial sandboxed call returned degraded; the authorized network retry
+returned the following lines. This file is an excerpt, not the complete output.
+
+DIRECTION CONCEPT SEED (key: c0bea66e; mode: read; source: api; approved pool: c3b204a1eed6; 306/564 human-approved; rerun with --scope direction --mode read --from c0bea66e --candidate-count 7 to reproduce this roll against this catalog revision)
+ASSIGNED INDEX: 4
+ASSIGNED INDEX (restated for truncated readers): 4. Build candidate
+4 of your own grounded list; seed key c0bea66e.
+
+The local layout page was then served at http://127.0.0.1:60959/ with
+QUESTION KEY: 9357be9f. The root agent selected the assigned option under
+the user's delegated presentation decision. The completed wait returned:
+
+ANSWER: {"optionId":"assigned","steer":"","comp":".impeccable/mocks/decision/assigned.webp","buildPath":"code","buildPathFlipped":false}
+BUILD PATH: code (the round’s recorded default). Code-led: no comp is owed; a comp that already rendered rides at the finish review as the critique reference, and the ambition lives in the direction contract.
+
+No comp file was created. The comp path in the answer was an unused reserve.

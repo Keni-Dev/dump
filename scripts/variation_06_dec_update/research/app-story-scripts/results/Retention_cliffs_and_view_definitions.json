@@ -1,0 +1,106 @@
+{
+ "item_name": "Retention cliffs and view definitions",
+ "decision_supported": "Which view definitions and retention numbers the app-story script skill may cite, and how strongly (orientation only vs established).",
+ "claims": [
+  {
+   "claim": "TikTok counts a view at 2 seconds; Meta counts a 3-second video play; hook rate is views divided by impressions.",
+   "verdict": "corrected",
+   "correct_statement": "TikTok Ads Manager help: '2-second video views' = 'Number of times your video starts playing for at least 2 seconds in an impression session'; replays excluded; a swipe-away and return counts as a new impression session. TikTok's help page gives no formula and names no denominator for it (only the focused-view 6-second rate names one: paid focused-view impressions). The 2-second view is a TikTok Ads Manager metric; Meta has its own '2-second continuous video plays' metric too. Meta's help pages list '3-second video plays' with the unique-seconds-watched method (rewatching the same seconds does not add time); my fetch of those Meta pages returned titles only, so Meta's exact wording is from a search result, not an opened page. The hook-rate formula (3-second plays / impressions) is Billo's own definition, not a Meta metric; Pear Growth defines TikTok hook rate as 2-second views / impressions.",
+   "source_url": "https://ads.tiktok.com/help/article/video-play?lang=en",
+   "source_type": "platform documentation",
+   "published": "undated help page",
+   "date_checked": "2026-12-11",
+   "limits": "TikTok wording opened and verified. Meta wording (https://en-gb.facebook.com/business/help/743427195703387, https://en-gb.facebook.com/business/help/1868286323447328) not fully opened; treat the Meta threshold wording as uncertain until read in a browser. Hook rate and hold rate are vendor-defined ratios, not platform metrics. 2s and 3s rates are not comparable across platforms."
+  },
+  {
+   "claim": "Xyla (2026): agency sample of 1,393 UK TikTok Shop ads; median video kept 31% of impressions past 2s and 10.4% past 6s; two cliffs at 2-3s and 6-8s.",
+   "verdict": "corrected",
+   "correct_statement": "The sample is Pear Growth's own data: 1,393 GMV Max videos (each at least 1,000 impressions) from three UK TikTok Shop ad accounts Pear Growth manages, 17 July to 14 October 2026. The 'middle video' kept 31% past 2s, 10.4% past 6s, 4.8% at halfway, 1.8% at the end. Xyla repeats the figures and credits Pear Growth. Neither page uses the word 'cliff'; Pear Growth shows a smooth falling curve. '3-8s Bridge Cliff', '2-3s and 6-8s cliffs' and 'about two-thirds of hooked viewers left before second 7' are the report's own reading (31% to 10.4% is a drop of about two-thirds, but it spans 4 seconds and the denominator is impressions, not viewers who stayed).",
+   "source_url": "https://www.peargrowth.com/blog/tiktok-shop-video-hooks-hook-rate",
+   "source_type": "vendor/agency report",
+   "published": "2026-10",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim, one agency's paid GMV Max traffic, no control group; page itself says product, creator and offer vary. Not Xyla's data. No primary source found that shows cliffs at 2-3s and 6-8s; these are an interpretation. Orientation only."
+  },
+  {
+   "claim": "Billo: 25.44% average 3-second hook rate across 88,329 Meta sales-objective video ads in H1 2026 (up from 24.42%); dropping below about 20-25% means an invisible opener.",
+   "verdict": "corrected",
+   "correct_statement": "Billo's page says: 88,329 sales-objective video ads on Meta, 1 Jan to 30 Jun 2026, cross-industry average hook rate 25.44% (24.42% in H2 2025); hook rate = '3-second video plays divided by impressions'. That part is verified. The page states no 20-25% 'invisible opener' threshold; it says to use 25.4% as a baseline. The threshold is not Billo's published rule on that page and I did not find it in Benly either. The report's hold-rate target (25%+) and the Jetfuel 22% figure were not checked.",
+   "source_url": "https://billo.app/creative-insider/data-insights/hook-rate-benchmarks-h1-2026/",
+   "source_type": "vendor report",
+   "published": "2026-H1 data",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim from a creator-ad marketplace; Billo does not say who analyzed the data or how ads were selected. Correlation/benchmark only. The 20-25% threshold should be treated as an aggregator's rule of thumb, not a platform or vendor standard."
+  },
+  {
+   "claim": "Benly 2026 benchmark (>12,000 ads): hook-rate medians 28% Meta, 26% Facebook Feed, 33% TikTok (measured at 2 seconds); top decile 45% Meta, 55% TikTok; hook rates fell 8-12% over two years.",
+   "verdict": "corrected",
+   "correct_statement": "Benly's page: 12,347 video and static ads from 842 ad accounts, January to March 2026, platform metrics pulled from reporting APIs. Medians: Meta all placements 28% (top 10% 45%), Facebook Feed 26% (top 10% 43%), TikTok 33% (top 10% 55%). The page defines hook rate as 'at least 3 seconds' for all platforms and does not say TikTok is measured at 2 seconds, so the report's '(measured at 2 seconds)' is not supported by Benly. The 8-12% decline over two years is stated without a calculation. No 20-25% hook-rate threshold appears on the page.",
+   "source_url": "https://benly.ai/learn/ad-creative/ad-creative-benchmarks-2026",
+   "source_type": "vendor report",
+   "published": "2026 (data Jan-Mar 2026)",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim, Benly's own accounts and data; sample includes static ads, not only video; only a fetch summary, not a screenshot, of the page. Do not mix with Billo's 25.44% (different sample and definition). Orientation only."
+  },
+  {
+   "claim": "Meta/Facebook data: viewers past 3 seconds are 65% more likely to reach second 10.",
+   "verdict": "uncertain",
+   "correct_statement": "Could not find the Facebook original. A search result points to a 2015 slide deck (Mark Robertson) attributing roughly two-thirds of 3-second viewers continuing past 10 seconds to 'Facebook Marketing Science analysis of 173 Nielsen Brand Effect Studies, March 2015'. I did not open that deck or the Facebook study. '65% more likely' and 'about two-thirds continue' are different statements.",
+   "source_url": "https://fr.slideshare.net/TubularLabs/facebook-video-insights-trends-best-practices",
+   "source_type": "secondary slide deck (not opened)",
+   "published": "2015",
+   "date_checked": "2026-12-11",
+   "limits": "Search snippet only; secondhand, 2015, Facebook feed video, not Reels or TikTok. Do not cite in the skill."
+  },
+  {
+   "claim": "VidMob study of 1,678 TikTok ads (7.3 billion impressions): effective hooks give 2x engagement and 43% higher purchase intent within the first six seconds.",
+   "verdict": "corrected",
+   "correct_statement": "VidMob's page: analyzed 1,678 TikTok paid video ads, 7.3 billion impressions, 1 Jan to 15 Oct 2023 (the PDF table has a different end date, 20 Oct), to find visual elements tied to stronger first-six-second performance. The '2x engagement' and '43% purchase intent' claim carries a footnote to 'TikTok Marketing Science Global How to Hook Study [US, UK, GCC] 2023, conducted by Metrixlab'. So the two figures come from the Metrixlab/TikTok study, not from VidMob's 1,678-ad analysis, and the VidMob page does not separate them clearly. The Metrixlab method was not found.",
+   "source_url": "https://vidmob.com/resource/tiktok-hook-analysis",
+   "source_type": "vendor report citing platform study",
+   "published": "2023",
+   "date_checked": "2026-12-11",
+   "limits": "Vendor claim; the report says 'directional, non-experimental', which is right for the VidMob part; the Metrixlab study could not be opened, so its design (survey vs. experiment) is unknown. The VidMob PDF URL returned 404."
+  },
+  {
+   "claim": "Mosseri (Jan 2025) confirmed watch time as the #1 Reels ranking factor; creators should watch watch time, likes per reach, sends per reach.",
+   "verdict": "corrected",
+   "correct_statement": "Mosseri's January 2025 statement (Social Media Today, 22 Jan 2025, linking his Instagram post) is: 'The top three signals that matter most for ranking are watch time, likes and sends'; he advises checking average watch time, likes per reach and sends per reach in Insights; likes matter slightly more for connected (follower) reach and sends slightly more for unconnected reach. He names three signals, not a single #1, and the article does not say the statement is Reels-only. 'Completion/rewatch rate' is not in his statement.",
+   "source_url": "https://www.socialmediatoday.com/news/instagram-shares-algorithm-2025/738034/",
+   "source_type": "news report quoting the platform head",
+   "published": "2025-01-22",
+   "date_checked": "2026-12-11",
+   "limits": "Platform-executive statement (primary in substance), read through a news report and a fetch of the Instagram post summary (https://www.instagram.com/p/DFFyRp-pINJ/); wording not checked against video. Says what is ranked, not how much each signal weighs."
+  },
+  {
+   "claim": "Wistia: 30% of viewers drop off by 30 seconds and 55% by one minute; Vidyard: completion 66% under 1 minute and 56% at 1-2 minutes.",
+   "verdict": "uncertain",
+   "correct_statement": "Wistia 30%/55% not found in any Wistia page. Only a secondhand Ngram article mentions about 30% at 30 seconds, with unclear sourcing. Vidyard 66% (under 1 minute) and 56% (1-2 minutes) appear in secondhand coverage of Vidyard's 2023 Video in Business Benchmark Report, based on 2022 data for about 1.778 million Vidyard-customer videos; the original report and the MarketingProfs/MarketingCharts pages returned 403 and were not opened. Vidyard's figure is completion rate (finishing the video), not a drop at 30s/60s.",
+   "source_url": "https://www.marketingprofs.com/charts/2023/49949/business-video-benchmarks-retention-rates-by-length",
+   "source_type": "secondary (not opened)",
+   "published": "2023",
+   "date_checked": "2026-12-11",
+   "limits": "Both are business-video (B2B/SaaS) figures from vendors, not short-form ads. Do not cite Wistia numbers. Vidyard numbers only as 'reported by' with the 2023 report named, after the original is opened."
+  },
+  {
+   "claim": "Verizon Media studies put muted mobile viewing at 69% to 85% of plays.",
+   "verdict": "corrected",
+   "correct_statement": "Only the 69% traces to a named study: a 2019 Verizon Media / Publicis Media survey of 5,616 US consumers aged 18-54, where 69% said they watch video with sound off in public places (per a 3Play Media write-up; the same source says 80% are more likely to watch a whole video with captions). It is survey self-report, not share of plays. I found no Verizon source for 85%. The Digiday sponsored piece (Sharethrough, June 2021) gives 75% mute their phone and 85% of Millennials vs 64% of Gen X, with no named study.",
+   "source_url": "https://www.3playmedia.com/blog/verizon-media-and-publicis-media-find-viewers-want-captions/",
+   "source_type": "secondary survey write-up (not opened); sponsored article opened",
+   "published": "2019 survey; Digiday 2021-06-09",
+   "date_checked": "2026-12-11",
+   "limits": "Survey (self-reported), US, 2019, from a platform owner; the 3Play page was only seen in search results. Sound-off share is not a TikTok or Reels measurement."
+  }
+ ],
+ "contradictions": [
+  "Report says Benly measured TikTok at 2 seconds; Benly's page defines hook rate at 3 seconds for all platforms.",
+  "Report presents Xyla as the source of the 1,393-ad sample; Xyla credits Pear Growth, which measured its own managed accounts.",
+  "Report credits 2x engagement and 43% purchase intent to VidMob's 1,678-ad analysis; VidMob footnotes them to a TikTok/Metrixlab study.",
+  "Billo 25.44% average vs Benly 28% median are different samples and definitions and should not be blended; no source states a 20-25% rule."
+ ],
+ "practical_effect": "The skill can say: TikTok's 2-second view and Meta's 3-second play are platform definitions, so rates are not directly comparable. It should present Billo, Benly and Pear Growth numbers as vendor orientation only, with who measured and sample. It should not state 'cliffs' at 2-3s and 6-8s as established, drop the 65%, Wistia 30/55 and 69-85% numbers, and phrase Mosseri as 'watch time, likes and sends are the top three signals'.",
+ "skill_section_affected": "Hook and retention benchmarks; view-definition glossary; platform ranking signals; sound-off guidance.",
+ "gaps": "Meta Business Help wording not rendered by fetch (confirm in a browser). Facebook 65% original, Metrixlab How to Hook study, Wistia 30/55, Vidyard 2023 report and Verizon Media original not opened. Hold-rate 25% and Jetfuel 22% not checked. Jenny Hoyos skipped.",
+ "uncertain": []
+}

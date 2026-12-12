@@ -1,0 +1,144 @@
+{
+  "item_name": "Benchmarks for the decision tree",
+  "decision_supported": "Which paywall type, trial length and plan setup the skill should recommend, and which vendor benchmark numbers are safe to use as thresholds.",
+  "claims": [
+    {
+      "claim": "03 / 1a: Hard paywall 10.7% vs freemium 2.1% download-to-paid by day 35.",
+      "verdict": "corrected",
+      "correct_statement": "RevenueCat SOSA 2026 page says: hard paywall median 10.7% (top quartile above 20.0%) vs freemium median 2.1% (top quartile above 4.5%). Sample: 115,000+ apps, $16B+ revenue, target period 2025, iOS+Android+web per methodology. Numerator/denominator: installs with at least one paid subscription within 35 days of install / installs. These are app-level medians, so it is not a pooled rate. RevenueCat's own March 2026 blog is inconsistent: chart caption says 'download-to-paid' but the text says 'trial-to-paid'. The report's 'down from 12.1% in 2025' was not checked on the page text I read. Report 03 'down from 12.1%' is [uncertain].",
+      "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+      "source_type": "original_benchmark_report",
+      "published": "2026 (page; blog dated 2026-03-19)",
+      "date_checked": "2026-12-07",
+      "limits": "Vendor-reported medians, observational, no per-segment sample size, not causal: apps choosing hard paywalls differ from freemium apps (category, traffic, price). Methodology section text not fully read (page 208k chars; last 8.6k not read)."
+    },
+    {
+      "claim": "03 / 1a: D60 revenue per install $3.09 hard vs $0.38 freemium (8x).",
+      "verdict": "verified",
+      "correct_statement": "Quote: hard paywall apps $3.09 median at D60, 8x freemium $0.38. RPI = total revenue / total installs, so the denominator is all installs, not payers. The page labels them 'median' while the chart title says 'Average', so statistic type is slightly unclear. Sample 115,000+ apps, 2025 target period.",
+      "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+      "source_type": "original_benchmark_report",
+      "published": "2026",
+      "date_checked": "2026-12-07",
+      "limits": "Same selection caveat as the 10.7% figure. Statistic type (median vs average) unclear on the page."
+    },
+    {
+      "claim": "03 / 1a: App Store 2.6% vs Google Play 0.9% D35 download-to-paid.",
+      "verdict": "corrected",
+      "correct_statement": "Page chart 'Day 35 download-to-paid conversion by store and category': global median (all categories) 2.6% iOS vs 0.9% Google Play, ~2.9x. The page text I read does not define the denominator for this chart; the hard/freemium section defines D35 conversion as payers/installs, and the report 03 reading 'payers divided by all installs' is consistent with that but not stated on this chart. Note the 2.6% is also North America's median in a separate regional chart (different metric), so do not mix them. Report 03 calls Play '0.9% Android'; the source says Google Play.",
+      "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+      "source_type": "original_benchmark_report",
+      "published": "2026",
+      "date_checked": "2026-12-07",
+      "limits": "Store sample sizes and date range not in the page text I read. Medians across all categories, not a pooled install-weighted rate. Platform mix differs by category, so the 2.9x gap is not a pure store effect."
+    },
+    {
+      "claim": "03 / 1a: 89.4% of trials start on day 0 (attributed to RevenueCat in the 'RC 2026 & Adapty 2026' row).",
+      "verdict": "corrected",
+      "correct_statement": "The 89.4% figure is from Adapty State of In-App Subscriptions 2026 (blog 'State of in-app subscriptions 2026: Key findings', 2026-03-12): '89.4% of all trial starts happen on Day 0'. Adapty's sample: 16,000+ apps, $3B revenue, 2025 data, mostly App Store. RevenueCat's SOSA says 'in most categories, 80-89% of trials start on D0' (Business 89.9%, Health & Fitness 82.1%) and has no 89.4% in the pages I read. Adapty's other blog gives '90%' and a 71-95% category range. Do not cite 89.4% as RevenueCat.",
+      "source_url": "https://adapty.io/blog/mobile-app-monetization-2026/",
+      "source_type": "vendor_blog",
+      "published": "2026-03-12",
+      "date_checked": "2026-12-07",
+      "limits": "Denominator is all trial starts (day of trial start relative to install). Adapty report is mostly App Store; RevenueCat mixes stores. Adapty report page not opened for a full methodology line."
+    },
+    {
+      "claim": "03 / 1a: 55% of 3-day-trial cancels happen on day 0.",
+      "verdict": "verified",
+      "correct_statement": "RevenueCat SOSA 2026: 'exactly 55.4% of all 3-day trial cancellations occur on Day 0' (blog 2026-03-19; report page says 55%). The denominator is 3-day-trial CANCELLATIONS, not all 3-day trials. Same source: 39.8% for 7-day and 31.1% for 30-day trials (from search summary; not checked on page). Report 03 'up from 51% in 2025' and '84% by Day 1' were not checked.",
+      "source_url": "https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026",
+      "source_type": "vendor_blog",
+      "published": "2026-03-19",
+      "date_checked": "2026-12-07",
+      "limits": "Sample 115,000+ apps; date range and platform split not stated on the blog. Rule use: this is a share of cancels, so it says when cancels happen, not how many trials cancel."
+    },
+    {
+      "claim": "03 / 1b: Trial length <=4 days 25.5% trial-to-paid vs 17-32 days 42.5%.",
+      "verdict": "verified",
+      "correct_statement": "RevenueCat SOSA 2026: <=4-day median 25.5% (top quartile above 38.5%); 17-32-day median 42.5% (top quartile above 59.4%). Denominator: trial starts (median app-level trial-to-paid). The RevenueCat free-trial-length blog (2026-09-28) restates 25.5% and 42.5% for 'trials of 17+ days' and says its own analysis covers 17,000+ apps, Aug 2025-Jul 2026, App Store and Google Play, groups with fewer than 20 apps are directional. The blog itself notes the comparison is correlational. Note 17+ vs 17-32 wording differs between pages.",
+      "source_url": "https://www.revenuecat.com/blog/growth/free-trial-length/",
+      "source_type": "vendor_blog",
+      "published": "2026-09-28 (blog); report 2026",
+      "date_checked": "2026-12-07",
+      "limits": "Observational: longer trials are chosen by different app types (e.g. higher-intent categories). Sample size of the 25.5%/42.5% segments not given. Do not read as 'lengthen the trial to lift conversion'."
+    },
+    {
+      "claim": "03 / 1b + 08a: 5-9 day trials 37.4% (08a) vs 45% (report 03, attributed to Adapty).",
+      "verdict": "corrected",
+      "correct_statement": "37.4% is RevenueCat's SOSA 2026 median for 5-9 day trials (top quartile above 52.8%); it appears on the SOSA page but NOT in the RevenueCat trial-length blog. I could not find any 45% 5-9-day figure from Adapty in the Adapty pages I read (SOIS blog, high-performing-paywall blog, paywall tests blog, SOIS report, State of Paywalls report); Adapty only reports 79% of trial starts last 1-3 days. Report 03's 45% (and its 30% and 45.7% Adapty cells) are [uncertain]; use 37.4% (RevenueCat) and drop the 45%.",
+      "source_url": "https://www.revenuecat.com/state-of-subscription-apps/",
+      "source_type": "original_benchmark_report",
+      "published": "2026",
+      "date_checked": "2026-12-07",
+      "limits": "Absence in the pages I read is not proof Adapty never published it; the full interactive Adapty report was not queryable. Mark the Adapty 45% as unverified."
+    },
+    {
+      "claim": "03 / 1c: Adapty State of Paywalls 2026: onboarding paywalls convert 0.85% vs later paywalls 0.23%.",
+      "verdict": "verified",
+      "correct_statement": "Adapty (report FAQ and blog): 'The typical app converts 0.85% of onboarding views to paid, compared with 0.23% of later views.' Denominator: paywall views (view-to-paid, median app), split by where the view happened. The blog adds '$170 per 1,000 views vs $40'. Sample: 78,000+ paywalls, 30,000+ App Store apps, Oct 2025-Sep 2026, US/Europe/LATAM/MEA/APAC, 8 categories, benchmarks only where at least 20 apps. The conversion window for this chart is not stated (the report's 30-day window belongs to a different chart), so report 03's 'D30' label for this row is [uncertain].",
+      "source_url": "https://adapty.io/state-of-paywalls/report/",
+      "source_type": "original_benchmark_report",
+      "published": "2026 (Oct 2025-Sep 2026 data)",
+      "date_checked": "2026-12-07",
+      "limits": "App Store only. Later paywalls are shown to users who already skipped or delayed, so the 3.7x gap partly reflects who is left, not placement quality. Median app, not pooled."
+    },
+    {
+      "claim": "03 / 1c: Onboarding paywalls start 53% of subscription revenue; 7 in 10 paywall views happen after session 1.",
+      "verdict": "verified",
+      "correct_statement": "Adapty State of Paywalls 2026: '53% comes from subscriptions started during the first session, compared with 38% from later paywalls' (blog wording: 'Onboarding paywalls start 53% of subscription revenue overall and 66% in Graphics & Design'); '7 in 10 views come after the first session', which 'still generate 38% of subscription revenue'. Denominators: share of subscription revenue by where the subscription started; share of paywall views. Revenue is USD after refunds and before store fees. Note 'first session' and 'onboarding' are used interchangeably.",
+      "source_url": "https://adapty.io/state-of-paywalls/report/",
+      "source_type": "original_benchmark_report",
+      "published": "2026",
+      "date_checked": "2026-12-07",
+      "limits": "App Store only; window not stated for these shares. 53% + 38% leaves ~9% unaccounted (other placements). Share-of-revenue is not conversion."
+    },
+    {
+      "claim": "Chain: 'Adapty 2026: onboarding paywall converts 1.35%'.",
+      "verdict": "corrected",
+      "correct_statement": "1.35% is a DIFFERENT metric from 0.85%. 1.35% comes from Adapty State of In-App Subscriptions 2026 (blog 'What does a high-performing paywall look like in 2026?', 2026-03-13): 'Onboarding paywalls with trials convert at 1.35% on average' (onboarding+trial 1.35% vs in-app+trial 0.89%; onboarding no-trial 0.82% vs in-app no-trial 0.76%). Sample: 16,000+ apps, $3B revenue, 2025 data. The blog does not define the denominator (a third-party article cites 1.78% for onboarding+trial as 'install-to-paid', which conflicts; not verified). 0.85% is State of Paywalls (paywall views, App Store, Oct 2025-Sep 2026). The two come from different reports, years, samples and probably denominators; never state them as one number. Right answer for 'onboarding paywall conversion': say 0.85% of paywall views (State of Paywalls) and label 1.35% as 'onboarding + trial cohort, SOIS 2026, denominator not stated'.",
+      "source_url": "https://adapty.io/blog/high-performing-paywall-2026/",
+      "source_type": "vendor_blog",
+      "published": "2026-03-13",
+      "date_checked": "2026-12-07",
+      "limits": "SOIS report page not opened for the placement chart definition; denominator for 1.35% unknown. [uncertain]"
+    },
+    {
+      "claim": "03 / 1d: weekly+trial LTV $7.40 at day 0 grows to $54.50 by day 380 (636%).",
+      "verdict": "corrected",
+      "correct_statement": "Two Adapty blogs describe $7.40 / $54.50 / 636% differently. (1) SOIS 2026 key-findings blog (2026-03-12): 'A weekly+trial cohort starts at $7.40 on Day 0 and reaches $54.50 at Day 380 - a 636% growth rate' = growth over time for ONE cohort. (2) 'Weekly vs monthly vs annual' blog (2026-03-26): chart caption 'weekly + free trial generates $54.50 in 12-month LTV vs $7.40 without a trial - a 636% difference' = trial vs no-trial. The same first blog's own table caption says 'Weekly + trial grows 532% from $7.79 to $49.27', and the second blog's text says weekly+trial 12-month LTV is $49.27. So the numbers are internally inconsistent across Adapty pages; $54.50 vs $49.27 and $7.40 vs $7.79 appear for the same cohort. Annual+trial $42.08 to $49.92 (+18.6%) is a growth-over-time figure. The chain line '$54.50 12mo LTV vs $7.40 without trial' follows only the second blog; the 'grows from day 0' reading follows the first. Neither is verified as the cleaner reading; the 532% / $7.79 to $49.27 version is the one the table image carries. Use: weekly+trial reaches the highest 12-month LTV in Adapty's data (about $49-55), and do not state 636% as either effect.",
+      "source_url": "https://adapty.io/blog/mobile-app-monetization-2026/",
+      "source_type": "vendor_blog",
+      "published": "2026-03-12 and 2026-03-26",
+      "date_checked": "2026-12-07",
+      "limits": "Adapty 2025 data, 16K apps, mostly App Store. Observational cohort LTV, not a randomized trial effect. Only 5.5% of weekly-trial subscribers are still active at day 380, so LTV comes from volume of short renewals. Table image content only known via its alt text. [uncertain]"
+    },
+    {
+      "claim": "03 / 1e: Free trials linked to lower 12-month LTV in Lifestyle (-21.2%) and Productivity (-13.7%).",
+      "verdict": "verified",
+      "correct_statement": "Adapty SOIS 2026 blog: chart 'trial LTV premium vs direct buyers at Day 380 by app category': Utilities +85.1%, Health & Fitness +63.6%, Education +50.4%, Lifestyle -21.2%, Productivity -13.7% (Entertainment and Graphics & Design also negative). Comparison: trial converters vs direct buyers within category. Adapty's report landing page gives dollars: Productivity $56.95 direct vs $49.13 trial. Sample: 16,000+ apps, 2025 data.",
+      "source_url": "https://adapty.io/blog/mobile-app-monetization-2026/",
+      "source_type": "vendor_blog",
+      "published": "2026-03-12",
+      "date_checked": "2026-12-07",
+      "limits": "Observational. Trial users and direct buyers self-select, so the gap is not what a trial 'causes'. A chart caption in the high-performing-paywall blog says Productivity/Lifestyle 'trials hurt LTV', but also 'Lifestyle trial users 21% less valuable'; it is the same figure."
+    },
+    {
+      "claim": "03 / 1e: Hard paywalls +21% LTV while soft paywalls convert ~50% better (Adapty SOIS).",
+      "verdict": "uncertain",
+      "correct_statement": "Adapty's high-performing-paywall blog (2026-03-13) says: 'Hard paywalls produce 21% higher LTV. Soft paywalls convert ~50% better.' Its own chart caption is internally inconsistent: hard median $41.9, soft median $20.0 'shown as $41.9 in chart', and also states 90th percentile $89.9 vs $70.0. $41.9 vs $20.0 would be +110%, not +21%, so the +21% cannot be reproduced from the caption. The ~50% conversion statement has no number, window or denominator in the blog. Metric is one-year LTV. Treat both as unreplicated vendor claims. Report 03 puts these in a table next to RevenueCat's 10.7% vs 2.1% and reads them as a contradiction; they measure different things (RevenueCat: D35 conversion per install; Adapty: one-year LTV and an undefined conversion).",
+      "source_url": "https://adapty.io/blog/high-performing-paywall-2026/",
+      "source_type": "vendor_blog",
+      "published": "2026-03-13",
+      "date_checked": "2026-12-07",
+      "limits": "SOIS report page did not show hard/soft figures; only the blog caption. Sample: 16K+ apps, 2025 data, mostly App Store. [uncertain]"
+    }
+  ],
+  "contradictions": "Report 03 section 'Day-0 / Day-1' row and benchmark table: 89.4% is credited to 'RC 2026 & Adapty 2026'; it is Adapty only. Report 03 trial-length row credits 5-9d 45% to Adapty; not found, RevenueCat gives 37.4% (08a figure matches RevenueCat). Chain 'onboarding paywall converts 1.35%' vs State of Paywalls 0.85%: different reports and metrics. Report 03 'Day 0 vs growth' paragraph (weekly+trial $7.40 to $54.50) mixes two Adapty readings; Adapty's own pages also give $49.27/532%. Report 03 states 'D30' for onboarding vs later paywall conversion; Adapty gives no window for that chart. Report 03 'RPI median x LTV median' warning is sound: RevenueCat denominators are installs, Adapty's are paywall views or app-level per-install LTV. master-prompts/onboarding-v2/01_psychology.md Batch 7 and Batch 11 should not carry the 1.35% number unlabeled.",
+  "practical_effect": "When a rule cites a conversion benchmark, ask for the report name, sample, date range, platform and denominator (installs, paywall views, trial starts or cancels), then check the rule states those next to the number. When a rule cites 'onboarding paywall conversion', use 0.85% of paywall views (Adapty State of Paywalls, App Store, Oct 2025-Sep 2026) and do not substitute 1.35%, then check the number is not used as a pass/fail target for the user's app. When a rule cites 89.4% of trials on day 0, attribute it to Adapty SOIS 2026 (16K apps, mostly App Store), then check no RevenueCat citation is attached. When a rule says hard paywall beats freemium, ask for the user's own A/B result or label 10.7% vs 2.1% as vendor medians across self-selected apps, then check the rule does not claim causation. When a rule picks trial length, require a test in the user's category and do not use 25.5% vs 42.5% as an effect size, then check it is labeled correlational. When a rule cites weekly+trial LTV growth, quote only 'highest 12-month LTV in Adapty data (about $49-55)' and the 5.5% day-380 retention caveat, then check 636% is not used. When a rule cites trial-hurts-LTV for Lifestyle/Productivity, ask for the user's own trial vs direct cohort at day 380, then check the rule says 'test direct purchase', not 'remove trials'.",
+  "chain_section_affected": "master-prompts/onboarding-v2/01_psychology.md Batch 7 (paywall posture) and Batch 11 (KPIs): replace any single 'onboarding paywall converts 1.35%' with 0.85% of paywall views plus labeled caveat; add denominator labels to hard-vs-freemium and trial-length numbers. master-prompts/onboarding-v2/05_telemetry.md Batch 4 (experiment slate): hard vs soft and trial-length tests should be tests, not defaults. master-prompts/onboarding-v2/06_monetization_compliance.md paywall config: no change to fee or law content. research/gemini-reports-2026-12/03-onboarding-paywalls.md benchmark table rows for Day-0 trials, trial-to-paid by length, Hard vs Freemium (RPI & LTV).",
+  "gaps": "RevenueCat SOSA page: last 8,643 characters not read; methodology text (dataset overview, statistical definitions) not seen, so sample per segment, exact date range and the 12.1% 2025 comparison are unverified. RevenueCat 'in 10 minutes' blog not located by search (the March 2026 benchmark blog was read instead). RevenueCat 55%/39.8%/31.1% by trial length: only the 55.4% was read on the page. Adapty SOIS and State of Paywalls interactive reports could not be queried per-chart; the 1.35% denominator, the hard/soft +21% basis, and the $7.40 vs $7.79 / $54.50 vs $49.27 discrepancy remain open. No Adapty 45% 5-9 day figure found. Table images read only through alt text.",
+  "uncertain": [
+    "claims",
+    "gaps"
+  ]
+}

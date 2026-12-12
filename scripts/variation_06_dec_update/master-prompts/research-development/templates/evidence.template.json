@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "template_note": "Copy this into the project and add only actual records. Empty arrays mean no evidence has been recorded. Suggested record shapes are descriptions, not observations.",
+  "sources": [],
+  "claims": [],
+  "observations": [],
+  "analyses": [],
+  "record_shapes": {
+    "source": ["id", "title", "url_or_path", "publisher_or_origin", "published_or_updated", "accessed_on", "version", "inspected_scope", "limitations"],
+    "claim": ["id", "statement", "claim_type", "source_or_observation_ids", "support", "contrary_evidence", "limitations", "status"],
+    "observation": ["id", "what_happened", "who_or_what_was_observed", "date", "environment", "artifact_version", "method", "raw_record_path", "evidence_scope", "limitations"],
+    "analysis": ["id", "question", "input_ids", "method", "assumptions", "planned_or_exploratory", "deviations", "code_or_calculation_path", "result", "uncertainty", "limitations"]
+  },
+  "label_guidance": {
+    "claim_type": "Use meaningful labels such as descriptive, predictive, causal, mechanism, feasibility, intended-use, economic, or legal question; define specialized labels.",
+    "status": "Examples: supported within stated bounds, mixed, contradicted, hypothesis, untested, or unresolved. These are not automatic statistical verdicts.",
+    "evidence_scope": "Describe its origin accurately: supplied source, desk research, model critique, fixture/simulation, local prototype, connected check, real participant/field observation, operational result, or recipient acceptance. Do not promote one origin into another."
+  }
+}

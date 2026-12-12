@@ -1,0 +1,201 @@
+{
+ "item_name": "Psychology claims behind the polish argument",
+ "decision_supported": "Which psychology findings may be cited as support for polish and state-machine rules in the app-quality skill, and which must be dropped or reworded.",
+ "claims": [
+  {
+   "claim": "Shi, Huo and Hou (2021) used EEG; a high price with low-craft design triggers an N400 incongruence response within 300-500 ms; refined design aesthetics elevate expected monetary value.",
+   "verdict": "corrected",
+   "correct_statement": "Paper exists (Frontiers in Psychology, 2021, DOI 10.3389/fpsyg.2021.670800, full text read via PMC8359925). It is an ERP/EEG study. 40 participants recruited, 38 analysed. Every product image carried the SAME price label (CNY 299), so price was not varied: there was no price x design incongruence manipulation. Design aesthetics (high vs low) was the only factor. Low-aesthetic products gave a larger N400, measured in a 370-390 ms window (text also says N400 latency 370-410 ms), not 300-500 ms. Authors interpret the larger N400 as a mismatch between the price label and the value expected from the design, and conclude 'an excellent design increases the product value'. The paper states no 'expected monetary value' measure.",
+   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8359925",
+   "source_type": "peer_reviewed_paper",
+   "published": "2021-07-29",
+   "date_checked": "2026-12-11",
+   "limits": "Causal in a lab sense (within-subject, controlled images) but N=38, one fixed price, Chinese participants, still images of products, no purchase behaviour, no apps or software UI. The N400 reading is the authors' interpretation. Does not show that polish raises willingness to pay or price anchors."
+  },
+  {
+   "claim": "Tuch et al. (2012) 'Is beautiful really usable?' found that frustration mediated by negative affect lowers users' ratings of classical aesthetics ('what is usable is beautiful'). The report links a Semantic Scholar page as the source.",
+   "verdict": "corrected",
+   "correct_statement": "Paper is real: Computers in Human Behavior 28(5), 1596-1607. Lab experiment, 80 participants, four versions of an online clothing shop crossing aesthetics (low/high) and usability (low/high). Aesthetics did not change perceived usability; usability changed post-use aesthetics ratings, via frustration/negative affect. The report's Semantic Scholar link is for a different paper (Tractinsky, Katz and Ikar, 'What is beautiful is usable', 2000), so the link does not support the Tuch claim. Tuch et al. say the beautiful-is-usable direction can be reversed under these conditions; the 'what is usable is beautiful' phrase is the title of the Hamborg 2014 paper's notion, not Tuch's wording.",
+   "source_url": "https://www.research.google/blog/is-beautiful-usable-what-is-the-influence-of-beauty-and-usability-on-reactions-to-a-product/",
+   "source_type": "secondary_summary",
+   "published": "2012-05-14 (blog by co-author; paper 2012)",
+   "date_checked": "2026-12-11",
+   "limits": "Read via the co-author's Google Research blog and the KU research-profile abstract, not the Elsevier full text. Causal (randomized, manipulated), N=80, one e-commerce site, one lab session. Not an app study. Wrong Semantic Scholar link in report 13 line 322 is a citation error."
+  },
+  {
+   "claim": "Hamborg, Hulsmann and Kaspar (2014) support 'what is usable is beautiful'.",
+   "verdict": "verified",
+   "correct_statement": "Hamborg, Hulsmann, Kaspar (2014), 'The Interplay between Usability and Aesthetics: More Evidence for the What Is Usable Is Beautiful Notion', Advances in Human-Computer Interaction, DOI 10.1155/2014/946239. Mobile phone prototype, four versions varying usability and aesthetics, 88 participants. Aesthetics did not affect perceived usability; usability affected perceived beauty.",
+   "source_url": "https://eld.bl.uk/catalog/100083055033_0x000001",
+   "source_type": "secondary_summary",
+   "published": "2014",
+   "date_checked": "2026-12-11",
+   "limits": "Confirmed from library catalogue and DOAJ-style records, not the full paper. Lab, prototype, N=88, causal. Phone prototype, not a live app with real money."
+  },
+  {
+   "claim": "Kurosu and Kashimura (1995) and Tractinsky et al. (2000) found strong correlations between aesthetics and perceived usability (mean weighted correlation r = 0.63 across studies summarized by Kent).",
+   "verdict": "uncertain",
+   "correct_statement": "Could not find 0.63 or a 'mean weighted' figure in any source I could open. Kurosu & Kashimura (1995, 26 ATM layouts, 156 students) are reported as r about 0.6 (secondary citations); Tractinsky (1997) r = 0.59; Tractinsky, Katz and Ikar (2000) report strong pre and post correlations. The only pooled review found, Hassenzahl and Monk (2010, HCI 25(3)), reviewed 15 papers with 25 correlations and its abstract says coefficients showed 'remarkably high variability' and the link is 'overplayed', with no weighted mean in the abstract. The report's source (Medium/UX Knowledge Base) returned HTTP 403, so the origin of 0.63 and the name 'Kent' stay unverified.",
+   "source_url": "https://matthias-laschke-mt77.squarespace.com/blog/2010/09/11/the-inference-of-perceived-usability-from-beauty",
+   "source_type": "secondary_summary",
+   "published": "2010",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation only; participants rated pictures or layouts without using them. Do not cite 0.63 in the skill. Use 'about 0.6 in the early ATM studies, with large variation (Hassenzahl and Monk 2010)'."
+  },
+  {
+   "claim": "Grishin and Gillan (2019) noted that Tuch et al. contrasted medium- versus low-aesthetic sites.",
+   "verdict": "uncertain",
+   "correct_statement": "Grishin and Gillan 2019, 'Exploring the Boundary Conditions of the Effect of Aesthetics on Perceived Usability', Journal of Usability Studies 14(2), 76-104, exists; results did not show an effect of aesthetics on judged usability. I could not open the full text, so I could not confirm the 'medium vs low' remark.",
+   "source_url": "https://uxpajournal.org/?p=4392",
+   "source_type": "secondary_summary",
+   "published": "2019",
+   "date_checked": "2026-12-11",
+   "limits": "Seen only through search excerpts. The caveat is not needed for the skill rule."
+  },
+  {
+   "claim": "Reber, Schwarz and Winkielman (2004): aesthetic pleasure is grounded in ease of processing; perceptual and conceptual fluency produce positive affect.",
+   "verdict": "verified",
+   "correct_statement": "PSPR 8(4), 364-382 (2004). Opened the PDF. Abstract: 'The more fluently perceivers can process an object, the more positive their aesthetic response.' It reviews figure-ground contrast, symmetry, prototypicality, repetition and priming as fluency variables. The report's added phrases (clean typography, stable navigation, 'trustworthiness') are the report's own application; the paper discusses beauty and truth judgements, not app navigation.",
+   "source_url": "https://pages.ucsd.edu/~pwinkiel/reber-schwarz-winkielman-beauty-PSPR-2004.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2004",
+   "date_checked": "2026-12-11",
+   "limits": "Theory plus review of lab studies (mostly images and simple stimuli). Supports 'predictable layouts feel better' as a hypothesis; no app data."
+  },
+  {
+   "claim": "Kahneman et al. (1993) show people remember by the peak and the end, neglecting duration.",
+   "verdict": "corrected",
+   "correct_statement": "Kahneman, Fredrickson, Schreiber and Redelmeier, 'When More Pain Is Preferred to Less: Adding a Better End', Psychological Science 4(6), 401-405 (1993). 32 subjects; short trial = hand in 14 C water for 60 s; long trial = same 60 s then 30 more seconds with water raised about 1 degree. 22 of 32 (69%) chose to repeat the long trial. It shows end and duration neglect for cold-pain memory; the 'peak' part comes from other Kahneman work.",
+   "source_url": "https://ius.uzh.ch/dam/jcr:5ae9adc9-61ec-4174-b37c-4b752f36c23b/Kahnemann%20et%20al.%20-%20When%20More%20Pain%20is%20Preferred%20to%20Less%20(1993).pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "1993-11",
+   "date_checked": "2026-12-11",
+   "limits": "Opened the PDF text. Causal lab experiment, N=32, physical pain, no software. A caution against stacking evidence for 'app sessions are remembered by peak and end': it is an analogy."
+  },
+  {
+   "claim": "Kahneman's 2003 clinical study of 682 patients: softening the closing stretch reduced remembered pain by 10% and increased follow-up attendance by 10%.",
+   "verdict": "corrected",
+   "correct_statement": "The study is Redelmeier, Katz and Kahneman (2003), 'Memories of colonoscopy: a randomized trial', Pain 104, 187-194, N=682 (randomized). The extended group had a short extra interval with the scope tip left in rectum (less painful end, procedure longer). Results: end pain 1.7 vs 2.5 on 10-point scale (p<0.001); overall unpleasantness 4.4 vs 4.9 on a 10 cm scale (p=0.006); return for repeat colonoscopy over median 5.3 years: odds ratio 1.41, p=0.038 (return rate about 50% overall). There is no '10% and 10%' pair; the 10% figures come from Coglode/Fernando UX secondary summaries, which the Fernando page itself attributes to Coglode without naming the paper.",
+   "source_url": "https://yorkspace.library.yorku.ca/items/1237abd1-7e5a-4a48-bb27-c6e37bac1c34",
+   "source_type": "peer_reviewed_paper",
+   "published": "2003-07",
+   "date_checked": "2026-12-11",
+   "limits": "Abstract read via the university repository page (full paper not opened). Randomized (causal), N=682, patients, one medical procedure. Return effect is modest, p near 0.04. Not an app study."
+  },
+  {
+   "claim": "de Matos, Henrique and Rossi (2007) meta-analysis: service recovery paradox (SRP) effect is significant for satisfaction, not for repurchase intentions, word of mouth or corporate image.",
+   "verdict": "verified",
+   "correct_statement": "Journal of Service Research 10(1), 60-77, DOI 10.1177/1094670507303012 (authors de Matos, Henrique, Vargas Rossi). Abstract text, seen in search excerpts of the abstract: cumulative mean SRP effect significant and positive on satisfaction, nonsignificant on repurchase intentions, word of mouth and corporate image; effect moderated by design, subject type (students vs not) and service category.",
+   "source_url": "https://journals.sagepub.com/doi/10.1177/1094670507303012",
+   "source_type": "peer_reviewed_paper",
+   "published": "2007",
+   "date_checked": "2026-12-11",
+   "limits": "SAGE page returned 403 to me; the abstract was confirmed from search excerpts of the abstract, not the full paper, so treat as abstract-level. Meta-analysis of mostly scenario or survey studies, not software."
+  },
+  {
+   "claim": "McCollough, Berry and Yadav (2000) found satisfaction after failure plus recovery stays below error-free service, and repeated failures erode trust.",
+   "verdict": "verified",
+   "correct_statement": "Journal of Service Research 3(2), 121-137 (Nov 2000), DOI 10.1177/109467050032002. Two scenario-based experiments. Abstract finding: satisfaction after failure and recovery is lower than after error-free service even with high recovery performance. 'Double deviation' is a separate concept from the service-failure literature (Bitner et al. 1990); I did not see it in this abstract, so the 'double deviation' link is the report's gloss.",
+   "source_url": "https://journals.sagepub.com/doi/10.1177/109467050032002",
+   "source_type": "peer_reviewed_paper",
+   "published": "2000-11",
+   "date_checked": "2026-12-11",
+   "limits": "Abstract-level from search excerpts (SAGE blocked). Scenario experiments, student/airline style settings, not real apps."
+  },
+  {
+   "claim": "The McCollough et al. result was 'replicated across 1,101 participants' in J Service Management 36(5).",
+   "verdict": "corrected",
+   "correct_statement": "The paper exists: Kocher, Kocher, Chatterjee and Shukla (2025), 'Something old and something new: a replication and extension of the disconfirmation model...', Journal of Service Management 36(5), 711-727. It replicates only Study 1 of McCollough et al. (2000) (the disconfirmation model of response to failure and recovery), in an airline scenario with N=1,101, and extends it to human vs robot recovery. The page text I read does not say it confirmed that error-free service beats failure plus recovery.",
+   "source_url": "https://www.emerald.com/josm/article/36/5/711/1301871/Something-old-and-something-new-a-replication-and",
+   "source_type": "peer_reviewed_paper",
+   "published": "2025-11-06",
+   "date_checked": "2026-12-11",
+   "limits": "Abstract and page read. Scenario experiment, N=1,101. A replication of the disconfirmation model, not a replication of the 'error-free is better' claim as such."
+  },
+  {
+   "claim": "Magnini et al. (2007) role-play experiments, and a 2008 study of 11,000+ bank interviews, show SRP occurs rarely and mainly for minor, first-time, unlikely-to-recur, external failures.",
+   "verdict": "corrected",
+   "correct_statement": "Magnini, Ford, Markowski and Honeycutt (2007), J Services Marketing 21(3), 213-225: role-play experiments on undergraduate business students; paradox possible when failure is not severe, no prior failure with the firm, and similar conditions. The 11,000-interview study is Michel and Meuter (2008), Int J Service Industry Management 19(4), 441-457, with 11,000+ real retail-bank customer interviews: the paradox is rare, differences statistically significant but modest. Report merges the two and gives no author for the bank study; 'confirm' is stronger than the evidence.",
+   "source_url": "https://www.emerald.com/josm/article/19/4/441/158125/The-service-recovery-paradox-true-but-overrated",
+   "source_type": "secondary_summary",
+   "published": "2007 and 2008",
+   "date_checked": "2026-12-11",
+   "limits": "Both papers are paywalled; details come from abstracts and secondary summaries in search results. Magnini is a student scenario study; Michel and Meuter is correlation from survey data."
+  },
+  {
+   "claim": "Tim Gabe: roughly 25% of the UX reasoning AI models articulated never shipped in the interface (audit of five AI tools); the 2009 University of York study where moving a navigation bar left to right more than doubled time on page.",
+   "verdict": "uncertain",
+   "correct_statement": "I could not find any Tim Gabe source for the 25% figure or the 'Design Theater' piece, and could not find a 2009 University of York study of a left-to-right navigation move. Searches for it returned only unrelated menu-placement studies (e.g. little difference in time-to-buy between left and right menus). The report itself concedes the York paper was not retrieved. Treat both as unsupported.",
+   "source_url": "https://uxpa.org/?p=4011",
+   "source_type": "secondary_summary",
+   "published": "unknown",
+   "date_checked": "2026-12-11",
+   "limits": "No original found. Practitioner claim at best. Do not put 25% or 'doubled time' in the skill."
+  },
+  {
+   "claim": "A practitioner case study by Tim Gabe: redesigning a crypto card's payment-declined screen (exact decline reason plus one-tap support) contributed to +60% new accounts and +79% card deposits.",
+   "verdict": "uncertain",
+   "correct_statement": "No original case study found. Searches for the figures and the story returned no match. A before/after number from a single redesign, with no stated control, sample or time window, cannot support a rule.",
+   "source_url": "https://screensdesign.com/articles/failed-payment-recovery-screen-examples/",
+   "source_type": "secondary_summary",
+   "published": "unknown",
+   "date_checked": "2026-12-11",
+   "limits": "Company or designer claim, not located. If it exists it would be an uncontrolled before/after case."
+  },
+  {
+   "claim": "Buell and Norton (2011), Management Science 57(9): five experiments; operational transparency effect on perceived value mediated by effort and reciprocity, with betas 0.80, 0.52, 0.19, 0.05; p<0.001, p<0.05.",
+   "verdict": "corrected",
+   "correct_statement": "Five experiments confirmed (pp. 1564-1579). The path analysis is Figure 5 (Experiments 3 and 4). Experiment 4 (N=116, online) standardized betas: transparency to perceived effort 0.19 (**, 5% level); effort to reciprocity 0.80 (***, 1%); reciprocity to perceived value 0.52 (***, 1%). Experiment 3: 0.23, 0.58, 0.68. Figure 5 also shows 0.05 on the transparency-to-reciprocity skip path and 0.03 for transparency to perceived value (0.09 in Exp 3). The report mislabels the chain (puts 0.80 on transparency to effort, 0.19 on reciprocity to value) and calls 0.05 the direct path. Significance stars in the paper are ** = 5%, *** = 1%, not p<0.001.",
+   "source_url": "https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011-09",
+   "date_checked": "2026-12-11",
+   "limits": "PDF text extracted and the figure read. Lab/online experiments with fake travel-search and dating sites, small samples (N=116 to 212), mostly self-reported value, no real money or real apps. Causal for the manipulated variable, but the mediation is path analysis on survey scales."
+  },
+  {
+   "claim": "Experiment 2: participants preferred waiting with operational transparency over instant results.",
+   "verdict": "corrected",
+   "correct_statement": "Experiment 2 (N=118, lab, travel search, identical results): with transparency 62% (30 s wait) and 63% (60 s wait) chose the service that required waiting over an instant one; with a blind wait only 42% (30 s) and 23% (60 s) did. So a majority preferred the transparent wait, but only about 62-63%, not all, and the blind wait lost to instant. Logit coefficient for transparency 1.30, p<0.01.",
+   "source_url": "https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011-09",
+   "date_checked": "2026-12-11",
+   "limits": "Hypothetical forced choice in a lab with $25 payment, flight search. Choice between simulated sites, not real use."
+  },
+  {
+   "claim": "Experiment 3: mean perceived number of sites searched 21.28 (blind 30 s wait) vs 53.28 with a list of sites, t(55)=2.66, p<0.01.",
+   "verdict": "corrected",
+   "correct_statement": "Numbers match: M=21.28 (SD 30.79) in the blind 30-second condition vs M=53.28 (SD 43.87) in the 'list/information + 30 s wait' condition, t(55)=2.66, p<0.01 (participants with extreme answers over 100 sites excluded, n=17). But the paper's own interpretation is that the list raised perceived quantity of work, and the authors then show perceived quantity does NOT predict perceived value (coefficient 0.00). The operationally transparent 30 s condition scored only 28.13 on this measure. So the number does not show a labor-illusion effect on value.",
+   "source_url": "https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011-09",
+   "date_checked": "2026-12-11",
+   "limits": "Outliers removed, self-reported counts. The report's wording blurs the 'list' condition with the transparency condition."
+  },
+  {
+   "claim": "Experiment 5: transparency fails when output is poor.",
+   "verdict": "verified",
+   "correct_statement": "Experiment 5 uses an online dating search with a fixed 96.4% compatibility score and a favorable, average or unattractive photo. The transparency x outcome interaction was significant, F(2,152)=4.42, p<0.05: transparency raised perceived value for average and favorable outcomes but lowered it for unfavorable ones. The 'attentive waiter, bad food' comparison is the authors'.",
+   "source_url": "https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_The%20labor%20illusion%20How%20operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf",
+   "source_type": "peer_reviewed_paper",
+   "published": "2011-09",
+   "date_checked": "2026-12-11",
+   "limits": "Single dating-site scenario, outcome favorability manipulated through photos. Online sample, no real service."
+  },
+  {
+   "claim": "Kirmani and Rao (2000), J Marketing 64(2), 66-79: signals separate high-quality from low-quality firms only if observable and costlier for low-quality firms to imitate (supporting sub-100 ms speed as a costly signal).",
+   "verdict": "uncertain",
+   "correct_statement": "Bibliographic details confirmed (Kirmani and Rao, 'No Pain, No Gain: A Critical Review of the Literature on Signaling Unobservable Product Quality', DOI 10.1509/jmkg.64.2.66.18000). From search excerpts the review covers signaling under information asymmetry and adverse selection and when signaling pays for high- and low-quality firms. I could not open the full text (HTTP 403 and the UMN link returned an HTML page), so the detailed 'costlier for low-quality firms' wording and the idea that app speed is such a signal are unverified. Mapping sub-100 ms responsiveness to a costly signal is the report's own extension; the review is about marketing-mix signals such as price, advertising and warranties.",
+   "source_url": "https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/2024-06/Kirmani%20and%20Rao%202000.pdf",
+   "source_type": "secondary_summary",
+   "published": "2000-04",
+   "date_checked": "2026-12-11",
+   "limits": "Theory review. No data on apps, speed or polish."
+  }
+ ],
+ "contradictions": "Report 13 lines 5-9 vs the Shi et al. paper: report says price-design incongruence within 300-500 ms and 'expected monetary value'; paper used one fixed price and a 370-390 ms window. Report 13 line 322 links a Tractinsky paper for Tuch et al. Report 13 line 51 r=0.63 vs early studies at about 0.6 and a review calling the link 'overplayed' (Hassenzahl and Monk 2010). Report 13 line 53 '10% and 10%' vs the colonoscopy paper's odds ratio 1.41 and 1.7 vs 2.5. Report 13 lines 289-291 beta labels vs Figure 5 in Buell and Norton. Report 13 line 316 'replicated across 1,101 participants' overstates the 2025 replication, which tests the disconfirmation model only.",
+ "practical_effect": "When a rule cites psychology (peak-end, labor illusion, fluency, service recovery), ask for the original paper and its design, then check the rule says only what that design supports: lab or scenario, small N, no app or revenue data. When a screen shows real work during a wait, ask for real steps and check the output is good: transparency raised value only for average or good results (Buell and Norton Exp 5), so do not use it to hide poor results. When drafting the peak-end rule, say 'fix the worst moment and never end on an error', citing Kahneman 1993 (N=32) and colonoscopy 2003 (N=682) as analogies, not '10% less pain'. Drop the 25%, 'York 2009 doubled time', crypto-card +60%/+79%, r=0.63 and N400 'price incongruence' numbers.",
+ "skill_section_affected": "references/psychology-evidence.md (evidence grades), references/screen-states.md (failure and recovery wording), references/response-times.md (labor illusion and waiting).",
+ "gaps": "Full texts not opened: Tuch 2012 (Elsevier), Hamborg 2014, de Matos 2007, McCollough 2000, Magnini 2007, Michel and Meuter 2008, Kirmani and Rao 2000, Grishin and Gillan 2019, Redelmeier 2003 (abstract only). Origin of r=0.63 and 'Kent' unresolved; the Medium source returned 403. No source found for Tim Gabe's 25%, the York 2009 navigation study, or the crypto-card +60%/+79% case. Tractinsky 2000 exact r not obtained.",
+ "uncertain": []
+}

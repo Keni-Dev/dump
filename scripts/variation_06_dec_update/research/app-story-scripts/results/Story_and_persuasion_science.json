@@ -1,0 +1,105 @@
+{
+  "item_name": "Story and persuasion science",
+  "decision_supported": "Which persuasion-science numbers the app-story script skill may cite as evidence, and how strongly to word them, given that almost all of it is lab or ad-exposure research on long-form or text stories, not short phone videos of apps.",
+  "claims": [
+    {
+      "claim": "van Laer et al. 2014 JCR meta-analysis: 76 studies, imaginable plot rho .29, verisimilitude .27, identifiable characters .20, transportation to affective response .57.",
+      "verdict": "verified",
+      "correct_statement": "132 effect sizes from 76 published and unpublished articles. Table 2 (accepted manuscript): imaginable plot rho=.29 (k=28, N=4,117), verisimilitude rho=.27 (k=8, N=1,524), identifiable characters rho=.20 (k=16, N=3,134), affective response rho=.57 (k=13, N=2,047). The antecedent figures are correlations with transportation, not with persuasion. Note the verisimilitude rho rests on only 8 effect sizes.",
+      "source_url": "https://openaccess.city.ac.uk/id/eprint/6755/1/SSRN-id2033192.pdf",
+      "source_type": "peer-reviewed meta-analysis (author accepted manuscript on City Research Online; abstract on OUP page https://academic.oup.com/jcr/article/40/5/797/1790174)",
+      "published": "2014-02 (J Consumer Research 40(5):797-817, doi 10.1086/673383)",
+      "date_checked": "2026-12-11",
+      "limits": "Correlation across mostly lab studies of text, audio and video stories, mostly student samples; the three storyteller levers are small effects. Heterogeneity is large (Q values in the hundreds to thousands). Does NOT show that these levers raise installs or purchase for a 20-60 second phone video of an app."
+    },
+    {
+      "claim": "Escalas 2007 JCR: narrative self-referencing correlates with brand evaluation r=.56 regardless of argument strength, unless ad skepticism / persuasion knowledge is triggered, which breaks transportation.",
+      "verdict": "uncertain",
+      "correct_statement": "Could not open the full text (OUP paywall, copies blocked), so r=.56 is unverified. The abstract does confirm: two experiments using mental simulation as narrative self-referencing; transported viewers are not hurt by weak arguments; and 'I also propose that ad skepticism moderates the effect of narrative transportation'. A Vanderbilt press release says introducing skepticism about the advertiser's intentions can offset a good narrative and skeptical people critique the argument instead. The abstract does not use the term 'persuasion knowledge', and 'overt advertising cues' as the trigger is not in the sources opened. Safe wording: skepticism about the advertiser can weaken the narrative route (Escalas 2007, two experiments).",
+      "source_url": "https://academic.oup.com/jcr/article/33/4/421/1832226",
+      "source_type": "peer-reviewed experiments (abstract and press release only)",
+      "published": "2007-03 (J Consumer Research 33(4):421-429)",
+      "date_checked": "2026-12-11",
+      "limits": "Two lab experiments with mental-simulation instructions, not a viewed video; sample sizes not seen. Experiments with manipulated skepticism, so closer to causal, but only for the tested ads. Does NOT show that an app-demo video that looks like an ad loses transportation."
+    },
+    {
+      "claim": "Thomas and Grigsby 2024 Psychology & Marketing: systematic review of 95 studies; Table 3 flags a negative relationship with 'attitude toward product'.",
+      "verdict": "uncertain",
+      "correct_statement": "The 95 is confirmed: 'From our analysis of 95 peer-reviewed articles' (Crossref abstract; Missouri State repository page). They call it a systematic literature review, so 95 articles, not a meta-analysis with effect sizes. The abstract says only 'significant positive outcomes for marketers'. The 'negative relationship with attitude toward product' in Table 3 could not be checked: Wiley blocked access to the full text. Do not cite that negative-relationship line.",
+      "source_url": "https://doi.org/10.1002/mar.22011",
+      "source_type": "peer-reviewed systematic review (abstract via Crossref API and bearworks.missouristate.edu/articles00/335)",
+      "published": "2024-05-04 online (Psychology & Marketing 41(8):1805-1819)",
+      "date_checked": "2026-12-11",
+      "limits": "Narrative review of published articles; vote-counting, not pooled effects. The report's list of outcomes (reactance, manipulative-intent perception) is unverified beyond the abstract. Does NOT quantify any effect for short app videos."
+    },
+    {
+      "claim": "City/SSRN meta-analysis of 64 articles and 138 effect sizes: user-generated stories rho .40 vs professional .29; solitary viewing .37 vs group .27.",
+      "verdict": "corrected",
+      "correct_statement": "It is a published paper: van Laer, Feiereisen and Visconti (2019), 'Storytelling in the Digital Era: Relevant Moderators of the Narrative Transportation Effect', Journal of Business Research 96:135-146, doi 10.1016/j.jbusres.2018.10.053 (the SSRN/City file is the accepted manuscript). Numbers match: 64 articles, 138 effect sizes; user-generated rho=.40 vs professional-generated rho=.29 (QBetween p<.05); single story-receiver rho=.37 vs multiple story-receivers experiencing it simultaneously rho=.27 (QBetween p<.05). Corrections: the moderator is number of story-receivers at once, not a measured phone-versus-cinema contrast; each rho is p<.001 versus zero, and p<.05 applies to the difference. Also in the paper: commercial-domain stories rho=.45 vs non-commercial .29.",
+      "source_url": "https://openaccess.city.ac.uk/id/eprint/20810/1/SSRN-id3156933.pdf",
+      "source_type": "peer-reviewed meta-analysis (accepted manuscript)",
+      "published": "2019 (J Business Research 96:135-146)",
+      "date_checked": "2026-12-11",
+      "limits": "Correlational moderator analysis across heterogeneous studies; differences are modest and p<.05 only. 'A structural tailwind for mobile vertical feeds' is the report's inference, not a finding. Does NOT test short app videos or feed viewing."
+    },
+    {
+      "claim": "Deb et al. 2025 Psychology & Marketing: viewers with independent self-construal respond better to storytelling ads narrated by brand owners (founders) than by customers; three experiments, one survey, one field study.",
+      "verdict": "verified",
+      "correct_statement": "Abstract (via Crossref): Deb, Ghosh and Shukla, 'Storytelling Ads, Narrative Transportation, Retrospective Reflexivity, and Attitude Towards Brands', Psychology & Marketing 42(7), online 2025-03-19. 'Three experimental studies, one survey-based study, and one field study with a representative sample of US participants.' Narrative transportation and retrospective reflexivity mediate the effect on brand attitude. 'Audiences high on independent (vs. interdependent) self-construal have a more positive attitude towards storytelling ads narrated by brand owners (vs. customers).' Wording note: the paper says brand owners, and 'founders' and 'indie builders' are the report's paraphrase. Per-study sample sizes were not seen.",
+      "source_url": "https://doi.org/10.1002/mar.22204",
+      "source_type": "peer-reviewed experiments plus survey and field study (abstract only; full text blocked)",
+      "published": "2025-03-19 online (vol 42, issue 7)",
+      "date_checked": "2026-12-11",
+      "limits": "Outcome is attitude toward the brand, not installs or purchases. Mixed designs; experiments are causal for the manipulated ads, survey and field parts are correlational. Brands and ad formats not seen. Does NOT show a founder-narrated phone video of an app converts better; it also does not say the effect holds for people with interdependent self-construal."
+    },
+    {
+      "claim": "Zak oxytocin: synthetic oxytocin raised donations 56% (Zak, Stanton and Ahmadi 2007 PLOS ONE); Nave, Camerer, McCullough 2015 critique; Vogt, Bengart, Declerck, Fehr 2025: 15.1% more trust in low-trust people.",
+      "verdict": "corrected",
+      "correct_statement": "(a) The 56% is not in Zak, Stanton and Ahmadi 2007. That paper (68 men, 40 IU intranasal oxytocin vs saline, double-blind) reports an 80% higher generosity in the ultimatum game (mean offer $4.86 vs $4.03, +21%) and no effect in a unilateral altruism transfer (p=.51). There is no charity donation or video in it. (b) The 56% comes from Lin, Grewal, Morin, Johnson and Zak 2013 PLOS ONE 'Oxytocin Increases the Influence of Public Service Advertisements': 40 men (20 oxytocin, 20 saline) watched 16 PSA clips and could donate part of $5 earnings; oxytocin group donated 56% more money ($0.84 vs $0.54, p=.001) and to 57% more causes. (c) Nave, Camerer and McCullough 2015 (Perspectives on Psychological Science 10(6):772-789): the intranasal oxytocin-trust finding 'has not replicated well', plasma oxytocin measures are flawed, genetic links are inconsistent, and cumulative evidence is not robust. The 'Walum 16% power' figure is not in that paper and is unverified. (d) Vogt et al.: preregistered, 359 low-trust people (reported as men by the UZH press release), oxytocin raised trusting behavior by 'roughly 15%'; pooled with an earlier n=219 sample, 16.9% (n=578). The abstract I opened says roughly 15%, not 15.1%. It was published in PNAS in 2026 (UZH release dated 11 Aug 2026).",
+      "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056934",
+      "source_type": "peer-reviewed lab experiments (Zak 2007, Lin 2013, Vogt 2025); critical review (Nave 2015). Other URLs: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0001128 ; https://pages.ucsd.edu/~memccullough/Papers/NaveCamererMcCullough15.pdf ; https://ideas.repec.org/p/zur/econwp/481.html ; https://www.news.uzh.ch/en/articles/media/2026/oxytocin-trust.html",
+      "published": "Zak 2007-11; Lin 2013-02; Nave 2015; Vogt 2025-10 working paper, PNAS 2026-08",
+      "date_checked": "2026-12-11",
+      "limits": "Randomized lab drug experiments, all male samples, small (n=40, n=68) for the donation and generosity results. A hormone given by nose spray is not the same as a video causing oxytocin release; none of these test an app video. The Nave critique and the 2025 preregistered result both push toward 'weak, context-dependent'. Do not use 56% as a story effect."
+    },
+    {
+      "claim": "Mayer: coherence principle median d=0.97; temporal contiguity d=1.22; revised redundancy principle (Mayer and Johnson 2008): a few adjacent keywords help, full verbatim text hurts.",
+      "verdict": "corrected",
+      "correct_statement": "The two numbers are real but come from different editions: coherence d=0.97 (13 of 14 tests) is in Mayer's Multimedia Learning (Cambridge, 2009, coherence chapter); temporal contiguity d=1.22 (9 of 9 tests) is in Mayer and Fiorella's chapter in the Cambridge Handbook of Multimedia Learning (2014). Mayer's later meta-analysis summary (Mayer 2021, in a 2023 UNH-hosted article, Table 2) gives updated medians: coherence 0.86 (18 of 19), signaling 0.70, redundancy 0.10 (8 of 12; boundary conditions: weaker or reversed for slow-paced lessons or learner-controlled pace), spatial contiguity 0.82, temporal contiguity 1.31 (8 of 8). Use the 2021 values or cite both with the year. The revised redundancy paper exists: Mayer and Johnson 2008, J Educational Psychology 100(2):380-386, doi 10.1037/0022-0663.100.2.380. I could not open its full text; the 'two or three keywords next to the graphic' detail is from a secondary summary (Yue, Bjork and Bjork 2013), so treat it as unconfirmed.",
+      "source_url": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf",
+      "source_type": "peer-reviewed experiments summarised by the author (book chapters and review); 2009 and 2014 numbers read from Cambridge chapter pages",
+      "published": "Mayer 2009; Mayer and Fiorella 2014; Mayer 2021 meta-analysis; Mayer and Johnson 2008",
+      "date_checked": "2026-12-11",
+      "limits": "Medians of many small lab studies, mostly university students learning from short science animations, with retention and transfer tests. Controlled and causal in the lab, but the outcome is learning, not persuasion or installs. Redundancy effect is small and conditional. Does NOT show on-screen text rules for a phone app video viewers watch on mute; the report's '2-6 words' figure is an extension."
+    },
+    {
+      "claim": "Berger and Milkman 2012 JMR: about 7,000 New York Times articles, 20% reached the most-emailed list; high-arousal emotions (awe, anger, anxiety) increase sharing and low-arousal sadness reduces it, controlling for utility, surprise and interest.",
+      "verdict": "verified",
+      "correct_statement": "All 6,956 articles on the NYT home page between 30 Aug and 30 Nov 2008; 20% reached the most-e-mailed list. Abstract: content evoking high-arousal positive (awe) or negative (anger or anxiety) emotions is more viral; low-arousal emotions such as sadness are less viral; results hold when controlling for surprise, interest, practical utility and prominence on the home page. Experiments in the paper show the causal effect of arousal on transmission.",
+      "source_url": "https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf",
+      "source_type": "peer-reviewed archival correlation plus lab experiments (author copy on Wharton site; abstract via Crossref)",
+      "published": "2012-04 (J Marketing Research 49(2))",
+      "date_checked": "2026-12-11",
+      "limits": "Sharing means emailing a news article in 2008, a 3-month window, one newspaper. The archival part is correlational; the experiments are causal but use small lab tasks. Does NOT show that arousal in an app video raises sharing, installs or retention. STEPPS and the 90%/30% trust figures were not checked."
+    },
+    {
+      "claim": "'Stories are 22 times more memorable than facts' (attributed to Bruner or Stanford research).",
+      "verdict": "uncertain",
+      "correct_statement": "No original study found. Stanford's Women's Leadership Lab page (Jennifer Aaker, 'Harnessing the Power of Stories') says 'Stories are remembered up to 22 times more than facts alone', and 'up to 22 times more memorable than facts or figures alone', with no citation for the number. Searches turn up commentary saying the Bruner source cannot be located. Do not cite it as a research finding. If a memory advantage is needed, use a sourced finding or say only that stories can aid recall.",
+      "source_url": "https://womensleadership.stanford.edu/tools-resources/voice-influence/harnessing-power-stories",
+      "source_type": "unsourced claim on a university web page (commentary: medium.com/copy-cat/stories-are-more-memorable-than-stats-fact-or-fiction-b73a25068a64, not opened)",
+      "published": "undated page",
+      "date_checked": "2026-12-11",
+      "limits": "Anecdote-level; no sample, design or measure is given anywhere I could open. The origin of the multiplier remains unidentified."
+    }
+  ],
+  "contradictions": [
+    "The Gemini report's 56% oxytocin figure is attributed to Zak 2007; that paper reports an 80% generosity effect and no donation task. The 56% is from Lin et al. 2013 (PSA clips, 40 men).",
+    "Mayer coherence d=0.97 (2009 book) and temporal contiguity d=1.22 (2014 handbook) come from different editions; Mayer 2021 gives 0.86 and 1.31.",
+    "Vogt et al. abstract says roughly 15%, not 15.1%; the report says 'individuals' while the UZH release says men."
+  ],
+  "practical_effect": "The skill can say, with sources: imaginable plot, lifelike plausibility and identifiable characters each show small positive links to being transported (rho .20 to .29); transported viewers still need a story that does not look like an ad; high-arousal emotion (awe, anger, anxiety) goes with sharing of news articles; cutting extra material and syncing narration with the action helps learning in lab studies. It should not state the 56% oxytocin, 22x memory, Escalas r=.56 or Table 3 'negative product attitude' claims, and should not present any of this as proven for short phone app videos. Treat the oxytocin material as background only.",
+  "skill_section_affected": "Story and persuasion science section: transportation levers, founder narrator choice, neuro claims, arousal/sharing, and on-screen text and narration sync rules.",
+  "gaps": "Full texts not opened: Escalas 2007 (r=.56 and persuasion knowledge wording), Thomas and Grigsby 2024 (Table 3), Deb et al. 2025 (per-study samples), Mayer and Johnson 2008, Vogt et al. PNAS 2026 (exact 15.1%). The Walum 16% power figure, Green and Brock 2000, Green and Appel 2024, Stephens 2010, Loewenstein 1994 and the Berger STEPPS 90%/30% line were not checked. Zak's HBR and Cerebrum claims about cortisol were not checked.",
+  "uncertain": []
+}

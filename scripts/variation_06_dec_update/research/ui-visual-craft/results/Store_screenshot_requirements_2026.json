@@ -1,0 +1,207 @@
+{
+ "item_name": "Store screenshot requirements 2026 (checked 2026-12-07)",
+ "claims_checked": [
+  {
+   "claim_id": "C1",
+   "report_claim": "Apple: 1-10 screenshots, PNG/JPEG, no alpha, no rounded corners",
+   "verdict": "verified",
+   "corrected_statement": "Apple page: 1 to 10 screenshots per device size (page says 'device size', not 'localization'), .jpeg/.jpg/.png, no alpha channels or transparencies. The page does not mention rounded corners; the 'no rounded corners' rule is not stated there. Per-localization upload is allowed, and screenshots scale down from the highest required size when UI is the same.",
+   "source_ids": [
+    "S1",
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Partly verified. 'No rounded corners' is not on the spec page; treat as practitioner/App Review guidance only. Upload-help page body was truncated at 100000 of 109285 chars."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "Required iPhone slot is Dynamic Island medium (6.3') 1206x2622/1179x2556; 6.9' accepted/optional; Apple retired inch labels",
+   "verdict": "corrected",
+   "corrected_statement": "Live Apple page (checked 2026-12-07) requires at least one screenshot for 'iPhone with Dynamic Island (medium display)': 1179x2556 or 1206x2622 (portrait). iPhone with Dynamic Island (large display) 1260x2736, 1290x2796, 1320x2868 is a separate slot; the medium slot falls back to Face ID (large). Large Face ID (1284x2778, 1242x2688) is required only if the app runs on iPhone and Dynamic Island large screenshots are not provided. The page uses display-class names (Dynamic Island medium/large), with no inch labels in the text (inch values appear only in icon filenames). So the report's direction is right: the 6.9 inch size is not the single required slot and 6.5 inch is not the fallback. But 'retired inch labels' is only partly supported (no Apple statement of retirement seen), and the report's claim that 6.9 is 'optional' needs care: Apple says you can upload only the highest required resolution and it scales down; medium is the required slot.",
+   "source_ids": [
+    "S1",
+    "S4"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "The fetch summary of the table came through a small model; the exact required-label wording in the table was not shown ('required' stated in the intro). Re-read the page in a browser before shipping a rule on which slot to export first. No 'Oct-Nov 2026 change date' was found on Apple sources, so the report's dated shift is unverified."
+  },
+  {
+   "claim_id": "C3",
+   "report_claim": "iPad 13-inch required at 2064x2752 or 2048x2732 when app runs on iPad",
+   "verdict": "verified",
+   "corrected_statement": "Apple page: 13-inch iPad slot required if the app runs on iPad: portrait 2064x2752 or 2048x2732, landscape 2752x2064 or 2732x2048. 12.9, 11 inch etc. fall back to 13.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Based on one fetch of the page."
+  },
+  {
+   "claim_id": "C4",
+   "report_claim": "iPhone Duo screenshots 1398x2034 closed / 2007x2853 open required April 2027 for iOS 27.1 SDK",
+   "verdict": "verified",
+   "corrected_statement": "Apple page lists iPhone Duo outer 1398x2034 and inner 2007x2853 (portrait; landscape swapped). It says screenshots will be required from April 2027 for apps using the iOS 27.1 SDK or later; submitting them shows a badge. The report's 'closed/open' maps to Apple's 'outer/inner' labels. Apple news (Sept 18 and Oct 5, 2026) has Duo items, but their body text was not read.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only the spec page text supports the April 2027 date; the Duo news articles were not read in full."
+  },
+  {
+   "claim_id": "C5a",
+   "report_claim": "Google Play: 2-8 phone screenshots, each side 320-3840 px",
+   "verdict": "verified",
+   "corrected_statement": "Phones: 2-8 screenshots, PNG or JPEG, up to 8 MB each, each side 320-3840 px, 9:16 portrait or 16:9 landscape.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Single fetch."
+  },
+  {
+   "claim_id": "C5b",
+   "report_claim": "Max dimension no more than 2x the min",
+   "verdict": "corrected",
+   "corrected_statement": "Google says the longer side can't be more than 2.3 times the shorter side for standard phone and tablet screenshots, not 2x. 9:16 (1.78) passes both.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Report text hedges ('conservative and updated bounds'); the live page says 2.3x. Confirmed by a second fetch."
+  },
+  {
+   "claim_id": "C5c",
+   "report_claim": "Promotion eligibility: at least 4 screenshots at min 1080 px, portrait 1080x1920 or landscape",
+   "verdict": "verified",
+   "corrected_statement": "Apps need at least 4 screenshots at 1080 px minimum, 9:16 (min 1080x1920) or 16:9 (min 1920x1080) to be eligible for screenshot-based recommendations; games need at least 3.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "The page lists this under 'highly recommended' but ties it to eligibility. Games need 3, not 4."
+  },
+  {
+   "claim_id": "C5d",
+   "report_claim": "Feature graphic 1024x500 JPEG or 24-bit PNG no alpha; icon 512x512 32-bit PNG",
+   "verdict": "verified",
+   "corrected_statement": "Feature graphic 1024x500, JPEG or 24-bit PNG, no alpha. App icon 512x512, 32-bit PNG with alpha, max 1024 KB.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Icon is 32-bit PNG WITH alpha; the report did not say this."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "First 2-3 screenshots matter most; most users never scroll past slide 3",
+   "verdict": "uncertain",
+   "corrected_statement": "No Apple or Google measured source found. Figures come from ASO vendor blogs with unnamed methods and conflict (about 90% not past 3rd; 91% not past 2nd; 13% to 17% scroll the gallery). Treat as a practitioner heuristic: put the strongest message first.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Only a search-result summary was read, not the original vendor pages. Apple news Oct 2026 has new preview tooling (Dark Mode, devices) that helps check first-screenshot visibility, but no data."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Screenshot specifications (App Store Connect Help)",
+   "url": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+   "publisher": "Apple",
+   "published_or_updated": "footer copyright 2026; no update date seen",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "C1 to C4: counts, formats, alpha, iPhone and iPad slots and sizes, fallbacks, Duo April 2027",
+   "limitations": "Fetched through a summarizing tool; table wording not read raw."
+  },
+  {
+   "id": "S2",
+   "title": "Upload app previews and screenshots (App Store Connect Help)",
+   "url": "https://developer.apple.com/help/app-store-connect/manage-app-information/upload-app-previews-and-screenshots",
+   "publisher": "Apple",
+   "published_or_updated": "not shown",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Localization uploads; scaled versions for other sizes; defers specs to S1",
+   "limitations": "Last 9285 chars unread; gives no sizes or counts."
+  },
+  {
+   "id": "S3",
+   "title": "Apple Developer News listing (Sept 18 and Oct 5, 2026 iPhone Duo items)",
+   "url": "https://developer.apple.com/news/",
+   "publisher": "Apple",
+   "published_or_updated": "2026-09-18 and 2026-10-05",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Duo news exists; no screenshot-size change announced in headlines",
+   "limitations": "Duo articles not opened."
+  },
+  {
+   "id": "S4",
+   "title": "Showcase your apps with new assets on the App Store",
+   "url": "https://developer.apple.com/news/?id=ljpl7kyn",
+   "publisher": "Apple",
+   "published_or_updated": "2026-10-05",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "New creative assets, preview tool, Asset Library; no size changes; refers to S1; Guideline 2.3.3 screenshot guidance",
+   "limitations": "No dimensions in article. No Oct-Nov 2026 required-slot change announced here."
+  },
+  {
+   "id": "S5",
+   "title": "Third-party 2026 guides (adalo, adapty, dev.to) seen in search",
+   "url": "https://studio.adalo.com/blog/app-store-screenshot-sizes-2026",
+   "publisher": "Adalo and others",
+   "published_or_updated": "2026",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Shows blogs disagree (6.9 vs 6.7/6.1 as required)",
+   "limitations": "Not read; used only as proof of disagreement."
+  },
+  {
+   "id": "S6",
+   "title": "Add preview assets to showcase your app (Play Console Help)",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9866151",
+   "publisher": "Google",
+   "published_or_updated": "not shown",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "C5a to C5d",
+   "limitations": "Via summarizing fetch, twice."
+  },
+  {
+   "id": "S7",
+   "title": "ASO vendor claims on scroll depth (appscreens, freeCodeCamp, Phiture, Sensor Tower) via search summary",
+   "url": "https://appscreens.com/blog/app-store-screenshot-optimization",
+   "publisher": "vendors",
+   "published_or_updated": "various",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "C6 only as practitioner claim",
+   "limitations": "Methods not named; numbers conflict."
+  }
+ ],
+ "skill_rule_effects": [
+  "When a task asks for App Store screenshots for an iPhone app (SwiftUI or React Native/Expo), ask for the target slot and export at least one set at 1206x2622 or 1179x2556 (Dynamic Island medium, the required slot), optionally 1320x2868 (large) as a second set, then check pixel size, no alpha channel, and PNG/JPEG format. Re-read Apple's screenshot spec page before stating a size as required.",
+  "When the app runs on iPad (Expo supportsTablet or SwiftUI universal), add 2064x2752 or 2048x2732 (13 inch) screenshots and check they have no alpha.",
+  "When the user mentions iPhone Duo, say it is a new slot (1398x2034 outer, 2007x2853 inner) required from April 2027 for iOS 27.1 SDK builds, and that earlier submissions can skip it; check which SDK builds the app.",
+  "When preparing Google Play assets for an Expo or React Native app, ask for 4 or more phone screenshots at 1080x1920 or larger (9:16), feature graphic 1024x500 JPEG/24-bit PNG without alpha, icon 512x512 32-bit PNG; check each side is 320-3840 px and the long side is at most 2.3x the short side.",
+  "When stating that the first screenshots matter most, label it a practitioner heuristic, not a measured fact, and still put the main benefit in screenshot 1.",
+  "Do not state 'no rounded corners' as an Apple spec rule; say it is a safe practice (Apple page only bans alpha)."
+ ],
+ "conflicts_with_kit": "master-prompts/appstore-screenshots-prompt.md uses 1320x2868 (Dynamic Island large) in every prompt (lines 274, 293, 310, 332, 414, 451, 493). Still a valid accepted slot, but not the required one; the required slot is Dynamic Island medium (1206x2622 or 1179x2556). master-prompts/v2/06_appstore_assets.md is out of date: line 68-70 call 6.9 inch (2868x1320) 'required' and 6.5 inch (2688x1242, i.e. 1242x2688) 'required if 6.9 not provided'; Apple now requires Dynamic Island medium, and 6.5 inch (Face ID large) is only a fallback for the large slot. Lines 71, 75 say provide 6.9 + 6.5 minimum and that 5.5 inch (2208x1242) auto-scales 'since iOS 26': not supported by Apple's page (it lists Home Button large as its own slot). Lines 98-103: Google phone '16:9' with 320x569 min and recommended 1284x2778 (ratio 2.16, within Google's 2.3x limit; ok); no mention of 4-screenshot, 1080 px promotion rule. Line 91 icon 1024 no alpha, line 113 Play icon 512 PNG with alpha, line 107/463 feature graphic 1024x500 no alpha: agree with Google. iPad 13 inch lines 72, 373: agree. Neither covers iPhone Duo. UI/UX kit has no store-screenshot rules. Evidence supports the live Apple and Google pages.",
+ "research_gaps": [
+  "Apple spec page was read through a summarizing fetch tool, not raw HTML; the exact 'required' labels per table row are not confirmed. Settle by opening the page in a browser.",
+  "'Apple retired inch labels' and an Oct-Nov 2026 change of the required slot: no Apple dated announcement found; the Oct 5, 2026 news article lists no size changes. The page shows required slot as Dynamic Island medium today.",
+  "'No rounded corners' not found on Apple's spec page; may be in App Review guidance (Guideline 2.3.3) not read.",
+  "iPhone Duo news articles of Sept 18 and Oct 5, 2026 not opened.",
+  "Scroll-depth claim: no original measured source reached; vendor pages not opened individually.",
+  "v2/06_appstore_assets.md was only grepped for sizes, not read in full."
+ ],
+ "uncertain": [
+  "claims_checked: C2 (partly: inch-label retirement and Oct-Nov date) [uncertain]",
+  "claims_checked: C6 [uncertain]"
+ ]
+}

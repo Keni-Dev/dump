@@ -1,0 +1,352 @@
+{
+ "item_name": "Android Material 3 Expressive rules (checked 2026-12-07)",
+ "claims_checked": [
+  {
+   "claim_id": "C1",
+   "report_claim": "Minimum touch target 48x48dp with about 8dp spacing",
+   "verdict": "verified",
+   "corrected_statement": "Android guidance: at least 48dp by 48dp, with 8dp or more between targets. A 24dp icon or 40dp visual can sit inside a 48dp hit area.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "m3.material.io accessibility page could not be rendered; confirmed on Android accessibility help only. This is dp (density-independent), not px, so the older '48px' wording is wrong for Android."
+  },
+  {
+   "claim_id": "C2",
+   "report_claim": "Tone-based surface container roles replaced tonal elevation overlays and surfaceVariant for container backgrounds",
+   "verdict": "corrected",
+   "corrected_statement": "The five surfaceContainer roles plus surfaceDim and surfaceBright exist (added in Compose Material3 1.2.0). The old 6-argument ColorScheme constructor was deprecated in 1.4.0. But surfaceVariant and surfaceTint are NOT deprecated in the API reference, and the Compose guide page still describes tonal elevation. So 'replaced' is too strong: container roles are the preferred choice for container backgrounds, the older roles remain valid.",
+   "source_ids": [
+    "S7",
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Whether M3 Expressive docs call the elevation overlay 'superseded' could not be read (m3.material.io unreadable)."
+  },
+  {
+   "claim_id": "C3a",
+   "report_claim": "BottomAppBar deprecated/superseded by docked/floating toolbars",
+   "verdict": "corrected",
+   "corrected_statement": "Mixed. Views library docs say bottom app bar is being deprecated in favor of the docked toolbar (S8). Compose 1.5.0 release notes show BottomAppBar promoted to stable in 1.5.0-alpha26 and FloatingToolbar/HorizontalFloatingToolbar added; no Compose deprecation of BottomAppBar found. No 'DockedToolbar' composable name found in what was read.",
+   "source_ids": [
+    "S8",
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Compose notes read only up to alpha20 of 1.5.0; later/earlier entries may differ."
+  },
+  {
+   "claim_id": "C3b",
+   "report_claim": "Segmented buttons superseded by connected button groups",
+   "verdict": "uncertain",
+   "corrected_statement": "In the Compose notes read, ButtonGroup (adaptive width) and SplitButton were added in 1.5.0 and no SegmentedButton deprecation was found. No official page was read that says segmented buttons are replaced. The name 'ConnectedButtonGroup' was not found.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "m3.material.io button groups / segmented buttons pages unreadable."
+  },
+  {
+   "claim_id": "C3c",
+   "report_claim": "Split buttons, FAB menu, LoadingIndicator, wavy progress exist",
+   "verdict": "verified",
+   "corrected_statement": "In Compose Material3 1.5.0: SplitButton, LoadingIndicator and ContainedLoadingIndicator (still experimental), WavyLinearProgressIndicator and WavyCircularProgressIndicator are new. FloatingActionButtonMenu showed up only in the 1.6.0-alpha01 notes, so treat it as newer and alpha-level.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "The report's '7-polygon morphing' LoadingIndicator detail and '35-shape library' were not checked."
+  },
+  {
+   "claim_id": "C4",
+   "report_claim": "Compose Material3 1.5.0 stable on Dec 2 2026; 1.6.0-alpha02 in alpha",
+   "verdict": "corrected",
+   "corrected_statement": "Stable 1.5.0 was released Nov 18, 2026 (not Dec 2). 1.6.0-alpha02 is dated Dec 2, 2026. No beta or RC listed now (1.5.0-rc01 was Nov 4, 1.5.0-beta02 Oct 21).",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Read from the page's top table as served on 2026-12-07; a later update may change it."
+  },
+  {
+   "claim_id": "C5a",
+   "report_claim": "Edge-to-edge enforced at targetSdk 35",
+   "verdict": "verified",
+   "corrected_statement": "Apps targeting SDK 35 and running on Android 15+ are displayed edge-to-edge.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C5b",
+   "report_claim": "Android 16 / SDK 36 removed the opt-out",
+   "verdict": "verified",
+   "corrected_statement": "For apps targeting SDK 36 on Android 16 devices, the windowOptOutEdgeToEdgeEnforcement attribute is deprecated and disabled. On Android 15 devices it still works.",
+   "source_ids": [
+    "S3"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C5c",
+   "report_claim": "Relevance to React Native/Expo",
+   "verdict": "verified",
+   "corrected_statement": "Expo SDK 54 notes (via search summary) say edge-to-edge is always on for Android and the app.json edgeToEdgeEnabled property has no effect on Android 16. Layouts must handle system bar insets.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Secondary read of Expo; confirm on the Expo page and for the Expo SDK in use."
+  },
+  {
+   "claim_id": "C6",
+   "report_claim": "Icons: 24dp grid, 20dp live area, 2dp padding, 2dp stroke",
+   "verdict": "corrected",
+   "corrected_statement": "24dp grid, 20dp live area, 2dp padding confirmed on the older Material system icons page. The 2dp is the stroke area limit, not a mandatory stroke weight (the page's own example uses 1.5dp). Material Symbols are a variable font: weight 100-700, default 400; optical size 20-48; grade -50 to 200; fill 0-1.",
+   "source_ids": [
+    "S11",
+    "S10"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "M3 'designing icons' page unreadable; S11 was read only through a search summary. The '18dp square vs 20dp circle' keylines were not checked."
+  },
+  {
+   "claim_id": "C7a",
+   "report_claim": "Dark theme base surface HCT tone 10",
+   "verdict": "uncertain",
+   "corrected_statement": "Not confirmed. No readable official page gave the dark surface tone. (From memory only, not verified here: baseline dark surface is near tone 6.)",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Needs the M3 color roles page or the material-color-utilities source."
+  },
+  {
+   "claim_id": "C7b",
+   "report_claim": "Primary tone 40 light, 80 dark",
+   "verdict": "uncertain",
+   "corrected_statement": "Not confirmed from a readable official page. The Compose guide's exported sample shows dark primary lighter than light primary (hex values) which is consistent but gives no tone number.",
+   "source_ids": [
+    "S6",
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C7c",
+   "report_claim": "Avoid pure black in dark theme",
+   "verdict": "uncertain",
+   "corrected_statement": "No official statement read. Default Material dark schemes use a dark tinted surface rather than #000000, but the 'avoid' wording as a rule was not sourced. Note AMOLED black is a legitimate user option.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C8a",
+   "report_claim": "bodyLarge 16sp",
+   "verdict": "verified",
+   "corrected_statement": "bodyLarge default is 16 size with 24 line height; bodyMedium 14/20 (Roboto defaults; the font can be changed).",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Report's 'Google Sans Flex' default not checked."
+  },
+  {
+   "claim_id": "C8b",
+   "report_claim": "List item 56dp, text field 56dp",
+   "verdict": "uncertain",
+   "corrected_statement": "Not confirmed from a readable official source.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": ""
+  },
+  {
+   "claim_id": "C8c",
+   "report_claim": "Card corner 12dp; sheet corner 28dp",
+   "verdict": "uncertain",
+   "corrected_statement": "Sheet default is the extra-large corner token (S9) but its dp value was not stated; the Compose guide sample (S6) uses 24dp for extraLarge, so 28dp could not be confirmed. Card 12dp (medium) not confirmed; the sample uses medium=12dp as an example override only.",
+   "source_ids": [
+    "S9",
+    "S6"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "M3 shape scale page unreadable."
+  },
+  {
+   "claim_id": "C9",
+   "report_claim": "Built-in contrast levels standard/medium/high in dynamic color",
+   "verdict": "uncertain",
+   "corrected_statement": "Only indirect evidence: 1.5.0 release notes mention fixes for navigation item label color in high-contrast themes. No official page read that defines the three levels.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-07",
+   "limits": "Needs the M3 color contrast page or Android 14 contrast API docs."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Compose Material3 release notes",
+   "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3",
+   "publisher": "Google (developer.android.com)",
+   "published_or_updated": "Latest update table: 2026-12-02",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Latest stable 1.5.0 (Nov 18, 2026), alpha 1.6.0-alpha02 (Dec 2, 2026), no beta/RC; 1.5.0 adds FloatingToolbar, ButtonGroup, SplitButton, LoadingIndicator, wavy progress; BottomAppBar promoted to stable in 1.5.0-alpha26.",
+   "limitations": "Page is 381k chars; fetch tool read only the first ~100k, so older alphas and the FAB menu entry (seen only in 1.6.0-alpha01) were not fully read."
+  },
+  {
+   "id": "S2",
+   "title": "Edge-to-edge (Views) guide",
+   "url": "https://developer.android.com/develop/ui/views/layout/edge-to-edge",
+   "publisher": "Google (developer.android.com)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Edge-to-edge is enforced on Android 15+ once the app targets SDK 35.",
+   "limitations": "Does not cover SDK 36 (see S3)."
+  },
+  {
+   "id": "S3",
+   "title": "Android 16 behavior changes (apps targeting 36)",
+   "url": "https://developer.android.com/about/versions/16/behavior-changes-16",
+   "publisher": "Google (developer.android.com)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "windowOptOutEdgeToEdgeEnforcement is deprecated and disabled for apps targeting SDK 36 running on Android 16; still works on Android 15 devices.",
+   "limitations": "None material."
+  },
+  {
+   "id": "S4",
+   "title": "Expo SDK 54 changelog / edge-to-edge blog (via search summary)",
+   "url": "https://expo.dev/changelog/sdk-54",
+   "publisher": "Expo",
+   "published_or_updated": "2025",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Edge-to-edge always on for Android in SDK 54; edgeToEdgeEnabled app.json property has no effect on Android 16.",
+   "limitations": "Only the WebSearch summary was read, not the page itself. Expo SDK numbers newer than 54 not checked."
+  },
+  {
+   "id": "S5",
+   "title": "Android accessibility help: touch target size",
+   "url": "https://support.google.com/accessibility/android/answer/7101858",
+   "publisher": "Google Accessibility Help",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Touch targets at least 48dp wide and tall, separated by 8dp or more.",
+   "limitations": "This is Android accessibility guidance, not the m3.material.io page."
+  },
+  {
+   "id": "S6",
+   "title": "Compose Material 3 design system guide",
+   "url": "https://developer.android.com/develop/ui/compose/designsystems/material3",
+   "publisher": "Google (developer.android.com)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "bodyLarge is 16/24; default type table; shape scale code sample uses 4/8/12/16/24dp as an example override; says M3 Expressive complements Android 16.",
+   "limitations": "Shape values in the sample are examples (Reply app), not the library defaults; page text is older and still shows tonal elevation."
+  },
+  {
+   "id": "S7",
+   "title": "ColorScheme API reference",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme",
+   "publisher": "Google (developer.android.com)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "surfaceContainerLowest/Low/(none)/High/Highest, surfaceDim, surfaceBright added in 1.2.0; constructor without them deprecated in 1.4.0. surfaceVariant and surfaceTint still exist (not deprecated).",
+   "limitations": "Does not show tone numbers."
+  },
+  {
+   "id": "S8",
+   "title": "Material Components Android: BottomAppBar docs",
+   "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/BottomAppBar.md",
+   "publisher": "Google (GitHub, Views library)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "States the bottom app bar is being deprecated and should be replaced with the docked toolbar (Views library).",
+   "limitations": "Views library docs, not Compose; Compose 1.5.0 notes say BottomAppBar was promoted to stable."
+  },
+  {
+   "id": "S9",
+   "title": "Material Components Android: BottomSheet docs",
+   "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md",
+   "publisher": "Google (GitHub)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Default sheet shape is the extra-large corner attribute (no dp number stated).",
+   "limitations": "Does not state 28dp."
+  },
+  {
+   "id": "S10",
+   "title": "Material Symbols guide",
+   "url": "https://developers.google.com/fonts/docs/material_symbols",
+   "publisher": "Google Fonts",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Variable axes: weight default 400 (100-700), optical size 20-48, grade -50 to 200, fill 0-1.",
+   "limitations": "Does not state the 2dp stroke or live area."
+  },
+  {
+   "id": "S11",
+   "title": "Material system icons page (found via search, older material.io)",
+   "url": "https://material.io/design/iconography/system-icons.html",
+   "publisher": "Google Material Design (M2-era)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "24dp grid, 20dp live area, 2dp padding; 2dp is a stroke-area limit, not a fixed stroke.",
+   "limitations": "Only a search summary was read; this is the older Material 2 page, not the M3 icons page."
+  },
+  {
+   "id": "S12",
+   "title": "m3.material.io pages (color roles, tone-based surfaces blog, structure)",
+   "url": "https://m3.material.io/styles/color/roles",
+   "publisher": "Google Material Design",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-07",
+   "evidence_class": "official doc",
+   "what_it_supports": "Not usable: pages are rendered by JavaScript; the fetch tool returned only the page titles.",
+   "limitations": "Could not read; every m3.material.io number below stays uncertain."
+  }
+ ],
+ "skill_rule_effects": [
+  "When a design targets Android, ask for dp (not px) values and check every tappable element has at least 48dp by 48dp hit area with 8dp or more between neighbours; a smaller visual may sit inside it (Android via React Native/Expo).",
+  "When a build uses Compose-style Material 3 containers, ask which surfaceContainer role each surface uses and check it is not hard-coded gray; do not describe surfaceVariant or surfaceTint as removed (Android; on web only if the chosen system is Material).",
+  "When asked for Compose Material3 version facts, ask for the release notes page and check the date: stable 1.5.0 is Nov 18, 2026 and 1.6.0-alpha02 is Dec 2, 2026 as of 2026-12-07. Not relevant to React Native/Expo unless a native Compose module is used.",
+  "When a React Native/Expo app targets SDK 35 or 36 on Android, assume edge-to-edge is on and cannot be turned off on Android 16; check system bar insets, content behind status/navigation bars, and bar icon contrast, then test on an Android 16 device or emulator.",
+  "When icons are drawn for Android, ask for the grid (24dp, 20dp live area, 2dp padding) and check stroke weight is consistent; treat 2dp as a limit, not a fixed value. For Material Symbols, ask which weight/optical size is set, then check it matches text weight.",
+  "When copying Material numbers (56dp rows, 12dp/28dp corners, tone 80/40, contrast levels), mark them unverified until read from the chosen system's own spec; do not hard-code them as universal rules.",
+  "When a design mentions BottomAppBar, segmented buttons or FAB menu as 'outdated', ask which library (Views or Compose) and version, then check the release notes before telling the user to replace them."
+ ],
+ "conflicts_with_kit": "Agrees with the kit: exact radii, type sizes and surface tones come from the chosen system, so none of 12dp/28dp/56dp/tone 10 should become a universal rule; they stay uncertain here. Agrees with older prompts on 48 for Android targets only if the unit is dp, not px: official guidance is 48dp with 8dp spacing, so '48px Android target' is wrong on units (evidence supports dp). Older prompt 'avoid true black': not contradicted or confirmed by any official page read; Material default dark schemes use tinted dark surfaces, but the rule stays unsourced. Report's claim that surfaceVariant is superseded conflicts with the API reference, which still lists it; evidence supports 'prefer surfaceContainer roles for containers' rather than 'surfaceVariant is removed'. Report's 'BottomAppBar deprecated' and 'segmented buttons replaced' are only partly supported (Views docs vs Compose 1.5.0 stable BottomAppBar).",
+ "research_gaps": [
+  "m3.material.io pages (color roles, tone-based surfaces blog, icons, toolbars, button groups, segmented buttons, FAB, loading indicator, accessibility) are JavaScript-rendered and returned only titles; dark surface tone, primary tones 80/40, list/text field heights, card/sheet corner values, contrast levels, and 'segmented buttons superseded' stay uncertain. Settle by reading material-color-utilities source or the m3 pages in a real browser.",
+  "Compose release notes: only the first ~100k of 381k characters were read; FAB menu (seen in 1.6.0-alpha01), older alphas and any 'DockedToolbar' name not verified.",
+  "Expo edge-to-edge facts come from a search-result summary only; read expo.dev/changelog/sdk-54 and the current Expo SDK notes to confirm.",
+  "M2-era icons page read only through a search summary; M3 icon page and 2dp stroke default not verified; keyline shapes not checked.",
+  "Report claims not checked: Google Sans Flex default, 35-shape library, 7-polygon LoadingIndicator, 64/80dp flexible nav bar, switch 52x32dp."
+ ],
+ "uncertain": [
+  "claims_checked",
+  "research_gaps"
+ ]
+}

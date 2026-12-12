@@ -1,0 +1,111 @@
+{
+ "item_name": "Store and platform rules, fees, measurement and email",
+ "decision_supported": "Which store, fee, link, measurement and email rules the growth skill may state as current facts, and which need a dated recheck against the platform page before use.",
+ "claims": [
+  {
+   "claim": "Google Play: personal developer accounts created after 2023-11-13 must run a closed test with 12 testers for 14 days before production (reduced from 20 in Dec 2024; organization accounts with a D-U-N-S number exempt).",
+   "verdict": "verified",
+   "correct_statement": "Play Console Help says personal developer accounts created after November 13, 2023 need a closed test with at least 12 testers opted in continuously for at least 14 days when applying for production access. Testers who opt out early do not count, and re-opting in restarts the count. The page gives no revision date, so the Dec 2024 cut from 20 and the D-U-N-S organization exemption were NOT confirmed on the page itself (a Google community guide and a search summary say the rule applies only to personal accounts, and a Google search result summarized a December 2024 update from 20 to 12; I did not open those).",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en",
+   "source_type": "primary_policy",
+   "published": "No revision date on page; rule dated by account-creation cutoff 2023-11-13",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule, global, personal accounts only. Core 12/14/cutoff verified from the help page. 20-to-12 change and organization exemption are unopened-source details; keep them out of rules or label them 'not confirmed by the page'."
+  },
+  {
+   "claim": "Google Play fee change 2026-06-30: 10% service fee plus 5% billing fee.",
+   "verdict": "corrected",
+   "correct_statement": "Play Help (Lower service fees): changes take effect June 30, 2026 for EEA, UK and US; Sept 30, 2026 for AU and JP; Dec 31, 2026 for KR, TR, ZA; Sept 30, 2027 for rest of world. The 10% service fee is for recurring (subscription) revenue, plus a billing fee 'currently set at 5%' that applies to Google Play Billing transactions. Non-recurring purchases differ: new installs 20% standard, 15% for Apps and Games programs, 10% on the first $1M of annual earnings (each plus billing fee if applicable). Existing installs are higher (25% or 20% standard in-app; external web link 20%/15%/10%). So '10% plus 5%' is right for subscriptions only, and the 5% is not charged on external web links.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/16954621?hl=en",
+   "source_type": "primary_policy",
+   "published": "Effective 2026-06-30 (US/UK/EEA); page undated",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. Fees depend on region, new vs existing install, recurring vs non-recurring, program enrollment, and billing path. Billing fee for other regions 'forthcoming'. Model margin per product type, not with one blended 15%."
+  },
+  {
+   "claim": "Apple Small Business Program: 15% commission.",
+   "verdict": "verified",
+   "correct_statement": "Apple's page says a reduced 15% commission on paid apps and Apple In-App Purchases. Eligible: developers with no more than 1 million USD in proceeds (sales net of Apple's commission and certain taxes) in the previous calendar year across all apps and associated developer accounts, and no more than 1 million USD in the current year; new developers qualify. The page also mentions a further 10% rate for EU alternative terms and for subscriptions after their first year, whose exact conditions I did not parse.",
+   "source_url": "https://developer.apple.com/app-store/small-business-program/",
+   "source_type": "primary_policy",
+   "published": "Page shows copyright 2026; no program date",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule, App Store worldwide with enrollment required. The program is opt-in and re-tested each year; losing eligibility mid-year changes the rate."
+  },
+  {
+   "claim": "Epic v Apple: US external-link status is 0% commission (permanently locked), and Ninth Circuit ruled Dec 2025.",
+   "verdict": "corrected",
+   "correct_statement": "Ninth Circuit No. 25-2935, filed Dec 11, 2025 (argued Oct 21, 2025): affirmed contempt (Apple's 27% link-out commission had a prohibitive effect and its link-design limits violated the injunction), but reversed and remanded part of the sanctions: 'a commission prohibition did not qualify as a civil contempt sanction in its present form', with the district court to modify. So 0% is not 'permanently locked'. Supreme Court docket 25-1311 (Apple v. Epic): rehearing denied Mar 30, 2026; cert granted June 30, 2026 limited to Question 1; argument set Jan 11, 2027; a stay application (26A194) to pause N.D. Cal. proceedings was denied by Justice Kagan Aug 13, 2026.",
+   "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/12/11/25-2935.pdf",
+   "source_type": "primary_law",
+   "published": "2025-12-11 (Ninth Circuit); docket last entry 2026-12-07",
+   "date_checked": "2026-12-11",
+   "limits": "US storefront only. I read the opinion text and the Supreme Court docket summary (via fetch). I did not verify what fee Apple charges today or the April 2025 district-court order directly. Outcome is open until the Court rules; do not build a margin model that assumes 0% or any future commission."
+  },
+  {
+   "claim": "Apple Retention Messaging launched 2026-11-04.",
+   "verdict": "corrected",
+   "correct_statement": "Apple's developer news post 'Now available: Retention messages for subscriptions' is dated November 4, 2026. It announces App Store Connect configuration of retention messages for auto-renewable subscriptions (eligibility, wait time between offers); 'API access is available by request.' The Retention Messaging API documentation itself still labels the API a pre-release with a request-access form, and it lists four message types (text, text with image, switch plan, promotional offer). So Nov 4, 2026 is the date of the App Store Connect feature announcement, not the first availability of the API; report 02 says 'launched July 2025', which I did not verify.",
+   "source_url": "https://developer.apple.com/news/?id=fk9ps3gv",
+   "source_type": "primary_policy",
+   "published": "2026-11-04",
+   "date_checked": "2026-12-11",
+   "limits": "Platform announcement. API access is gated by request and a Sandbox performance test (the latter from a search summary, not opened). Do not promise save rates; none were checked."
+  },
+  {
+   "claim": "Apple guideline forbids promoting public TestFlight links in paid ads.",
+   "verdict": "corrected",
+   "correct_statement": "The App Review Guidelines (page 'Last Updated: October 16, 2026') contain no sentence about TestFlight links or paid ads. TestFlight appears only in 2.2 Beta Testing: betas belong on TestFlight, builds should be intended for public distribution and comply with the guidelines, testers cannot be given the app in exchange for compensation of any kind, and significant beta updates need TestFlight App Review. I searched the full page text for 'TestFlight' and found only 2.2. A paid-ad ban may exist in TestFlight terms or other Apple documents that I did not find.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "primary_policy",
+   "published": "Last updated 2026-10-16",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule, global. Absence in the guidelines is not proof of no rule elsewhere (TestFlight help, developer agreements). Rule 2.2 bars paying testers, which matters for waitlist incentives."
+  },
+  {
+   "claim": "Apple review times '7-30 days in Mar 2026'.",
+   "verdict": "corrected",
+   "correct_statement": "I could not find this figure in the three Gemini reports with a source. Apple's App Review page says App Review 'typically' reviews at least 50% of submissions in under 24 hours and 90% in under 48 hours, and that incomplete submissions can take longer. Apple publishes no 7-30 day range. Any 7-30 day figure would be anecdote or specific cases (for example rejections, resubmissions, or sensitive-category apps).",
+   "source_url": "https://developer.apple.com/distribute/app-review/",
+   "source_type": "primary_policy",
+   "published": "Undated page, opened 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Platform statement of typical times, all apps, not a guarantee. 'Typically' is not a service-level commitment. Plan launch buffers for rejection cycles, but cite Apple's 24h/48h figures only as typical."
+  },
+  {
+   "claim": "Firebase Dynamic Links shut down 2025-08-25.",
+   "verdict": "corrected",
+   "correct_statement": "The Firebase Dynamic Links FAQ, 'Last updated 2026-12-10 UTC', says 'On January 11th, 2027, Firebase Dynamic Links will shut down' and links keep working until then (I counted 13 occurrences of January 11th, 2027 and none of August 25, 2025 in the raw HTML). After shutdown: clicked links return HTTP 404, new links cannot be created, .page.link domains are released, Short Links and Link Stats API calls error (gradually), and metadata is marked for deletion. A search-engine summary quoted August 25, 2025, which is the older date and is contradicted by the live page.",
+   "source_url": "https://firebase.google.com/support/dynamic-links-faq",
+   "source_type": "primary_policy",
+   "published": "Page last updated 2026-12-10",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule. The date has moved at least once; the live page is the only source. As of 2026-12-11 links still work (about one month left). Recheck the page before writing the date into a rule. I did not check whether Google has said anything on the earlier date."
+  },
+  {
+   "claim": "CAN-SPAM and consent basics for waitlist and launch email.",
+   "verdict": "verified",
+   "correct_statement": "FTC guide: the law covers all commercial email, with no exception for business-to-business email. You must honor an opt-out within 10 business days; each violating email can draw penalties up to $53,088. The guide describes an opt-out model (give a clear way to opt out, accurate header and subject, a valid physical postal address, identify ads) and does not require prior opt-in consent for US commercial email; a search summary of the guide listed those points and said the guide is dated Aug 14, 2023 (not seen on the fetched page).",
+   "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+   "source_type": "primary_law",
+   "published": "Guide dated 2023-08-14 per search summary; penalty figure as shown on page opened 2026-12-11",
+   "date_checked": "2026-12-11",
+   "limits": "Statute-based guidance, US only. Does NOT cover GDPR/ePrivacy in the EU/UK, Canada's CASL, or similar opt-in laws, which I did not check. Penalty figure is inflation-adjusted and changes. Sending to a waitlist someone voluntarily joined is a business/consent question beyond CAN-SPAM's minimum."
+  },
+  {
+   "claim": "Google Play wake-lock vitals enforcement from 2026-03-01.",
+   "verdict": "verified",
+   "correct_statement": "Android Developers blog: an excessive session is one holding more than 2 cumulative hours of non-exempt wake locks in 24 hours; the bad-behavior threshold is crossed when 5% of user sessions over the last 28 days are excessive. 'Starting March 1, 2026,' titles not meeting this may be excluded from prominent discovery surfaces such as recommendations, and in some cases a warning may appear on the store listing. The Android vitals page says audio, location and user-initiated JobScheduler wake locks are exempt and the metric counts wake locks held in the background or in a foreground service.",
+   "source_url": "https://android-developers.googleblog.com/2025/11/raising-bar-on-battery-performance.html",
+   "source_type": "primary_policy",
+   "published": "2025-11 (blog URL date); enforcement from 2026-03-01",
+   "date_checked": "2026-12-11",
+   "limits": "Platform rule, Android, all apps. Wording is 'may', so effects are discretionary. The vitals page says 'in more than 5%' and 'can affect visibility'. I did not check the report's separate crash (1.09%) and ANR (0.47%) thresholds."
+  }
+ ],
+ "contradictions": "(1) /Users/keni/Downloads/MAIN PROMPTSSSS/master-prompts/launch/02_store_listing.md (items 12 and 2.5, lines about 41 and 159-163) states 'Apple forbids public TestFlight link promotion in paid ads' and lists paid campaigns pointing to testflight.apple.com as forbidden; the current App Review Guidelines (updated 2026-10-16) have no such sentence, only 2.2. The same file (about line 143) states 12 testers / 14 consecutive days, which the Play help page supports for personal accounts created after 2023-11-13. (2) Report 08b says Epic v Apple 0% is 'permanently locked' and also describes the Ninth Circuit reversing the absolute fee ban; the opinion supports the second statement only. (3) Reports 08a and 08b give Firebase Dynamic Links shutdown as Aug 25, 2025; the FAQ updated 2026-12-10 says Jan 11, 2027. (4) Report 02 says Retention Messaging launched July 2025, the claim list says 2026-11-04; Apple's Nov 4, 2026 post is the App Store Connect announcement and the API remains request-only. (5) Report 03 and 08b call the fee '10% plus 5% = 15%', true only for subscriptions.",
+ "practical_effect": "When a rule cites a Play or App Store fee, ask for the product type (subscription vs one-time), region, install date and program enrollment, or take the table on the Play fee page, then check the output states a range by product type and not one blended percent. When a plan cites Epic v Apple external-link economics, ask for the current Apple US link-out terms and take the status as 'contested, Supreme Court argument Jan 11, 2027', then check no margin model assumes 0% or a fixed commission. When a plan uses Firebase Dynamic Links or .page.link URLs, ask for the live FAQ date and take the Jan 11, 2027 shutdown (links return 404 afterward), then check the plan has a replacement deep-link path before that date. When a launch plan promotes a TestFlight link in paid ads, ask for the Apple document that allows or forbids it, or take the safe route of sending paid traffic to the App Store listing, then check the rule is labelled 'not found in the guidelines, treat as unconfirmed'. When a plan states App Review time, ask for the source, or use Apple's 'typically 50% under 24 hours, 90% under 48 hours' and add a rejection buffer, then check no '7-30 days' figure appears without a source. When a plan sends waitlist or launch email to US recipients, ask for the unsubscribe path, the physical postal address and the opt-out process, or take 10 business days as the maximum, then check these exist in the template; for EU/UK/Canada recipients, ask for the local consent rule. When an Android app is scaled with paid UA, ask for Android vitals excessive wake lock sessions over 28 days or take 5% as the line, then check non-exempt background wake locks stay under 2 hours per 24 hours. When a plan offers testers a reward, take Apple guideline 2.2 (no compensation for TestFlight testers) and check no paid tester incentive is used on iOS.",
+ "skill_section_affected": "Launch kit store-listing and soft-launch file (master-prompts/launch/02_store_listing.md, TestFlight and tester sections), fee and unit-economics reference, deep-link and attribution reference (Firebase Dynamic Links), waitlist and email compliance reference, subscription retention reference (Retention Messaging), Android vitals launch gate.",
+ "gaps": "Not opened: the Google community guide and Dec 2024 announcement on 20-to-12 testers and the organization exemption; Apple retention messaging 'July 2025' launch; the April 30, 2025 district-court order and the current fee Apple charges for US link-outs; which Supreme Court question was granted and the Ninth Circuit's reversal of the stay; Apple's proposed Aug 2026 15/10/5 fee ladder; the EU DMA terms (Oct 1, 2026); GDPR, ePrivacy and CASL email rules; the source of any '7-30 days' review time (not found in the reports); any Apple document outside the guidelines that bans TestFlight links in paid ads; the Android crash and ANR thresholds. The fee, Epic, Firebase and Apple pages change often; recheck dates before use.",
+ "uncertain": []
+}

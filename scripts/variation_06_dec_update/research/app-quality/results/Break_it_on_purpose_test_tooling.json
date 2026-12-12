@@ -1,0 +1,151 @@
+{
+  "item_name": "Break it on purpose test tooling",
+  "decision_supported": "Which test tools, commands and settings the app-quality-pass skill can safely name in its Break It On Purpose protocol (references/break-it-test.md).",
+  "claims": [
+    {
+      "claim": "Playwright offers context.setOffline, page.route with route.fulfill (status, headers, json), route.abort, and unroute; the report's example uses these.",
+      "verdict": "verified",
+      "correct_statement": "BrowserContext.setOffline(offline) is documented: 'Whether to emulate network being offline for the browser context.' It affects navigations, fetch() and XHR; WebSocket behaviour varies by browser and WebRTC loss is not simulated. route.fulfill takes status (default 200), headers and json (sets content-type application/json). route.abort takes an optional errorCode, default 'failed'. Routes registered later take precedence in practice, so the report's unroute-then-route order works but the unroute is not strictly needed. Context unroute(url) is documented; the page.unroute entry was not readable in the fetched text (page.route/unroute section was truncated), so page.unroute itself is inferred from the context API, not read. The example's regex in toContainText and toHaveValue is valid (docs: you can use regular expressions). getByRole('status') works only if the app marks the banner with role=status or an element that has an implicit status role; this is an app assumption, not a Playwright guarantee. The glob '**/api/v1/items' does not match a URL with a query string.",
+      "source_url": "https://playwright.dev/docs/api/class-browsercontext",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. Nothing was run. page.unroute text not read directly. Service workers can bypass context routes; docs recommend serviceWorkers: 'block' when intercepting."
+    },
+    {
+      "claim": "A 2,000 ms slow network can be simulated via page.route.",
+      "verdict": "uncertain",
+      "correct_statement": "Playwright has no built-in network throttling option. A delay has to be coded inside the route handler (wait, then route.continue or route.fulfill). The docs read do not show a delay recipe, so the skill should say 'delay inside a route handler' and not imply a built-in setting. setOffline is the only built-in network-state switch found.",
+      "source_url": "https://playwright.dev/docs/network",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Absence of a built-in throttle was inferred from the API pages read, not from an explicit statement."
+    },
+    {
+      "claim": "toHaveScreenshot has mask, animations 'disabled' and caret 'hide' options (report says keep these as defaults).",
+      "verdict": "verified",
+      "correct_statement": "PageAssertions.toHaveScreenshot: animations 'Defaults to \"disabled\"' (stops CSS animations, transitions and Web Animations); caret 'Defaults to \"hide\"'; mask overlays elements with a pink box #FF00FF. So the report is right that these are defaults; the skill need not set them, only keep them.",
+      "source_url": "https://playwright.dev/docs/api/class-pageassertions",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. The report's page.mouse.move(-1, -1) hover tip was not checked."
+    },
+    {
+      "claim": "Screenshots differ between macOS and Linux, so run baselines in the pinned Playwright Docker image, e.g. mcr.microsoft.com/playwright:v1.64.0-noble matching the installed @playwright/test version.",
+      "verdict": "corrected",
+      "correct_statement": "Docs: 'Screenshots differ between browsers and platforms due to different rendering, fonts and more' and 'For consistent screenshots, run tests in the same environment where the baseline screenshots were generated.' The Docker page gives the pattern mcr.microsoft.com/playwright:v1.xx.x-noble (also -jammy and -resolute suffixes) and says 'It is recommended to always pin your Docker image to a specific version if possible.' On 2026-12-11 the Playwright releases page lists v1.66.0 (10 Dec) as latest, then 1.65.2 (1 Dec), 1.65.1, 1.65.0 (5 Nov), 1.64.1 (14 Oct), 1.64.0 (7 Oct). So v1.64.0 is a real release but is two minor versions old; the docs example now shows v1.66.0-noble. A skill must say: use the tag that matches the installed @playwright/test version, not a fixed v1.64.0. The report's tag was not pulled from the registry; existence of the release is verified, the image tag is assumed from the documented pattern.",
+      "source_url": "https://playwright.dev/docs/docker",
+      "source_type": "documentation",
+      "published": "current docs; releases page read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation plus GitHub releases page. The releases page shows dates without a year; 2026 is assumed from the context."
+    },
+    {
+      "claim": "Playwright MCP (microsoft/playwright-mcp) and Chrome DevTools MCP (ChromeDevTools/chrome-devtools-mcp) are official projects.",
+      "verdict": "verified",
+      "correct_statement": "github.com/microsoft/playwright-mcp is under the Microsoft org: 'A Model Context Protocol (MCP) server that provides browser automation capabilities using Playwright'. github.com/ChromeDevTools/chrome-devtools-mcp describes itself as 'Chrome DevTools for coding agents' and sits under the ChromeDevTools org (bugs go to the Chromium tracker). Neither README uses the word 'official'; status rests on the owning organisation.",
+      "source_url": "https://github.com/microsoft/playwright-mcp",
+      "source_type": "documentation",
+      "published": "current README, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Vendor repository pages. The report's claim that they capture page.on('console') errors via MCP was not checked."
+    },
+    {
+      "claim": "Maestro flows: launchApp with clearState, tapOn id, assertVisible, swipe from id with direction LEFT, inputText; works with React Native/Expo, SwiftUI accessibilityIdentifier, Android testTag/testID.",
+      "verdict": "verified",
+      "correct_statement": "launchApp: 'If true, clears the app's state before launch.' swipe docs show 'swipe: from: id: ... direction: UP' and say direction (LEFT/RIGHT/UP/DOWN) can combine with from. inputText 'types the text into whichever field has focus'. React Native page: 'Maestro provides full support for React Native applications on both Android and iOS', works with Expo Go, dev builds and EAS; testID maps to id. SwiftUI page: .accessibilityIdentifier(\"donut_editor\") matches tapOn id. The report's YAML is syntactically valid. Risks: inputText runs right after tapping the empty-state CTA, so the CTA must put focus in a text field or typing fails or goes nowhere; the swipe-left must reveal a native 'Undo' that the app actually shows. Android testTag: the two Maestro Compose pages read do not explain testTag-to-id mapping or testTagsAsResourceId; the Compose page says Maestro 'Prioritizes text-based matching and semantics over testTag'. So testTag support is not confirmed.",
+      "source_url": "https://docs.maestro.dev/api-reference/commands/swipe",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation, nothing run. Android testTag mapping unconfirmed; Compose page wording suggests prefer text or semantics selectors."
+    },
+    {
+      "claim": "An official 'maestro mcp' command exists with inspect_screen, and it can save passing journeys to .maestro/*.yaml.",
+      "verdict": "corrected",
+      "correct_statement": "Maestro docs: run 'claude mcp add maestro -- maestro mcp'; the server is bundled with the Maestro CLI. Tools: list_devices, inspect_screen (current view hierarchy as compact JSON), take_screenshot, run, cheat_sheet, list_cloud_devices, run_on_cloud, get_cloud_run_status, open_maestro_viewer. The docs page does not say that it writes flows to .maestro/*.yaml; run accepts inline YAML, a file or a directory, so the agent must write the file itself. Needs Maestro CLI and Java 17 or higher (per search summary, not read on the docs page).",
+      "source_url": "https://docs.maestro.dev/get-started/maestro-mcp",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. The Java 17 requirement came from a search summary."
+    },
+    {
+      "claim": "Run `stripe listen --forward-to localhost:3000/api/webhooks/stripe` to forward webhooks locally.",
+      "verdict": "corrected",
+      "correct_statement": "Stripe CLI docs: 'To forward events with --forward-to ... you must also select the events to forward with --events, --all-snapshot, or --all-thin. Otherwise, the command exits with an error.' Working form: stripe listen --events invoice.payment_failed,invoice.paid --forward-to localhost:3000/api/webhooks/stripe (or --all-snapshot). Also, the CLI returns a signing secret that the app must use.",
+      "source_url": "https://docs.stripe.com/cli/listen",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. Not run; older CLI versions may have forwarded all events by default."
+    },
+    {
+      "claim": "`stripe trigger invoice.payment_failed --override invoice:customer=cus_...` is required to change fixture params, and --add 'silently skips parameters already defined in the fixture'.",
+      "verdict": "uncertain",
+      "correct_statement": "Stripe docs: --override [resource]:[path]=[value] 'Override the param at path1.path2 for the resource.' --add 'Add the param path1.path2 to the resource', example --add payment_intent:customer=customerId. --remove removes a param. The docs do NOT say --add silently skips existing params, so that part is unsupported by the vendor page. invoice.payment_failed is a supported trigger event. The trigger also 'causes side effects: all necessary API objects will be created', and its fixture runs customer, payment_method, invoiceitem, invoice steps, so overriding only invoice:customer may conflict with the fixture's own customer and invoice item; whether it produces a failure for an existing customer was not verified. Safer rule: use --override for a param the fixture already sets, --add for one it does not, and check the printed 'Setting up fixture' steps.",
+      "source_url": "https://docs.stripe.com/cli/trigger",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. Fixture contents and the existing-customer outcome not tested (we may not run code)."
+    },
+    {
+      "claim": "Stripe test card 4000 0000 0000 0341 attaches then fails charges; 4000 0027 6000 3184 is the 3D Secure card.",
+      "verdict": "verified",
+      "correct_statement": "docs.stripe.com/testing: 4000000000000341 'Decline after attaching': 'Attaching this card to a Customer object succeeds, but attempts to charge the customer fail.' 4000002760003184 'Always authenticate': 'This card requires authentication on all transactions, regardless of how the card is set up.' Digits match the report.",
+      "source_url": "https://docs.stripe.com/testing",
+      "source_type": "documentation",
+      "published": "current docs, read 2026-12-11",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation. Page was read in the first 100,000 of about 137,000 characters; both cards were found."
+    },
+    {
+      "claim": "Stripe Smart Retries default is up to 8 retries within 2 weeks.",
+      "verdict": "verified",
+      "correct_statement": "Stripe: 'For new Stripe accounts, Stripe enables Smart Retries by default and configures it for up to 8 retries within 2 weeks.' It applies to new accounts; the schedule is configurable (1 week to 2 months). A custom schedule allows up to three retries. Stripe does not retry hard-decline codes without a new payment method. No change date is shown on the page, so the date of the default is unknown.",
+      "source_url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+      "source_type": "documentation",
+      "published": "unknown (current page, no date shown)",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation of a default for new accounts; an existing account may have a different setting. Test mode retry timing was not checked."
+    },
+    {
+      "claim": "Xcode StoreKit testing: Editor > Enable Billing Grace Period and Editor > Enable Billing Retry; accelerate Subscription Renewal Rate; Debug > StoreKit > Manage Transactions; Resolve Issues.",
+      "verdict": "corrected",
+      "correct_statement": "Apple's 'Testing Apple In-App Purchases in Xcode' says: select the StoreKit configuration file, then 'Choose Editor > Enable Billing Grace Period' (simulates enabling grace in App Store Connect) and 'Choose Editor > Enable Billing Retry on Renewal' (all renewals enter billing retry). Renewal speed: 'Editor > Subscription Renewal Rate'. Inspect states in 'Debug > StoreKit > Manage Transactions'; the 'Resolve Issues button' resolves the billing issue. Correct the menu label to 'Enable Billing Retry on Renewal'. The report's 'click card icon' for Resolve Issue and Ask to Buy / Revoked states in the Xcode transaction manager were not confirmed on the pages read. SKTestSession.billingGracePeriodIsEnabled has no effect unless shouldEnterBillingRetryOnRenewal is true.",
+      "source_url": "https://developer.apple.com/documentation/storekit/testing-in-app-purchases-in-xcode",
+      "source_type": "documentation",
+      "published": "page footer 2026",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation, read via the .md rendering of the page. Ask to Buy and refund/revoke in Xcode StoreKit testing not confirmed."
+    },
+    {
+      "claim": "Apple's Sandbox cannot simulate billing grace periods or revocations, so use a local .storekit file.",
+      "verdict": "corrected",
+      "correct_statement": "Contradicted for grace periods. App Store Connect Help: 'Billing Grace Period is enabled in the sandbox environment only. Use Sandbox to test that your app provides service to subscriptions during a grace period.' WWDC23 session 10142: 'Billing retry and grace period can be tested using both StoreKit Testing in Xcode and sandbox', and in sandbox the retry and grace duration follow the tester's renewal rate. Apple's sandbox page lists a link to testing failed renewals in billing retry and grace period, and a refund-testing article ('Test your app's implementation of refund requests'). Ask to Buy is a sandbox setting on iOS. Developer forums report grace-period fields sometimes missing in sandbox, so it can be unreliable in practice, but Apple does not say it is unsupported. Revocation: Apple documents refund testing, so 'cannot simulate revocations' is also not supported. Skill wording: StoreKit local testing is the fast, repeatable way; sandbox covers grace, retry, Ask to Buy and refunds end to end with server notifications.",
+      "source_url": "https://developer.apple.com/help/app-store-connect/manage-subscriptions/enable-billing-grace-period-for-auto-renewable-subscriptions",
+      "source_type": "documentation",
+      "published": "current page, read 2026-12-11; WWDC23 session 10142",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation plus Apple video transcript. Forum reports of sandbox gaps are anecdotal, not vendor statements. An older Apple forum answer said sandbox did not support billing retry; it may be dated."
+    },
+    {
+      "claim": "Native-app network chaos: Network Link Conditioner and Android emulator network settings can throttle React Native/Expo and SwiftUI apps; Xcode simulators honour the Mac's conditioner.",
+      "verdict": "uncertain",
+      "correct_statement": "Android: official docs confirm emulator startup flags -netspeed (gsm, gprs, edge, umts, lte, full, or custom up:down kbps) and -netdelay (e.g. gprs, umts, none, or ms range), and console commands 'network speed' and 'network delay', 'network status'; the note says they apply to Ethernet and Cellular only (not Wi-Fi). The docs' console 'gsm data off' sets state unregistered (no network). Airplane mode in the emulator UI was not read. Apple: the archived Apple page says the Network Link Conditioner is on iOS devices under Settings > Developer and applies profile attributes to traffic 'for development devices attached to your development machine'. The Mac preference pane in Additional Tools for Xcode was reported by non-Apple sources only; whether it affects the iOS Simulator was not stated in any official page opened (third-party sources say it affects the whole Mac). Expo-specific notes not checked.",
+      "source_url": "https://developer.android.com/studio/run/emulator-console",
+      "source_type": "documentation",
+      "published": "current Android docs, read 2026-12-11; Apple archive page date unknown",
+      "date_checked": "2026-12-11",
+      "limits": "Android: documentation. Apple simulator behaviour: no official statement found; third-party blogs only, not used for the verdict."
+    }
+  ],
+  "contradictions": "Report 13 Block 3 says Apple's Sandbox cannot simulate billing grace periods or revocations; Apple's App Store Connect help says grace period works in sandbox and WWDC23 10142 says billing retry and grace can be tested in both Xcode and sandbox. Report 13 Block 6 pins mcr.microsoft.com/playwright:v1.64.0-noble; the Playwright docs now show v1.66.0 and say to pin to the version matching the install. Block 3's 'stripe listen --forward-to' without --events conflicts with Stripe's docs, which say it exits with an error. Block 3's claim about --add silently skipping parameters is not in Stripe's docs. Block 3 'Enable Billing Retry' differs from Apple's 'Enable Billing Retry on Renewal'.",
+  "practical_effect": "When the skill tells a founder to test payment failure on web, ask for the exact stripe listen command with --events or --all-snapshot, then check that the webhook secret is set and the app moves to past_due. When the skill names a Docker image for visual tests, tell the user to use the tag that matches their installed @playwright/test version, then check that baselines were generated in that same image. When the skill covers iOS billing failure, tell the user to use Xcode's Editor > Enable Billing Grace Period plus Editor > Enable Billing Retry on Renewal for fast local checks and Sandbox for end-to-end checks, then check the Manage Transactions state and the in-app banner. When the skill writes a Maestro flow, ask for stable id hooks (testID, accessibilityIdentifier) and check that inputText follows a tap that focuses a text field; for Android Compose prefer text selectors until testTag mapping is confirmed. When the skill names Stripe Smart Retries, say 'new accounts default to up to 8 retries in 2 weeks; check the account's own setting'. When the skill lists network chaos for native apps, give the Android emulator flags and say iOS throttling is via the Settings > Developer conditioner on a device, and mark Simulator behaviour as unverified.",
+  "skill_section_affected": "references/break-it-test.md (Blocks 2, 3, 4 and 6 commands and tool names); also the billing-failure test notes.",
+  "gaps": "Apple pages for Ask to Buy and refund/revoke in the Xcode transaction manager did not load (404 for guessed URLs). The Apple Network Link Conditioner on Mac and the Simulator was not covered by any official page opened. Android airplane mode and Expo network notes not checked. page.unroute reference text was truncated and not read. The v1.64.0-noble image was not pulled from the registry. Stripe's invoice.payment_failed fixture contents and the existing-customer override outcome were not tested. The report's dead-click, console-capture and mouse.move(-1,-1) tips were not checked.",
+  "uncertain": []
+}

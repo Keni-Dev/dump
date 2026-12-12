@@ -1,0 +1,75 @@
+{
+  "item_name": "Apple US external link status",
+  "decision_supported": "Whether a US-storefront iOS paywall may add a web-checkout button or link, what Apple commission to model on those purchases, and how to hedge against a court-approved commission.",
+  "claims": [
+    {
+      "claim": "Report 03 s2 / s4.2 table: since the April 30, 2025 contempt order in Epic v. Apple (N.D. Cal.), US-storefront apps may link or add buttons to web checkout without an entitlement, and Apple charges 0% commission on those purchases.",
+      "verdict": "verified",
+      "correct_statement": "Current App Review Guideline 3.1.1(a) says the link entitlements 'are not required for developers to include buttons, external links, or other calls to action in their United States storefront apps', and the anti-steering prohibition applies in all storefronts 'except for the United States storefront'. 3.1.3 intro and 3.1.3(a) carry the same US exception. Apple's own Aug 13, 2026 remand proffer (N.D. Cal. Dkt. 1708) describes the 'Current Zero-Commission Regime', confirming no commission is charged on US linked-out purchases.",
+      "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "source_type": "primary_policy",
+      "published": "Guidelines page shows no last-updated date in the fetched text; US exception text in place since May 2025",
+      "date_checked": "2026-12-07",
+      "limits": "US storefront only. The guidelines do not state the 0% figure; the 0% comes from the court record (April 30, 2025 order; Apple Dkt. 1708 section 'The Current Zero-Commission Regime'). The guidelines page was fetched only to character 100,000 of 114,387."
+    },
+    {
+      "claim": "Report 08b SKILL_05 table: Dec 11, 2025 Ninth Circuit (No. 25-2935) affirmed contempt but reversed the absolute ban on any commission and remanded for a 'reasonable commission'.",
+      "verdict": "verified",
+      "correct_statement": "Opinion filed Dec 11, 2025 (Smith, Thomas, McShane): 'AFFIRMED in part, REVERSED in part, and REMANDED.' It affirmed the contempt finding, held the permanent commission ban 'does not qualify as a civil contempt sanction in its present form' because it denies Apple a way to purge contempt 'by, for example, imposing a non-prohibitive, reasonable commission or fee', and remanded to amend the ban as a purgeable sanction or tailored injunction modification. It recommended Apple be able to charge a commission 'based on the costs that are genuinely and reasonably necessary for its coordination of external links ... but no more', with some compensation for IP. It also modified the order so that where both Apple and the developer offer a purchase option, Apple may stop developer buttons/links being more prominent (font, size, quantity, placement) than Apple's own, but must allow at least equal prominence. 161 F.4th 1162. Rehearing denied March 30, 2026 (per SCOTUS docket).",
+      "source_url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/12/11/25-2935.pdf",
+      "source_type": "court_record",
+      "published": "2025-12-11",
+      "date_checked": "2026-12-07",
+      "limits": "08b's citation is a Scribd copy; the official ca9.uscourts.gov PDF was used instead. The opinion sets no number; the rate is for the district court on remand."
+    },
+    {
+      "claim": "Report 03 s2, s3, s4.2, s6 directory: US Supreme Court case Apple Inc. v. Epic Games, No. 25-1311, oral argument January 11, 2027; March 2026 rehearing denial.",
+      "verdict": "verified",
+      "correct_statement": "SCOTUS docket 25-1311: petition filed May 21, 2026 (docketed May 27); cert GRANTED June 30, 2026, limited to Question 1 (whether civil contempt may rest on violating an injunction's 'spirit' where the injunction is silent on the conduct). Question 2 (Trump v. CASA / nationwide scope) was NOT granted. Set for argument Monday, January 11, 2027. Ninth Circuit rehearing denied March 30, 2026. Related application 26A194 to stay district court remand proceedings: administrative stay Aug 12, 2026, denied by Justice Kagan Aug 13, 2026. Merits briefs: Apple Sep 14, 2026; Epic Nov 13, 2026; US filed amicus supporting neither party and moved for divided argument (Nov 19, 2026).",
+      "source_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html",
+      "source_type": "court_record",
+      "published": "Docket entries through 2026-11-30",
+      "date_checked": "2026-12-07",
+      "limits": "Report 03 cited Oyez/Ballotpedia (secondary). The granted question is about the contempt standard, not the commission amount, so a ruling for Apple could undo the contempt basis but would not by itself set a fee. QP source: https://www.supremecourt.gov/docket/docketfiles/html/qp/25-01311qp.pdf"
+    },
+    {
+      "claim": "Report 08a s2/s5: Apple proposed 15%/10%/5% fees in Aug 2026 that remain unapproved. Report 03 s3: Apple 'has proposed up to a 15% link-out commission'.",
+      "verdict": "verified",
+      "correct_statement": "Apple's Remand Proffer, N.D. Cal. No. 4:20-cv-05640-YGR, Dkt. 1708 filed 08/13/26, asks the court to approve US linked-out commissions of 15% for standard apps (which pay 30% IAP); 10% for Video Partner Program, News Partner Program, Mini Apps Partner Program, and subscription renewals; 5% for Small Business Program apps. A joint status report filed Oct 9, 2026 (Dkt. 1720) shows remand discovery still under way. No approval order was found.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.364265/gov.uscourts.cand.364265.1708.0.pdf",
+      "source_type": "court_record",
+      "published": "2026-08-13",
+      "date_checked": "2026-12-07",
+      "limits": "The filing was read from a copy hosted at 9to5mac.com (https://9to5mac.com/wp-content/uploads/sites/6/2026/08/Epic_Games_Inc_v_Apple_Inc__candce-20-05640__1708.0.pdf); the CourtListener URL is listed by search but the docket page returned 403. [uncertain] 'Remain unapproved' is supported up to Dkt. 1720 (Oct 9, 2026); no docket entries from Oct 10 to Dec 7, 2026 could be checked."
+    },
+    {
+      "claim": "Report 03 s3: App-to-Web button 'enabled without entitlement on the U.S. storefront since May 2025'; prefer external browser over in-app WebViews, which draw inconsistent reviewer rejections. Brief item d: must apps still offer IAP alongside the link?",
+      "verdict": "uncertain",
+      "correct_statement": "No primary source found that answers either point. Guideline 3.1.1 still says apps that unlock features 'must use in-app purchase'; the US exception in 3.1.1(a)/3.1.3 covers buttons, links and calls to action, and does not expressly say a US app may drop IAP. The Ninth Circuit's prominence rule applies 'where both Apple and a developer offer a purchase option', which implies but does not require IAP. Neither the guidelines text read, the Ninth Circuit opinion, nor Apple's Dkt. 1708 mentions WebView vs external browser for link-outs. The WebView advice is a practitioner claim only.",
+      "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "source_type": "primary_policy",
+      "published": "No date on page",
+      "date_checked": "2026-12-07",
+      "limits": "An Apple Developer Forums thread (developer.apple.com/forums/thread/841132) asks the IAP question with no authoritative answer in search results. Last ~14k characters of the guidelines page not read."
+    },
+    {
+      "claim": "Brief item e / report 08b: commission currently in effect on US link-out purchases as of 2026-12-07 ('0% remains live pending fee determination').",
+      "verdict": "verified",
+      "correct_statement": "0% Apple commission on US linked-out purchases is the regime described by Apple itself in Dkt. 1708 (Aug 13, 2026). The Ninth Circuit removed the permanent ban but the April 30 Order's prohibition stays until the district court amends it on remand; SCOTUS refused to stay remand (26A194). Apple's 15/10/5 proposal is pending. [uncertain] No primary record after Oct 9, 2026 was checked, so a late-2026 order cannot be ruled out.",
+      "source_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.364265/gov.uscourts.cand.364265.1708.0.pdf",
+      "source_type": "court_record",
+      "published": "2026-08-13",
+      "date_checked": "2026-12-07",
+      "limits": "Developer still pays its own payment processor (report's 5-7% PSP/MoR estimate was not checked). US storefront only."
+    }
+  ],
+  "contradictions": "Report 03 s3 and 08a s2 say SCOTUS review concerns the commission/'0%-commission contempt order' generally; the grant is limited to Question 1 (contempt based on an injunction's 'spirit'), and Question 2 (CASA scope) was denied. 08b SKILL_05 headline 'Permanently locked at 0%' in the old-rule column and its own text conflict; the correct picture is 0% now, permanent ban reversed, rate pending on remand. 08b cites a Scribd copy rather than the court PDF. 03 cites Oyez/Ballotpedia and Reddit for the court status (secondary). 03 says 'since May 2025'; the order is dated April 30, 2025 and guideline text changed shortly after. 03's WebView guidance has no primary support. master-prompts/onboarding-v2/06_monetization_compliance.md Batch 2 'Web checkout (parallel funnel item 40)' and Batch 8 store audit do not mention the US link-out exception, the pending commission, or the Ninth Circuit equal-prominence rule.",
+  "practical_effect": "When a US-storefront iOS app wants a web-checkout button, take the action of allowing it with no entitlement under Guideline 3.1.1(a), then check the target storefront list contains only the US for that button. When modelling US link-out margins, ask for the current N.D. Cal. 4:20-cv-05640 docket status or take the action of modelling both 0% and Apple's proposed 15% standard / 10% renewals and partner programs / 5% Small Business Program, then check the paywall config has a server-side fee flag and logs each linked-out purchase. When the app offers both IAP and a web button, take the action of keeping the web button no more prominent than the IAP button (font, size, count, placement), then check the design against the Ninth Circuit equal-prominence rule. When someone claims SCOTUS will decide the fee, ask for the question presented, then check it is limited to the contempt 'spirit' standard (argument Jan 11, 2027). For WebView vs external browser and whether IAP may be dropped: none; keep as research note until Apple states a rule.",
+  "chain_section_affected": "master-prompts/onboarding-v2/06_monetization_compliance.md BATCH 2 (Web checkout line) and BATCH 8 (App Store + Play Store compliance audit); output template '## 2. Tooling Stack' web checkout line. research/gemini-reports-2026-12/08b-marketing-skillset-audit.md SKILL_05 table row and ORCHESTRATOR Rule ORCH-03 (fee flag is supported). research-development/05_paywall_and_pricing.md not found in the repo during this check.",
+  "gaps": "CourtListener docket for 4:20-cv-05640 returned 403/401, so entries after Dkt. 1720 (Oct 9, 2026) were not checked; any December 2026 commission order is unknown. Apple Dkt. 1708 was read via a 9to5mac-hosted copy of the court PDF. Guidelines page read only to 100,000 of 114,387 characters and shows no update date. No primary source on WebView vs external browser or on whether US apps must keep IAP. The April 30, 2025 order itself was not reopened (relied on Ninth Circuit description). PSP fee estimates not checked.",
+  "uncertain": [
+    "claims",
+    "gaps",
+    "practical_effect"
+  ]
+}

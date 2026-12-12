@@ -1,0 +1,1386 @@
+{
+  "item_name": {
+    "name": "AI assisted workflow tools formats and learning",
+    "research_date": "2026-10-14",
+    "summary": "Use a portable HTML guide backed by structured decisions, tokens, assets and plain-text prompts. Open Design can consume this context, but its selected templates and execution mode need explicit control; novice usability and design quality still require observed tasks and human review."
+  },
+  "scope_and_questions": {
+    "questions": [
+      "How can a general workflow preserve product facts while supporting distinctive visual choices?",
+      "Which Open Design constraints and integration paths matter for ChatGPT Pro?",
+      "Which formats preserve visual, behavioral and machine-readable information?",
+      "When should scraping be added, and how should extracted knowledge remain attributable?",
+      "What can two beginner UI/UX owners demonstrate at each checkpoint?"
+    ],
+    "scope": "General reusable kit for mobile, web, operational products and marketing surfaces. This item covers tools, orchestration, formats and learning; the parallel research items cover visual craft and UX methods in depth.",
+    "definitions": {
+      "prototype": "A representation used to answer a design question; simulated behavior must be labeled.",
+      "design_system": "Reusable decisions and components, including behavior and states.",
+      "design_tokens": "Named typed values used across design and implementation.",
+      "direction_contract": "A selected visual/interaction proposal with rationale, constraints and reopening conditions.",
+      "evidence_status": "A label distinguishing proposed, source-backed, observed, measured, tested and unknown."
+    },
+    "research_queries_used": [
+      "Codex authentication ChatGPT subscription CLI",
+      "Open Design codex login DESIGN.md prompt composition",
+      "Open Design template default web-prototype mobile-app dashboard",
+      "DTCG 2025.10 stable JSON format",
+      "Penpot token import export native file free plan",
+      "Figma code to editable design layers import tokens fidelity",
+      "ScrapeGraphAI local Ollama versus managed API",
+      "Scrapling Markdown crawlers selectors robots"
+    ],
+    "exclusions": "No installations, model calls against the user's account, scraping private content, publishing, spending or external account changes."
+  },
+  "applicable_contexts": [
+    {
+      "context": "Repeated task web app or dashboard",
+      "priority": "Task completion, stable navigation, keyboard operation and appropriate information density.",
+      "format": "Task/state JSON plus runnable prototype and component fixtures.",
+      "warning": "Do not infer an analytics sidebar or KPI grid merely from the word 'dashboard'."
+    },
+    {
+      "context": "Consumer mobile app",
+      "priority": "Complete transitions, system conventions, touch/keyboard behavior and interruption recovery.",
+      "format": "Flow/state records plus real-device or native prototype verification when implementation begins.",
+      "warning": "An iPhone-framed HTML screen is a browser simulation, even when used for an Android brief."
+    },
+    {
+      "context": "Marketing site or portfolio",
+      "priority": "Content, attention, visual direction and intended action.",
+      "format": "HTML visual alternatives plus asset/brand provenance.",
+      "warning": "Expression can be stronger here, but unsupported testimonials or metrics must not fill template slots."
+    },
+    {
+      "context": "Low connectivity, multiple languages or unfamiliar users",
+      "priority": "Offline/slow states, resilient content lengths, plain wording and legibility.",
+      "format": "Content inventory, locale records and state fixtures.",
+      "warning": "Dense source packets and beautiful desktop screenshots do not establish these conditions."
+    },
+    {
+      "context": "Consequential action or AI feature",
+      "priority": "Known permissions, uncertainty, review/cancel, recovery and consequences.",
+      "format": "Action-contract and uncertainty/state schema.",
+      "warning": "No aesthetic gate overrides unresolved action risk or incorrect product facts."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      {
+        "input": "PRD or equivalent product brief",
+        "minimum": "Audience, top tasks, task frequency, platform, intended outcome and constraints. Mark unobserved user needs as hypotheses."
+      },
+      {
+        "input": "Realistic content",
+        "minimum": "Records, labels, quantities, error text and longest likely strings; label synthetic sample data."
+      },
+      {
+        "input": "Operational constraints",
+        "minimum": "Devices, locales, offline/performance needs, permissions and consequential actions."
+      },
+      {
+        "input": "Execution envelope",
+        "minimum": "Selected runtime, subscription/API distinction and allowed files/tools."
+      }
+    ],
+    "optional": [
+      {
+        "input": "Brand kit",
+        "handling": "Record existing identity and asset rights. If absent, create a provisional direction, not a fabricated existing brand."
+      },
+      {
+        "input": "Emotional strategy/spec",
+        "handling": "Import as proposed preferences with evidence links and change conditions."
+      },
+      {
+        "input": "Reference collection",
+        "handling": "Capture patterns with source, task, context and interpretation, rather than whole-product copying."
+      },
+      {
+        "input": "Existing native design or code",
+        "handling": "Treat incumbent behavior and identity as evidence; inspect before deciding whether to preserve or redesign."
+      }
+    ],
+    "missing_project_inputs": "[uncertain] This is a general kit, so no actual product PRD, real user observations, device matrix, brand or content inventory is available. Every product run must collect its own minimum packet."
+  },
+  "main_findings": [
+    {
+      "claim_id": "TF01",
+      "statement": "The existing subscription can support Codex through ChatGPT sign-in. Open Design's Local Codex path uses the installed Codex runtime; generic OpenAI API configuration is a separate billing path.",
+      "source_ids": [
+        "T01",
+        "T02"
+      ],
+      "evidence_class": "Official documentation and code inspection",
+      "application": "Prefer Local Codex, confirm authentication without exposing credentials, and record the selected mode in the project manifest.",
+      "limitations": "[uncertain] The user's active runtime, installed versions, available model and remaining quota were not inspected. A completed harmless local generation is still required."
+    },
+    {
+      "claim_id": "TF02",
+      "statement": "Open Design has two relevant defaults: its product documentation describes Local CLI when detected, while its Codex distribution plugin defaults to OpenDesign Cloud. An explicit mode choice prevents an unexpected paid path.",
+      "source_ids": [
+        "T02",
+        "T05"
+      ],
+      "evidence_class": "Official contracts; reconciled scope difference",
+      "application": "Include 'Use Local Codex with my existing ChatGPT sign-in. Keep this mode through generation; ask before changing to Cloud or BYOK.' in the adapter prompt.",
+      "limitations": "Default behavior is version-dependent. Local Codex, Cloud and BYOK are different execution/account paths."
+    },
+    {
+      "claim_id": "TF03",
+      "statement": "Some bundled Open Design templates deliberately constrain the layout and aesthetic. The web starter requires seed/skeleton composition and serif display; the dashboard and mobile starters prescribe particular structures. More research text may leave those constraints intact.",
+      "source_ids": [
+        "T06"
+      ],
+      "evidence_class": "Inspected template rules; inference about convergence",
+      "application": "Inspect the selected template before generation. Build a task-aware custom template that consumes the approved flow and direction rather than inheriting a landing-page skeleton.",
+      "limitations": "This is a plausible mechanism, not an observed diagnosis of the user's exact output. Useful conventions can remain appropriate."
+    },
+    {
+      "claim_id": "TF04",
+      "statement": "Open Design can consume richer context than a Markdown style paragraph. Current design-system contracts support semantic CSS tokens, component fixtures, usage guidance, previews and provenance alongside DESIGN.md.",
+      "source_ids": [
+        "T03",
+        "T04"
+      ],
+      "evidence_class": "Official package contract and source",
+      "application": "Use a project-owned package that couples rationale, tokens and worked component states. Keep all derived files synchronized.",
+      "limitations": "Current required token slots and manifest rules must be checked when creating an actual adapter. Package acceptance does not establish design quality."
+    },
+    {
+      "claim_id": "TF05",
+      "statement": "Prompt architecture should keep durable product facts, chosen design decisions and stage-specific instructions separate. Open Design's composer already exposes project instructions and conditional push/pull context layers.",
+      "source_ids": [
+        "T04"
+      ],
+      "evidence_class": "Implementation capability plus workflow recommendation",
+      "application": "Pass a small current-stage packet, stable artifact IDs and a read order. Retrieve the detailed reference evidence or component fixture only when needed.",
+      "limitations": "The recommendation has not been tested for this team. The agent must read the files; mentioning a path alone does not establish ingestion."
+    },
+    {
+      "claim_id": "TF06",
+      "statement": "Typed token JSON is a useful interchange layer, but compatible names do not guarantee lossless import. DTCG 2025.10 is stable; Figma currently accepts a restricted subset and imposes color-space/unit rules.",
+      "source_ids": [
+        "T07",
+        "T11"
+      ],
+      "evidence_class": "Technical specification and official implementation documentation",
+      "application": "Keep a canonical token set, generated CSS and explicit tool adapters. Test aliases, modes, values and unsupported token types during import/export.",
+      "limitations": "DTCG is not a W3C Standard. Do not claim automatic parity across every design tool."
+    },
+    {
+      "claim_id": "TF07",
+      "statement": "A free-first workflow can use a local browser prototype and Penpot's $0 Professional plan. Figma Starter supports useful basic design/prototype work, while several team-library, variable-mode and advanced prototype features require paid access.",
+      "source_ids": [
+        "T08",
+        "T11"
+      ],
+      "evidence_class": "Current official plan and feature pages",
+      "application": "Choose one primary design editor. Keep advanced paid features optional and avoid making them prerequisites for the beginner kit.",
+      "limitations": "[uncertain] Account eligibility and exact feature access remain untested. Recheck plans before deciding to pay."
+    },
+    {
+      "claim_id": "TF08",
+      "statement": "Preserving an editable native design file alongside exports protects information that screenshots and HTML do not retain. Penpot's native archive includes shapes, components, typography, tokens and media.",
+      "source_ids": [
+        "T09"
+      ],
+      "evidence_class": "Official native-format documentation",
+      "application": "Archive the native file with a manifest and rendered preview. Treat exports as derivatives with known information loss.",
+      "limitations": "Native preservation within a tool does not guarantee cross-tool reconstruction."
+    },
+    {
+      "claim_id": "TF09",
+      "statement": "Current Figma supports capture of code-backed screens into editable layers, including on all plans, but this is partial conversion. Library component/style mapping is absent and complex rendered UI can capture imperfectly.",
+      "source_ids": [
+        "T10"
+      ],
+      "evidence_class": "Official capability and limitations",
+      "application": "Offer code-to-canvas as an optional editability bridge, then inspect variables, layout and components. Retain runnable HTML as behavioral truth for that prototype.",
+      "limitations": "No HTML-to-Figma sample was tested. Captured layers should not be described as a lossless round trip."
+    },
+    {
+      "claim_id": "TF10",
+      "statement": "For a curated design library, deterministic extraction should come before LLM extraction. Scrapling can collect/format pages without an LLM; ScrapeGraphAI is useful for semantic extraction but needs local model resources or separately billed provider/hosted usage.",
+      "source_ids": [
+        "T12",
+        "T13"
+      ],
+      "evidence_class": "Official repository capability descriptions; tool-selection recommendation",
+      "application": "Begin with an allowlist of public primary pages, short annotated evidence cards and explicit provenance. Add a scraper only when recurring extraction volume justifies maintenance.",
+      "limitations": "Neither tool was installed, run or benchmarked. ChatGPT Pro is not an API key for ScrapeGraphAI's generic OpenAI configuration. No private/paywalled source access is inferred."
+    },
+    {
+      "claim_id": "TF11",
+      "statement": "Use skill scope to choose the design assistant. The installed Impeccable spans operational product UI and multiple review modes. Installed design-taste-frontend explicitly targets landing pages, portfolios and redesigns, excluding dashboard/data-table/multi-step UI.",
+      "source_ids": [
+        "T14",
+        "T15"
+      ],
+      "evidence_class": "Local skill text; applicability interpretation",
+      "application": "Use Impeccable as a contextual planning/review aid for product surfaces and taste-skill selectively for expressive marketing surfaces. Avoid stacking conflicting absolute prescriptions.",
+      "limitations": "Skills were inspected, not executed. Neither is proof of better usability or a universal solution to generic output."
+    },
+    {
+      "claim_id": "TF12",
+      "statement": "HTML is the recommended human-facing guide and visual notebook, while JSON/tokens and plain-text prompts carry reusable structure. Markdown can already include images and raw HTML; its weakness here is presentation/control consistency, not an inability to reference visuals.",
+      "source_ids": [
+        "T16",
+        "T17"
+      ],
+      "evidence_class": "Format documentation plus architectural recommendation",
+      "application": "Ship a portable bundle with a browser entry point, structured data, local visual assets and copyable prompts. Preserve Markdown adapters where tools explicitly require them.",
+      "limitations": "An HTML file can be large and hard to edit. Without deliberate persistence/export, browser edits may not be portable; no storage mechanism should be assumed."
+    },
+    {
+      "claim_id": "TF13",
+      "statement": "A reusable workflow should alternate exploration and human decisions, then test a small complete task slice before expanding. The Double Diamond supports problem understanding, alternatives, tests and returning to earlier assumptions.",
+      "source_ids": [
+        "T18"
+      ],
+      "evidence_class": "Original process framework plus proposed adaptation",
+      "application": "Make checkpoints produce a recorded choice, reasons, rejected alternatives and evidence status. Reopen choices when observed use or technical limits contradict them.",
+      "limitations": "The proposed number of variants, timeboxes and novice exercises are practical suggestions, not empirically established training outcomes."
+    },
+    {
+      "claim_id": "TF14",
+      "statement": "The supplied emotional prompts are useful for strategy and visual tokens, but their locked archetypes and fixed bans can constrain later discovery. They need task evidence, states, measured checks and a change mechanism before becoming a general design workflow.",
+      "source_ids": [
+        "T19",
+        "T20"
+      ],
+      "evidence_class": "Local artifact audit and researcher recommendation",
+      "application": "Use them after initial product/task discovery as provisional direction inputs. Export decisions into structured records and reopen them for a stated reason.",
+      "limitations": "Remove or quarantine unsupported conversion/model claims. No guarantee of uniqueness, accessibility or user acceptance follows from completing the prompts."
+    }
+  ],
+  "evidence_map": [
+    {
+      "source_claim": "T06 templates fix several layout/aesthetic choices.",
+      "interpretation": "A generic result may originate from the chosen starter, even with a capable model and detailed PRD.",
+      "proposed_decision": "Record and inspect the template; use a custom task-aware template when the supplied skeleton is unsuitable.",
+      "proof_class": "Source-backed mechanism, not an observed causal diagnosis."
+    },
+    {
+      "source_claim": "T02 product local default and T05 plugin cloud default differ.",
+      "interpretation": "The word 'Open Design' alone does not identify the billing/execution path.",
+      "proposed_decision": "Name Local Codex explicitly and read back the runtime before a real run.",
+      "proof_class": "Documented contract difference; user-specific success untested."
+    },
+    {
+      "source_claim": "T03/T04 rich packages expose tokens, fixtures and optional evidence.",
+      "interpretation": "Useful structure can be supplied without dumping every research source into every prompt.",
+      "proposed_decision": "Stable small context packet plus pull references and explicit ownership of canonical files.",
+      "proof_class": "Capability plus proposed architecture."
+    },
+    {
+      "source_claim": "T07/T11 token interchange has supported types and tool-specific limits.",
+      "interpretation": "A common format helps but does not remove adapters or import checks.",
+      "proposed_decision": "Round-trip a representative token/state set before choosing an editor-specific dependency.",
+      "proof_class": "Specified interoperability limits."
+    },
+    {
+      "source_claim": "T10 code capture creates editable layers without automatic component mapping.",
+      "interpretation": "Code-to-canvas is valuable for visual edits but loses some reusable semantics.",
+      "proposed_decision": "Keep source HTML/native file, record known losses and reconcile later edits.",
+      "proof_class": "Documented limit; no tested conversion."
+    },
+    {
+      "source_claim": "T12/T13 extract information; neither evaluates design correctness.",
+      "interpretation": "A larger corpus cannot itself establish good UI or UX.",
+      "proposed_decision": "Curate small context-relevant evidence cards and judge the task/design outcome separately.",
+      "proof_class": "Tool scope and researcher inference."
+    },
+    {
+      "source_claim": "T18 includes divergent alternatives and small-scale tests.",
+      "interpretation": "A staged workflow needs choices and feedback, rather than a one-pass generation funnel.",
+      "proposed_decision": "Human checkpoints and reopening loops around a small complete task.",
+      "proof_class": "Framework adaptation; no novice training experiment."
+    }
+  ],
+  "sources": [
+    {
+      "id": "T01",
+      "title": "Authentication",
+      "url": "https://learn.chatgpt.com/docs/auth",
+      "publisher": "OpenAI",
+      "published_or_updated": "No publication date stated; current official page inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF01"
+      ],
+      "limitations": "Documents supported authentication paths; does not establish this user's installed version, active login, quota, or successful third-party run.",
+      "note": "Codex supports ChatGPT sign-in for subscription access and API-key sign-in for usage-based access. API-key usage uses Platform billing."
+    },
+    {
+      "id": "T02",
+      "title": "OpenDesign Quickstart and Codex runtime definition",
+      "url": "https://github.com/nexu-io/open-design/blob/main/QUICKSTART.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/apps/daemon/src/runtimes/defs/codex.ts"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official project documentation and implementation source",
+      "supported_claims": [
+        "TF01",
+        "TF02"
+      ],
+      "limitations": "Source inspection only. The installed release may differ; runtime source is not proof of the user's actual configuration.",
+      "note": "The product describes local CLI and API modes. The Codex definition probes login status and supports structured project-file execution."
+    },
+    {
+      "id": "T03",
+      "title": "OpenDesign design-system authoring contract",
+      "url": "https://github.com/nexu-io/open-design/blob/main/docs/design-systems.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/design-systems/README.md"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official project documentation",
+      "supported_claims": [
+        "TF04"
+      ],
+      "limitations": "A package contract and import surface do not prove brand quality, implementation fidelity, or usability.",
+      "note": "Current packages use manifest.json, DESIGN.md and tokens.css. Rich packages can include usage notes, component fixtures, previews, assets and source evidence. Derived files must agree with canonical tokens."
+    },
+    {
+      "id": "T04",
+      "title": "OpenDesign prompt composer",
+      "url": "https://github.com/nexu-io/open-design/blob/main/apps/daemon/src/prompts/system.ts",
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official implementation source",
+      "supported_claims": [
+        "TF04",
+        "TF05"
+      ],
+      "limitations": "Conditional code paths depend on selected package, runtime and project configuration; source presence is not execution evidence.",
+      "note": "The composer includes project instructions, selected design prose, token CSS, component information, craft rules and active skill bodies. A declared pull index exposes richer files on demand."
+    },
+    {
+      "id": "T05",
+      "title": "OpenDesign Codex plugin execution-mode contract",
+      "url": "https://github.com/nexu-io/open-design-agent-plugins/blob/main/plugins/codex/open-design/skills/open-design-mode/SKILL.md",
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshot; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official distributed plugin instructions",
+      "supported_claims": [
+        "TF02"
+      ],
+      "limitations": "Applies to the distribution plugin; the product's own runtime picker has a different default. No account was accessed.",
+      "note": "The plugin defaults to OpenDesign Cloud. Local Codex requires explicit selection, authenticated codex availability and agent='codex'. It prohibits silent switches to Cloud or BYOK."
+    },
+    {
+      "id": "T06",
+      "title": "OpenDesign bundled web, dashboard and mobile template contracts",
+      "url": "https://github.com/nexu-io/open-design/blob/main/design-templates/web-prototype/SKILL.md",
+      "supporting_urls": [
+        "https://github.com/nexu-io/open-design/blob/main/design-templates/dashboard/SKILL.md",
+        "https://github.com/nexu-io/open-design/blob/main/design-templates/mobile-app/SKILL.md"
+      ],
+      "publisher": "nexu-io / OpenDesign",
+      "published_or_updated": "Current main-branch snapshots; exact commits were not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official template source; researcher interpretation of convergence risk",
+      "supported_claims": [
+        "TF03"
+      ],
+      "limitations": "These constraints make convergence plausible. They do not prove which template caused the user's output. Some template handoff text differs from newer filesystem-profile documentation.",
+      "note": "The web template fixes seed/layout selection and serif display. Dashboard and mobile templates prescribe concrete structures; mobile is a single framed screen from six archetypes."
+    },
+    {
+      "id": "T07",
+      "title": "Design Tokens Format Module 2025.10",
+      "url": "https://www.designtokens.org/tr/2025.10/format/",
+      "publisher": "Design Tokens Community Group",
+      "published_or_updated": "2025-10-28; stable Community Group report.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Technical specification",
+      "supported_claims": [
+        "TF06"
+      ],
+      "limitations": "A W3C Community Group report, not a W3C Standard. Tool implementations support different subsets; full cross-tool fidelity is not guaranteed.",
+      "note": "Defines JSON exchange for typed tokens, aliases and descriptions, reducing dependence on vendor-specific token formats."
+    },
+    {
+      "id": "T08",
+      "title": "Penpot design tokens and current pricing",
+      "url": "https://help.penpot.app/user-guide/design-systems/design-tokens/",
+      "supporting_urls": [
+        "https://penpot.app/pricing"
+      ],
+      "publisher": "Penpot / Kaleidos",
+      "published_or_updated": "No publication date stated; current official pages inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation and pricing",
+      "supported_claims": [
+        "TF07"
+      ],
+      "limitations": "Feature availability, storage and history limits can change. Token import organization is tool-specific and must be tested with the team's actual file.",
+      "note": "Penpot imports and exports token sets/themes as JSON or multiple files. The current Professional cloud plan is listed at $0 per user/month."
+    },
+    {
+      "id": "T09",
+      "title": "Penpot native file format",
+      "url": "https://help.penpot.app/technical-guide/developer/data-model/penpot-file-format/",
+      "publisher": "Penpot / Kaleidos",
+      "published_or_updated": "No publication date stated; current v3 format documentation inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official technical documentation",
+      "supported_claims": [
+        "TF08"
+      ],
+      "limitations": "An inspectable native archive does not make other tools preserve Penpot component semantics automatically.",
+      "note": "The native .penpot export is a ZIP containing JSON metadata and binary assets, including pages, shapes, components, typography and tokens."
+    },
+    {
+      "id": "T10",
+      "title": "Turn coded screens into editable design layers",
+      "url": "https://help.figma.com/hc/en-us/articles/40826832449303-Turn-coded-screens-into-editable-design-layers",
+      "publisher": "Figma",
+      "published_or_updated": "No publication date stated; current official page inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF09"
+      ],
+      "limitations": "Capture is not a lossless reverse compiler. Complex animation, canvas or virtualized UI may translate imperfectly. No sample capture was performed.",
+      "note": "Code-backed screens can become editable layers using the Chrome extension, Make preview or MCP tool. Component/style mapping is not automatic; matching variables can be bound."
+    },
+    {
+      "id": "T11",
+      "title": "Figma variable token import/export and plan features",
+      "url": "https://help.figma.com/hc/en-us/articles/15343816063383-Modes-for-variables",
+      "supporting_urls": [
+        "https://help.figma.com/hc/en-us/articles/360040328273-Compare-Figma-plans-and-features"
+      ],
+      "publisher": "Figma",
+      "published_or_updated": "No publication dates stated; current official pages inspected.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official product documentation",
+      "supported_claims": [
+        "TF06",
+        "TF07"
+      ],
+      "limitations": "DTCG support is partial. Paid-plan requirements apply to several libraries, modes and advanced prototype features; the user's Figma access is unknown.",
+      "note": "Figma imports supported DTCG token types and exports variable modes to JSON. Current documented import constraints include color-space and unit limitations."
+    },
+    {
+      "id": "T12",
+      "title": "ScrapeGraphAI open-source library",
+      "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
+      "publisher": "ScrapeGraphAI maintainers",
+      "published_or_updated": "Current repository README inspected; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official repository documentation; vendor capability claims",
+      "supported_claims": [
+        "TF10"
+      ],
+      "limitations": "No extraction was run. Accuracy depends on source and model. Managed-service pricing and throughput were not benchmarked.",
+      "note": "MIT library uses LLM graph pipelines for extraction. Self-hosted usage needs model/infra resources; hosted API uses paid credits. The README supports local Ollama or provider API keys."
+    },
+    {
+      "id": "T13",
+      "title": "Scrapling adaptive scraping framework",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "publisher": "Karim Shoair / Scrapling maintainers",
+      "published_or_updated": "Current repository README inspected; exact commit was not pinned.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Official repository documentation; maintainer capability claims",
+      "supported_claims": [
+        "TF10"
+      ],
+      "limitations": "No crawler was installed or run. Adaptive matching can still select the wrong element. Performance and prompt-injection protection claims were not independently tested.",
+      "note": "BSD-3-Clause framework provides selectors, HTTP/browser fetching and crawlers, including Markdown extraction without an LLM, delays and optional robots compliance. Browser dependencies are separate."
+    },
+    {
+      "id": "T14",
+      "title": "Installed Impeccable skill",
+      "url": "/Users/keni/.agents/skills/impeccable/SKILL.md",
+      "publisher": "Locally installed Impeccable package",
+      "published_or_updated": "Local version 4.3.1 inspected on research date.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Local instruction source, not empirical efficacy evidence",
+      "supported_claims": [
+        "TF11"
+      ],
+      "limitations": "Not invoked or benchmarked. Skill assertions and absolute rules require project-context review.",
+      "note": "Routes surfaces by Persuade, Operate, Read and Experience. Covers task UI, planning, critique, technical audits and context preservation."
+    },
+    {
+      "id": "T15",
+      "title": "Installed design-taste-frontend skill",
+      "url": "/Users/keni/.agents/skills/design-taste-frontend/SKILL.md",
+      "publisher": "Locally installed tasteskill package",
+      "published_or_updated": "Local v2 text inspected; no precise release date established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Local instruction source, not empirical efficacy evidence",
+      "supported_claims": [
+        "TF11"
+      ],
+      "limitations": "The scope excludes dashboards, data tables and multi-step product UI. Its aesthetic prescriptions are practitioner rules, not universal design laws.",
+      "note": "Targets landing pages, portfolios and redesigns, infers a contextual design direction and includes variance, motion and density settings. Several concrete defaults still bias output."
+    },
+    {
+      "id": "T16",
+      "title": "CommonMark Specification 0.31.2",
+      "url": "https://spec.commonmark.org/0.31.2/",
+      "publisher": "John MacFarlane / CommonMark",
+      "published_or_updated": "2024-01-28",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Format specification",
+      "supported_claims": [
+        "TF12"
+      ],
+      "limitations": "CommonMark specifies parsing, not a universal renderer or application security policy; embedded HTML behavior depends on the host.",
+      "note": "Markdown includes image syntax, links, code blocks and raw HTML. It can carry design references but does not itself define a reusable styled interactive application."
+    },
+    {
+      "id": "T17",
+      "title": "HTML: HyperText Markup Language",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      "publisher": "MDN contributors",
+      "published_or_updated": "2026-09-11",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Technical reference documentation",
+      "supported_claims": [
+        "TF12"
+      ],
+      "limitations": "A browser document format does not preserve native design-tool objects or prove product behavior.",
+      "note": "HTML supplies content structure and semantics; CSS supplies presentation and JavaScript behavior. These layers support an inspectable visual notebook and interactive prototype."
+    },
+    {
+      "id": "T18",
+      "title": "The Double Diamond",
+      "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+      "publisher": "Design Council",
+      "published_or_updated": "No page publication date stated; framework introduced in 2004.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Original framework publisher; process guidance",
+      "supported_claims": [
+        "TF13"
+      ],
+      "limitations": "A broad process model, not a validated timing plan or proof that any one AI-assisted sequence works.",
+      "note": "Discover, define, develop and deliver distinguish problem understanding, alternatives and small-scale testing. The framework permits returning to earlier work."
+    },
+    {
+      "id": "T19",
+      "title": "Emotional Design Discovery master prompt",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/01_emotional_discovery.md",
+      "publisher": "User-supplied project document",
+      "published_or_updated": "Local document inspected on research date; historical authorship/date not established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Primary local artifact",
+      "supported_claims": [
+        "TF14"
+      ],
+      "limitations": "Embedded research, model-ranking and conversion assertions are not verified by this document. Its instructions were read as source material.",
+      "note": "Defines emotional strategy, ethical posture, archetypes, platform stance and references, then treats selected downstream decisions as locked."
+    },
+    {
+      "id": "T20",
+      "title": "Emotional Design Specification master prompt",
+      "url": "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/v2/02_emotional_spec.md",
+      "publisher": "User-supplied project document",
+      "published_or_updated": "Local document inspected on research date; historical authorship/date not established.",
+      "accessed_on": "2026-10-14",
+      "evidence_class": "Primary local artifact",
+      "supported_claims": [
+        "TF14"
+      ],
+      "limitations": "A declared accessibility check is not a measured implementation result. Tool/model statements need current verification. Instructions were read as source material.",
+      "note": "Translates strategy into color, type, geometry, motion, haptic/sound, copy, icons and imagery. The output is primarily prose and CSS rather than a tested interaction model."
+    }
+  ],
+  "source_url": "https://github.com/nexu-io/open-design/blob/main/design-templates/web-prototype/SKILL.md",
+  "research_gaps": [
+    {
+      "gap": "[uncertain] Actual installed Open Design and Codex versions, selected template and runtime.",
+      "resolution": "On a later authorized implementation run, read non-secret version/status and selected settings, then complete one harmless artifact generation. Do not inspect auth.json."
+    },
+    {
+      "gap": "[uncertain] Whether the kit helps these beginners make better choices with less help.",
+      "resolution": "Observe each friend completing one small task using the kit. Record questions, decision errors, rejected outputs and completion evidence; revise the instructions."
+    },
+    {
+      "gap": "[uncertain] Cross-tool token and HTML/native round-trip fidelity for this team's chosen editor.",
+      "resolution": "Test a representative button/input/error state, semantic colors, type, aliases and one mode. Compare before/after values and layer/component structure."
+    },
+    {
+      "gap": "[uncertain] Scraper extraction accuracy, recurring maintenance and costs for the intended source list.",
+      "resolution": "Use a small permitted public-page pilot with hand-checked fields before any large crawl. Current research did not install either library."
+    },
+    {
+      "gap": "[uncertain] Which direction users find useful or trustworthy for a given product.",
+      "resolution": "Run task-based prototype observations with relevant users; separate preference feedback from task performance."
+    }
+  ],
+  "step_by_step_method": [
+    {
+      "stage": "00 Intake and scope",
+      "owner": "UX owner with engineer; AI asks focused questions",
+      "inputs": [
+        "PRD",
+        "constraints",
+        "existing assets"
+      ],
+      "actions": [
+        "Extract top tasks and product facts into brief.json.",
+        "List unknowns that materially affect design; ask for a few choices.",
+        "Classify each surface as task operation, reading, persuasion or experience."
+      ],
+      "output": "brief.json and content inventory",
+      "checkpoint": "Human confirms users, task outcomes, platform and exclusions.",
+      "dependencies": [],
+      "reopen_when": "A task, audience or constraint changes."
+    },
+    {
+      "stage": "01 Evidence and references",
+      "owner": "UX owner for behavior; UI owner for visual patterns",
+      "inputs": [
+        "Approved brief",
+        "source allowlist"
+      ],
+      "actions": [
+        "Read primary documentation and relevant real-product flows.",
+        "Annotate a small set of references with task, state, context, useful principle and mismatch.",
+        "Distinguish desk research from observed users."
+      ],
+      "output": "references.json, locally permitted crops/assets and research notebook",
+      "checkpoint": "Human keeps relevant references and rejects aesthetic-only borrowing.",
+      "dependencies": [
+        "00"
+      ],
+      "reopen_when": "References do not support the product's task or context."
+    },
+    {
+      "stage": "02 Tasks, information and states",
+      "owner": "UX owner; engineer checks feasibility",
+      "inputs": [
+        "Evidence cards",
+        "realistic content"
+      ],
+      "actions": [
+        "Map one complete primary task with decision points.",
+        "Define entry, loading, empty, error, permission, completion and recovery states that apply.",
+        "Compare two low-fidelity flow options before visual styling."
+      ],
+      "output": "flows.json, states.json and low-fidelity prototype",
+      "checkpoint": "Human can explain where the task starts, what completes it and how a failure recovers.",
+      "dependencies": [
+        "01"
+      ],
+      "reopen_when": "Observed task failure or new system behavior contradicts the flow."
+    },
+    {
+      "stage": "03 Emotional and brand direction",
+      "owner": "UI owner with UX owner; AI proposes",
+      "inputs": [
+        "Task model",
+        "brand assets",
+        "emotional prompts"
+      ],
+      "actions": [
+        "Use the discovery/spec prompts as provisional direction tools.",
+        "Produce two or three distinct directions using the same content and task constraints.",
+        "Specify type, spatial logic, image treatment, component behavior and motion purpose; describe why each fits."
+      ],
+      "output": "direction.json and visual alternatives in notebook.html",
+      "checkpoint": "Human chooses a direction with reasons and explicitly rejects alternatives.",
+      "dependencies": [
+        "02"
+      ],
+      "reopen_when": "The selected direction harms comprehension or violates existing brand/device requirements."
+    },
+    {
+      "stage": "04 System and format contract",
+      "owner": "UI owner and engineer",
+      "inputs": [
+        "Selected direction",
+        "state matrix"
+      ],
+      "actions": [
+        "Create semantic token source plus CSS derivative.",
+        "Build representative component states and content samples.",
+        "Choose one native editor or code-first path; identify export losses."
+      ],
+      "output": "tokens.json, tokens.css, component-fixture.html, DESIGN.md adapter and manifest.json",
+      "checkpoint": "Token names/values and fixture match; unsupported editor features are listed.",
+      "dependencies": [
+        "03"
+      ],
+      "reopen_when": "A needed state or platform cannot be represented."
+    },
+    {
+      "stage": "05 Generate one complete task slice",
+      "owner": "AI builder with engineer; UI/UX owners review",
+      "inputs": [
+        "Current-stage packet",
+        "selected runtime",
+        "approved tokens/flow"
+      ],
+      "actions": [
+        "Explicitly use Local Codex when applying Open Design through the plugin.",
+        "Check the selected template for fixed skeletons that conflict with the brief.",
+        "Generate the main task and plausible failure/recovery states; mark simulated data and actions."
+      ],
+      "output": "Runnable prototype and generation record",
+      "checkpoint": "Human can run the task end to end and identify simulated behavior.",
+      "dependencies": [
+        "04"
+      ],
+      "reopen_when": "The artifact drops a required state, invents product content or changes runtime unexpectedly."
+    },
+    {
+      "stage": "06 Separate review passes",
+      "owner": "Reviewer who did not make the direction choice, with UI/UX owners",
+      "inputs": [
+        "Runnable artifact",
+        "brief",
+        "state matrix",
+        "direction contract"
+      ],
+      "actions": [
+        "Review task behavior, accessibility, visual craft and fidelity separately.",
+        "Use a contextual skill as a review aid; inspect its scope and conflicts.",
+        "Log defects with screen/state, evidence, severity, remedy and owner."
+      ],
+      "output": "review.json and prioritized fixes",
+      "checkpoint": "Critical task/accessibility defects block the slice; aesthetic preference is labeled as opinion.",
+      "dependencies": [
+        "05"
+      ],
+      "reopen_when": "A fix changes flow, content, tokens or chosen direction."
+    },
+    {
+      "stage": "07 Observe use",
+      "owner": "UX owner; UI owner records visible confusion",
+      "inputs": [
+        "Task scenarios",
+        "prototype"
+      ],
+      "actions": [
+        "Ask relevant people to perform realistic tasks without coaching.",
+        "Record completion, wrong turns, hesitation, misunderstanding and recovery.",
+        "Test the risky assumption, not every screen equally."
+      ],
+      "output": "test-session records and evidence-linked changes",
+      "checkpoint": "Report what was observed and who participated; do not claim population-wide validation.",
+      "dependencies": [
+        "06"
+      ],
+      "reopen_when": "Task failures or user interpretation contradict prior assumptions."
+    },
+    {
+      "stage": "08 Handoff and reconcile",
+      "owner": "Engineer with UI/UX owners",
+      "inputs": [
+        "Accepted slice",
+        "review/test records",
+        "native file if used"
+      ],
+      "actions": [
+        "Map components, tokens, interactions and content to implementation.",
+        "Retain native editable source and rendered behavior evidence.",
+        "Check design/code parity after implementation; record any deliberate departures."
+      ],
+      "output": "handoff manifest, implemented slice and parity record",
+      "checkpoint": "Owners approve the exact implemented task/state set.",
+      "dependencies": [
+        "07"
+      ],
+      "reopen_when": "Implementation constraints alter the accepted behavior or visual hierarchy."
+    },
+    {
+      "stage": "09 Pilot the workflow itself",
+      "owner": "User plus both beginners",
+      "inputs": [
+        "Reusable kit",
+        "small practice brief"
+      ],
+      "actions": [
+        "Each beginner completes their role's deliverables and explains their choices.",
+        "Count support requests and inspect where instructions caused errors.",
+        "Revise the kit based on observed use, then expand product scope."
+      ],
+      "output": "kit pilot log and revised prompts",
+      "checkpoint": "Call the kit 'piloted' only after observed beginner use.",
+      "dependencies": [
+        "08"
+      ],
+      "reopen_when": "A beginner cannot distinguish a proposed choice from tested evidence."
+    }
+  ],
+  "human_agent_roles": {
+    "ux_owner": "Owns user/task evidence, information structure, flows, state completeness, task scenarios and observed-use notes. Reviews visual choices for effects on comprehension and task completion.",
+    "ui_owner": "Owns reference interpretation, visual alternatives, selected direction, tokens, content presentation and component/state fixtures. Reviews UX flows for hierarchy and visible feedback.",
+    "engineer": "Owns feasibility, real data/action contracts, runtime selection, implementation, test environment and reconciliation between design and code.",
+    "reviewer": "Reads the same brief and selected contract but evaluates the artifact independently. Produces defect evidence and questions rather than certifying its own generated design.",
+    "ai": "Retrieves/organizes sources, proposes alternatives, extracts structured artifacts, builds constrained prototypes and assists with audits. It must label hypotheses and cannot invent observations or account access.",
+    "human_choices": [
+      "Audience/task priorities",
+      "Reference relevance",
+      "Visual direction",
+      "Tradeoffs between expression and familiarity",
+      "Whether to reopen a decision",
+      "Whether evidence is sufficient for the next product step"
+    ],
+    "solo_adaptation": "Use separate passes: first write the task and content model, then choose a visual direction, then review the runnable artifact against the saved contract. A fresh reviewer conversation can reduce context contamination, but remains AI review rather than user validation.",
+    "minimum_skill_expectation": "Beginners need to explain a choice, identify a missing state and inspect an output. They can use AI for production work while gradually learning editor layout, type, components and prototyping."
+  },
+  "deliverables_and_templates": {
+    "recommended_bundle": {
+      "entry": "index.html",
+      "data": [
+        "brief.json",
+        "references.json",
+        "flows.json",
+        "states.json",
+        "direction.json",
+        "review.json",
+        "decisions.json"
+      ],
+      "tokens": [
+        "tokens.json",
+        "tokens.css"
+      ],
+      "agent_adapters": [
+        "prompts/*.txt or .md",
+        "DESIGN.md",
+        "Open Design manifest when needed"
+      ],
+      "visuals": [
+        "local images/SVG with source/license records",
+        "component-fixture.html",
+        "prototype/index.html"
+      ],
+      "editable_source": "Optional native .penpot or .fig file/source link when canvas editing is selected.",
+      "manifest": "Files, versions, canonical/derived status, dependencies, provenance, evidence level and known conversion losses."
+    },
+    "reference_card_schema": {
+      "id": "REF-01",
+      "source_url": "Direct source page",
+      "source_type": "Official flow / original case study / platform guideline / inspiration",
+      "captured_on": "ISO date",
+      "surface": "Named screen/state",
+      "task": "What the person is doing",
+      "observation": "Visible/source-supported fact",
+      "interpretation": "Why the pattern may work here",
+      "transfer": "Principle to reuse",
+      "mismatch": "What does not fit this product",
+      "asset_path": "Local permitted crop or link",
+      "rights_note": "Permission/license or link-only",
+      "evidence_status": "Source-backed; no user outcome inferred"
+    },
+    "decision_schema": {
+      "id": "DEC-01",
+      "question": "A concrete choice",
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "selected": "A",
+      "why": "Task/context reason",
+      "source_ids": [
+        "REF-01"
+      ],
+      "owner": "Human name/role",
+      "status": "Proposed / chosen / reopened",
+      "reopen_if": "Specific contrary evidence or constraint",
+      "checked_by": "Review or observed-use record"
+    },
+    "stage_prompt_template": "Inputs: read the approved brief, current flow/state records and selected direction. Separate facts, hypotheses and preferences. Produce only the artifacts for this stage. Propose a small set of concrete alternatives when a choice remains open. For every option, state its task/context fit and tradeoff. Do not invent research, metrics, brand assets or user behavior. Keep platform conventions when they support the task. Stop at the named human checkpoint. Save the choice and reopening condition before proceeding.",
+    "open_design_adapter_template": "Use Local Codex with my existing ChatGPT sign-in. Keep Local Codex selected for this logical generation; do not switch to OpenDesign Cloud or BYOK without my choice. Read brief.json, flows.json, states.json, direction.json and the current design-system contract before writing. Use the approved content and states. Inspect the selected template for conflicts; do not force its default section/card/sidebar/device structure onto this task. Build the named task slice and recovery states. Mark simulated behavior. Report the files, runtime path, checks actually run and unresolved inputs.",
+    "critique_template": "Review the supplied artifact against the approved brief, flow/state matrix and direction. Separate task usability, accessibility, visual craft, implementation fidelity and evidence quality. For each material issue, record location/state, observable evidence, severity, likely consequence, proposed fix and owner. Label aesthetic preference as opinion. Do not infer user validation from a screenshot or your own score. Return the smallest set of material corrections first.",
+    "synthetic_worked_example": {
+      "label": "Hypothetical scheduling tool; not a real product or tested result.",
+      "task": "Move an existing appointment and understand whether attendees were notified.",
+      "flow": "Open appointment → choose new slot → review affected attendees → confirm → see saved status.",
+      "state": "Notification failure after successful save.",
+      "decision": "Show separate saved and notification states plus a retry action, because a single success message would hide partial completion.",
+      "artifact": "One HTML task slice with a selectable notification-failure fixture, linked to the state and decision records."
+    },
+    "token_example": {
+      "space": {
+        "controlGap": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          },
+          "$description": "Gap between related controls."
+        }
+      },
+      "radius": {
+        "control": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          }
+        }
+      },
+      "limitations": "Illustrative DTCG-style values, not a universal 8px recommendation. Color adapters and tool-specific support must be checked separately."
+    }
+  },
+  "evaluation_and_gates": [
+    {
+      "gate": "Input/evidence",
+      "method": "Inspect every material fact, source link and evidence-status label.",
+      "acceptance": "No invented observations or unlabeled synthetic data; unresolved product inputs remain visible.",
+      "proof_boundary": "Source-backed reasoning does not equal observed user behavior."
+    },
+    {
+      "gate": "Task and state completeness",
+      "method": "Run each primary scenario and applicable failure/recovery branch against states.json.",
+      "acceptance": "All required branches are reachable or explicitly deferred with a reason; consequential actions have clear outcome/recovery.",
+      "proof_boundary": "A mock action establishes prototype behavior only."
+    },
+    {
+      "gate": "Accessibility",
+      "method": "Run appropriate automated checks and manual keyboard/focus, zoom/text and contrast checks on the rendered artifact; use the parallel UX research criteria.",
+      "acceptance": "Resolve blockers for the chosen slice and document untested device/assistive contexts.",
+      "proof_boundary": "Tool output alone is not full accessibility conformance."
+    },
+    {
+      "gate": "Visual craft",
+      "method": "Compare realistic content at intended viewports to the chosen direction, token/fixture and reference interpretation.",
+      "acceptance": "Hierarchy, type, spatial grouping, state feedback and assets have a stated purpose and consistent execution; no fixed novelty quota.",
+      "proof_boundary": "Expert craft review is distinct from usability tests and audience preference."
+    },
+    {
+      "gate": "Format fidelity",
+      "method": "Export/import representative tokens and one component/state, then compare values, aliases, modes, constraints and component structure.",
+      "acceptance": "Known losses recorded; no claim of lossless round-trip without parity evidence.",
+      "proof_boundary": "Editable layers do not establish component/library preservation."
+    },
+    {
+      "gate": "Runtime/budget",
+      "method": "Read back the non-secret selected runtime and completed artifact record.",
+      "acceptance": "Local Codex remains selected; actual account-specific access is established by a successful request, not model-list presence.",
+      "proof_boundary": "Current research only inspected documentation and source."
+    },
+    {
+      "gate": "Beginner kit",
+      "method": "Observe both friends using the kit on a small brief, then ask them to explain task, direction and one defect.",
+      "acceptance": "Record whether each can complete the owned artifacts and distinguish chosen from tested. Fix demonstrated instruction gaps.",
+      "proof_boundary": "The kit remains unvalidated until this pilot occurs."
+    }
+  ],
+  "failure_modes_and_recovery": [
+    {
+      "symptom": "Research-rich prompt still yields the same hero/cards/serif layout.",
+      "likely_cause": "Selected starter or conflicting skills impose a fixed skeleton.",
+      "recovery": "Inspect template and prompt composition. Replace unsuitable starter rules with a task-aware custom template and run one slice again.",
+      "source_ids": [
+        "T06"
+      ]
+    },
+    {
+      "symptom": "The workflow solves 'uniqueness' by random fonts, colors or animation.",
+      "likely_cause": "Novelty is used as the objective without task/content reasons.",
+      "recovery": "Require every expressive choice to connect to product identity or comprehension. Preserve familiar action patterns.",
+      "source_ids": [
+        "T14",
+        "T15",
+        "T18"
+      ]
+    },
+    {
+      "symptom": "Agent produces long documents but no runnable state or clear choice.",
+      "likely_cause": "Artifact boundaries/checkpoints are too broad.",
+      "recovery": "Limit the next stage to one decision and its smallest demonstrable artifact. Save reasons and reopening condition."
+    },
+    {
+      "symptom": "HTML notebook edits disappear or differ from JSON.",
+      "likely_cause": "The browser view was treated as canonical storage without explicit export.",
+      "recovery": "Make JSON the record for decisions/states and regenerate the visual view. Provide explicit export/import for any editable browser fields."
+    },
+    {
+      "symptom": "Tokens look correct in CSS but change or vanish in the editor.",
+      "likely_cause": "Unsupported types, colors, units, aliases or name collisions.",
+      "recovery": "Use a tested compatibility adapter; keep unsupported source tokens and record the lossy derivative.",
+      "source_ids": [
+        "T07",
+        "T11"
+      ]
+    },
+    {
+      "symptom": "HTML-to-Figma layers are editable but lose reusable components.",
+      "likely_cause": "Capture converts rendered UI rather than original component semantics.",
+      "recovery": "Rebuild/map selected components in the native editor and retain source prototype; do not promise automatic round-trip.",
+      "source_ids": [
+        "T10"
+      ]
+    },
+    {
+      "symptom": "A local workflow unexpectedly requests Cloud credits or an API key.",
+      "likely_cause": "Plugin default or fallback path differs from the intended runtime.",
+      "recovery": "Stop that mode switch, confirm Local Codex and resolve its login/quota separately.",
+      "source_ids": [
+        "T01",
+        "T05"
+      ]
+    },
+    {
+      "symptom": "A large scraped corpus produces confident but irrelevant design advice.",
+      "likely_cause": "Retrieval lacks context, source quality and interpretation.",
+      "recovery": "Use allowlisted sources and concise evidence cards; filter by task/platform/density and inspect the source passage."
+    },
+    {
+      "symptom": "An adaptive scraper silently extracts a neighboring element after a page change.",
+      "likely_cause": "Similarity-based recovery selected a plausible wrong element.",
+      "recovery": "Validate expected fields, compare source snapshots and manually sample changed outputs; quarantine uncertain records.",
+      "source_ids": [
+        "T13"
+      ]
+    },
+    {
+      "symptom": "Emotional spec reports accessibility verified before rendering exists.",
+      "likely_cause": "A template checkmark was mistaken for measured evidence.",
+      "recovery": "Change it to a target or planned check; record actual tested color pairs/states/tools later.",
+      "source_ids": [
+        "T20"
+      ]
+    },
+    {
+      "symptom": "The team treats an AI reviewer score as user validation.",
+      "likely_cause": "Self-review and observed use share one pass label.",
+      "recovery": "Maintain separate review and session records. A source review or heuristic pass cannot populate a user-test result."
+    }
+  ],
+  "adaptation_branches": [
+    {
+      "branch": "Operational product",
+      "changes": "Start with repeated tasks, permissions and information density. Use task-specific tables/lists/forms; avoid forced KPI cards. Keep expression in precise type, content and interaction details."
+    },
+    {
+      "branch": "Marketing/portfolio",
+      "changes": "Use content and narrative to select section sequence. Taste-skill can aid direction, but its default motion/variance values are choices to inspect, not universal quality settings."
+    },
+    {
+      "branch": "Native mobile",
+      "changes": "HTML can explain flows but cannot prove native haptics, keyboard, safe areas, assistive behavior or OS navigation. Add native/device checks when the implementation exists; do not force iOS framing onto Android."
+    },
+    {
+      "branch": "Existing product redesign",
+      "changes": "Capture incumbent visual/behavioral evidence and migration constraints. Preserve product truth; choose whether identity changes before applying new design rules."
+    },
+    {
+      "branch": "AI product feature",
+      "changes": "Add uncertain answer, unavailable model, retry, edit, cancel, latency, permission and action-review states. Separate drafted content from performed actions and expose actual outcome status."
+    },
+    {
+      "branch": "Consequential workflow",
+      "changes": "Have the engineer define allowed actions, permissions and recovery. Human review may be required for consequential steps; document the concrete action contract rather than adding generic warnings."
+    },
+    {
+      "branch": "Solo creator",
+      "changes": "Use one set of canonical artifacts, separate UX/UI/reviewer passes and a small outside-user task test. Avoid creating a full organization-scale design system before one slice works."
+    }
+  ],
+  "integration_with_existing_prompts": {
+    "placement": "Run initial intake and task/evidence work before 01_emotional_discovery. Use 01 for proposed emotional/ethical direction, then 02 for visual/token detail after a human direction choice. Feed both into the system/fixture stage and reconcile with actual flow/state needs.",
+    "strengths": [
+      "Explicit transfer from strategy to downstream specs.",
+      "Asks about emotional context, ethics and platform stance.",
+      "Includes script/font-license questions, responsive type, reduced-motion and state copy.",
+      "Creates concrete tokens and visual touchstones rather than a vague 'premium' prompt."
+    ],
+    "corrections": [
+      "Treat archetype as an optional communication aid, not a mandatory scientific classification or permanent product fact.",
+      "Replace global font/color/layout bans with contextual defaults and documented exceptions.",
+      "Keep emotional assumptions separate from direct observations of users.",
+      "Add task/information structure, content inventory and per-screen states before token locking.",
+      "Change accessibility checkmarks into targets until measured on rendered states.",
+      "Quarantine unsupported conversion, neurological, legal-status and model-ranking assertions rather than carrying them into the knowledge base.",
+      "Allow a direction/token decision to reopen when task tests, accessibility, language or feasibility contradict it."
+    ],
+    "structured_translation": {
+      "strategy_to_direction": "Audience emotional hypothesis, ethical boundaries, platform conventions, reference interpretations and chosen visual thesis.",
+      "spec_to_tokens": "Typed values, semantic role, scope, theme/mode, source and applicable state.",
+      "copy_to_states": "Message intent, known action/outcome, state-specific text, next step and localization constraints."
+    },
+    "conflict_policy": "Approved product facts, task outcomes, platform/accessibility requirements and observed evidence take priority over aesthetic presets. Record why a prior emotional decision changes instead of silently overriding it.",
+    "source_ids": [
+      "T19",
+      "T20"
+    ]
+  },
+  "tool_and_format_choices": {
+    "recommended_architecture": "A browser-first portable bundle with structured source records and explicit adapters. HTML is the human interface; JSON stores product/flow/state/decision records; typed tokens generate runtime/editor derivatives; plain text remains the portable prompt/skill format; native design files are optional editable sources.",
+    "format_comparison": [
+      {
+        "format": "HTML + CSS + optional JavaScript",
+        "best_for": "Visual guide, reference comparisons, token swatches, component states and executable prototype.",
+        "limits": "More markup for agents to read, browser/runtime dependencies and explicit persistence/export required for edits.",
+        "editability": "Code-editable and browser-inspectable; canvas editing needs a separate conversion/native file.",
+        "portability": "High with local assets, readable semantic markup and no unnecessary remote dependencies.",
+        "recommendation": "Primary beginner entry point and visual notebook; avoid one enormous application as the only knowledge source.",
+        "source_ids": [
+          "T17"
+        ]
+      },
+      {
+        "format": "Markdown or plain text",
+        "best_for": "Prompts, concise rationale, tool adapters, version review and agent-facing instructions.",
+        "limits": "Rich layout and interactive behavior depend on renderer/embedded HTML; it is not inherently incapable of images.",
+        "editability": "Easy text edits; visual diagrams/assets can be linked.",
+        "portability": "High across agents, repositories and editors.",
+        "recommendation": "Keep short adapters and copyable prompt text, even if the main kit is HTML.",
+        "source_ids": [
+          "T16"
+        ]
+      },
+      {
+        "format": "Structured JSON",
+        "best_for": "Briefs, references, decisions, flows, states, evidence and manifest.",
+        "limits": "Requires a schema/conventions; poor for rich visual reading without a view.",
+        "editability": "Text or form-based; data should validate before regenerating views.",
+        "portability": "High, but semantic compatibility depends on documented fields.",
+        "recommendation": "Canonical data for the reusable kit; avoid duplicate independent facts in HTML."
+      },
+      {
+        "format": "DTCG-style token JSON plus CSS",
+        "best_for": "Named visual values, aliases, descriptions and theme adapters.",
+        "limits": "Tool subsets and color/unit conversions remain; tokens cannot represent complete interaction behavior.",
+        "editability": "Structured edits with parity checks against derivatives.",
+        "portability": "Useful interchange with explicit compatibility records.",
+        "recommendation": "One source owner; generate CSS/editor artifacts and record supported/lost fields.",
+        "source_ids": [
+          "T07",
+          "T11"
+        ]
+      },
+      {
+        "format": "Native editor file",
+        "best_for": "Manual layout edits, reusable components and collaborator canvas work.",
+        "limits": "Tool/version dependencies and partial cross-tool interchange.",
+        "editability": "Strong within the selected editor.",
+        "portability": "Archive native source plus exports/provenance; inspect version compatibility.",
+        "recommendation": "Choose Penpot or Figma as an optional primary editor, rather than requiring both.",
+        "source_ids": [
+          "T09",
+          "T10"
+        ]
+      },
+      {
+        "format": "Portable archive/folder manifest",
+        "best_for": "Sharing the complete kit with assets and provenance.",
+        "limits": "A manifest must label canonical/derived files and dependencies; a ZIP does not resolve semantic conflicts.",
+        "editability": "Files can be edited with the appropriate tool.",
+        "portability": "High when paths are relative and dependencies are declared.",
+        "recommendation": "Ship one folder that opens at index.html and retains source files."
+      }
+    ],
+    "open_design": {
+      "capabilities": "Local Codex/other runtimes, API modes, project files, HTML preview, project instructions and portable design-system/skill/template packages are documented.",
+      "mode_recommendation": "Explicit Local Codex for the user's existing subscription; do not silently fall back to Cloud or BYOK.",
+      "context_recommendation": "Use a custom project-owned design-system package and a stage-aware template. Keep the current brief/flow/state packet short, with a manifest read order for detailed evidence.",
+      "template_diagnosis": "Current web-prototype, dashboard and mobile-app defaults are concrete convergence risks. Inspect selected source/version before adopting them.",
+      "fidelity_warning": "Some dashboard/mobile output-contract text still describes inline artifact blocks while current filesystem-capable runtime guidance expects file writes. Resolve the active execution profile; avoid duplicating canonical source.",
+      "status": "[uncertain] These capabilities are source-verified, not account-connected or tested in the user's installation.",
+      "source_ids": [
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    "skills": {
+      "impeccable": "Broader surface classification and staged planning/review make it a plausible primary aid for task products. Read the appropriate mode/playbook and preserve approved context.",
+      "design_taste": "Use for landing/portfolio/redesign work within its stated scope. Contextual overrides help, but typography/palette/animation prescriptions can create a new default if applied mechanically.",
+      "stacking": "Do not load every design skill into every task. Choose one primary aid, explicitly reconcile conflicts and keep product evidence above aesthetic rules.",
+      "status": "Document comparison only; no controlled output benchmark or beginner test was run.",
+      "source_ids": [
+        "T14",
+        "T15"
+      ]
+    },
+    "free_first_tools": {
+      "path": "Existing ChatGPT Pro/Codex + local browser + text/JSON artifacts is sufficient to start. Add one canvas editor if direct manual layout/component work is needed.",
+      "penpot": "Current $0 Professional plan plus JSON token import/export and native archive make it a practical free-first option.",
+      "figma": "Basic Starter design/prototyping and current code capture are useful; paid libraries/modes/advanced prototype requirements must not become hidden prerequisites.",
+      "paid_optional": "Paid reference libraries, design-editor tiers or hosted scraping only after a specific missing capability is demonstrated.",
+      "status": "[uncertain] The user's editor accounts and feature access were not inspected.",
+      "source_ids": [
+        "T01",
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ]
+    },
+    "scraping": {
+      "recommendation": "Start with manual or agent-assisted curated browsing. Prefer deterministic extraction for a recurring public allowlist; use LLM extraction only for irregular semantic fields that justify cost and verification.",
+      "scrapling": "Useful for selector-based collection and Markdown without model calls. Engineer owns browser extras, selectors, per-domain delays, robots configuration and extraction quality.",
+      "scrapegraphai": "Useful for semantic schema extraction from varied HTML/documents. Self-hosted usage needs local models or provider API keys; hosted API credits are optional costs.",
+      "provenance_schema": {
+        "url": "Direct page",
+        "publisher": "Named organization/author",
+        "published_or_updated": "Known date or not stated",
+        "accessed_on": "ISO date",
+        "content_hash": "When a snapshot is retained",
+        "selector_or_section": "Extraction location",
+        "claim": "Short paraphrase",
+        "context": "Task/platform/user",
+        "interpretation": "Separate researcher inference",
+        "rights": "Permission/license/link-only",
+        "confidence": "Verified / uncertain / contradicted"
+      },
+      "collection_plan": "For an initial future pilot, use a small allowlist grouped by foundations, platform conventions, component behavior and original case studies. Deduplicate by canonical URL/hash. Reject pages that cannot support a clear reusable claim.",
+      "maintenance": "Store extraction errors, missing fields and changes; hand-check a sample after source updates. Retain short evidence and links rather than mirroring entire copyrighted reference collections.",
+      "status": "Neither tool was installed or run; no bulk scraping, private access or permission bypass occurred.",
+      "source_ids": [
+        "T12",
+        "T13"
+      ]
+    }
+  },
+  "beginner_exercises": [
+    {
+      "exercise": "Read one real task flow",
+      "owner": "UX beginner",
+      "timebox": "Suggested 30–45 minutes",
+      "action": "Record task start/end, decisions, labels and two failure/recovery states in a chosen real product.",
+      "demonstration": "Explain the task without using aesthetic adjectives and identify one unsupported inference.",
+      "training_status": "Suggested practice; no demonstrated learning effect."
+    },
+    {
+      "exercise": "Annotate three reference crops",
+      "owner": "UI beginner",
+      "timebox": "Suggested 30–45 minutes",
+      "action": "Mark hierarchy, type roles, spatial grouping, content density and state feedback. Record what transfers and what does not.",
+      "demonstration": "Explain one context-specific visual decision rather than saying the screen is 'clean' or 'premium'.",
+      "training_status": "Suggested practice."
+    },
+    {
+      "exercise": "Two directions, same task",
+      "owner": "Both",
+      "timebox": "Suggested 60–90 minutes",
+      "action": "Use identical content/flow to compare two type/spatial/image directions; keep action locations and states coherent.",
+      "demonstration": "Choose one direction with task/brand reasons and record why the other was rejected.",
+      "training_status": "Suggested practice; not a uniqueness test."
+    },
+    {
+      "exercise": "Component state clinic",
+      "owner": "UI beginner with engineer",
+      "timebox": "Suggested 45–60 minutes",
+      "action": "Build input/button/error/loading/success states and long text. Inspect keyboard focus and rendered text/contrast.",
+      "demonstration": "Show the states running and fix one visible defect.",
+      "training_status": "Suggested practice; checks remain scoped to the tested artifact."
+    },
+    {
+      "exercise": "Uncoached task observation",
+      "owner": "UX beginner",
+      "timebox": "Suggested 30 minutes plus session",
+      "action": "Ask someone suited to the task to try the prototype; observe before explaining.",
+      "demonstration": "Record a wrong turn or successful recovery and connect a proposed change to the observed event.",
+      "training_status": "Practice usability session, not population validation."
+    },
+    {
+      "exercise": "Cross-tool round trip",
+      "owner": "Engineer plus UI beginner",
+      "timebox": "Suggested 30–60 minutes",
+      "action": "Export/import one representative token/component/state and compare names, values, constraints and component semantics.",
+      "demonstration": "List exactly what survived, changed or was lost.",
+      "training_status": "Tool verification exercise; actual editor access required."
+    },
+    {
+      "exercise": "Critique before asking AI",
+      "owner": "Both or solo",
+      "timebox": "Suggested 15 minutes",
+      "action": "Write three artifact-specific concerns, then ask an independent AI reviewer for evidence-based issues.",
+      "demonstration": "Keep or reject each suggestion with reasons, including at least one appropriate convention.",
+      "training_status": "Suggested judgment practice; no claim that it eliminates automation bias."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "Ship the HTML kit with JSON/token/plain-text sources and a manifest.",
+      "reason": "Beginners can see the design while agents can read concise structured inputs.",
+      "tradeoff": "The bundle needs a clear canonical-file policy and explicit edit/export behavior.",
+      "source_ids": [
+        "T07",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "priority": 2,
+      "action": "Build the smallest complete task flow before expanding visual coverage.",
+      "reason": "Missing states and unclear task outcomes are easier to see in one runnable slice.",
+      "tradeoff": "It delays whole-product mockup volume but creates reviewable behavior.",
+      "source_ids": [
+        "T18"
+      ]
+    },
+    {
+      "priority": 3,
+      "action": "Make Local Codex and template selection explicit in the Open Design adapter.",
+      "reason": "Execution defaults and fixed template skeletons can defeat the intended budget and direction.",
+      "tradeoff": "A custom template/package needs maintenance and version checks.",
+      "source_ids": [
+        "T02",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "priority": 4,
+      "action": "Use the emotional prompts as revisable direction inputs.",
+      "reason": "Their concrete token/voice work is useful when it is grounded in tasks and evidence.",
+      "tradeoff": "A change log is needed when tests reopen previously chosen preferences.",
+      "source_ids": [
+        "T19",
+        "T20"
+      ]
+    },
+    {
+      "priority": 5,
+      "action": "Choose one canvas editor only if manual design editing is needed.",
+      "reason": "It keeps the beginner learning path small; Penpot has a current free plan and portable native source, while Figma has useful basic/capture workflows.",
+      "tradeoff": "Advanced Figma features may require a plan; conversion to either editor needs fidelity checks.",
+      "source_ids": [
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ]
+    },
+    {
+      "priority": 6,
+      "action": "Curate evidence cards before adding scraping infrastructure.",
+      "reason": "Relevant observations, context and provenance are more actionable than an unfiltered corpus.",
+      "tradeoff": "Manual curation takes attention; automation becomes worthwhile only with recurring volume.",
+      "source_ids": [
+        "T12",
+        "T13"
+      ]
+    },
+    {
+      "priority": 7,
+      "action": "Pilot the kit with both friends and revise it from observed failures.",
+      "reason": "The reusable workflow has not yet been shown to work for these beginners.",
+      "tradeoff": "A short pilot is required before calling the kit validated.",
+      "source_ids": [
+        "T18"
+      ]
+    }
+  ],
+  "uncertain": [
+    "input_requirements",
+    "main_findings",
+    "research_gaps",
+    "tool_and_format_choices"
+  ]
+}

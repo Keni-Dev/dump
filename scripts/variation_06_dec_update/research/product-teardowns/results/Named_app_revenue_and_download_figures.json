@@ -1,0 +1,119 @@
+{
+  "item_name": "Named-app revenue and download figures",
+  "decision_supported": "Whether the teardown skill may quote a named app's revenue, downloads or user counts, and which evidence label (disclosed, self-reported, estimate) must go with each.",
+  "claims": [
+    {
+      "claim": "Cal AI: 15M+ downloads and $30M+ revenue (report also cites a $30-50M range) before the MyFitnessPal acquisition",
+      "verdict": "corrected",
+      "correct_statement": "MyFitnessPal told TechCrunch Cal AI reached over 15 million downloads and over $30 million in annual revenue in under two years. The deal was announced 2026-03-02; TechCrunch says it closed in December (year not stated, context suggests 2025) after almost a year of talks. Price not disclosed. The $40M and $50M figures are not in this source and the $30-50M range is not supported by it.",
+      "source_url": "https://techcrunch.com/2026/03/02/myfitnesspal-has-acquired-cal-ai-the-viral-calorie-app-built-by-teens",
+      "source_type": "news article citing acquirer figures",
+      "published": "2026-03-02",
+      "date_checked": "2026-12-11",
+      "limits": "Publisher of figure: MyFitnessPal (the acquirer), relayed by TechCrunch. Status: SELF-REPORTED by a company with a stake in the deal, unaudited, no period or definition of 'revenue' (gross vs net of store fees). Higher figures ($40M+, $50M ARR) come from outlets and founder interviews I did not open; treat as unverified estimates."
+    },
+    {
+      "claim": "Cal AI spends ~$770K/month on marketing and works with ~250 creators",
+      "verdict": "uncertain",
+      "correct_statement": "CNBC Make It (2025-09-15) says the company 'spends almost $770,000 per month on advertising and marketing alone', as the article's own narration with no named speaker or document for that number. The same article attributes ~$1.4M monthly gross profit to documents CNBC reviewed. A search snippet says a Latka founder interview mentions ~250 paid creators; I did not open that page.",
+      "source_url": "https://thenightly.com.au/business/cal-ai-18yo-ceo-zach-yadegari-learned-to-code-at-age-7-now-he-has-a-21-million-a-month-ai-app-c-20025032",
+      "source_type": "news article (CNBC Make It, syndicated)",
+      "published": "2025-09-15",
+      "date_checked": "2026-12-11",
+      "limits": "Publisher: CNBC; origin of the $770K figure unstated, so label it SELF-REPORTED/unattributed, not disclosed. It is a Sept 2025 snapshot, older than the March 2026 acquisition. Creator count not verified (Latka page not opened)."
+    },
+    {
+      "claim": "Duolingo FY2025 revenue was $1.038B",
+      "verdict": "verified",
+      "correct_statement": "Form 10-K for FY2025: total revenues $1,037,589K (up 39% from $748,024K); subscription $873.4M; total bookings $1,158.4M. $1.038B is correct rounding; do not confuse with bookings.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "source_type": "SEC filing (10-K)",
+      "published": "2026-02-27",
+      "date_checked": "2026-12-11",
+      "limits": "DISCLOSED: Duolingo, SEC filing (audited). The Q4 shareholder letter/press release (2026-02-26) returned 403 so I read the 10-K instead; search summaries of the letter say it reports over $1B bookings."
+    },
+    {
+      "claim": "Duolingo Q2 2026 DAU was 58.7M",
+      "verdict": "verified",
+      "correct_statement": "Q2 2026 shareholder letter (8-K): DAUs 58.7 million, up 23% from 47.7 million; MAUs 140.6 million, up 10% from 128.3 million.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026053299/q2fy26duolingo6-30x26share.htm",
+      "source_type": "SEC filing (8-K, shareholder letter)",
+      "published": "2026-08-05",
+      "date_checked": "2026-12-11",
+      "limits": "DISCLOSED: Duolingo, SEC 8-K (company-reported metrics, not audited financials). Rounded to one decimal. Note the same letter says growth is 23%, which differs from the 21% Q1 2026 growth quoted elsewhere in report 06; different quarters."
+    },
+    {
+      "claim": "15M users with 365+ day streaks (Duolingo)",
+      "verdict": "corrected",
+      "correct_statement": "The 10-K says: as of December 31, 2025, about 43 million daily active users had a 7-day streak or longer and about 15 million daily active users had a 365-day streak or longer. It is a DAU subset (not all users) and is dated 2025-12-31, not Q2 2026. It is in the 10-K business section, not in the Q2 2026 letter, which does not mention 365-day streaks (it reports 15.4M streaks revived in a June event, an unrelated number).",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1562088/000162828026012494/duol-20251231.htm",
+      "source_type": "SEC filing (10-K)",
+      "published": "2026-02-27",
+      "date_checked": "2026-12-11",
+      "limits": "DISCLOSED: Duolingo, SEC 10-K, rounded ('about'). A count of streak holders is not evidence that streaks cause retention; users who keep streaks are already the most engaged. Cite as a descriptive stat only."
+    },
+    {
+      "claim": "Lovable: $100M ARR in 8 months",
+      "verdict": "verified",
+      "correct_statement": "Lovable announced in July 2025 that it passed $100M ARR; TechCrunch (2025-07-23) writes 'eight months since its launch' (launch Nov 2024). Another TechCrunch piece (Aug 2025), seen only in a search snippet, frames it as eight months after the first $1M, so the start point of the 8 months is ambiguous.",
+      "source_url": "https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone",
+      "source_type": "news article",
+      "published": "2025-07-23",
+      "date_checked": "2026-12-11",
+      "limits": "Publisher: Lovable (company announcement relayed by press; the TechCrunch text does not name a speaker; I did not open Lovable's own post). Status: SELF-REPORTED, unaudited; ARR definition not given."
+    },
+    {
+      "claim": "Lovable: $600M run rate and $13.3B valuation",
+      "verdict": "corrected",
+      "correct_statement": "Two separate events. 2026-08-12: Lovable announced a $400M Series C at $13.3B (about double the $6.6B of Dec 2025), co-led by Menlo Ventures and Scaleup Europe Fund; SiliconAngle says annualized revenue was $500M in June and that Lovable 'expects to end August at $600 million' (a projection). 2026-09-23: co-founder/CTO Fabian Hedin said on stage at HumanX Amsterdam that revenue is $600M; TNW does not say whether that means annualized run rate.",
+      "source_url": "https://siliconangle.com/2026/08/12/vibe-coding-startup-lovable-doubles-valuation-13-3b-400m-raise/",
+      "source_type": "news article (funding announcement)",
+      "published": "2026-08-12",
+      "date_checked": "2026-12-11",
+      "limits": "Valuation: set by an investor round announced by the company (disclosed as a deal, terms not audited). $600M: SELF-REPORTED by the company, run-rate/annualized, not audited, not annual revenue received. Hedin stage statement read via TNW (https://thenextweb.com/news/lovable-fabian-hedin-fortune-500-600m-revenue-humanx). The '500K projects free weekend' claim was not checked."
+    },
+    {
+      "claim": "Finch: $30M ARR",
+      "verdict": "uncertain",
+      "correct_statement": "The only source in report 06 is the Sparrow Apps blog (Ivan Sparrow, 2026-04-01), which says '~$30-40M ARR' with no source or method for revenue. Search found only third-party store estimates (Adapty and screensdesign list about $1M est. monthly revenue). No Finch statement found.",
+      "source_url": "https://blog.sparrowapps.io/p/finch-how-a-self-care-app-hit-30m-arr-without-vc-money",
+      "source_type": "blog",
+      "published": "2026-04-01",
+      "date_checked": "2026-12-11",
+      "limits": "THIRD-PARTY ESTIMATE (blogger), unsourced. Report 06 states '$30M' while the source says '$30-40M'. Sensor Tower/Appfigures pages not accessible. Do not use as a fact; say 'estimate' if cited at all."
+    },
+    {
+      "claim": "Headway: 60M downloads",
+      "verdict": "corrected",
+      "correct_statement": "Headway's own press release (Cyprus, 2026-06-01) says the app is 'used by more than 60 million users', not downloads. Headway's App Store listing says more than 50 million people joined; Wikipedia says 50M+ downloads as of 2025. Company-wide figures differ again (150M downloads per a July 2025 release, seen in a search snippet only). The FAQ page does not state 60M.",
+      "source_url": "https://news.marketersmedia.com/headway-expands-into-physical-wellness-products-with-new-online-shop/89193627",
+      "source_type": "company press release (wire)",
+      "published": "2026-06-01",
+      "date_checked": "2026-12-11",
+      "limits": "SELF-REPORTED by Headway, unaudited, 'users' undefined. Same report claims 165 funnels and 1,973 ads: FunnelFox page says its Market Radar tracks 165 funnels (undated, vendor-tracked, third-party) and does not contain 1,973 ads; that ad count was not found in an opened source."
+    }
+  ],
+  "contradictions": [
+    "Report 06 says Cal AI revenue was '30M-50M'; the only source opened (TechCrunch, from MyFitnessPal) says over $30M. Higher numbers come from outlets/founder interviews not opened.",
+    "Report 06 attributes '15M users with 365+ day streaks' to Duolingo without a date; the source is the 10-K, DAUs only, as of 2025-12-31.",
+    "Report 06 says Lovable '$600M run rate' by September 2026; SiliconAngle calls it an August projection, and TNW quotes the CTO saying 'revenue' without defining it.",
+    "Report 06 says Finch '$30M ARR'; Sparrow Apps says '~$30-40M' with no method.",
+    "Report 06 says Headway '60M+ downloads'; Headway's press release says 60M users, and its store listing and Wikipedia say 50M."
+  ],
+  "practical_effect": [
+    "When a teardown quotes an app's revenue or downloads, ask for the publisher and one of three labels: DISCLOSED (filing or company statement with period and definition), SELF-REPORTED (founder or company, unaudited, say 'run rate' if so) or ESTIMATE (blogger or data vendor); then check the output line carries the label, date and unit (downloads vs users, ARR vs revenue vs bookings).",
+    "When a figure comes from an acquirer, funding announcement or press release, ask whether the speaker benefits from a large number, then label it SELF-REPORTED and do not store it as a fact.",
+    "When a vendor or blog gives a range (for example $30-40M), copy the range and mark it 'estimate', never the low or high end alone."
+  ],
+  "skill_section_affected": "Evidence-label rules and the numbers rule (named-app figures are quoted with publisher, label, date, unit; never stored as facts).",
+  "gaps": [
+    "Duolingo Q4 2025 shareholder letter and investor-site static files returned 403; FY2025 revenue and the streak stat were verified in the 10-K instead.",
+    "Lovable's own $100M ARR post and Cal AI founder interviews (Latka, Founderpath) were not opened; the 250-creator claim and $50M ARR figure remain unchecked.",
+    "Coconote $6.7M ARR, StudyFetch $10M ARR and Lovable '500K projects free weekend' were outside the 6-7 claims and not checked.",
+    "Sensor Tower/Appfigures data for Finch and Headway not accessible."
+  ],
+  "uncertain": [
+    "Cal AI ~$770K/month marketing and ~250 creators",
+    "Finch $30M ARR"
+  ]
+}

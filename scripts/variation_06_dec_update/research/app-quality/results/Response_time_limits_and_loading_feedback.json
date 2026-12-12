@@ -1,0 +1,101 @@
+{
+  "item_name": "Response time limits and loading feedback",
+  "decision_supported": "Which latency numbers and loading-feedback rules the app-quality skill may cite as sourced standards versus practitioner guidance.",
+  "claims": [
+    {
+      "claim": "Miller (1968) and Nielsen set response limits of 0.1 s, 1 s and 10 s.",
+      "verdict": "verified",
+      "correct_statement": "NN/g 'Response Times: The 3 Important Limits' says 0.1 s is about the limit for the system to feel instantaneous, 1.0 s for flow of thought to stay uninterrupted, and 10 s for keeping attention on the dialogue. It cites Miller (1968) and Card et al. (1991) and says the advice has been about the same for thirty years. Safe skill wording: 'Nielsen's three limits: about 0.1 s, 1 s, 10 s.'",
+      "source_url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "source_type": "expert/practitioner guidance (NN/g, excerpt of 1993 book Usability Engineering, updated 2014)",
+      "published": "1993 (page excerpt; 2014 update note)",
+      "date_checked": "2026-12-11",
+      "limits": "Documentation of expert guidance, not an experiment in this article. The limits are rounded rules of thumb ('about'), not hard standards. Original Miller 1968 paper not opened."
+    },
+    {
+      "claim": "Progress-indicator rules in the report table (about 1 s spinner onset, skeleton only up to 3 s, percent-done over 10 s, notify past 60 s, bar never goes backward) come from NN/g / UX Tigers.",
+      "verdict": "corrected",
+      "correct_statement": "The numbers match UX Tigers (Jakob Nielsen's own site), which says: show no indicator until about 1 s has passed; keep an indicator visible at least 0.5 s; spinner only for 2-10 s waits; skeletons for familiar content-shaped loads of about 3 s or less; any wait over 10 s needs percent-done; past about 1 minute assume the user has left; never let the bar move backward. NN/g's own articles differ: 'Progress Indicators Make a Slow System Less Insufferable' (2014) says use an indicator for actions over about 1 s, looped animation for 2-10 s, percent-done for 10 s or more, and does not mention backward movement. NN/g's skeleton-screen article (2023) says skeletons for waits under 10 s, not 3 s. The report's 'notify via push/email/badge' past 60 s is NOT in the UX Tigers text I read; only 'assume the user has left' is. Safe wording: 'Per UX Tigers (Nielsen): about 1 s before any indicator, spinner 2-10 s, skeleton about 3 s or less, percent-done over 10 s, never backward. NN/g's 2023 skeleton article allows up to 10 s.'",
+      "source_url": "https://www.uxtigers.com/post/progress-indicators",
+      "source_type": "practitioner guidance (UX Tigers / NN/g); not platform standards",
+      "published": "UX Tigers: 'Aug 8', year not shown on page (text refers to 2026 events); NN/g progress indicators 2014-10-26; NN/g skeleton screens 2023-06-04",
+      "date_checked": "2026-12-11",
+      "limits": "UX Tigers text was read through a page summarizer, so quotes are as returned, not byte-verified. The 3 s skeleton cap and the 60 s rule are one expert's judgment, not research results. NN/g skeleton page not re-read in full for a 3 s mention; the summarizer returned only 'under 10 seconds'. The article name 'Progress Indicators Ease the Wait' (report footnote 30) is the UX Tigers title."
+    },
+    {
+      "claim": "Superhuman enforces a '100 ms rule' credited to Paul Buchheit.",
+      "verdict": "corrected",
+      "correct_statement": "Superhuman's own blog (Christina Marfice, 2022-06-28) says the 100 ms rule is that every interaction should be faster than 100 ms, credits Gmail creator Paul Buchheit with the idea that 100 ms is where interactions 'feel instantaneous', and says Superhuman treats 100 ms as the maximum and aims for under 50 ms. Rahul Vohra's tweet (2019-08-14) embedded there says 'First, we had the 100 ms rule. Then, the 50 ms rule.' Safe wording: 'Superhuman states a 100 ms ceiling per interaction (target under 50 ms), and attributes the 100 ms idea to Paul Buchheit.' Do not say Buchheit invented a Superhuman rule; the 0.1 s threshold also matches Nielsen.",
+      "source_url": "https://blog.superhuman.com/superhuman-is-built-for-speed/",
+      "source_type": "company/vendor claim",
+      "published": "2022-06-28 (blog); 2019-08-14 (Vohra tweet embedded)",
+      "date_checked": "2026-12-11",
+      "limits": "Vendor statement about its own goal, not a measurement. The original Buchheit quote was not opened; it is only attributed in Superhuman's post. The Vohra tweet was seen via summary of the embed."
+    },
+    {
+      "claim": "Linear delivers 'sub-16 ms' UI updates.",
+      "verdict": "uncertain",
+      "correct_statement": "No primary Linear source found for a 16 ms figure. The cited secondary write-up (performance.dev) never says 16 ms; it only says 'a few milliseconds is all it takes to update an issue' with no source. A web search of Linear material found no 16 ms or 60 fps figure. Linear does publish a talk by CTO Tuomas Artman, 'Scaling the Linear Sync Engine' (linear.app/now/scaling-the-linear-sync-engine), which was not opened here. Safe wording: 'Linear is described by third parties as local-first (UI updates local state first, syncs after); no official latency number is known.' Do not put '16 ms' in a rule as a Linear fact.",
+      "source_url": "https://performance.dev/how-is-linear-so-fast-a-technical-breakdown",
+      "source_type": "secondary write-up (third-party blog); no primary found",
+      "published": "not stated",
+      "date_checked": "2026-12-11",
+      "limits": "Local-first architecture details (IndexedDB, MobX) come from secondary sources and were not checked against Linear's talk. A pattern in a famous app shows what the app does, not that it raises revenue."
+    },
+    {
+      "claim": "Android vitals thresholds: excessive slow cold start, ANR, slow frames over 16 ms, frozen frames over 700 ms, plus bad-behavior thresholds.",
+      "verdict": "verified",
+      "correct_statement": "Android vitals: cold startup 5 s or longer, warm 2 s or longer, hot 1.5 s or longer are 'excessive' (measured as time to initial display). Slow frames: longer than 16 ms. Frozen frames: longer than 700 ms ('No frames in your app should ever take longer than 700ms'). ANR: no response to an input event within 5 s (broadcast receiver 10 s with a foreground activity). Play bad-behavior thresholds: user-perceived ANR rate 0.47% overall and 8% per phone model; user-perceived crash rate 1.09% overall and 8% per phone model. Play may reduce store visibility above these.",
+      "source_url": "https://developer.android.com/google/play/vitals/launch-time",
+      "source_type": "platform documentation (Google)",
+      "published": "undated pages (current when checked 2026-12-11)",
+      "date_checked": "2026-12-11",
+      "limits": "Pages are undated and Google changes thresholds; re-check before shipping a rule. Frame data is only tracked for View-based UI. Also read: developer.android.com/google/play/vitals/render, /topic/performance/vitals/anr, /topic/performance/vitals."
+    },
+    {
+      "claim": "Core Web Vitals 'good' thresholds are LCP 2.5 s, INP 200 ms, CLS 0.1, and INP replaced FID.",
+      "verdict": "verified",
+      "correct_statement": "web.dev: LCP within 2.5 s, INP of 200 ms or less, CLS of 0.1 or less, assessed at the 75th percentile of page loads (mobile and desktop separately). INP replaced First Input Delay and became a stable Core Web Vital in 2024.",
+      "source_url": "https://web.dev/articles/vitals",
+      "source_type": "platform documentation (Google web.dev)",
+      "published": "undated; INP stable 2024",
+      "date_checked": "2026-12-11",
+      "limits": "Web only; does not apply to native apps. Page read via summarizer; the FID-to-INP date is as stated there (2024)."
+    },
+    {
+      "claim": "Apple HIG 'Loading' and 'Launching' say: show content quickly, no splash or advertising, restore state.",
+      "verdict": "verified",
+      "correct_statement": "HIG Loading: 'Show something as soon as possible' and show placeholders while content loads; use a progress indicator when loading 'takes more than a moment or two' (no number). HIG Launching: 'Launch instantly'; launch screen should be nearly identical to the first screen; 'Don't advertise' and no logos or branding unless part of the first screen; 'Restore the previous state when your app restarts'. A splash screen is allowed, but only at the start of onboarding, not as a launch screen.",
+      "source_url": "https://developer.apple.com/design/human-interface-guidelines/launching",
+      "source_type": "platform documentation (Apple HIG)",
+      "published": "Loading page revised 2025-06-09; Launching page date not read",
+      "date_checked": "2026-12-11",
+      "limits": "Read from Apple's page data (JSON), not the rendered page. HIG gives no numeric loading threshold. Quotes shortened."
+    },
+    {
+      "claim": "Apple publishes hang and launch numbers (hang over 250 ms; first frame within 400 ms).",
+      "verdict": "corrected",
+      "correct_statement": "Two separate sources. (a) Apple docs 'Understanding hangs in your app': 'Most of Apple's developer tools start reporting issues when the period of unresponsiveness for the main run loop exceeds 250 ms'; 'less than 100 ms in a discrete user interaction is rarely noticeable'. 'Improving app responsiveness' gives rough thresholds: discrete interaction main-thread work under 100 ms; continuous interaction under one display refresh interval (8 or 17 ms). Xcode Organizer's hang rate counts seconds per hour of unresponsiveness over 250 ms (seen in Apple doc search snippet only). (b) The 400 ms first-frame goal is NOT in Apple's documentation pages I read; it is a spoken statement in WWDC 2019 session 423 (Optimizing App Launch): 'hit the goal of rendering our first frame within 400 milliseconds'. Apple's 'Reducing your app's launch time' doc has no numeric threshold. Safe wording: 'Apple tools flag hangs over 250 ms; Apple advises under 100 ms for tap responses; WWDC19 launch talk targets first frame within 400 ms.'",
+      "source_url": "https://developer.apple.com/documentation/xcode/understanding-hangs-in-your-app",
+      "source_type": "platform documentation (hang numbers); conference talk by Apple engineer (400 ms)",
+      "published": "hangs docs undated; WWDC 2019 session 423",
+      "date_checked": "2026-12-11",
+      "limits": "The 400 ms figure is from a 2019 talk, iOS version context of that year; may have changed. Organizer hang-rate sentence was seen only in a search snippet, not the opened page. MetricKit MXHangDiagnostic page opened but contains no number."
+    },
+    {
+      "claim": "A 1 s spinner delay prevents flicker and is the 'Miller (1968) / Nielsen breakpoint'.",
+      "verdict": "corrected",
+      "correct_statement": "Miller/Nielsen's 1 s is the limit for uninterrupted flow of thought, not a spinner rule. The 1993/2014 NN/g response-times page gives no spinner threshold. The 1 s onset comes from NN/g (2014: indicator for actions over about 1 s) and UX Tigers ('show no indicator until roughly 1 second has passed', and keep it up at least 0.5 s). The 'prevents flicker' reason is a fair engineering inference and matches the 0.5 s minimum-visible rule, but no source used those exact words, so it is the report's own gloss. Safe wording: 'Nielsen guidance: show no indicator for the first second, and once shown keep it at least 0.5 s.'",
+      "source_url": "https://www.uxtigers.com/post/progress-indicators",
+      "source_type": "practitioner guidance",
+      "published": "NN/g 2014-10-26; UX Tigers year not shown",
+      "date_checked": "2026-12-11",
+      "limits": "Report's 'Miller (1968) / Nielsen breakpoint' label for the spinner row is a mis-attribution of the specific rule. Apple and Google docs give no spinner delay number."
+    }
+  ],
+  "contradictions": "Report 13 lines 59-70 attributes all progress-indicator numbers to 'Miller/Nielsen/NN/g'. Actually: UX Tigers says skeleton about 3 s or less, while NN/g's own skeleton article (2023) says under 10 s. The 1 s spinner onset is NN/g/UX Tigers, not Miller. The 'sub-16 ms Linear' row has no primary source. The Superhuman '100 ms rule (Paul Buchheit)' row blends a vendor claim with an attributed quote. The 16 ms figure for Android/Apple is a frame budget (60 Hz), not a perception limit; Apple notes 8.3 ms at 120 Hz and about 5 ms of main-thread work per frame.",
+  "practical_effect": "When a rule needs a wait-time number, cite Nielsen's 0.1/1/10 s limits, then give the UX Tigers ladder (about 1 s onset, spinner 2-10 s, skeleton about 3 s or less, percent-done over 10 s, never backward) labelled as practitioner guidance, then check the output labels each number's source. When a rule needs platform thresholds, cite Android vitals (cold 5 s, warm 2 s, hot 1.5 s excessive; slow frame over 16 ms; frozen over 700 ms; ANR 5 s) and web.dev (LCP 2.5 s, INP 200 ms, CLS 0.1) as documentation, then check the output names the platform and says web-only for Core Web Vitals. When a rule mentions Apple, use: hang tools flag over 250 ms, under 100 ms for tap responses, HIG show content fast and no splash advertising, restore state; label the 400 ms first frame as a 2019 WWDC talk. When a rule mentions Superhuman, say 100 ms ceiling (aims under 50 ms) from the company blog; do not state Linear sub-16 ms as fact. Do not label the 1 s spinner delay as Miller.",
+  "skill_section_affected": "references/response-times.md (latency bands table, spinner and skeleton rules, platform thresholds); remove or relabel the Linear sub-16 ms and Buchheit rows",
+  "gaps": "Not opened: Miller 1968 paper; Buchheit's original 100 ms quote; Linear's own talk 'Scaling the Linear Sync Engine'; the full UX Tigers page (read through a summarizer); the 60 s 'notify by push/email' advice has no source found; Apple Organizer hang-rate sentence seen only in a search snippet; Apple HIG read from page data not rendered page; launch pages undated; no Apple numeric threshold for spinner or loading; UX Tigers publication year not shown.",
+  "uncertain": []
+}

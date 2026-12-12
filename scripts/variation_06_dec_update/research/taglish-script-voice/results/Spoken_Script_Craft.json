@@ -1,0 +1,188 @@
+{
+  "item_name": "Spoken Script Craft",
+  "question_and_scope": "How can a format-neutral spoken passage be easy for Kenny to deliver and clear to a listener on the first hearing while retaining the facts and making room for natural language switches? Examine a brief passage for one defined listener and purpose. The core can support an explainer, update, or story when the user provides that context. Hook formulas, presenter cues, sound design, shot lists, platform length, and calls to action are conditional production choices.",
+  "evidence_findings": [
+    {
+      "claim_id": "SPK-C1",
+      "source_ids": ["SPK-S1", "SPK-S2", "SPK-S3"],
+      "evidence_type": "Practitioner guidance",
+      "claim": "Oral script guidance converges on saying the ideas while drafting, using syntax that is easy to follow once, and revising after a read aloud. Listening without the page gives a second perspective on clarity.",
+      "context_or_method": "The sources teach radio or public speaking through worked examples and rehearsal methods. The UW resource starts with an outline and asks the speaker to try the wording out loud before treating the draft as finished.",
+      "limit": "These are coaching practices. They do not establish a universal sentence length, word count per breath, or effect size for Taglish."
+    },
+    {
+      "claim_id": "SPK-C2",
+      "source_ids": ["SPK-S2", "SPK-S4"],
+      "evidence_type": "Practitioner guidance plus observational evidence",
+      "claim": "The grouping a listener hears can differ from the sentences or paragraphs on a page. In a study of spontaneous Spanish–English speech, speakers used a separate prosodic unit more often at one type of switch juncture than in the corresponding single-language speech.",
+      "context_or_method": "UW shows line grouping and optional emphasis marks in a speaking manuscript. Torres Cacoullos compares multi-word language switches at main-clause and complement-clause boundaries in a northern New Mexico bilingual community. A prosodic unit is a stretch of speech heard as having a coherent intonation pattern.",
+      "limit": "Formatting marks have not been tested in that bilingual corpus study, and the structural finding is specific to that community, construction, and language pair."
+    },
+    {
+      "claim_id": "SPK-C3",
+      "source_ids": ["SPK-S5", "SPK-S6"],
+      "evidence_type": "Original experimental evidence, indirect for Taglish",
+      "claim": "Recognition speed and recall can give different pictures of mixed speech. In Mandarin–English listening experiments, withholding preceding phonetic cues made some sentence-medial switches harder to recognize. Spanish–English bilinguals in a separate preregistered vignette study recalled details embedded in English-to-Spanish switched sentences better than comparable single-language details.",
+      "context_or_method": "The Mandarin study used spliced and intact contexts with concept monitoring and eye tracking. The Spanish study used spoken vignettes with free recall. Its primary model did not show a significant interaction with code-switching experience. The local recall effect did not extend to whole vignettes.",
+      "limit": "Different outcomes, languages, stimulus types, and listener samples make these findings compatible. Neither justifies a mandatory pause at a switch or deliberate switching to make a Taglish line memorable."
+    },
+    {
+      "claim_id": "SPK-C4",
+      "source_ids": ["SPK-S1", "SPK-S3"],
+      "evidence_type": "Design recommendation informed by practitioner guidance",
+      "claim": "Change the delivery form of a fact while preserving its underlying proposition. Check speaker, action, certainty, scope, number, unit, and time after a rewrite.",
+      "context_or_method": "BBC guidance pairs clarity and correctness and demonstrates changing written clock notation into words. The journalism course contrasts the density and information sequence of print and audio leads. Those examples motivate a source-to-script comparison when a shorter version could accidentally strengthen a claim.",
+      "limit": "The comparison checklist is a proposed skill procedure. The sources do not validate its effectiveness for Kenny or authorize rounding precision-critical values."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SPK-S1",
+      "title": "Making News for Radio or Podcasts",
+      "url": "https://downloads.bbc.co.uk/academy/youngreporter/Resources%20-%20Making%20news%20for%20radio%20or%20podcasts%20-%20Transcript.pdf",
+      "author_or_institution": "Ngunan, BBC Young Reporter",
+      "year": 2018,
+      "inspected_location": "Transcript page 1, from the script-writing advice through the read-aloud and listener check. Page 2 for the presenter-cue distinction.",
+      "limit": "BBC training transcript for news. Its audio production details and examples are genre-specific. Publication year follows the linked BBC resource identifier."
+    },
+    {
+      "id": "SPK-S2",
+      "title": "Preparing your manuscript ‘for the ear’",
+      "url": "https://csd.com.uw.edu/preparing-your-manuscript-for-the-ear/",
+      "author_or_institution": "Chloe Adams, University of Washington Center for Speech & Debate",
+      "year": 2025,
+      "inspected_location": "Drafting Techniques and Formatting sections, including outline-to-speech, iterative practice, spaced lines, and sparing visual emphasis.",
+      "limit": "Speech coaching illustrated with a manuscript example. It does not compare different formats experimentally."
+    },
+    {
+      "id": "SPK-S3",
+      "title": "Module 2: Writing for the ear",
+      "url": "https://journalismcourses.org/wp-content/uploads/2020/11/Module_2_Writing_for_the_ear.pdf",
+      "author_or_institution": "Knight Center for Journalism in the Americas, Journalism Courses",
+      "year": 2020,
+      "inspected_location": "Course transcript, 00:00:46–00:02:56 for print and audio leads and rehearsing as one writes, and 00:03:18–00:04:43 for listener orientation. Year follows the source file upload path.",
+      "limit": "Practitioner explanation for audio storytelling. Treat one thought per sentence as a useful editing heuristic. The source does not substantiate a cognitive maximum of one idea or establish a universal story structure."
+    },
+    {
+      "id": "SPK-S4",
+      "title": "Code-Switching Strategies: Prosody and Syntax",
+      "url": "https://doi.org/10.3389/fpsyg.2020.02130",
+      "author_or_institution": "Rena Torres Cacoullos",
+      "year": 2020,
+      "inspected_location": "Abstract, Modulation of CS Cost, CS Strategies, and Method and Materials subsection on Intra-Sentential CS and Prosodic Structure.",
+      "limit": "Observational research on spontaneous speech in a particular Spanish–English community. It cannot prescribe Tagalog–English phrasing, writing marks, or cognitive benefits."
+    },
+    {
+      "id": "SPK-S5",
+      "title": "Didn't hear that coming: Effects of withholding phonetic cues to code-switching",
+      "url": "https://doi.org/10.1017/S1366728919000877",
+      "author_or_institution": "Alice Shen, Susanne Gahl, and Keith Johnson",
+      "year": 2020,
+      "inspected_location": "Abstract and General discussion, with experiment descriptions and limits of the acoustic analysis.",
+      "limit": "Controlled Mandarin–English word recognition tasks. Pitch did not provide an unambiguous explanation of the relevant acoustic cues in the tested materials."
+    },
+    {
+      "id": "SPK-S6",
+      "title": "Bilinguals have better recall for code-switched information",
+      "url": "https://link.springer.com/article/10.3758/s13423-025-02823-1",
+      "author_or_institution": "Lauren K. Salig, Jorge R. Valdés Kroff, Jared M. Novick, and L. Robert Slevc",
+      "year": 2026,
+      "inspected_location": "Peer-reviewed version, Method and Discussion sections on local recall benefit and possible mechanisms. PubMed record PMID 41673364 confirms publication details.",
+      "limit": "The tested switches were English to Spanish, and the outcome was recall of particular details. The main experience interaction was inconclusive despite the more confident abstract wording. The finding does not cover Kenny’s audience, switches in the other direction, or a complete spoken script."
+    }
+  ],
+  "search_log": {
+    "searched_on": "2026-11-07 Asia/Manila",
+    "service": "Web search, with follow-up source opens and in-page searches. No year cutoff.",
+    "queries": [
+      "NPR audio writing for the ear say it aloud student podcast challenge Abe Levine write script seven tips transcript",
+      "BBC Academy writing for radio read aloud write for the ear facts radio scripts active voice listeners clear",
+      "experimental effects prosodic boundary pause speech comprehension listening segmentation Millotte Christophe sentence syntax",
+      "original study code switched speech comprehension switch costs prosody spontaneous listening bilingual naturalistic processing",
+      "\"write for the ear\" audio NPR training Stanford Geoffrey Nunberg read aloud short sentences cue script",
+      "site:npr.org \"Need to write a toast or a script\" \"Say it aloud\"",
+      "site:bbc.co.uk writing for radio script write for the ear script sentences aloud",
+      "site:cambridge.org bilinguals better recall code-switched information Salig 2026 listeners vignettes",
+      "\"Bilinguals have better recall for code-switched information\" Salig Slevc DOI 2026",
+      "site:cambridge.org Tagalog English bilingual auditory code-switch comprehension experiment Taglish",
+      "site:bbc.co.uk editorial guidelines accuracy qualifiers fact check script allegations",
+      "site:aclweb.org OR site:aclanthology.org \"Prompting Multilingual Large Language Models\" \"would\" Tagalog code mixed Yong"
+    ],
+    "inspection_notes": "Opened source passages for BBC Young Reporter, UW, Journalism Courses, Frontiers, Cambridge, and the 2026 Springer journal version. BBC and NPR main domains were blocked for site-restricted searches. The official BBC transcript was accessible from its downloads subdomain. The 2025 Salig preprint was located first, and the 2026 publication supplied the cited result. The bounded search found no directly applicable experiment on delivery cues in a Taglish script."
+  },
+  "applicability_and_gaps": [
+    "Transfer the workflow of speaking from an outline, checking references as the listener hears them, revising awkward passages, and verifying factual meaning. Treat formatting, pronunciation hints, and register as choices to test.",
+    "One presentation may need one thought across several sentences. A close group of ideas may fit naturally into a single sentence. Preserve a longer turn when Kenny can say it comfortably and the listener can follow it.",
+    "[uncertain] No spoken samples supplied for this research establish Kenny’s usual pace, pitch patterns, pauses, pronunciation choices, switch direction, jokes, or audience-specific register. Nothing in the indirect bilingual experiments resolves these open traits.",
+    "[uncertain] The effect of specific grouping, cues, or switch placement on intended Taglish listeners needs audio evidence. Print readability and a comfortable read by someone else are insufficient to establish that Kenny can deliver the text comfortably."
+  ],
+  "skill_rules": [
+    {
+      "rule": "Start with the listener, one main point, and the facts that must survive.",
+      "implementation": "Identify what the listener already knows, what they need to understand on hearing it once, and the intended effect. Record material numbers, conditions, uncertainty, quotations, and any wording the user says must be exact. Treat visuals, runtime, and production cues as optional inputs.",
+      "exception": "For an audience already briefed, skip redundant orientation. If the whole script is tightly controlled, draft the exact wording first and run the same oral pass afterward.",
+      "basis": ["SPK-C1", "SPK-C4"]
+    },
+    {
+      "rule": "Write in short, connected stretches of speech.",
+      "implementation": "Outline the beats, then phrase them as an explanation to the intended listener. Introduce unfamiliar people or terms before referring back to them. Split a long lead-in where a thought finishes. Keep longer lines when their rhythm and meaning hold up aloud. Use line breaks at meaningful boundaries and add an optional pause or stress cue only where it changes meaning or helps delivery.",
+      "exception": "For a draft that Kenny plans to paraphrase, a compact sequence of spoken points may be enough. Separate any line that has to be read exactly.",
+      "basis": ["SPK-C1", "SPK-C2"]
+    },
+    {
+      "rule": "Review each switch where the line becomes unclear or hard to say.",
+      "implementation": "Try saying the whole clause naturally before rewriting it. If a term is unfamiliar, use a brief plain-language explanation when it enters the script. If the switch makes a key dependency hard to follow, try another natural wording, clarify the syntax, or use a phrase boundary and listen again.",
+      "exception": "Keep a natural switch inside a phrase when it works for speaker and listener. Leave technical names and fixed wording intact where meaning requires them.",
+      "basis": ["SPK-C2", "SPK-C3"]
+    },
+    {
+      "rule": "Compare the edited script with the source facts after the oral pass.",
+      "implementation": "Mark actual changes to names, units, dates, quantities, modal verbs, attribution, and scope. Expand shorthand to something that can be spoken. In a synthetic test, changing 4 p.m. to four in the afternoon is a delivery edit. Changing a service that may resume at 4 p.m. into one that will resume at that time changes the factual claim.",
+      "exception": "Where reading every figure aloud would obscure the message, move a supporting figure to a separate note only if the brief permits it and the spoken claim remains accurate.",
+      "basis": ["SPK-C4"]
+    }
+  ],
+  "failure_modes": [
+    {
+      "symptom": "The reader keeps taking a breath in the middle of a name, condition, or connected phrase.",
+      "likely_cause": "Page layout, punctuation, or nested clauses group the material differently from how it needs to be heard.",
+      "smallest_fix": "Move the break to a thought boundary or rewrite the sentence and reread that span with its neighboring lines."
+    },
+    {
+      "symptom": "The listener can recall an English term but cannot say who did what or why it matters.",
+      "likely_cause": "The sentence assumes an unstated referent, depends on a visual, or introduces too many unfamiliar terms together.",
+      "smallest_fix": "Name the actor, give one short functional explanation, and test that passage without a visual."
+    },
+    {
+      "symptom": "A cue appears at every switch and the delivery sounds choppy.",
+      "likely_cause": "The script treats every change of language as a performance beat.",
+      "smallest_fix": "Remove most cues, then keep the ones the reader independently finds helpful."
+    },
+    {
+      "symptom": "The script sounds smooth, but a tentative result comes out as a promise.",
+      "likely_cause": "Shortening, switching languages, or ad-libbing dropped a qualifier.",
+      "smallest_fix": "Put the condition or uncertainty in the spoken wording and check the audience hears it."
+    },
+    {
+      "symptom": "The draft starts with platform stock lines or adds personal anecdotes.",
+      "likely_cause": "A format or persona was assumed without evidence.",
+      "smallest_fix": "Open on the user-supplied point in an appropriate register. Ask for the anecdote only when it is central to the script."
+    }
+  ],
+  "personalization_boundary": {
+    "general_guidance": "Use readable speech groups, clear referents, and adjustable performance marks. These are authoring defaults.",
+    "user_stated_preferences": "Kenny wants natural Taglish and personal fit, and chose a format-neutral first test.",
+    "observed_voice_cues": "This inquiry has Kenny’s task directions. They establish preferences for this project.",
+    "unknown": "[uncertain] Spoken cadence, favorite phrases, humor, use of particles and fillers, preferred language for particular terms, and comfort with cues require approved speech evidence.",
+    "fallback": "Use natural, audience-appropriate Taglish and identify the draft as awaiting voice calibration. Include first-person facts only if Kenny supplies or confirms them."
+  },
+  "validation_checks": {
+    "status": "Proposed tests. Desk review and structural verification of this report are separate activities.",
+    "fixture": "Choose a short, format-neutral brief with one main point, one concrete detail, and one condition or uncertainty. Define a listener before drafting. Use the same facts, intended register, and approximate length across versions. If calibrating likeness later, set aside a separate approved recording or topic for evaluation.",
+    "performer_check": "Have Kenny read at a comfortable pace. Mark stumbles, involuntary rewrites, requests to move a switch, and places where a cue helps or interrupts. Ask which lines he would say differently, and record his replacement. A timed take supplies duration only if someone reads it.",
+    "first_listen_check": "Play one recording without text or visuals to a suitable Taglish listener. Before showing the script, ask them to state the point and the detail or condition in their own words. Use a fresh listener or a separate matched passage if comparing versions, because a second hearing of the same facts can help recall. Match speaker and recording conditions as closely as practical.",
+    "fact_gate": "Compare the final read with the original fact list. A changed actor, quantity, condition, attribution, or certainty fails regardless of style preference. Keep objective errors, delivery problems, listener misunderstandings, and personal voice preferences in separate columns.",
+    "decision": "Treat a successful single passage as permission to try a broader set of briefs. Kenny judges personal fit and identifies which choices he wants repeated. [uncertain] Delivery ease, first-listen comprehension, and likeness for Kenny are pending actual user and listener checks."
+  },
+  "uncertain": ["applicability_and_gaps", "personalization_boundary", "validation_checks"]
+}

@@ -1,0 +1,493 @@
+{
+ "item_name": "Timing thresholds and perception studies (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "T01",
+   "report_claim": "Nielsen's three limits: 0.1 s instant, 1.0 s flow, 10 s attention; show explicit feedback past 1.0 s and determinate progress past 10 s",
+   "verdict": "verified",
+   "corrected_statement": "The three limits are correct (Nielsen 1993, citing Miller 1968 and Card et al. 1991). The stated progress rule is percent-done indicators for operations over about 10 s. 'Explicit feedback past 1.0 s' is a reasonable reading but is not a sentence in the NN/g excerpt I read. They are limits for system response, not animation durations.",
+   "source_ids": [
+    "S1",
+    "S20"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not a controlled experiment; 1993 desktop context."
+  },
+  {
+   "claim_id": "T02",
+   "report_claim": "Harrison et al.: backward-decelerating ribbing reduced perceived duration by 11 percent over solid bars in the final experiment",
+   "verdict": "corrected",
+   "corrected_statement": "The 11 percent is real and is in the CHI 2010 note's abstract. Final experiment: 16 participants (mean age 22), 5 s and 15 s bars. A 5 s solid bar felt equal to a 5.61 s ribbed bar (12.2 percent longer actual time) and a 15 s one to 16.75 s (11.7 percent). It was measured as time-equivalence, against a Mac OS X style solid bar, not as a general percent cut in perceived time.",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Small lab sample of students; one ribbing design; UIST 2007 PDF not opened."
+  },
+  {
+   "claim_id": "T03",
+   "report_claim": "Ribbing moving backward in a decelerating way is best",
+   "verdict": "verified",
+   "corrected_statement": "Participants significantly preferred backward-moving ribbing over still or forward (p<0.001). Backwards Decelerating was the best of seven ribbed behaviors, only slightly preferred over Backwards Accelerating, and was chosen for the final test. In a 10-person follow-up (5 s and 15 s), pulsation vs ribbing was close (30 vs 33 preferences).",
+   "source_ids": [
+    "S2"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "The ribbing effect needs a visible striped bar; modern flat bars and skeletons were not tested."
+  },
+  {
+   "claim_id": "T04",
+   "report_claim": "Constant and speed-up (slow-to-fast) bars are perceived faster; attributed to Harrison UIST 2007 and CHI 2010",
+   "verdict": "corrected",
+   "corrected_statement": "CHI 2010 tested pulsation frequency and ribbing, not constant vs speed-up progress; there the fast-increasing pulse was preferred (20 participants, 5 s). The constant vs speed-up finding is from the 2022 arXiv study (S3). The arXiv paper says UIST 2007 tested nine progress bars and found users most tolerant of negative progress at the start, favouring slow-to-fast. I did not open the UIST 2007 paper.",
+   "source_ids": [
+    "S2",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "UIST 2007 only second-hand; claim [uncertain] for that paper."
+  },
+  {
+   "claim_id": "T05",
+   "report_claim": "2022 eye-tracking study of 5-5.5 s bars: eye-blink correlates with perceived speed",
+   "verdict": "corrected",
+   "corrected_statement": "Wang, Kang and Rau (arXiv, Nov 2022): 20 Tsinghua students, 160 trials each, adaptive Bayesian psychophysics, 5 s bars. Constant and speed-up bars were perceived shorter than Bezier, elastic and slow-down (t-tests p=0.018, 0.021, <0.001; constant vs speed-up p=0.296). Blink rate correlated with the point of subjective equality at r = -0.271 (p=0.012), a weak link. Bars were 5 s, not 5-5.5 s. Eye blink rate was measured.",
+   "source_ids": [
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Preprint, students, 5 s only. Weak correlation; do not use blink rate as a design metric."
+  },
+  {
+   "claim_id": "T06",
+   "report_claim": "Conrad et al. (2010) favored fast-to-slow only on 5-7 minute task bars",
+   "verdict": "uncertain",
+   "corrected_statement": "The arXiv paper says Conrad et al. (2010) found that early feedback of fast progress made people less likely to abandon. The '5-7 minute' detail was not found.",
+   "source_ids": [
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Conrad paper not opened. [uncertain]"
+  },
+  {
+   "claim_id": "T07",
+   "report_claim": "Hohenstein: interactive loading animations beat passive animations and progress bars on perceived wait and satisfaction",
+   "verdict": "uncertain",
+   "corrected_statement": "The paper exists: Hohenstein, Khan, Canfield, Tung, Perez Cano, CHI 2016 Extended Abstracts, pp. 3084-3090, DOI 10.1145/2851581.2892308. Secondary sources agree with the direction of the claim. I could not open the paper to confirm sample size, wait lengths or effect size.",
+   "source_ids": [
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Primary text blocked; treat as direction-only evidence. [uncertain]"
+  },
+  {
+   "claim_id": "T08",
+   "report_claim": "Music waiting study: 5 s clips with fewer elements, narrower range, simple rhythm make waits feel shorter",
+   "verdict": "uncertain",
+   "corrected_statement": "A Georgia Tech repository paper by Harada and Komatsu (June 2025) tested eight 5 s clips varying in musical elements; per the abstract snippet, fewer elements felt shorter and more felt longer. 'Narrower note ranges and simple rhythms' fits the snippet's list of element types. Sample size and venue not confirmed. Older work (North and Hargreaves) covers waits of minutes, not 5 s.",
+   "source_ids": [
+    "S5"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Only a search abstract read; PDF returned 403. [uncertain]"
+  },
+  {
+   "claim_id": "T09",
+   "report_claim": "Buttons and micro-interactions: 100-160 ms",
+   "verdict": "corrected",
+   "corrected_statement": "The 100-160 ms figure is from a practitioner standards file distilled from Emil Kowalski, not a study. NN/g gives about 100 ms for simple feedback and 100-500 ms overall. RAIL says respond within 100 ms. Treat 100-160 ms as practitioner opinion.",
+   "source_ids": [
+    "S7",
+    "S6",
+    "S11"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Practitioner opinion, no tests cited."
+  },
+  {
+   "claim_id": "T10",
+   "report_claim": "Modals and dialogs: 200-300 ms",
+   "verdict": "corrected",
+   "corrected_statement": "NN/g (2020) gives 200-300 ms for substantial screen changes such as a modal, and about 300 ms in for popups. The Kowalski standards file gives 200-500 ms for modals and drawers; its under-300 ms rule exempts modals. It is guidance, not a measured result.",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No empirical backing in either source."
+  },
+  {
+   "claim_id": "T11",
+   "report_claim": "Exits run about 20 percent faster than entrances because the user already decided",
+   "verdict": "corrected",
+   "corrected_statement": "No source states 20 percent. NN/g: popup in about 300 ms, out 200-250 ms (roughly 17-33 percent shorter). web.dev (Paul Lewis) says asymmetry depends on trigger: user-triggered animations can be fast in and slower out; code-triggered (modal, error) slower in and very fast out. Use 'exit shorter than enter' as a rule of thumb, not 20 percent.",
+   "source_ids": [
+    "S6",
+    "S9",
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Heuristic only. The report's reasoning does not hold for user-triggered animations."
+  },
+  {
+   "claim_id": "T12",
+   "report_claim": "Page transitions never over 1000 ms; full-screen surfaces jarring below 300 ms",
+   "verdict": "uncertain",
+   "corrected_statement": "No source found that says 'never over 1000 ms' for UI animation. NN/g says over 500 ms feels like a drag. The Kowalski file gives no ceiling above 500 ms for modals. The 1000 ms may come from the Material 3 extraLong4 token (1000 ms, third-party listing) or from Nielsen's 1.0 s limit, which is about response time. I found nothing saying full-screen surfaces are jarring under 300 ms.",
+   "source_ids": [
+    "S6",
+    "S7",
+    "S17",
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Origin not found. [uncertain]"
+  },
+  {
+   "claim_id": "T13",
+   "report_claim": "UI animations should stay under 300 ms (Emil Kowalski)",
+   "verdict": "verified",
+   "corrected_statement": "Kowalski writes that UI animations should generally stay under 300 ms and a 180 ms dropdown feels more responsive than a 400 ms one, with an exception for marketing sites. It is practitioner opinion.",
+   "source_ids": [
+    "S8"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Undated personal essay."
+  },
+  {
+   "claim_id": "T14",
+   "report_claim": "Apple HIG and Material 3 back the duration windows",
+   "verdict": "corrected",
+   "corrected_statement": "Apple HIG Motion has no millisecond values; it says aim for brevity and precision, avoid motion on frequent interactions, and let people cancel motion. Material 3 official duration token values could not be read directly (script-rendered). Do not cite Apple for any ms window.",
+   "source_ids": [
+    "S10",
+    "S17"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Material tokens only via secondary listings. [uncertain]"
+  },
+  {
+   "claim_id": "T15",
+   "report_claim": "Per-frame budget is 16.67 ms at 60 Hz layout/paint/composite",
+   "verdict": "corrected",
+   "corrected_statement": "1000/60 = 16.67 ms is correct arithmetic. Google RAIL says aim for 10 ms or less per frame because the browser needs about 6 ms of its own. RAIL is itself superseded by Core Web Vitals per web.dev. Micro_Interactions.json says RAIL treats over 300 ms as laggy; RAIL says 100 ms for response, so that line has no source.",
+   "source_ids": [
+    "S11",
+    "S20"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Web-specific; not native iOS."
+  },
+  {
+   "claim_id": "T16",
+   "report_claim": "120 Hz gives an 8.33 ms budget, relevant for iPhone ProMotion",
+   "verdict": "corrected",
+   "corrected_statement": "1000/120 = 8.33 ms is correct. On iPhone, ProMotion is adaptive (reported 10-120 Hz) and apps need the Info.plist key CADisableMinimumFrameDurationOnPhone for custom CADisplayLink/CAAnimation code to exceed 60 Hz; apps cannot force a rate. So 8.33 ms is a best case, not a constant. Which 2026 iPhone models have ProMotion was not verified.",
+   "source_ids": [
+    "S15"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Apple page not read directly; 10-120 Hz and Low Power Mode details [uncertain]."
+  },
+  {
+   "claim_id": "T17",
+   "report_claim": "Trigger low-consequence feedback on touch-down; commit on touch-up inside",
+   "verdict": "uncertain",
+   "corrected_statement": "No source found for 'touch-down trigger' or the '~100 ms touch-delay'. The report cites Nielsen, which does not cover it. Apple defines touchUpInside as touch-up while inside the control, the standard commit event, so the commit half is consistent with Apple. A visual pressed state on touch-down is common practice but I found no Apple text stating it.",
+   "source_ids": [
+    "S14",
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No source for the touch-down feedback advice or the 100 ms figure. [uncertain]"
+  },
+  {
+   "claim_id": "T18",
+   "report_claim": "Fitts' law pointing time is logarithmic; steering law is linear",
+   "verdict": "verified",
+   "corrected_statement": "Accot and Zhai (CHI 1997): steering through a constant-width tunnel takes T = a + b(A/W), linear in A/W; the general form integrates ds/W along the path. Fitts' law is logarithmic in distance over width. The NN/g page did not state the Fitts log form and I did not open Fitts 1954 or the 1997 PDF.",
+   "source_ids": [
+    "S12"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Fitts form from general knowledge; steering from NN/g and search summary."
+  },
+  {
+   "claim_id": "T19",
+   "report_claim": "Motor task performance drops about 0.8 percent per year of age",
+   "verdict": "uncertain",
+   "corrected_statement": "The only place found is one sentence in a UX Tigers post by Nielsen with no citation. No primary study gave 0.8 percent. A 2025 study reports absolute rates (movement time about +4.3 ms per year, reaction time about +1.3 ms per year). Do not state 0.8 percent as a fact.",
+   "source_ids": [
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Origin unknown. [uncertain]"
+  },
+  {
+   "claim_id": "T20",
+   "report_claim": "Minimum touch targets 44 pt (Apple) and 48 dp (Google)",
+   "verdict": "corrected",
+   "corrected_statement": "See prior work: Apple's HIG default control size on iOS is 44x44 pt with a stated minimum of 28x28 pt; Android asks for at least 48x48 dp with 8 dp spacing. UX Tigers calls both floors but gives no link for Apple.",
+   "source_ids": [
+    "S18",
+    "S19",
+    "S13"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Reused from earlier waves; not re-checked."
+  },
+  {
+   "claim_id": "T21",
+   "report_claim": "Heer and Robertson (InfoVis 2007): staged, congruent transitions help; decorative springs on live readouts hurt",
+   "verdict": "corrected",
+   "corrected_statement": "Verified at abstract level: two controlled experiments showed animated transitions between statistical graphics can significantly improve graphical perception, with a taxonomy and design principles. Nothing found about springs or live transactional readouts; that part is the report's own extrapolation.",
+   "source_ids": [
+    "S16"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Full paper not read."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Response Times: The 3 Important Limits",
+   "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+   "publisher": "Nielsen Norman Group (J. Nielsen)",
+   "published_or_updated": "1993-01-01 (excerpt of Usability Engineering, 1993)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "0.1/1/10 s limits; attributed to Miller 1968 and Card et al. 1991; percent-done indicators for operations over about 10 s.",
+   "limitations": "Describes system response times, not animation durations. Not an experiment itself. The excerpt I read does not say 'show feedback beyond 1.0 s'."
+  },
+  {
+   "id": "S2",
+   "title": "Faster Progress Bars: Manipulating Perceived Duration with Visual Augmentations (Harrison, Yeo, Hudson; CHI 2010 note)",
+   "url": "https://www.chrisharrison.net/projects/progressbars2/ProgressBarsHarrison.pdf",
+   "publisher": "Carnegie Mellon University / ACM CHI 2010",
+   "published_or_updated": "2010",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Opened PDF text. Pulsation study: 20 participants, 5 s bars, fast-increasing pulse frequency preferred. Ribbing study (same 20). Study 3: 10 participants. Final matching experiment: 16 participants (mean age 22), backward-decelerating ribbing: 5 s solid bar felt equal to 5.61 s ribbed (12.2 percent), 15 s felt equal to 16.75 s (11.7 percent); abstract says 11 percent.",
+   "limitations": "Short lab note, university students, bars of 5 and 15 s, one ribbing design. Compared with the Mac OS X style solid bar. Effects not shown for long waits or modern flat bars."
+  },
+  {
+   "id": "S3",
+   "title": "Evaluating Time Perception of Progress Bars (arXiv 2211.13909; Wang, Kang, Rau)",
+   "url": "https://arxiv.org/abs/2211.13909",
+   "publisher": "arXiv (Tsinghua University)",
+   "published_or_updated": "2022-11-25",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Opened PDF text. 20 Tsinghua students (11 F, 9 M, ages 18-29). Adaptive Bayesian (QUEST) psychophysics, 5 s nonlinear bars vs a constant bar, 160 trials each. Constant and speed-up bars perceived shorter than Bezier, elastic and slow-down. Eye tracking recorded blink rate: Spearman r = -0.271, p = 0.012. Also summarises Harrison UIST 2007 (nine bars) and Conrad 2010.",
+   "limitations": "arXiv preprint; I could not confirm a peer-reviewed venue. Weak correlation; students only; 5 s only."
+  },
+  {
+   "id": "S4",
+   "title": "Shorter Wait Times: The Effects of Various Loading Screens on Perceived Performance (Hohenstein et al.)",
+   "url": "https://dl.acm.org/doi/10.1145/2851581.2892308",
+   "publisher": "ACM CHI 2016 Extended Abstracts, pp. 3084-3090",
+   "published_or_updated": "2016",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Existence, authors (Hohenstein, Khan, Canfield, Tung, Perez Cano) and venue confirmed via dblp-style listings and a 2020 VR follow-up that cites it as desktop interactive vs passive loading screens.",
+   "limitations": "ACM page returned 403 and the PDF was not reachable. Findings (interactive animation shorter perceived wait and higher satisfaction than progress bar or passive animation) are from secondary summaries only. Sample size and effect size unverified."
+  },
+  {
+   "id": "S5",
+   "title": "Exploring How 5-Second-Long Music Causes Waiting Time to be Perceived as Shorter or Longer (Harada, Komatsu)",
+   "url": "https://repository.gatech.edu/entities/publication/8acafbfa-d772-4a3f-b7a9-feb00fcb19cb",
+   "publisher": "Georgia Tech repository",
+   "published_or_updated": "2025-06",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Search snippet of the abstract: eight 5 s music clips differing in number of musical elements (notes, range, rhythm); fewer elements felt shorter, more felt longer.",
+   "limitations": "Repository page and PDF returned 403; I read only a search-result abstract. Participant count and peer-review status unknown. Not opened."
+  },
+  {
+   "id": "S6",
+   "title": "Executing UX Animations: Duration and Motion Characteristics (Page Laubheimer)",
+   "url": "https://www.nngroup.com/articles/animation-duration/",
+   "publisher": "Nielsen Norman Group",
+   "published_or_updated": "2020-02-09",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Most animations 100-500 ms (most 100-400); simple feedback about 100 ms; large screen changes such as a modal 200-300 ms; popup about 300 ms in, 200-250 ms out; over 500 ms feels like a drag.",
+   "limitations": "Rules of thumb; page presents no tests of these values and says to experiment. Cites Head 2016, Saffer 2014, Pratt 2010 without mapping."
+  },
+  {
+   "id": "S7",
+   "title": "Emil Kowalski skills: review-animations STANDARDS.md (distilled from Kowalski's philosophy)",
+   "url": "https://raw.githubusercontent.com/emilkowalski/skills/main/skills/review-animations/STANDARDS.md",
+   "publisher": "GitHub (emilkowalski/skills)",
+   "published_or_updated": "undated (read 2026-12-08)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Table: button press 100-160 ms, tooltip 125-200, dropdown 150-250, modals/drawers 200-500; no percentage for exits; no 1000 ms ceiling.",
+   "limitations": "Practitioner opinion with no cited studies; the file says it is distilled, so it may not be written by Kowalski himself."
+  },
+  {
+   "id": "S8",
+   "title": "You Don't Need Animations (Emil Kowalski)",
+   "url": "https://emilkowal.ski/ui/you-dont-need-animations",
+   "publisher": "emilkowal.ski",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "'UI animations should generally stay under 300ms'; a 180 ms dropdown feels more responsive than 400 ms; never animate high-frequency keyboard actions.",
+   "limitations": "Personal rule of thumb; no data."
+  },
+  {
+   "id": "S9",
+   "title": "Asymmetric animation timing (Paul Lewis)",
+   "url": "https://web.dev/articles/asymmetric-animation-timing",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "undated",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "vendor blog",
+   "what_it_supports": "Asymmetry depends on trigger: user-triggered (e.g. sidebar) fast in (about 100 ms), slower out (about 300 ms); code-triggered (modal, error) slower in (about 300 ms), very fast out.",
+   "limitations": "Examples only; says to experiment. Opposite direction for user-triggered animations vs the report's blanket rule."
+  },
+  {
+   "id": "S10",
+   "title": "Animations and Transitions / Motion, Human Interface Guidelines (Apple)",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/motion.md",
+   "publisher": "Apple",
+   "published_or_updated": "Change log latest 2025-09-09; page copyright 2026",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Qualitative only: aim for brevity and precision in feedback animations; avoid motion on frequent interactions; let people cancel motion. No millisecond values.",
+   "limitations": "No duration numbers, so it cannot back any ms window."
+  },
+  {
+   "id": "S11",
+   "title": "RAIL model (web.dev)",
+   "url": "https://web.dev/articles/rail",
+   "publisher": "web.dev (Google)",
+   "published_or_updated": "undated; says Core Web Vitals is now the recommended approach",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Respond within 100 ms; produce a frame in 10 ms or less (16 ms is the ceiling, about 6 ms is browser overhead); 1000 ms mark where users lose focus.",
+   "limitations": "Page itself says Core Web Vitals replaces RAIL for goals. Web pages only, not native iOS."
+  },
+  {
+   "id": "S12",
+   "title": "Beyond Fitts' Law: Models for Trajectory-Based HCI Tasks (Accot, Zhai), as summarised by NN/g Steering Law",
+   "url": "https://www.nngroup.com/articles/steering-law/",
+   "publisher": "Nielsen Norman Group / ACM CHI 1997 pp. 295-302",
+   "published_or_updated": "2019-06-23, reviewed 2024-08-07",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Steering time T = a + b(A/W) for a constant-width tunnel, linear in A/W; general form integrates ds/W along the path.",
+   "limitations": "I did not open the CHI 1997 PDF. The Fitts logarithmic form was not in the NN/g page."
+  },
+  {
+   "id": "S13",
+   "title": "Fitts-Based Design Guidelines (Jakob Nielsen)",
+   "url": "https://www.uxtigers.com/post/fitts-law",
+   "publisher": "UX Tigers",
+   "published_or_updated": "2026 (page shows 'Aug 27', no year)",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Origin of the 'about 0.8% per year of age' sentence and the 44 pt / 48 dp floors.",
+   "limitations": "No citation for 0.8%; no citation for the Apple 44 pt figure. Self-published blog."
+  },
+  {
+   "id": "S14",
+   "title": "Apple UIKit: UIControl.Event.touchUpInside",
+   "url": "https://developer.apple.com/documentation/uikit/uicontrol/event/touchupinside.md",
+   "publisher": "Apple",
+   "published_or_updated": "page copyright 2026",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Definition: a touch-up event in the control where the finger is inside the bounds of the control.",
+   "limitations": "Only defines the event. Does not state which event a button should commit on."
+  },
+  {
+   "id": "S15",
+   "title": "Optimizing ProMotion refresh rates for iPhone 13 Pro and iPad Pro (Apple) via secondary summaries",
+   "url": "https://developer.apple.com/documentation/quartzcore/optimizing-promotion-refresh-rates-for-iphone-13-pro-and-ipad-pro",
+   "publisher": "Apple (read via Rive FAQ and iClarified summaries)",
+   "published_or_updated": "2021",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "iPhone needs Info.plist CADisableMinimumFrameDurationOnPhone to use full range for CADisplayLink and CAAnimation; apps cannot force a rate; preferredFrameRateRange exists.",
+   "limitations": "The Apple page itself did not load text (404 / title only). 10-120 Hz range, Low Power Mode cap, and which iPhone models have ProMotion in 2026 are not confirmed from a fetched page."
+  },
+  {
+   "id": "S16",
+   "title": "Animated Transitions in Statistical Data Graphics (Heer, Robertson; IEEE InfoVis 2007)",
+   "url": "https://idl.uw.edu/papers/animated-transitions",
+   "publisher": "UW Interactive Data Lab",
+   "published_or_updated": "2007",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "peer-reviewed",
+   "what_it_supports": "Abstract: two controlled experiments; animated transitions between statistical graphics can significantly improve graphical perception; taxonomy and design principles (congruence, apprehension).",
+   "limitations": "I read only the abstract via search. Study is about chart-to-chart transitions, not springs or live readouts."
+  },
+  {
+   "id": "S17",
+   "title": "Material 3 easing and duration tokens (via secondary token listings)",
+   "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs",
+   "publisher": "Google Material Design",
+   "published_or_updated": "unknown",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Secondary listings show M3 duration tokens from short1 (50 ms) up to extraLong4 (1000 ms); the 1000 ms top token may be the origin of 'never over 1000 ms'.",
+   "limitations": "Official page is script-rendered; text not read. Values come from third-party token listings."
+  },
+  {
+   "id": "S18",
+   "title": "Prior result: Apple iOS 26 platform rules (C7)",
+   "url": "research/ui-visual-craft/results/Apple_iOS_26_platform_rules.json",
+   "publisher": "Project research file",
+   "published_or_updated": "2026-12",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Apple HIG: iOS default control 44x44 pt, stated minimum 28x28 pt. Reused, not redone.",
+   "limitations": "Project file, not a primary source itself."
+  },
+  {
+   "id": "S19",
+   "title": "Prior result: Android Material 3 Expressive rules (C1)",
+   "url": "research/ui-visual-craft/results/Android_Material_3_Expressive_rules.json",
+   "publisher": "Project research file",
+   "published_or_updated": "2026-12",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Android: at least 48x48 dp with 8 dp or more spacing. Reused.",
+   "limitations": "Project file."
+  },
+  {
+   "id": "S20",
+   "title": "Prior results: Loading_States.json and Micro_Interactions.json",
+   "url": "research/emotional-design/results/",
+   "publisher": "Project research files",
+   "published_or_updated": "2026-12",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Loading_States lists NN/g Response Times, Material motion, Apple HIG Loading, INP as sources. Micro_Interactions lists Material 3 duration tokens and states RAIL: 100 ms instant, over 300 ms laggy.",
+   "limitations": "Both are unverified generator output; their statistics (for example 18,000 participants, 30-40 percent) are marked uncertain by their own authors and have no link."
+  }
+ ],
+ "skill_rule_effects": [
+  "When a skill prompt asks for a loading indicator, ask for the expected wait; if under 1 s, take no spinner; for 1-10 s take an indeterminate indicator; over 10 s take a determinate progress bar (Nielsen limits, SwiftUI, React Native/Expo, web), then check that the output shows percent-done only above about 10 s.",
+  "When a design brief asks for a faster-feeling progress bar, take a constant or speed-up (slow-to-fast) fill, never slow-down, then check that the bar does not decelerate near the end (arXiv 2022, 5 s bars, 20 students).",
+  "When a report or prompt quotes 'reduces perceived time by 11 percent', ask for the exact setup; state it as 'about 11-12 percent longer real time felt equal, backward-decelerating ribbed bar, 16 students, 5 and 15 s', then check no rule applies it to flat bars, skeletons or long waits.",
+  "When a prompt states millisecond windows (100-160 ms buttons, 200-300 ms modals), label them 'practitioner defaults' not standards, take NN/g 100 ms feedback / 200-300 ms large changes / over 500 ms is slow as the cited range, then check output tags each duration with its source class.",
+  "When writing exit animations, take 'exit shorter than enter' without a fixed percent; for user-triggered elements (sidebar, menu) allow a fast intro and slower outro as web.dev shows; for modals and errors use slower in, very fast out; then check the exit is never longer than the intro for a modal.",
+  "When a prompt says 'never over 1000 ms', ask for a source; use 'over 500 ms feels slow' (NN/g) as the guard and allow marketing or illustrative motion to exceed it; then check no rule cites Apple HIG for a number.",
+  "When a rule needs a frame budget on web, take 10 ms per frame (RAIL), not 16.67 ms; on iPhone note that ProMotion is adaptive and needs the CADisableMinimumFrameDurationOnPhone key for custom CADisplayLink or CAAnimation code to run above 60 Hz (SwiftUI built-in animations were not verified); then check no output promises a fixed 8.33 ms.",
+  "When specifying button behaviour in SwiftUI or React Native, take a pressed visual state at touch-down and commit on touch-up inside (touchUpInside semantics); do not claim a 100 ms touch delay or cite Nielsen for it, then check destructive actions can be cancelled by dragging off.",
+  "When citing the 0.8 percent per year motor decline, drop it or mark it 'uncited, single blog'; take larger targets for older users on the evidence of target-size rules (44 pt default iOS, 48 dp Android) instead; then check the output has no unsourced percentage.",
+  "When a rule cites music or interactive-wait studies, take them as design hints only (Hohenstein CHI 2016 and the 2025 Georgia Tech clip paper were not read in full); then check the prompt does not state sample sizes or effect sizes."
+ ],
+ "conflicts_with_kit": "Agrees with Loading_States.json on Nielsen's 0.1/1/10 s limits. Conflicts with Micro_Interactions.json, which says RAIL treats over 300 ms as laggy and cites a 30-40 percent NN/g figure and an 18,000-person Material study with no source (RAIL says 100 ms response, 10 ms frame); the evidence supports RAIL's own page. Both earlier files list Material 3 duration tokens without values. The Gemini duration table mixes practitioner opinion (Kowalski) with NN/g and presents it as one standard; the evidence supports labelling each. Apple_iOS_26 file already corrects 44 pt to default and 28 pt minimum, and the report still says 44 pt floor. [uncertain] for any comparison with research/ai-design-workflow/, which I did not open.",
+ "research_gaps": "Not reached: Harrison UIST 2007 paper, Conrad 2010, Fitts 1954, Accot-Zhai CHI 1997 PDF; Hohenstein CHI 2016 PDF (ACM 403, semantic scholar 403); Georgia Tech Harada and Komatsu PDF and repository page (403; one download attempt was blocked by the permission system and not retried); Material 3 token page (script-rendered); Apple ProMotion article text and current iPhone model list. A manual download of those PDFs, or access via a library login, would settle T04, T06, T07, T08, T16. The origin of 'exits 20 percent faster', 'never over 1000 ms', and the 0.8 percent figure was not found.",
+ "uncertain": [
+  "claims_checked",
+  "conflicts_with_kit",
+  "research_gaps"
+ ]
+}

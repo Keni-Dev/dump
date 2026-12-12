@@ -1,0 +1,75 @@
+{
+ "report_claims": "Section 'Figma': (1) Variables use Primitives + Semantics collections; (2) pasting oklch into Display P3 Figma files is buggy; (3) Figma MCP server exposes get_variable_defs. Outline also asks: native OKLCH input and native DTCG import/export in 2026.",
+ "verdict": [
+  {
+   "claim": "Figma Variables support collections, modes and aliasing (basis for a Primitives + Semantics split)",
+   "status": "verified",
+   "correction": "Collections and modes are in the official guide; aliasing is covered on the 'Create and manage variables and collections' article (cited by the Extend page for aliasing and scoping). The Primitives + Semantics naming is a community convention, not a Figma requirement."
+  },
+  {
+   "claim": "Pasting an oklch() value into a Display P3 Figma file is buggy",
+   "status": "corrected",
+   "correction": "Documented by Evil Martians, but dated: 'As of 28.05.2025 pasting oklch() value in the HEX input is broken when the file has P3 profile set' (Figma treats the converted hex as P3). Whether it is still broken in Dec 2026 was not re-tested. Say 'reported in May 2025', not 'is buggy'."
+  },
+  {
+   "claim": "Figma natively supports OKLCH colour input",
+   "status": "corrected",
+   "correction": "Evil Martians (May 2025): Figma's colour picker did not support OKLCH. I found no official 2026 source saying this changed, so treat 'no native OKLCH' as the last confirmed state, uncertain for late 2026."
+  },
+  {
+   "claim": "Figma imports/exports DTCG JSON natively",
+   "status": "uncertain",
+   "correction": "Official help (Extend a variable collection) confirms native JSON export/import of variable modes. Search snippets say the help centre requires DTCG-format JSON with com.figma extension keys, and a forum thread says Schema 2025 announced DTCG-aligned export/import. I could not open an official page that states DTCG, and forum posts report gaps (no descriptions, import errors, Enterprise rollout lag). Do not assume lossless round-trip."
+  },
+  {
+   "claim": "Official Figma MCP server exposes get_variable_defs",
+   "status": "verified",
+   "correction": "Listed on developers.figma.com tools page: 'Returns the variables and styles used in your selection, such as colors, spacing, and typography.' Works on Figma Design files, on a selection. It is documented on developers.figma.com, not help.figma.com. Forum threads report it may return resolved values instead of aliases and only default mode values (unverified, community)."
+  }
+ ],
+ "evidence": [
+  {
+   "url": "https://evilmartians.com/chronicles/exploring-the-oklch-ecosystem-and-its-tools",
+   "title": "Exploring the OKLCH ecosystem and its tools",
+   "publisher": "Evil Martians",
+   "date_checked": "2026-12-07",
+   "supports": "Figma colour picker lacked OKLCH; P3-profile paste bug as of 28.05.2025; suggests OkColor plugin."
+  },
+  {
+   "url": "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts",
+   "title": "Tools and prompts - Figma MCP server",
+   "publisher": "Figma Developer Docs",
+   "date_checked": "2026-12-07",
+   "supports": "get_variable_defs listed, description above, Figma Design files only."
+  },
+  {
+   "url": "https://help.figma.com/hc/en-us/articles/36346281624471-Extend-a-variable-collection",
+   "title": "Extend a variable collection",
+   "publisher": "Figma Help Center",
+   "date_checked": "2026-12-07",
+   "supports": "Variables export to / import from a JSON file; page does not say DTCG."
+  },
+  {
+   "url": "https://help.figma.com/hc/en-us/articles/15339657135383-Guide-to-variables-in-Figma",
+   "title": "Guide to variables in Figma",
+   "publisher": "Figma Help Center",
+   "date_checked": "2026-12-07",
+   "supports": "Collections and modes described; page does not mention OKLCH, colour spaces or DTCG."
+  },
+  {
+   "url": "https://forum.figma.com/ask-the-community-7/native-variable-export-feature-47831",
+   "title": "Native variable export feature",
+   "publisher": "Figma Community Forum (not official)",
+   "date_checked": "2026-12-07",
+   "supports": "Secondhand: Schema 2025 announced DTCG-aligned export/import; uneven rollout. Used only as a lead."
+  }
+ ],
+ "limits": "Did not test Figma live, so the P3 paste bug and OKLCH picker status are as of May 2025. DTCG claim rests on search snippets and forum posts, not an opened official page. Config 2025/2026 announcement pages were not opened. get_variable_defs behaviour on aliases/modes is community-reported. Primitives + Semantics is convention.",
+ "skill_rule": "When the brand kit must reach Figma, do store OKLCH values in the token file, convert to hex (sRGB) for Figma colour inputs and set the file colour profile to sRGB unless P3 is needed, then check that a pasted colour matches the token's hex in Figma before bulk entry. When a token file is round-tripped through Figma JSON export/import, do a one-collection test import first, then check that aliases, modes and descriptions survived.",
+ "platform_scope": "Applies to design handoff for all three targets (SwiftUI, React Native/Expo, web) since tokens originate in Figma; Figma's output is not platform-specific. MCP get_variable_defs only helps when an agent reads a selection in a Figma Design file.",
+ "existing_library_conflict": "none found (02_emotional_spec.md has no Figma variable guidance). Mildly relevant: any OKLCH-first palette rule in the library needs the hex-for-Figma step.",
+ "uncertain": [
+  "verdict",
+  "limits"
+ ]
+}

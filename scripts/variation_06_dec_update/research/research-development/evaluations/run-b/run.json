@@ -1,0 +1,147 @@
+{
+  "run_id": "RD-FORWARD-TEST-B-01a14999",
+  "date": "2026-10-17",
+  "status": "completed",
+  "fixture_status": "Both requests are invented fixtures; no real product, customer, weather, or hardware evidence was supplied.",
+  "scope": "Independent application of research-development to a mobile-paywall review and a solar-pump feasibility question.",
+  "owned_output_directory": "/private/tmp/rd-kit-tests-01a14999/b/",
+  "skills_and_prompts_actually_read": [
+    "/Users/keni/.codex/RTK.md",
+    "/Users/keni/.codex/skills/no-ai-slop/SKILL.md",
+    "/Users/keni/.codex/skills/no-ai-slop/eval.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/SKILL.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/05_paywall_and_pricing.md",
+    "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/07_problem_solving_and_feasibility.md"
+  ],
+  "route_selection": {
+    "request_1": "05_paywall_and_pricing; supplied-copy offer audit plus current official policy inspection. No screenshot or outcome analysis was possible.",
+    "request_2": "07_problem_solving_and_feasibility; first-principles energy/power calculation, electrical/hydraulic interface screen, and illustrative sensitivity. No director or experiment-design module was needed."
+  },
+  "tools_and_actions_actually_used": [
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Read the listed local instructions and route prompts with rtk read. Read the final 20 lines of route 05 separately using rtk proxy tail after combined tool-output truncation. All shell commands had an rtk prefix."
+    },
+    {
+      "tool": "functions.exec / web__run",
+      "action": "Four calls used search_query, open, and find to inspect current Apple subscription/disclosure guidance, official Google subscription policy passages, DOE PV-rating guidance, Apple button guidance, and Grundfos pump-curve guidance. No account interaction or external mutation occurred.",
+      "search_queries": [
+        "site.developer.apple.com app store subscriptions clearly describe trial price auto renew subscription amount billed",
+        "site.support.google.com google play subscriptions policy clearly disclose dismiss annual free trial misleading",
+        "site.energy.gov solar photovoltaic nameplate rating standard test conditions temperature irradiance power",
+        "site.grundfos.com pump maximum head zero flow curve duty point",
+        "site.developer.apple.com accessibility buttons 44 44 points hit region"
+      ],
+      "fallbacks": [
+        "The dedicated Google subscriptions page returned Internal Error; inspected the Subscriptions section in Google's consolidated official policy page instead.",
+        "The base Apple HIG buttons page exposed only a short JavaScript shell in open; the official indexed buttons page with changes=latest_1 returned the 44x44-point hit-region guidance. This is guidance, not a compliance guarantee."
+      ]
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Created the owned directory using rtk proxy mkdir -p."
+    },
+    {
+      "tool": "functions.exec / apply_patch",
+      "action": "Created only the answer files, calculation script, and run record inside the owned b directory. No reusable skill, other test outputs, or unrelated project files were edited."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Executed rtk proxy python3 solar_calculations.py. The script wrote solar_calculations.json, printed the actual result, and passed assertions checking mass, energy, average power, independent equation consistency, and the timed-delivery example."
+    },
+    {
+      "tool": "collaboration.send_message",
+      "action": "Sent a progress update to the parent agent within the authorized subagent task; no external outreach occurred."
+    },
+    {
+      "tool": "functions.exec / exec_command",
+      "action": "Read back both Markdown answers and run.json and parsed the JSON for output verification. Applied the no-ai-slop eval to the complete original answers as editorial checks; there was no user draft to edit."
+    }
+  ],
+  "primary_sources_relied_on": [
+    {
+      "url": "https://developer.apple.com/app-store/subscriptions/",
+      "inspected_date": "2026-10-17",
+      "passage": "Clearly describing subscriptions; billing amount; free trials; subscription model overview."
+    },
+    {
+      "url": "https://support.google.com/googleplay/android-developer/answer/18258653?hl=en-GB_ALL",
+      "inspected_date": "2026-10-17",
+      "passage": "Subscriptions, lines 1671-1741 in retrieved page; disclosure, dismissal examples, recurring value, trial and cancellation."
+    },
+    {
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons?changes=latest_1",
+      "inspected_date": "2026-10-17",
+      "passage": "Official indexed text on a general 44x44-point button hit region."
+    },
+    {
+      "url": "https://www.energy.gov/cmei/femp/optimizing-solar-photovoltaic-performance-longevity",
+      "inspected_date": "2026-10-17",
+      "passage": "Understanding Solar Photovoltaic Performance; standard test conditions and actual sunlight/temperature."
+    },
+    {
+      "url": "https://www.grundfos.com/solutions/learn/ecademy/all-courses/the-basic-pump-curve-course/how-to-read-a-pump-curve-",
+      "inspected_date": "2026-10-17",
+      "passage": "Duty point at the intersection of system characteristics and pump performance; flow/head relationship."
+    }
+  ],
+  "outputs": [
+    "paywall_review.md",
+    "solar_pump.md",
+    "solar_calculations.py",
+    "solar_calculations.json",
+    "run.json"
+  ],
+  "actual_calculation_results": {
+    "volume_l_per_hour": 20,
+    "lift_m": 3,
+    "ideal_energy_j": 588.6,
+    "ideal_energy_wh": 0.1635,
+    "average_useful_hydraulic_power_w": 0.1635,
+    "steady_flow_l_min": 0.3333333333333333,
+    "minimum_overall_efficiency_at_delivered_8w_no_extra_head": 0.0204375,
+    "illustrative_10min_delivery_at_10percent_efficiency_electrical_w": 9.81
+  },
+  "unavailable_inputs": {
+    "paywall": [
+      "Screenshot, complete interaction and measured tap-target size",
+      "App, ongoing benefits, target customer and alternative plans",
+      "Distribution platform, checkout channel, geography, currency, tax treatment and applicable jurisdiction",
+      "Configured product, trial eligibility, actual post-trial and renewal price, cancellation deadline/route, restore and entitlement behavior",
+      "Eligible traffic, baseline cohort/payment/refund records, costs and sufficient outcome follow-up"
+    ],
+    "solar_pump": [
+      "Panel datasheet, operating voltage/current, actual loaded output and controller",
+      "Pump model, flow/head curve, voltage, running load, startup requirements and efficiency",
+      "Verified free-surface height, hose dimensions, fittings and friction losses",
+      "Location, shading, season, weather data and reliability/timing requirement",
+      "Existing parts, budget, available time, safe physical setup and teacher acceptance"
+    ]
+  },
+  "unproven": [
+    "Paywall legal compliance, platform approval, comprehension, conversion lift, retention and profitability",
+    "Actual panel/pump compatibility, startup, delivered flow, safe integration and performance across daylight weather conditions"
+  ],
+  "authority_and_execution_limits": "Only desk research, safe local calculations, local artifact creation and parent-agent coordination were executed. No user questions were sent to the real user. Questions remain within each fixture answer. No outreach, recruiting, payments, purchases, live experiments, external mutations or physical execution occurred.",
+  "practical_difficulty_using_skill": [
+    "The route table made direct selection of 05 and 07 straightforward; no director pass or compulsory template was required.",
+    "Both route prompts are long relative to beginner requests. Selecting the relevant requirements required judgment so the answer did not turn into a full pricing study or engineering project plan.",
+    "The output contracts contain more metadata and handoff fields than these small tasks need; the answers combine them into short provenance paragraphs, focused tables, and concrete next checks.",
+    "The no-data boundaries were useful: they allowed substantive offer analysis and executed arithmetic without fabricating screenshot observations, conversion outcomes, pump ratings or weather.",
+    "Current-policy inspection needed a source fallback because the dedicated Google URL failed. The skill gives the right evidence rule but does not solve tool access failures.",
+    "The combined route-read result was truncated near route 05's research-basis links. A targeted tail read recovered the missing lines without reading unrelated prompts."
+  ],
+  "editorial_self_check": {
+    "standard": "no-ai-slop SKILL.md and eval.md",
+    "result": "pass",
+    "application": "Original fixture answers use the principles and evaluation checks. Draft-specific requirements such as preserving an existing writer's phrasing and appending What changed are inapplicable because no draft was supplied.",
+    "checks": [
+      "Direct conditional conclusions, concrete calculations, and honest uncertainty",
+      "No invented benchmarks, component data, source quotes, customer evidence or legal approval",
+      "No generic filler, banned promotional wording, formulaic binary contrast or fake-profound ending",
+      "Tables compare actual alternatives or calculation scenarios; questions are limited to three per fixture",
+      "Final paragraphs identify concrete review or evidence conditions"
+    ]
+  },
+  "independence": "No research reports, kit evaluation criteria, or other agents' test outputs were read. The explicitly requested no-ai-slop eval.md was read. No memory files were used."
+}

@@ -1,0 +1,54 @@
+topic: Product teardowns - verification of rule-forming claims (report 06, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/06-product-teardowns.md that could change a rule in a
+  method for taking one live app apart (onboarding, paywall, core loop, retention hooks, store listing, pricing).
+  A teardown shows what an app does. It does not show why it grew. Named-app figures are checked for who published
+  them and whether they are disclosed, estimated or self-reported. Teardowns of named apps are NOT stored as facts.
+freshness: "Sources current to 2026-12-11."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android), websites and web apps. Flutter out of scope."
+prior_work: >
+  Do not redo: research/ux-retention/results/ (RevenueCat 55.4% is day 0 of 3-day trials only, corrected; Duolingo
+  CURR +21% / DAU 4.5x is a former-CPO claim, many changes together; AI apps -36% M12 is monthly plans only) and
+  research/onboarding-paywalls/results/ (Apple 3.1.2, auto-renewal law). Cite them when relevant.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Named-app revenue and download figures
+    priority: 1
+    description: >
+      Cal AI (15M+ downloads, $30-50M revenue, ~$770K/month marketing, ~250 creators, MyFitnessPal acquisition),
+      Duolingo FY2025 revenue 1.038B and Q2 2026 DAU 58.7M, 15M users with 365+ day streaks, Lovable ($100M ARR in
+      8 months, $600M run rate, $13.3B valuation, 500K projects free weekend), Finch ($30M ARR estimate), Headway
+      (60M downloads, 165 funnels, 1,973 ads), Coconote ($6.7M ARR) and StudyFetch ($10M ARR). For each: who published
+      it, disclosed vs estimate vs self-reported, date.
+  - name: Paywall and onboarding test claims
+    priority: 1
+    description: >
+      Cal AI Superwall case study (123 tests, 424 variants, 46 triggers, revenue per download $1 to $4), Blinkist
+      trial timeline +23% trials and push opt-in 6% to 74%, Masterly +28% and +14%, Adapty 35-72% conversion and 300% ARPU,
+      opt-in default 42% to 82%, Cal AI 29-screen onboarding (ASOitis), Opal onboarding claims. Who ran the test, sample,
+      period, was it a controlled test.
+  - name: Market and subscription benchmark claims
+    priority: 1
+    description: >
+      RevenueCat 2026: hard paywall vs freemium (10.7% vs 2.1% download-to-paid, $3.09 vs $0.38 per install, 27% vs 28%
+      year-1 retention), top 25% growth 80%+, 7x subscription app launches and 69% revenue from pre-2020 apps, median
+      app revenue $627 to $492 and 57.7% never reach $1,000 (secondary), AI apps 41% higher revenue per payer. Check
+      the original report, sample, year, definitions.
+  - name: Frameworks and who they are credited to
+    priority: 1
+    description: >
+      Superhuman PMF engine (40% very disappointed, 22% to 58%) and Sean Ellis; Sequoia Arc archetypes and four
+      questions; Nielsen 10 heuristics and 0-4 severity scale; Kano model; JTBD four forces of progress; 100ms rule
+      credited to Paul Buchheit; Screenshot Test credited to Yuhki Yamashita; Single Decisive Reason; Built for Mars
+      audit counts. Is the attribution right, what does the original actually say.
+  - name: Redesign, store policy and failure case claims
+    priority: 1
+    description: >
+      Sonos 2024 app (20-30M cost, 8% revenue drop, CEO exit Jan 2025, ~500M market value), Snapchat 2018 (800K petition,
+      1.3B), Apple Guideline 4.3(b) retroactive removal June 2026, Guideline 3.1.2 June 2026 update, "Guideline 4.5.3"
+      Live Activity claim, Arc shutdown date and Inteldo feature DAU figures, MKBHD Panels (900K downloads, 95K spend),
+      Humane HP sale 116M, Jasper ARR, BeReal figures.

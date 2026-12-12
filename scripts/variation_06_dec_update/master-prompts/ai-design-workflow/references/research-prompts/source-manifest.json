@@ -1,0 +1,42 @@
+{
+  "copied_on": "2026-10-26",
+  "scope": "Six selected self-contained research prompts; original master library is unchanged",
+  "files": [
+    {
+      "file": "01_research_director.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/01_research_director.md",
+      "sha256": "743f8adcc4ca3dbfce51f8119034db4c61a408505a6858c043a5a1fb00967dee",
+      "derivation": "Unchanged copy"
+    },
+    {
+      "file": "02_exploratory_research.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/02_exploratory_research.md",
+      "sha256": "05ebd87a64271d7d751cf9c5edda76eac545d9109d789815deef49bdd3a99542",
+      "derivation": "Unchanged copy"
+    },
+    {
+      "file": "03_feature_and_market_analysis.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/03_feature_and_market_analysis.md",
+      "sha256": "383029f3c4863c83ed5d24f7bf44ad926692e11f89152b28059fd8f822565679",
+      "derivation": "Unchanged copy"
+    },
+    {
+      "file": "08_prototyping_and_experiments.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/08_prototyping_and_experiments.md",
+      "sha256": "a746a5e5bbc5cf3956f5d8274572f6f166dda2e92b6cc9a1afe17ad11a2deead",
+      "derivation": "Unchanged copy"
+    },
+    {
+      "file": "09_testing_and_validation.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/09_testing_and_validation.md",
+      "sha256": "5dd1a4042ccc9204d4804f76ab71e44dc6c8af4092e370a0dc1c9e837ac8de31",
+      "derivation": "Unchanged copy"
+    },
+    {
+      "file": "12_evidence_review_and_decision.md",
+      "original_workspace_locator": ".agents/master-prompts/research-development/12_evidence_review_and_decision.md",
+      "sha256": "a4f7f2f8ddd2ece87ac978b791e3cc823ffddbc18e06a2a6fa8d9924763be90e",
+      "derivation": "Unchanged copy"
+    }
+  ]
+}

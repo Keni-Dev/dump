@@ -1,0 +1,62 @@
+topic: Marketing video production skill - verification of rule-forming claims (report 12, Dec 2026)
+generated: "2026-12-11"
+purpose: >
+  Verify only the claims in research/gemini-reports-2026-12/12-marketing-video-production.md that would become a rule
+  in a `marketing-video` skill: pick a track, hit its exact specs, produce solo, export, pass store and platform rules,
+  run a pre-publish check. Story and script writing belongs to the separate app-story-scripts skill (report 11); this
+  skill reads its script file. Specs are only as good as their primary source and date.
+freshness: "Sources current to 2026-12-11. Every platform spec carries its source URL and a 'checked on' date."
+platforms: "iPhone apps (SwiftUI), React Native/Expo (iOS and Android), websites and web apps. A solo builder, no agency budget."
+prior_work: >
+  research/ui-visual-craft/ and master-prompts/ui-visual-craft/references/store-screenshots.md (store screenshot sizes,
+  checked 2026-12-07; do not redo screenshots). master-prompts/v2/06_appstore_assets.md has a preview-video section that
+  says 30 or 60 fps, resolution equal to screenshot size, and a Google promo video of 30 seconds: this run checks those
+  lines against Apple and Google.
+execution:
+  batch_size: 6
+  items_per_agent: 1
+  output_dir: ./results
+items:
+  - name: Apple App Preview specs and guideline wording
+    priority: 1
+    description: >
+      Lengths (15-30s), count (3), resolutions per device class (886x1920 and 1080x1920 claims, iPad, Mac, TV, Vision),
+      fps cap, codec/profile/level, bitrate, file size, audio (AAC 256k), poster frame default 5.0s, processing time,
+      what footage is allowed, Guideline 2.3.4 wording and 2.3.2/2.3.7/2.3.8/2.3.9/2.3.10 as quoted by the report.
+  - name: Google Play promo video and Play Shorts rules
+    priority: 1
+    description: >
+      Promo video: YouTube URL only, public/unlisted, ads off, age restriction; length. Play Shorts: existence, 9:16,
+      1080x1920 and 720x1280, 10-60s, 1 GB, ASCII filename, en-US requirement, flashing limit, insets 15/20/10 percent,
+      content rules (real UI, no AI, no watermarks, no #1 claims).
+  - name: Short-form platform specs, safe zones and loudness
+    priority: 1
+    description: >
+      TikTok, Instagram Reels, YouTube Shorts and Meta ad specs: aspect ratio, length limits, official safe zones
+      (TikTok 240/660/120/120 template, Meta 14%/35%/6% and 768 with disclaimer, YouTube Shorts 288/672/48/192),
+      the "universal safe box" 120-888 x 288-1248, 62% covered claim. Loudness: -14 LUFS, -1 to -1.5 dBTP, LRA, YouTube
+      normalisation, "TikTok/Instagram publish no number", -8 dB SFX, WCAG 20 dB speech claim, music bed levels.
+  - name: FFmpeg and Remotion commands, tool licences and tool facts
+    priority: 1
+    description: >
+      Each flag in the report's Remotion render commands (--crf, --x264-preset, --pixel-format, --image-format,
+      --audio-codec, --audio-bitrate, --fps, --width, --height, prores flags, "bt709 default in v5", crf excludes
+      video-bitrate, crf forces software encoding) and each FFmpeg command (scale/pad/fps, -profile:v high -level 4.0,
+      -b:v/-maxrate, anullsrc, loudnorm, ebur128=peak=true, -movflags +faststart). Remotion licence terms for a solo
+      builder or small company. Remocn plugin and its install commands and ban-list. Playwright recordVideo and
+      page.screencast. Screen Studio macOS requirement, price and licence. Jitter, Rive.
+  - name: Generated-content labels, C2PA and music licensing
+    priority: 1
+    description: >
+      TikTok AI-generated content label and C2PA (1.3 billion videos, Jan 2025), exempt workflow AI; Meta Dec 2 2026
+      reach penalty announcement; YouTube altered or synthetic content disclosure and the voice-clone exemption; TikTok
+      Commercial Music Library for business accounts; CapCut commercial sounds scope; Epidemic Sound and Artlist plan
+      terms and prices (Creator, Pro, Business; paid ads excluded; recut-after-cancel); Apple/Google music rights lines.
+  - name: Datasets, benchmarks, store conversion and named teardowns
+    priority: 1
+    description: >
+      viral.app study (399,000 posts, 44 followers median, 20-39 posts per month sweet spot, 60-post survival 37%,
+      payouts); Blossom study (8.44x, 22-63 percent drop); Viibeo 54 Shorts 1.9s; hook-rate benchmarks (Billo, DataAlly,
+      Biddyco, Benly); Spark Ads figures; Adapty/AppTweak store CVR numbers and preview lift claims; Apple Product Page
+      Optimization page and the Simply Piano example; claim that previews can lower conversion; Linear, Raycast, Arc,
+      Vercel teardown claim; Remocn 8-scene template and DrillUp 12s plan existence.

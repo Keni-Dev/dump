@@ -1,0 +1,219 @@
+{
+  "item_name": "Natural Taglish",
+  "question_and_scope": "Which Tagalog–English choices make a short spoken draft plausible for a specified listener, and which choices need Kenny’s own evidence? Here, switching means moving between Tagalog and English within or across utterances. An established loan is a word already integrated into local usage. A mixed verb can contain a Tagalog affix and an English stem. The first test is a platform-neutral passage with a real communication task and an identified bilingual listener. Findings primarily concern Metro Manila samples or named genres. Philippine multilingualism and regional styles extend beyond this scope.",
+  "evidence_findings": [
+    {
+      "claim_id": "TAG-C1",
+      "source_ids": ["TAG-S1", "TAG-S4"],
+      "evidence_class": "Author synthesis with examples, plus primary observational media analysis",
+      "claim": "Switches can keep an expression concise, qualify a statement, emphasize a point, make a joke, or signal a change in relationship or tone. Which language carries that function depends on the utterance and interaction.",
+      "context_or_method": "Bautista’s examples include terms of address and a teacher changing the tone of a class. Clemente coded excerpts from three edited TV stories, comprising 17 identified speakers, and selected marked switches for qualitative interpretation.",
+      "limit": "An analyst’s reading of a switch is not a direct report of intent. English as objective and Tagalog as personal was one interpretation in some examples. Several different jobs for English occur within the same TV corpus, and this is not a language-to-emotion rule."
+    },
+    {
+      "claim_id": "TAG-C2",
+      "source_ids": ["TAG-S2", "TAG-S3"],
+      "evidence_class": "Primary corpus description and primary interview-based descriptive thesis",
+      "claim": "Taglish can switch at clauses, inside phrases, around a single word, and within a word. In the Makati interviews the author describes English content words inside Tagalog frames, Tagalog enclitics inside some English utterances, and several patterns for combining a Tagalog affix or reduplication with an English verb stem.",
+      "context_or_method": "CEnTaCS documents clausal, lexical, and morphemic contact phenomena in Metro Manila story retellings. Lesada used both prompted story retellings and open-ended interview questions and analyzed mixed phrases and verbs in Chapters 3 and 4.",
+      "limit": "Neither is a random sample of everyday conversations. The same origin language does not make an integrated loan equivalent to a live switch. Shared forms can be hard to classify. The studies do not license arbitrary affixes, universal switch points, or a single sentence frame for every speaker."
+    },
+    {
+      "claim_id": "TAG-C3",
+      "source_ids": ["TAG-S1", "TAG-S3", "TAG-S5", "TAG-S6"],
+      "evidence_class": "Reference grammar and primary usage observations",
+      "claim": "Small words can change how a line lands and what it implies. Respect marking, scope limitation, contrast, realization, and uncertainty are different jobs. Some particles attach at predictable points relative to surrounding material, and combinations have ordering preferences. Position and intonation can help distinguish a conversational placeholder from a request for confirmation.",
+      "context_or_method": "Schachter and Otanes describe Tagalog enclitic uses and placement in §§6.2–6.6. Bautista and Lesada provide mixed-language examples. Nagaya describes several distinct uses of one Tagalog question word in about six hours of transcribed conversation.",
+      "limit": "The reference grammar is about Tagalog and has stated exceptions. It supplies context for checking mixed constructions, not a complete placement rule for Taglish. A response marker found in dialogue may feel unmotivated in a solo spoken passage."
+    },
+    {
+      "claim_id": "TAG-C4",
+      "source_ids": ["TAG-S2", "TAG-S3", "TAG-S4", "TAG-S7", "TAG-S8"],
+      "evidence_class": "Inference across different collection methods",
+      "claim": "A distribution measured in one source is a description of that source. Written posts, fictional lines, elicited stories, research interviews, and edited interviews answer different questions about speech.",
+      "context_or_method": "TweetTaglish searched six deliberately chosen terms under two language labels before preprocessing posts. Masagnay chose already-switched emotional lines from five films. CEnTaCS gives speakers a narrative task. Lesada’s interviewer used Taglish. Clemente examined portions of edited television stories.",
+      "limit": "These samples are not directly comparable for measuring a general target percentage of either language. TweetTaglish cannot supply timing or pronunciation. The film selection does not estimate switch frequency across movies or daily speech."
+    },
+    {
+      "claim_id": "TAG-C5",
+      "source_ids": ["TAG-S9"],
+      "evidence_class": "Primary generation evaluation, with a design inference",
+      "claim": "A sentence can contain recognizably mixed material and still be awkward. Keep a distinct judgment for plausible bilingual usage and one for personal likeness.",
+      "context_or_method": "Yong and colleagues rated generated sentences for mixing and naturalness separately. Their native annotators distinguished usage that they could imagine another person saying from usage they could imagine saying themselves. An English–Tagalog example in Appendix F shows a mismatch in possessive phrasing at the switch.",
+      "limit": "This was a 2023 evaluation of specific models on sentence-level tasks, with two English–Tagalog annotators. It is evidence that the checks can differ, not a present-day model ranking or a measurement of Kenny’s voice."
+    }
+  ],
+  "sources": [
+    {
+      "id": "TAG-S1",
+      "title": "Tagalog-English Code Switching as a Mode of Discourse",
+      "url": "https://files.eric.ed.gov/fulltext/EJ720543.pdf",
+      "author_or_institution": "Maria Lourdes S. Bautista, Asia Pacific Education Review",
+      "year": 2004,
+      "inspected_location": "Printed pp. 228–231, including functions, examples, and references",
+      "limit": "Historical synthesis drawing partly on earlier data. The 1979 radio-drama analysis was read in the author’s later summary only."
+    },
+    {
+      "id": "TAG-S2",
+      "title": "The Corpus of English–Tagalog Code-switching: an integrative corpus of linguistic contact effects",
+      "url": "https://biblio.ugent.be/publication/01M2Q84HJNZEB0D6FGJN876JCH",
+      "author_or_institution": "Aaron Santa Maria and Renata Enghels, Ghent University and Scientific Data",
+      "year": 2026,
+      "inspected_location": "Authors’ abstract and publication record, corroborated by the UGent research data record",
+      "limit": "The publisher article, repository PDF download, and OSF project did not open in the research browser. The report uses abstract-supported details only. No raw recordings were inspected."
+    },
+    {
+      "id": "TAG-S3",
+      "title": "Taglish in Metro Manila: An Analysis of Tagalog-English Code-Switching",
+      "url": "https://deepblue.lib.umich.edu/bitstream/handle/2027.42/139623/jlesada.pdf",
+      "author_or_institution": "Joseph D. Lesada, University of Michigan",
+      "year": 2017,
+      "inspected_location": "§3.1 interview methods and observer effect, §§3.2.1 and 3.2.3 particle and lexical insertions, §§3.2.5–3.2.7 mixed constructions, and Appendix E",
+      "limit": "Undergraduate thesis based on 2016 interviews with selected bilingual professionals in Makati. The interviewer encouraged mixing and acknowledges possible speech accommodation."
+    },
+    {
+      "id": "TAG-S4",
+      "title": "The Conversational Functions and Effects of Tagalog-English Code-Switching on Filipino Television",
+      "url": "https://usurj.journals.usask.ca/article/download/763/469/4947",
+      "author_or_institution": "Abigail Clemente, University of Saskatchewan Undergraduate Research Journal",
+      "year": 2025,
+      "inspected_location": "Methodology, results, and examples 16–25 in the objectivization and personalization discussion",
+      "limit": "Small, edited, three-story television sample. Results about inferred roles of switches are descriptive and genre-specific. Short unmarked switches were largely excluded from qualitative interpretation."
+    },
+    {
+      "id": "TAG-S5",
+      "title": "Tagalog Reference Grammar",
+      "url": "https://zorc.net/RDZorc/TAGALOG/Schachter-Otanes_1972_Tagalog%20Reference%20Grammar.pdf",
+      "author_or_institution": "Paul Schachter and Fe T. Otanes, University of California Press",
+      "year": 1972,
+      "inspected_location": "Chapter 6, §§6.2–6.6 on enclitic particles",
+      "limit": "Descriptive grammar of Tagalog. Its categories do not specify all contemporary mixed-language usage."
+    },
+    {
+      "id": "TAG-S6",
+      "title": "Beyond questions: Non-interrogative uses of ano ‘what’ in Tagalog",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378216622000078",
+      "author_or_institution": "Naonori Nagaya, Journal of Pragmatics",
+      "year": 2022,
+      "inspected_location": "Publisher abstract, public introductory excerpts, and conclusion excerpt",
+      "limit": "Empirical observations about one word in Tagalog interaction. Does not give a prescription for all particles or evaluate scripts."
+    },
+    {
+      "id": "TAG-S7",
+      "title": "TweetTaglish: A Dataset for Investigating Tagalog-English Code-Switching",
+      "url": "https://aclanthology.org/2022.lrec-1.225/",
+      "author_or_institution": "Megan Herrera, Ankit Aich, and Natalie Parde, LREC",
+      "year": 2022,
+      "inspected_location": "Linked paper, §§3.1–3.2 and dataset analysis, printed pp. 2092–2094",
+      "limit": "Keyword-targeted written posts with punctuation and other signals removed during preprocessing. The search also admitted some other languages through shared strings."
+    },
+    {
+      "id": "TAG-S8",
+      "title": "Code-switching in hugot lines in Philippine movies",
+      "url": "https://ajels.ust.edu.ph/wp-content/uploads/2022/07/3-Code-switching-in-hugot-lines-in-Philippine-movies.pdf",
+      "author_or_institution": "John Mark Aspa Masagnay, Asian Journal of English Language Studies",
+      "year": 2020,
+      "inspected_location": "§§2.1–2.3, §3.3, and conclusion",
+      "limit": "A selected sample of forty code-switched lines from five films, as specified in the original Methods. Fictional speech designed for an emotional genre."
+    },
+    {
+      "id": "TAG-S9",
+      "title": "Prompting Multilingual Large Language Models to Generate Code-Mixed Texts: The Case of South East Asian Languages",
+      "url": "https://aclanthology.org/2023.calcs-1.5/",
+      "author_or_institution": "Zheng-Xin Yong and colleagues, CALCS workshop",
+      "year": 2023,
+      "inspected_location": "Linked paper, Naturalness rubric on p. 46, Fig. 6, Appendix F Table 4, and Appendix G Table 3",
+      "limit": "Older systems, prompted text on limited topics, and only two annotators for English–Tagalog. Their self-fit judgment is not speaker-specific validation of this skill."
+    }
+  ],
+  "search_log": {
+    "date": "2026-11-07",
+    "service": "Web search and direct page or PDF inspection",
+    "scope": "Foundational and current sources with Tagalog–English primary evidence, plus a descriptive Tagalog grammar and a conversational study for pragmatic details.",
+    "query_examples": [
+      "Tagalog English code switching Bautista 1999 functions discourse Taglish 2004 article examples particles na naman Lorente",
+      "CEnTaCS Santa Maria Enghels 2026 code-switching corpus Tagalog English morphological lexical mixing Scientific Data methodology",
+      "Tagalog English code switching Taglish discourse particles interaction lang naman kasi nga na spoken primary research",
+      "Tagalog English code switching hybrid verbs English stems Tagalog morphology spontaneous media corpus English Tagalog intra-word Santa Maria Enghels",
+      "Yong prompting multilingual Tagalog code mixing naturalness would say hear bilingual 2023 paper",
+      "TweetTaglish dataset paper Tagalog English code switching switch point preference written corpus",
+      "Tagalog English Code switching spoken Quezon city speech conversations Filipino scripted radio interview spontaneous Lesada 2017 Taglish thesis",
+      "Tagalog particles po naman nga lang pala pragmatics Tagalog grammar Schachter Otanes particle natural conversation",
+      "Tagalog naman nga particle discourse function independent study Lorente na naman second position clitic Nagaya",
+      "Masagnay 2020 taglish code switching hugot lines Philippine movies primary paper",
+      "The Conversational Functions and Effects Tagalog English Code Switching USURJ Filip television pdf"
+    ],
+    "access_and_selection": "Followed journal and repository links to original texts and checked methods and examples where available. The university repository supplied the CEnTaCS abstract when Nature and the downloadable PDF were inaccessible. The journal’s live PDF replaced the retired Clemente landing page. The no-abstract ScienceDirect path exposed Nagaya’s public passages after the alternate URL was blocked. Excluded forum anecdotes, generated language instruction, and sources about other bilingual combinations from the claim base."
+  },
+  "applicability_and_gaps": [
+    "Directly applicable checks include whether a mixed clause preserves its meaning and grammatical relations, whether a technical term is familiar to this listener, and whether a particle has an identifiable purpose and natural placement.",
+    "Use genuine speech to inform conversational rhythm and an approved performance sample to inform script fit. Treat media dialogue as evidence of what particular writers and speakers put on air. Do not transfer how often characters make emotional switches into a plain explanation.",
+    "[uncertain] No direct evidence establishes the best switch density, language choice by topic, treatment of respectful forms, or preferred register for Kenny’s intended listeners. The first test should make these variables observable without defining him from a city, age, social group, or profession.",
+    "[uncertain] The CEnTaCS abstract supports the recording method and annotation scope. Its full methods and data were inaccessible, so this report makes no numerical claim about that corpus."
+  ],
+  "skill_rules": [
+    {
+      "rule": "Draft in thought groups around what the listener needs to understand or feel. Keep the most familiar label, expression, or clause for that listener. A stretch in one language is fine.",
+      "reason": "Switches may mark a new job or occur within an existing job for ease, precision, or rhythm. An even mix is unnecessary and would encourage avoidable edits.",
+      "exception": "If Kenny asks for an intentionally Tagalog-forward or English-forward version, honor that direction while keeping whole constructions and preserving meaning. Treat it as a preference for this script, not a statistical profile."
+    },
+    {
+      "rule": "When a switch sounds translated, keep the smaller whole phrase or rebuild the clause from its intended meaning. Recheck possession, pronouns and who did what, and verb aspect after the change.",
+      "reason": "Within-clause switching can work, but isolated substitutions can leave two incompatible constructions inside one phrase.",
+      "exception": "Preserve an established and user-approved mixed construction where a listener understands it. Use a whole clause when an unfamiliar hybrid verb is hard to say or interpret."
+    },
+    {
+      "rule": "Use particles for a specific conversational job and check their position by reading the whole line. A word limiting the scope, signaling respect, or expressing uncertainty can change the meaning and relationship.",
+      "reason": "Particles carry grammatical and social information. A familiar-looking marker can still be misplaced or change the intended stance.",
+      "exception": "Do not delete a particle that carries meaning just to make text tidier. Rewrite the whole expression if placement is uncertain."
+    },
+    {
+      "rule": "Use one short contextual explanation when an unfamiliar term matters to comprehension. Keep a quote, a deliberate clarification, or a recurring joke only when it has a job in the script.",
+      "reason": "Reiteration is an attested use, and mechanical back-translation can bury the point. A listener’s comprehension outranks a cosmetic mix."
+    },
+    {
+      "rule": "Separate speaker evidence from linguistic examples. Keep uncalibrated drafting light on signature phrases, demographic cues, and relationship-specific honorifics.",
+      "reason": "A documented construction can be plausible and still unsuitable for the person speaking it."
+    }
+  ],
+  "failure_modes": [
+    {
+      "symptom": "Every sentence or clause follows the same pattern of alternating languages.",
+      "likely_cause": "A target ratio or rigid switch-at-boundary instruction.",
+      "smallest_fix": "Let each thought keep its most natural frame. Rework only the switches that interrupt meaning, rhythm, or the listener’s recognition of a term."
+    },
+    {
+      "symptom": "A fluent-seeming mixed line changes whether an action happened, who did it, or who is included.",
+      "likely_cause": "The draft substituted a verb form or pronoun without rechecking the underlying fact.",
+      "smallest_fix": "Compare the line to the source fact in plain English, then restore the intended aspect, agency, or audience reference in the spoken version."
+    },
+    {
+      "symptom": "Repeated particles, honorifics, slang, or scripted hesitation manufacture a voice.",
+      "likely_cause": "Visible markers of bilingual talk were mistaken for the speaker’s personality.",
+      "smallest_fix": "Keep markers justified by meaning or user evidence. Use a short pause or recast the line if a false conversational turn was added."
+    },
+    {
+      "symptom": "Every English phrase is restated in Tagalog, or every emotional beat automatically switches to Tagalog.",
+      "likely_cause": "A contextual use from a narrow sample was turned into a universal instruction.",
+      "smallest_fix": "Use one clear expression unless the listener needs a clarification or the speaker chose a purposeful repeat."
+    }
+  ],
+  "personalization_boundary": {
+    "general": "The cited evidence supports plausible language choices and diagnostic checks. It describes neither Kenny’s language mix nor his taste.",
+    "user_stated": "Kenny wants natural Taglish with his personality and a format-neutral first test.",
+    "observed": "This request provides written instructions about the goal and test format. It supplies no approved oral reference.",
+    "open": "[uncertain] Pronunciation, cadence, switch habits, particles, slang, humor, relationship with listeners, and individual preferences are unknown. Record evidence by sample and situation after Kenny supplies it. Preserve personal facts and opinions only when supplied or confirmed.",
+    "fallback": "Use a plain, deliverable bilingual draft labeled uncalibrated. Keep choices reversible and give Kenny a specific line to correct."
+  },
+  "validation_checks": {
+    "executed": "Source inspection and structured report coverage only. No script was read or rated by Kenny or a listener.",
+    "proposed": [
+      "Start from the same short, factual brief for both variants. Use the same listener, content, length target, and delivery conditions. Compare the generic bilingual version with a personalized version once approved examples exist.",
+      "Ask a target listener to hear one read-through and restate the key point and any stated action. Mark the exact line where clarity or a technical label failed.",
+      "Ask a bilingual listener to flag implausible switch points or particle use for this relationship and register. Have Kenny separately flag the exact lines he would say differently and give his version aloud.",
+      "Keep a readback of what changed in agency, aspect, certainty, dates, and first-person claims. A language edit fails if it changes a protected fact.",
+      "Reserve a different topic or example for review. A copied catchphrase or the same topic vocabulary does not demonstrate transferable voice fit. A clear draft in another speaker’s voice remains a general-language success and a personalization miss."
+    ]
+  },
+  "uncertain": ["applicability_and_gaps", "personalization_boundary"]
+}

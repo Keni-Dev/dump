@@ -1,0 +1,39 @@
+# Optional project record. Copy into your project's folder; fill only useful fields.
+# null and [] mean not recorded, not zero or approved.
+schema_version: "1.0"
+project:
+  id: null
+  title: null
+  domain: null
+  decision_question: null
+  intended_use: null
+  decision_owner: null
+  deadline: null
+  research_modes: []
+  claim_types: []
+  scope: null
+  exclusions: []
+  resources_and_constraints: []
+  authorized_actions: []
+  actions_requiring_a_decision: []
+inputs: []
+# Input record: id, path_or_url, version_or_date, inspected, provenance, limitations.
+questions: []
+assumptions: []
+competing_explanations: []
+selected_modules: []
+measurements: []
+# Measurement: construct_or_quantity, definition, unit_or_denominator, collection,
+# population_or_environment, uncertainty, quality_checks.
+review_criteria: []
+artifacts: []
+# Artifact: id, path, version, purpose, status, evidence_scope, owner, depends_on.
+decisions: []
+# Decision: id, question, options, recommendation, human_choice, owner, date,
+# evidence_ids, rationale, uncertainty, reopen_when.
+next_action:
+  action: null
+  owner: null
+  dependencies: []
+  authorization: null
+last_updated: null

@@ -1,0 +1,12 @@
+topic: Decisions in a portable business idea validation skill
+items:
+  - name: Discovery and decisions
+    description: What can interviews, observed work, commitments and purchases establish?
+  - name: Cost and permissions
+    description: How should a founder compare delivery routes and check provider and model terms?
+  - name: Property video
+    description: Which fidelity and disclosure checks depend on the buyer, output and destination?
+execution:
+  batch_size: 3
+  items_per_agent: 1
+  output_dir: ./results

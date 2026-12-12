@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research and Development"
+  short_description: "Choose methods and produce traceable R&D decisions"
+  default_prompt: "Use $research-development to frame this R&D question, choose a proportionate method, and produce evidence I can review."

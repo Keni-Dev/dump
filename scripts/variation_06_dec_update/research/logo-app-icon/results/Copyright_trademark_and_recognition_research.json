@@ -1,0 +1,575 @@
+{
+  "item_name": "Copyright trademark and recognition research - checked 2026-12-08",
+  "claims_checked": [
+    {
+      "claim_id": "C01",
+      "report_claim": "USCO Part 2 (Jan 29, 2025): prompting alone is not sufficient human authorship, regardless of prompt length or iteration count.",
+      "verdict": "corrected",
+      "corrected_statement": "Release date and core point verified. USCO: 'prompts alone do not provide sufficient human control' to make users authors, and 'Repeatedly revising prompts does not change this analysis.' But the Office ties this to 'current generally available technology' and says prompts alone 'at this stage are unlikely' to suffice, so it is a present-day position the Office says it will keep monitoring, not a permanent rule. The report's word 'regardless' drops that qualifier.",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "US law only. A Copyright Office report is the Office's own analysis; courts can decide differently. This is not legal advice."
+    },
+    {
+      "claim_id": "C02",
+      "report_claim": "Purely AI-generated logos cannot be registered for US copyright; protection only for perceptible human expression or substantive human modification/selection/arrangement.",
+      "verdict": "verified",
+      "corrected_statement": "USCO conclusion: human authors are protected for their works 'perceptible in AI-generated outputs', plus creative selection, coordination or arrangement, or creative modifications of outputs. Protection covers the human contribution, not the AI-generated material alone. 'Manually reconstructing Bezier paths' is the report's own example, not USCO wording. Whether a given edit is enough is decided case by case.",
+      "source_ids": [
+        "S01"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "US only. The Office also says selecting or arranging only two or three elements is not generally enough. Simple logos may separately fail the originality threshold. Not checked here."
+    },
+    {
+      "claim_id": "C03",
+      "report_claim": "Registering AI-assisted works: the report does not mention a disclosure duty.",
+      "verdict": "corrected",
+      "corrected_statement": "Missing from the report: USCO's 2023 AI Registration Guidance (88 Fed. Reg. 16190, March 16, 2023), as restated in Part 2, says that if a work contains more than a de minimis amount of AI-generated material, the applicant 'should disclose that information' and briefly describe the human contribution. The skill should tell users to disclose AI-generated parts when registering.",
+      "source_ids": [
+        "S01",
+        "S02"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Applies to US Copyright Office registration only. I did not read the Federal Register text itself; this comes from Part 2's summary of it."
+    },
+    {
+      "claim_id": "C04",
+      "report_claim": "Jurisdictions outside the US (not addressed by the report).",
+      "verdict": "uncertain",
+      "corrected_statement": "Per USCO Part 2's survey (a secondary description, not checked against the original laws): UK CDPA 1988 s9(3) protects computer-generated works with no human author and names as author the person who made the 'arrangements necessary'. Most EU member states said in a 2024 Council questionnaire that AI output is protectable only if human input was significant. A Beijing Internet Court decision (2023, not precedential) protected an image made with Stable Diffusion. US rules therefore must not be stated as universal.",
+      "source_ids": [
+        "S01"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "I did not open legislation.gov.uk, the EU Council document or the current UK consultation outcome. UK law may have changed after the 2024-25 consultation. Not checked."
+    },
+    {
+      "claim_id": "C05",
+      "report_claim": "USPTO Trademark Search: sign into a free USPTO.gov account and use a camera-icon image upload.",
+      "verdict": "verified",
+      "corrected_statement": "USPTO announced a BETA image search on April 2, 2026: log in to a USPTO.gov account, then upload an image. The camera-icon location comes only from a law-firm summary (Akerman, May 1, 2026). USPTO's design-search-codes page (updated Feb 25, 2026, before the beta) still says the system 'doesn't allow reverse image searching', so official pages contradict each other.",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Beta feature. USPTO has not published its matching method or limits. I did not test the live tool. Whether the account is free was not stated on the page I read (USPTO.gov accounts are generally free; not confirmed here)."
+    },
+    {
+      "claim_id": "C06",
+      "report_claim": "USPTO design search codes are 6 digits (category.division.section); Category 26 = geometric figures; Category 27 = letters forming figurative elements; truncation with $.",
+      "verdict": "corrected",
+      "corrected_statement": "The six-digit category/division/section structure is verified on the USPTO page. Category 26 is 'Geometric figures and solids'. Category 27 is 'Forms of writing' (letters and numerals, including designs arranged to form letters, e.g. 27.03.01). Shapes that only carry the mark are coded in Category 26. The '$ truncation' syntax was not confirmed on an official page.",
+      "source_ids": [
+        "S04",
+        "S06"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "The category names come from archived USPTO manual pages and a search summary. I could not render the live tmdesigncodes.uspto.gov page. A third-party claim of a new Category 30 (Feb 2026) is not verified."
+    },
+    {
+      "claim_id": "C07",
+      "report_claim": "EUIPO eSearch plus has image upload search.",
+      "verdict": "verified",
+      "corrected_statement": "The EUIPO eSearch plus FAQ (seen via search snippets) says one image per trade mark search (up to seven for designs), in JPG/PNG/GIF/TIFF. It compares colour, shape and texture, suggests Vienna codes, and recommends plain backgrounds.",
+      "source_ids": [
+        "S07"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "The FAQ page returned 403 to direct fetch. Details come from search-result snippets of the official page."
+    },
+    {
+      "claim_id": "C08",
+      "report_claim": "Upload limits '>100x100 px, <=2 MB'.",
+      "verdict": "uncertain",
+      "corrected_statement": "These limits are attributed to TMview (not USPTO, EUIPO eSearch plus or WIPO) by a third-party blog (Intepat). I did not reach any official EUIPO/TMview help page stating them. The report applies them to all tools, which is not supported.",
+      "source_ids": [
+        "S08"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "The TMview help page could not be fetched (connection reset). Treat these as unconfirmed limits that apply to TMview only."
+    },
+    {
+      "claim_id": "C09",
+      "report_claim": "TMview disallows first-level Vienna searches; requires 2nd/3rd-level code paired with a Nice class.",
+      "verdict": "corrected",
+      "corrected_statement": "Secondary source only (Intepat): first-level-only codes (e.g. 01.) are not allowed. Second-level (01.03) and full codes (01.03.01) are allowed. A Vienna code must be combined with at least one other criterion, for example office/territory. A Nice class specifically is not required. Not confirmed on an official TMview page.",
+      "source_ids": [
+        "S08"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Not confirmed against official TMview help."
+    },
+    {
+      "claim_id": "C10",
+      "report_claim": "Vienna Classification 10th edition effective January 1, 2026.",
+      "verdict": "verified",
+      "corrected_statement": "The WIPO Vienna Classification page lists the 10th edition with 'entry into force on 1 January 2026'. An advance publication came out June 10, 2025.",
+      "source_ids": [
+        "S09"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "None."
+    },
+    {
+      "claim_id": "C11",
+      "report_claim": "WIPO Global Brand Database image search with Shape, Concept, Color, Composite strategies.",
+      "verdict": "verified",
+      "corrected_statement": "WIPO webinar slides and help material describe four image strategies: Concept (AI-based conceptual similarity), Shape (line distribution, ignores colour), Color, and Composite (colour plus lines). WIPO suggests Vienna/Nice/owner filters. GBD coverage is not a complete worldwide register.",
+      "source_ids": [
+        "S10"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "The GBD user guide PDF is behind a CAPTCHA, which I did not attempt to bypass. Details come from WIPO slide decks via search summaries."
+    },
+    {
+      "claim_id": "C12",
+      "report_claim": "EUIPO H1 2026: record 104,263 EU trade mark applications, +8.4% YoY.",
+      "verdict": "verified",
+      "corrected_statement": "EUIPO news (July 7, 2026), 'EU trade marks push IP filings to a record high in the first half of 2026': 104,263 EUTM applications in Jan-Jun 2026, +8.4%, above the 2021 record. EUTM and design applications together were 166,214 (+4.7%). The report cited an 'IP resource summary' instead of the EUIPO release.",
+      "source_ids": [
+        "S11"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "I read the release through official search snippets, not a full page render. Filing volume does not by itself show a higher conflict risk for any one logo."
+    },
+    {
+      "claim_id": "C13",
+      "report_claim": "Automated visual search is a preliminary screen, not a substitute for formal clearance.",
+      "verdict": "verified",
+      "corrected_statement": "USPTO 'Federal trademark searching': even with no conflicting marks, 'there's no guarantee it will be registered'. A comprehensive clearance search involves many sources, and USPTO suggests a private trademark attorney for expert help. USPTO says it cannot tell you how to search your particular mark. A law-firm note calls the image beta a supplement, not a substitute.",
+      "source_ids": [
+        "S12",
+        "S05"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "I found no equivalent EUIPO wording (the EUIPO FAQ was blocked). Not legal advice."
+    },
+    {
+      "claim_id": "C14",
+      "report_claim": "Henderson & Cote 1998, J. Marketing: 195 logos, 13 dimensions; high-recognition = very natural, very harmonious, moderately elaborate; high-image = moderately elaborate and natural; low-investment = less natural, very harmonious, false recognition plus positive affect.",
+      "verdict": "verified",
+      "corrected_statement": "Henderson, P.W. & Cote, J.A. (1998) 'Guidelines for Selecting or Modifying Logos', Journal of Marketing 62(2):14-30, DOI 10.1177/002224299806200202. The abstract reports 195 logos rated on 13 design characteristics, giving three dimensions (elaborateness, naturalness, harmony), with the profiles as the report states. The report's further inference about 'hyper-symmetric AI shapes vanishing in memory' is NOT in the paper.",
+      "source_ids": [
+        "S13"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Checked the abstract via secondary indexes; full text not opened. US respondents, ratings of logo stimuli in a lab-style setting, 1990s print logos. No app-icon or home-screen outcome."
+    },
+    {
+      "claim_id": "C15",
+      "report_claim": "van der Lans et al. 2009 Marketing Science replicated the three-factor structure across 10 countries.",
+      "verdict": "corrected",
+      "corrected_statement": "van der Lans, Cote, Cole, Leong, Smidts, Henderson et al. (2009) 'Cross-National Logo Evaluation Analysis: An Individual-Level Approach', Marketing Science 28(5):968-985, DOI 10.1287/mksc.1080.0462. Data came from 10 countries. The design dimensions (elaborateness, naturalness, harmony) looked stable across countries, but RESPONSES differed across three clusters (West, Asia, Russia). The study does not show one profile working the same everywhere.",
+      "source_ids": [
+        "S14"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Survey ratings of logos. No app-icon outcome."
+    },
+    {
+      "claim_id": "C16",
+      "report_claim": "Luffarelli, Mukesh & Mahmood (JMR, July 2019): descriptive logos raise fluency (beta 0.78) and authenticity (beta 0.79); 597 real logos; strongest for unfamiliar brands.",
+      "verdict": "corrected",
+      "corrected_statement": "Citation: Journal of Marketing Research 56(5):862-878 (issue 5, 2019; the 'July' date was not confirmed), DOI 10.1177/0022243719845000. Six studies: descriptive logos improve brand evaluations, purchase intent and brand performance through ease of processing, which raises perceived authenticity. The effect weakens for familiar brands and REVERSES for product categories with negative associations; the report omits this. The 597 figure is an analysis of 597 brands' logos suggesting marketers underuse descriptiveness; it is not a controlled test. The beta values 0.78 and 0.79 could not be confirmed from accessible text.",
+      "source_ids": [
+        "S15"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Full text paywalled/restricted. Mostly lab and online studies. No app-icon outcome. Do not quote the betas."
+    },
+    {
+      "claim_id": "C17",
+      "report_claim": "Luffarelli et al. (JMR, Feb 2019): symmetrical logos generally better, except brands with an 'exciting' personality where asymmetry wins.",
+      "verdict": "corrected",
+      "corrected_statement": "Real paper: Luffarelli, J., Stamatogiannakis, A. & Yang, H. (2019) 'The Visual Asymmetry Effect: An Interplay of Logo Design and Brand Personality on Brand Equity', Journal of Marketing Research 56(1), February 2019, DOI 10.1177/0022243718820548. Finding: asymmetrical logos are more arousing and raise perceived excitement. This benefits brands with an exciting personality (evaluations and market valuations). The interplay occurs only for excitement plus asymmetry. The report's claim that 'symmetrical logos generally achieve higher evaluations' was not confirmed from the abstract. The report cited an IE University article, not the journal.",
+      "source_ids": [
+        "S16"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Abstract-level check only. A 2026 arXiv study of AI 'synthetic consumers' did not reproduce the asymmetry-excitement link; that is not a human replication. No app-icon outcome."
+    },
+    {
+      "claim_id": "C18",
+      "report_claim": "Janiszewski & Meyvis 2001 JCR: complexity interacts with repeated exposure via processing fluency.",
+      "verdict": "verified",
+      "corrected_statement": "Janiszewski, C. & Meyvis, T. (2001) 'Effects of Brand Logo Complexity, Repetition, and Spacing on Processing Fluency and Judgment', Journal of Consumer Research 28(1):18-32, DOI 10.1086/321945. Stimulus characteristics and presentation factors interact with repetition to determine fluency (4 studies). The report's simplified version ('simple marks fluent immediately, complex catch up') goes beyond the abstract. A later paper notes fluency mediation was not directly tested. The report's link (scnchub) is not the publisher.",
+      "source_ids": [
+        "S17"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Lab studies with novel logo stimuli. No app-icon outcome."
+    },
+    {
+      "claim_id": "C19",
+      "report_claim": "Jiang et al. 2016: circular vs angular logo shape alters attribute inferences.",
+      "verdict": "corrected",
+      "corrected_statement": "Jiang, Y., Gorn, G.J., Galli, M. & Chattopadhyay, A. (2016) 'Does Your Company Have the Right Logo? How and Why Circular- and Angular-Logo Shapes Influence Brand Attribute Judgments', Journal of CONSUMER Research 42(5):709-726, DOI 10.1093/jcr/ucv049. It is not in J. Marketing Research. Circular shapes cue softness (e.g. comfort) and angular shapes cue hardness (e.g. durability), via mental imagery. The effects disappear when imagery is blocked or the headline conflicts with the shape.",
+      "source_ids": [
+        "S18"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Lab experiments, often with student samples and fictitious brands/ads. No app-icon outcome."
+    },
+    {
+      "claim_id": "C20",
+      "report_claim": "Flarup five pillars: Scalability, Recognizability, Consistency, Uniqueness, Don't Use Words; subtraction drill; literal vs abstract recognizability.",
+      "verdict": "corrected",
+      "corrected_statement": "Smashing Magazine, Michael Flarup, Jan 17, 2017, lists exactly these five aspects. Subtraction advice is verified: 'removing details from your icon until the concept starts to deteriorate'. The 'upfront literal vs abstract recognizability' distinction is NOT in the Smashing article; it may be in The iOS App Icon Book, which was not checked.",
+      "source_ids": [
+        "S19"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Practitioner guidance, not empirical evidence."
+    },
+    {
+      "claim_id": "C21",
+      "report_claim": "Icon redesign gives an average +18% conversion lift (Webtonic 2026 synthesis of AppTweak/Adapty/SplitMetrics).",
+      "verdict": "not-found",
+      "corrected_statement": "No primary source found. Webtonic (Sept 19, 2026) cites only Searchlab's aggregated 2026 statistics page, and that page contained no +18% icon claim when fetched. Treat this as an untraceable aggregator figure; do not use it in rules.",
+      "source_ids": [
+        "S20",
+        "S21"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Aggregator chain. No method, sample or dates."
+    },
+    {
+      "claim_id": "C22",
+      "report_claim": "SplitMetrics: icon optimisation up to +25-30%; finance apps +12% from bold colours.",
+      "verdict": "corrected",
+      "corrected_statement": "Traceable to the SplitMetrics 'ASO Benchmarks & Mobile Trends Report 2024' (~200 apps, 3,500+ A/B tests), as reported in International Accounting Bulletin (Aug 26, 2024): icons 'can land up to 25% more users'; finance apps +12% average from bold colours in icons AND screenshots. The +30% upper figure (attributed to Alchemer) was not checked. These are vendor claims with no published method; treat them as directional only.",
+      "source_ids": [
+        "S22"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor report not opened directly. 2024 data. Wording mixes 'average' and 'up to'. The finance figure combines icons with screenshots."
+    },
+    {
+      "claim_id": "C23",
+      "report_claim": "Apple Product Page Optimization: up to 3 variants, up to 90 days, requires App Review.",
+      "verdict": "verified",
+      "corrected_statement": "Apple: up to three treatments (plus the original) with alternate icons, screenshots and previews; a test runs up to 90 days. New metadata needs App Review approval, and alternate icons must be included in the binary of the published app.",
+      "source_ids": [
+        "S23"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "None."
+    },
+    {
+      "claim_id": "C24",
+      "report_claim": "Google Play Store Listing Experiments: up to 4 simultaneous variants.",
+      "verdict": "corrected",
+      "corrected_statement": "Google Play Console Help: 'you can choose up to 2 variants' tested against the current store listing (the control). Per app, one default-graphics experiment OR up to five localized experiments at a time. The icon is testable. Experiments stop automatically after 6 months.",
+      "source_ids": [
+        "S24"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Page shows no update date (copyright 2026)."
+    },
+    {
+      "claim_id": "C25",
+      "report_claim": "Test protocol: 3-4 weeks for 10% lift, 8-10 weeks for 5% (Vmobify/SplitMetrics).",
+      "verdict": "not-found",
+      "corrected_statement": "Not checked against a primary statistical source; out of main scope. Sample-size needs depend on traffic and baseline conversion. Use the platform's own significance estimate (Google shows an estimated duration; Apple shows confidence).",
+      "source_ids": [
+        "S23",
+        "S24"
+      ],
+      "date_checked": "2026-12-08",
+      "limits": "Vendor blog numbers were not verified."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Copyright and Artificial Intelligence, Part 2: Copyrightability (PDF)",
+      "url": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf",
+      "publisher": "U.S. Copyright Office",
+      "published_or_updated": "2025-01-29",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "statute-or-regulator",
+      "what_it_supports": "Prompts alone insufficient; repeated prompt revision irrelevant; perceptible human expression, selection/arrangement, modifications protectable; disclosure of more than de minimis AI material; survey of UK s9(3), EU, China.",
+      "limitations": "US agency analysis, not binding on courts. Foreign-law section is secondary."
+    },
+    {
+      "id": "S02",
+      "title": "Copyright and Artificial Intelligence (landing page)",
+      "url": "https://www.copyright.gov/ai/",
+      "publisher": "U.S. Copyright Office",
+      "published_or_updated": "accessed 2026-12-08",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Part 2 date Jan 29, 2025; 2023 AI Registration Guidance (88 FR 16190); Part 3 pre-publication May 9, 2025.",
+      "limitations": "Index page."
+    },
+    {
+      "id": "S03",
+      "title": "Trademarks introduces AI features to make your experience easier",
+      "url": "https://www.uspto.gov/subscription-center/2026/trademarks-introduces-ai-features-make-your-experience-easier",
+      "publisher": "USPTO",
+      "published_or_updated": "2026-04-02 (updated 2026-04-03)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Beta image upload search in the trademark search system; requires login to a USPTO.gov account.",
+      "limitations": "No file limits, no disclaimer, no camera-icon detail."
+    },
+    {
+      "id": "S04",
+      "title": "Design search codes",
+      "url": "https://www.uspto.gov/trademarks/search/design-search-codes",
+      "publisher": "USPTO",
+      "published_or_updated": "2026-02-25",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Six-digit category/division/section structure; at that date stated no reverse image search.",
+      "limitations": "Predates April 2026 beta, so it conflicts with S03."
+    },
+    {
+      "id": "S05",
+      "title": "USPTO Launches AI-Powered Image Search for Trademarks",
+      "url": "https://www.akerman.com/en/perspectives/uspto-launches-ai-powered-image-search-for-trademarks.html",
+      "publisher": "Akerman LLP",
+      "published_or_updated": "2026-05-01",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "Camera icon in search bar after login; results are a supplement, not a substitute for clearance.",
+      "limitations": "Law-firm commentary, secondary."
+    },
+    {
+      "id": "S06",
+      "title": "USPTO Design Search Code Manual (archived category pages) and tmdesigncodes.uspto.gov",
+      "url": "https://tmdesigncodes.uspto.gov/",
+      "publisher": "USPTO",
+      "published_or_updated": "live manual not renderable; archived pages 2004-2009",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Category 26 Geometric figures and solids; Category 27 Forms of writing; 27.03.01 geometric figures forming letters.",
+      "limitations": "Live JS app not readable by fetch; names confirmed through archived/secondary copies."
+    },
+    {
+      "id": "S07",
+      "title": "FAQ: eSearch plus",
+      "url": "https://www.euipo.europa.eu/en/help-centre/searches/faq-esearch-plus",
+      "publisher": "EUIPO",
+      "published_or_updated": "unknown",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Image search exists: one image per TM search, JPG/PNG/GIF/TIFF, Vienna code suggestions, plain background advice.",
+      "limitations": "403 on direct fetch; read through search snippets."
+    },
+    {
+      "id": "S08",
+      "title": "Trademark Logo Image Search: EUIPO, TMview and WIPO",
+      "url": "https://www.intepat.com/blog/trademark-logo-image-search-euipo-wipo",
+      "publisher": "Intepat (IP services firm)",
+      "published_or_updated": "2019-04-17, reviewed 2026-10-19",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "TMview image limits >100x100 px, <=2 MB; Vienna first-level not allowed; must combine with another criterion.",
+      "limitations": "Secondary vendor blog; not confirmed on official TMview help."
+    },
+    {
+      "id": "S09",
+      "title": "Vienna Classification",
+      "url": "https://www.wipo.int/en/web/classification-vienna",
+      "publisher": "WIPO",
+      "published_or_updated": "accessed 2026-12-08",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "standard",
+      "what_it_supports": "10th edition in force 1 January 2026.",
+      "limitations": "None."
+    },
+    {
+      "id": "S10",
+      "title": "WIPO Global Brand Database webinar slides (2020-2025) and help material",
+      "url": "https://www.wipo.int/edocs/mdocs/madrid/en/wipo_webinar_branddb_2025_1/wipo_webinar_branddb_2025_1_www_641231.pdf",
+      "publisher": "WIPO",
+      "published_or_updated": "2020-2025",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Image search strategies Concept, Shape, Color, Composite; Vienna/Nice filters.",
+      "limitations": "Read through search summaries; GBD user guide behind CAPTCHA (not bypassed)."
+    },
+    {
+      "id": "S11",
+      "title": "EU trade marks push IP filings to a record high in the first half of 2026",
+      "url": "https://www.euipo.europa.eu/en/news/eu-trade-marks-push-ip-filings-to-a-record-high-in-the-first-half-of-2026",
+      "publisher": "EUIPO",
+      "published_or_updated": "2026-07-07",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "104,263 EUTM applications H1 2026, +8.4%, record.",
+      "limitations": "Read through search snippets of the official page."
+    },
+    {
+      "id": "S12",
+      "title": "Federal trademark searching",
+      "url": "https://www.uspto.gov/trademarks/search/federal-trademark-searching",
+      "publisher": "USPTO",
+      "published_or_updated": "2024-04-16",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "No guarantee of registration even with no conflicts; comprehensive clearance uses many sources; consider a private trademark attorney.",
+      "limitations": "Predates the image-search beta."
+    },
+    {
+      "id": "S13",
+      "title": "Guidelines for Selecting or Modifying Logos (Henderson & Cote), J. Marketing 62(2):14-30",
+      "url": "https://doi.org/10.1177/002224299806200202",
+      "publisher": "American Marketing Association / SAGE",
+      "published_or_updated": "1998-04",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "195 logos, 13 characteristics, 3 dimensions, recognition/image/low-investment profiles.",
+      "limitations": "Abstract via indexes; full text not opened."
+    },
+    {
+      "id": "S14",
+      "title": "Cross-National Logo Evaluation Analysis: An Individual-Level Approach, Marketing Science 28(5):968-985",
+      "url": "https://doi.org/10.1287/mksc.1080.0462",
+      "publisher": "INFORMS",
+      "published_or_updated": "2009",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "10 countries; dimensions stable; responses differ across West/Asia/Russia clusters.",
+      "limitations": "Abstract-level."
+    },
+    {
+      "id": "S15",
+      "title": "Let the Logo Do the Talking: The Influence of Logo Descriptiveness on Brand Equity, JMR 56(5):862-878",
+      "url": "https://doi.org/10.1177/0022243719845000",
+      "publisher": "American Marketing Association / SAGE (repository: WestminsterResearch)",
+      "published_or_updated": "2019",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "Six studies; fluency to authenticity mechanism; weaker for familiar brands; reverses for negative-association categories; 597-brand analysis.",
+      "limitations": "Full text restricted; beta values unverified."
+    },
+    {
+      "id": "S16",
+      "title": "The Visual Asymmetry Effect: An Interplay of Logo Design and Brand Personality on Brand Equity, JMR 56(1)",
+      "url": "https://doi.org/10.1177/0022243718820548",
+      "publisher": "American Marketing Association / SAGE",
+      "published_or_updated": "2019-02",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "Asymmetry raises arousal/excitement; benefit only for exciting brand personality.",
+      "limitations": "Abstract-level via secondary summaries."
+    },
+    {
+      "id": "S17",
+      "title": "Effects of Brand Logo Complexity, Repetition, and Spacing on Processing Fluency and Judgment, JCR 28(1):18-32",
+      "url": "https://doi.org/10.1086/321945",
+      "publisher": "Journal of Consumer Research / Oxford UP",
+      "published_or_updated": "2001-06",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "Stimulus/presentation factors interact with repetition to determine fluency.",
+      "limitations": "Abstract-level."
+    },
+    {
+      "id": "S18",
+      "title": "Does Your Company Have the Right Logo? ... Circular- and Angular-Logo Shapes ..., JCR 42(5):709-726",
+      "url": "https://doi.org/10.1093/jcr/ucv049",
+      "publisher": "Journal of Consumer Research / Oxford UP (accepted version at PolyU repository)",
+      "published_or_updated": "2016-02 (online 2015)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "peer-reviewed",
+      "what_it_supports": "Circular to softness, angular to hardness attribute judgments; boundary conditions.",
+      "limitations": "Abstract-level; lab studies."
+    },
+    {
+      "id": "S19",
+      "title": "Designing Better App Icons",
+      "url": "https://www.smashingmagazine.com/2017/01/designing-better-app-icons/",
+      "publisher": "Smashing Magazine (Michael Flarup)",
+      "published_or_updated": "2017-01-17",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "practitioner",
+      "what_it_supports": "Five aspects; detail-removal drill.",
+      "limitations": "Opinion/practice, not empirical. The iOS App Icon Book was not checked."
+    },
+    {
+      "id": "S20",
+      "title": "App Store Optimization statistics",
+      "url": "https://www.webtonic.io/blog/app-store-optimization-statistics",
+      "publisher": "Webtonic",
+      "published_or_updated": "2026-09-19 (updated 2026-10-09)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "Only that the +18% claim is attributed onward to Searchlab.",
+      "limitations": "Aggregator; no primary data."
+    },
+    {
+      "id": "S21",
+      "title": "App Marketing & ASO Statistics 2026",
+      "url": "https://searchlab.nl/en/statistics/app-marketing-aso-statistics-2026",
+      "publisher": "Searchlab",
+      "published_or_updated": "2026",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "Nothing for the icon claim; no +18% figure found on the page.",
+      "limitations": "Aggregator."
+    },
+    {
+      "id": "S22",
+      "title": "SplitMetrics research finds app icon optimisation lands up to 25% more users",
+      "url": "https://www.internationalaccountingbulletin.com/news/splitmetrics-research-finds-app-icon-optimisation-lands-up-to-25-more-users/",
+      "publisher": "International Accounting Bulletin (reporting SplitMetrics report)",
+      "published_or_updated": "2024-08-26",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "vendor blog",
+      "what_it_supports": "Up to 25% more users from icon optimisation; finance +12% from bold colours in icons and screenshots; ~200 apps, 3,500+ tests.",
+      "limitations": "Vendor research relayed by trade press; no method published."
+    },
+    {
+      "id": "S23",
+      "title": "Product page optimization",
+      "url": "https://developer.apple.com/app-store/product-page-optimization/",
+      "publisher": "Apple",
+      "published_or_updated": "accessed 2026-12-08",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Up to 3 treatments, 90 days, App Review, icons in binary.",
+      "limitations": "None."
+    },
+    {
+      "id": "S24",
+      "title": "Run A/B tests on your store listing (Store listing experiments)",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6227309",
+      "publisher": "Google Play Console Help",
+      "published_or_updated": "no date shown (2026)",
+      "accessed_on": "2026-12-08",
+      "evidence_class": "official doc",
+      "what_it_supports": "Up to 2 variants vs current listing; 1 default-graphics or up to 5 localized experiments; 6-month auto stop.",
+      "limitations": "No visible update date."
+    }
+  ],
+  "skill_rule_effects": [
+    "Copyright, all platforms (SwiftUI, React Native/Expo, web): When a logo or icon came from an AI image generator, do not state that the user owns copyright in it. Ask for evidence of human creative work that is visible in the final mark (an original sketch used as input, manual vector redrawing, creative selection/arrangement). Then check that a dated record exists (sketch files, vector file history). Label the advice 'US Copyright Office position as of Jan 2025; not legal advice; other countries differ'.",
+    "Copyright registration: When the user plans to register a logo containing more than a tiny amount of AI-generated material with the US Copyright Office, tell them USCO guidance says to disclose the AI-generated part and describe the human contribution. Then check that the skill output marks which elements were AI-generated and which were human-made.",
+    "Prompt iteration: When the user argues that many prompt revisions make them the author, cite USCO: repeatedly revising prompts does not change the analysis. Then route them to human modification steps instead.",
+    "Trademark screen: When a mark is final, export the symbol alone (no wordmark) on a plain white background. Then run, as a PRELIMINARY screen: (1) USPTO Trademark Search, using the beta image upload after USPTO.gov login, plus design-code search (Category 26 geometric figures, 27 forms of writing); (2) EUIPO eSearch plus image search; (3) TMview, using Vienna codes at 2nd/3rd level with another criterion; (4) WIPO Global Brand Database, trying Concept, Shape, Color and Composite strategies. Save dated screenshots. Then check that the output says a clean result does not guarantee registration (USPTO wording) and recommends a trademark attorney before major spend or filing.",
+    "Upload limits: When a tool rejects the upload, consult that tool's own help page. Do not hard-code '>100x100 px, <=2 MB' as a universal rule; it is reported only for TMview, by a secondary source.",
+    "Research-backed critique: When explaining a logo choice with research, cite only what the paper measured (e.g. descriptive logos helped unfamiliar brands, and hurt in categories with negative associations; circular shapes cue softness, angular cue hardness; asymmetry fits 'exciting' brands). Then check the explanation says these were mostly lab/survey studies of logos, not app-icon store outcomes.",
+    "A/B testing iOS: When the user wants to test icons on the App Store, use Product Page Optimization: up to 3 treatments, up to 90 days, App Review required, and all alternate icons must ship in the app binary (SwiftUI/UIKit asset catalog; Expo needs alternate icons configured at build time). Then check the alternate icons are in the submitted build before creating the test.",
+    "A/B testing Android: When testing icons on Google Play, use Store Listing Experiments with up to 2 variants against the current listing, testing one asset at a time. Then check the result in Play Console and do not stop before the console's significance estimate.",
+    "Conversion numbers: When citing icon conversion lifts, label SplitMetrics 2024 figures ('up to 25%', finance +12% with screenshots) as vendor claims. Do not cite '+18% average' at all. Then check that no rule promises a specific lift."
+  ],
+  "conflicts_with_kit": "research/asset-creation/results/Free_AI_Image_Tools.json says for a Gemini/Imagen tool 'commercial use allowed (you own copyright)'. This conflicts with USCO Part 2: a vendor's terms can assign whatever rights exist, but under US law prompt-only output lacks human authorship. Evidence supports USCO; the kit statement should be reworded to 'the vendor allows commercial use; copyright may not exist for prompt-only output (US)'. research/asset-creation/results/Mascot_Creation_Workflow.json says an AI character 'may be unregistrable as trademark ... (US Copyright Office stance evolving)'. This mixes copyright and trademark: the USCO report covers copyright only, and I found no primary source here on trademark registrability of AI-made marks, so that part is uncertain and should be split into a copyright note (USCO) and a separate trademark-clearance step. The 'redraw by human hand' advice agrees with USCO. master-prompts/v2/06_appstore_assets.md has only a placeholder '[Trademark concerns for any brand assets]' and 'Test 3 variants'. It does not conflict, but it should note Google's 2-variant limit and Apple's 3-treatment limit. master-prompts/v2/04 and 05 do not address copyright/trademark.",
+  "research_gaps": "Not reached: EUIPO eSearch plus FAQ (403), TMview help (connection reset), WIPO GBD user guide (CAPTCHA, not bypassed), live tmdesigncodes.uspto.gov (JS app), and the full texts of Henderson & Cote, Luffarelli et al. (both papers) and Janiszewski & Meyvis (abstract-level only). Left uncertain: TMview pixel/MB limits and the Vienna/Nice rule (need official TMview help); the camera-icon UI and the free-account detail (need a live USPTO check); the beta values 0.78/0.79 (need JMR full text); 'symmetrical logos generally better' (need the full Visual Asymmetry paper); Flarup's literal vs abstract recognizability (need The iOS App Icon Book); the +30% icon figure (Alchemer, not checked); the A/B duration rules (3-4 / 8-10 weeks); the 2023 'psychophysiological study' (not identified). Not checked: UK CDPA s9(3) on legislation.gov.uk and the outcome of the UK 2024-25 AI copyright consultation; the EU Council document; trademark-law treatment of AI-generated marks in any jurisdiction. The USPTO design-codes page (Feb 2026) still denies reverse image search while the April 2026 announcement adds a beta. A re-check of both pages would settle which is current.",
+  "uncertain": [
+    "TMview image limits (>100x100 px, <=2 MB) and the Vienna first-level rule: secondary source only.",
+    "Luffarelli et al. beta coefficients 0.78/0.79: not confirmed.",
+    "Whether symmetrical logos are generally better outside exciting brands: not confirmed in the abstract.",
+    "USPTO image search camera icon and free account: law-firm source only; beta status may change.",
+    "Non-US copyright positions: taken from USCO's secondary survey; not checked at source.",
+    "Henderson & Cote details: checked via abstract indexes, not the full text."
+  ]
+}

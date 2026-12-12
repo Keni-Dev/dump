@@ -1,0 +1,74 @@
+{
+ "item_name": "Google Play fees and billing 2026",
+ "decision_supported": "Which Google Play fee rates, Billing Library and target API floors, and subscription disclosure rules the paywall skill may state as current for Android.",
+ "claims": [
+  {
+   "claim": "(08b) From June 30, 2026 in US/UK/EEA Google Play split its fee into 10% service fee (subscriptions and first $1M) plus 5% Play Billing fee (total 15%); AU/JP Sept 30 2026, KR/TR/ZA Dec 31 2026, rest of world Sept 30 2027.",
+   "verdict": "corrected",
+   "correct_statement": "Dates verified: Jun 30 2026 (EEA, UK, US); Sep 30 2026 (AU, JP); Dec 31 2026 (KR, TR, ZA); Sep 30 2027 (rest of world). Billing fee is 'currently' 5% in launched markets. Recurring transactions: 10% service fee plus billing fee where applicable (so 15% with Play Billing). First $1M annual earnings: 10% plus billing fee. Rates above $1M are NOT 10%: standard non-recurring on new installs is 20% (15% with the Apps and Games programs), plus billing fee; on existing installs non-recurring in-app is 25% (20% with programs), external link 20%. The 'total 15%' holds only for subscriptions and the first $1M. The page text did not state a distinct above-$1M rate for recurring beyond 10%. Rates also depend on whether the user's first install/update was before or after the regional rollout date (new vs existing installs). The fetch tool summarised the tables and flagged them as ambiguous in places; re-check the live page before coding exact numbers.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/16954621?hl=en",
+   "source_type": "primary_policy",
+   "published": "Page undated; rollout dates 2026-06-30 to 2027-09-30",
+   "date_checked": "2026-12-07",
+   "limits": "Table read via a summarising fetch tool, not raw HTML. The Android Developers Blog June 2026 'expanded billing' post was not opened. 'Existing installs' vs 'new installs' distinction is not mentioned in 08b."
+  },
+  {
+   "claim": "(08b) The 10% service fee applies whether the developer uses Play Billing, alternative billing, or an external web link; only the 5% billing fee is waived, so alt billing via a 6-7% merchant of record (16-17% total) costs more than Play Billing (15%).",
+   "verdict": "corrected",
+   "correct_statement": "Fee page says a service fee applies to all transactions regardless of whether they use Google Play Billing, Alternative Billing or external web links, and the billing fee applies to Play Billing transactions only. That part is verified. The comparison arithmetic is not on the page and is only valid for recurring or first-$1M revenue (10% service fee). For non-recurring revenue above $1M, the service fee is higher (20-25%), so the 15% baseline does not apply. External web link program details were described as 'to be shared in the coming months'. The 16-17% figure is the report's own arithmetic and depends on the MoR fee.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/16954621?hl=en",
+   "source_type": "primary_policy",
+   "published": "Undated",
+   "date_checked": "2026-12-07",
+   "limits": "MoR fee levels (6-7%) were not checked against any primary source. Whether the web-link rate for existing installs (20% non-recurring) interacts with the 10% recurring rate for web subscriptions needs checking against the live page."
+  },
+  {
+   "claim": "(08b) Play Billing Library 8.0+ required for new apps and updates from Aug 31, 2026, extension to Nov 1, 2026; v9 dates; v9 released May 2026 raises minSdk to 23; v8 supported to Aug 31 2027, v9 to Aug 31 2028.",
+   "verdict": "verified",
+   "correct_statement": "Deprecation FAQ table rows: version 7 -> new app/update deadline Aug 31 2026, extension Nov 1 2026; version 8 -> Aug 31 2027 / Nov 1 2027; version 9 -> Aug 31 2028 / Nov 1 2028. Read as 'version N is deprecated after the date', this means v8+ is needed for new apps and updates from Aug 31 2026 (the page does not spell this sentence out; the inference matches earlier rows, e.g. v6 on Aug 31 2025). Release notes: 8.0.0 released 2025-06-30, 9.0.0 released 2026-05-19, 9.1.0 released 2026-06-18. The extension deadline for v7 (Nov 1 2026) has already passed as of 2026-12-07. The minSdk 23 claim was not confirmed (not found in the release-notes text searched).",
+   "source_url": "https://developer.android.com/google/play/billing/deprecation-faq",
+   "source_type": "primary_policy",
+   "published": "Undated page; release notes 2025-06-30 / 2026-05-19",
+   "date_checked": "2026-12-07",
+   "limits": "Table does not say 'requires v8' in words. minSdk 23 for v9 not verified. Chain's 'v6' is stale: v6 deadline passed Aug 31 2025 / Nov 1 2025."
+  },
+  {
+   "claim": "(08b) Target API level 36 required from Aug 31, 2026 (chain says 35).",
+   "verdict": "verified",
+   "correct_statement": "Play target API requirement page: new apps and updates must target API 36 (Android 16) from Aug 31 2026, extension to Nov 1 2026 on request. Existing apps must target API 35 or higher by Aug 31 2026 to stay discoverable to users on newer Android. Wear OS and Automotive: API 35; XR: API 34. The extension window ended Nov 1 2026, so API 36 is now the floor for new submissions. The chain's 'API 35' is outdated for new apps and updates.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en",
+   "source_type": "primary_policy",
+   "published": "Undated",
+   "date_checked": "2026-12-07",
+   "limits": "Read via summarising fetch tool."
+  },
+  {
+   "claim": "(e) Google Play subscriptions policy requires disclosure of price, billing period, trial terms and how to cancel; report cites an Oct 29, 2026 policy announcement on eligibility/discount disclosure.",
+   "verdict": "corrected",
+   "correct_statement": "Subscriptions policy page requires: offer terms, cost, billing frequency, auto-renewal; localized pricing and currency; annual plans not shown mainly as a monthly price; trial duration, price, what content is accessible, conversion terms and how to cancel before conversion; easy in-app online cancellation (e.g. link to Play Subscription Center). Upcoming change: subscriptions with ongoing eligibility-based discounts (such as student plans) must disclose eligibility criteria, verification process and post-eligibility pricing and benefit changes, effective January 27, 2027 (not yet in force as of 2026-12-07). The Oct 29, 2026 announcement date was not found on the policy page; the announcements page I opened (answer/16296680) showed only the July 2025 announcement.",
+   "source_url": "https://support.google.com/googleplay/android-developer/answer/9900533?hl=en",
+   "source_type": "primary_policy",
+   "published": "Effective 2027-01-27 for the eligibility change",
+   "date_checked": "2026-12-07",
+   "limits": "Announcement date of Oct 29, 2026 unconfirmed; the correct announcements URL was not located."
+  },
+  {
+   "claim": "(f) Google Play does not support Family Sharing for in-app subscriptions.",
+   "verdict": "uncertain",
+   "correct_statement": "Play help page on family payment methods lists Subscriptions among purchases that the family payment method cannot be used for, and also excludes alternative billing systems. That is about paying with a family payment method, not about sharing a subscription entitlement with family members. No Play Billing developer doc found that states subscription entitlements cannot be shared. Treat the claim as unconfirmed in the exact sense reported.",
+   "source_url": "https://support.google.com/googleplay/answer/15775614?hl=en",
+   "source_type": "primary_policy",
+   "published": "Undated",
+   "date_checked": "2026-12-07",
+   "limits": "Page was titled 'Sharing your purchases' in search results, but the fetched text covered the family payment method. Play Billing subscriptions docs searched contained no family mention."
+  }
+ ],
+ "contradictions": "research/gemini-reports-2026-12/08b-marketing-skillset-audit.md (Google Play Fees row and Web2App section) states a flat 10%+5% = 15% and says alt billing via a 6-7% MoR is worse; the primary page shows 15% only for recurring revenue and the first $1M, with 20-25% non-recurring above that, so the comparison is incomplete. 08b ORCH-01 says targetSdkVersion >= 36 and Billing >= 8: matches Play. master-prompts/onboarding-v2/06_monetization_compliance.md Batch 8 cites Play Billing v6 and target API 35: both outdated for new apps and updates as of 2026-12-07. The 08b statement 'existing apps need API 35 to stay visible' matches Play.",
+ "practical_effect": "When a paywall or store-audit prompt states Android fee math, ask for the revenue type (recurring or non-recurring), the app's annual Play earnings and whether the user is a new or existing install, then take the fee from the Play fee page tables, then check that 15% is used only for recurring or first-$1M revenue. When a store audit checks Android readiness, ask for the app's Play Billing Library version and targetSdkVersion, then require Billing 8.0+ and target API 36 for new apps and updates (API 35 only for existing apps' discoverability), then check the Play Console policy status for warnings. When a paywall shows subscription terms on Android, ask for price, billing period, trial length and conversion price, and the cancel path, then check they are shown without extra user steps and localized. When a subscription has ongoing eligibility discounts (for example student), ask for the eligibility and post-eligibility price text before Jan 27, 2027, then check it is disclosed. When a rule would say Google Play has no family sharing for subscriptions, take no action; keep as a research note.",
+ "chain_section_affected": "master-prompts/onboarding-v2/06_monetization_compliance.md Batch 8 (store audit: change Play Billing v6 to 8.0+ and target API 35 to 36) and Batch 6/7 fee notes if any; research-development/05_paywall_and_pricing.md Android fee and alt-billing section.",
+ "gaps": "Android Developers Blog June 2026 'expanded billing' post not opened. The Play policy announcements page with Oct 29 2026 was not found. Fee tables were read through a summarising tool and flagged ambiguous in places; the exact above-$1M recurring rate and the Apps and Games program eligibility were not independently confirmed. v9 minSdk 23 claim not verified. MoR fee of 6-7% not checked. Family sharing claim has no direct primary statement.",
+ "uncertain": [
+  "claims",
+  "gaps"
+ ]
+}

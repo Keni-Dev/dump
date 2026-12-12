@@ -1,0 +1,63 @@
+{
+  "report_claims": [
+    "Fontshare fonts (Satoshi, General Sans, Cabinet Grotesk, Clash Display, Switzer) use ITF FFL v2.0 (report section on free fonts)",
+    "Free commercial web use is allowed",
+    "No modifying or subsetting is allowed",
+    "App embedding is unclear"
+  ],
+  "verdict": [
+    {
+      "claim": "Closed-source Fontshare fonts use ITF Free Font License v2.0",
+      "status": "verified",
+      "correction": "Page shows 'Version 2.0 - 17 Aug 2026'. Only 'Closed Source' fonts use ITF FFL; 'Open Source' fonts on Fontshare use SIL OFL (page says so). Per-font licence must be read on each font page. Cabinet Grotesk page says 'Closed Source / ITF Free Font License'. Satoshi, General Sans, Clash Display, Switzer were not individually opened (uncertain per font)."
+    },
+    {
+      "claim": "Free commercial web use allowed",
+      "status": "verified",
+      "correction": "Section 01 allows personal or commercial use in print, websites, mobile or desktop apps, etc., and explicit self-hosting with @font-face; Fontshare API is optional."
+    },
+    {
+      "claim": "No modifying or subsetting",
+      "status": "verified",
+      "correction": "Section 02 forbids modifying fonts 'including ... subsetting, format conversion, or altering font names ... or other metadata' without written consent; the Derivative Work definition lists subsetting and format conversion (OTF, TTF, WOFF, WOFF2, variable). So do not subset, strip, or re-convert; use files as downloaded."
+    },
+    {
+      "claim": "App embedding is unclear",
+      "status": "corrected",
+      "correction": "Not unclear in v2.0: Section 01 says 'You may embed the Font Software in mobile or desktop applications'. Bundling the unmodified files in an iOS / Expo / Android app for your own app is allowed."
+    },
+    {
+      "claim": "Cabinet Grotesk is published via Pangram Pangram (old library file)",
+      "status": "corrected",
+      "correction": "Fontshare page for Cabinet Grotesk lists 'Designed By: Indian Type Foundry', version 1.0, Fontshare debut 13 Mar 2021, ITF FFL. It is not a Pangram Pangram font."
+    },
+    {
+      "claim": "(extra, not in report) Fontshare fonts cannot be offered to third-party users",
+      "status": "verified",
+      "correction": "Section 02 forbids making the font available for selection by third-party users in any app, SaaS, design tool or template editor, and forbids passing files to designers/agencies/contractors. A user-customisable theme/editor feature or handing files to a client is a breach; each party downloads their own copy."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.fontshare.com/licenses/itf-ffl",
+      "title": "Closed Source License | Fontshare (ITF Free Font License v2.0)",
+      "publisher": "Fontshare / Indian Type Foundry",
+      "date_checked": "2026-12-07",
+      "supports": "Read live in a rendered browser (page is JS-rendered; plain fetch returns nothing). Shows 'Version 2.0 - 17 Aug 2026'; sections 01 Grant (apps, self-hosting, embed in mobile apps), 02 Limitations (no subsetting, format conversion, redistribution, no third-party font selection), 05 Derivative Work."
+    },
+    {
+      "url": "https://www.fontshare.com/fonts/cabinet-grotesk",
+      "title": "Cabinet Grotesk Font Family | Fontshare",
+      "publisher": "Fontshare",
+      "date_checked": "2026-12-07",
+      "supports": "Designed By Indian Type Foundry; Closed Source / ITF FFL; version 1.0; debut 13 Mar 2021; 8 static styles plus variable."
+    }
+  ],
+  "limits": "The licence was read as displayed on 2026-12-07; the page date (17 Aug 2026) is newer than the 'v2.0' wording in the report, and ITF may change terms again. A font downloaded earlier may carry an older licence file; check the licence file in each download. Whether the Fontshare download already includes WOFF2 files was not checked; if not, converting TTF to WOFF2 yourself counts as format conversion under section 02 and needs written consent or use of the Fontshare API. Not a legal opinion. Satoshi, General Sans, Clash Display and Switzer pages were not opened.",
+  "skill_rule": "When a brand kit picks a Fontshare closed-source font (e.g. Cabinet Grotesk, Satoshi, Clash Display), do bundle the files exactly as downloaded (self-host in the web build, or embed in the SwiftUI / Expo app) and never subset, strip, rename or re-convert them, then check that the licence line in the font file/page reads ITF FFL (not OFL), the licence date is recorded in the brand tokens, and no feature lets end users pick or export the font.",
+  "platform_scope": "SwiftUI: bundle TTF/OTF in the app target (allowed, section 01). Expo/RN: load via expo-font / bundled assets on iOS and Android (allowed). Web: self-host with @font-face or use the Fontshare API; no subsetting, so ship the full file. Applies to apps with user-selectable fonts or white-label theming: not allowed.",
+  "existing_library_conflict": "Conflicts: 02_emotional_spec.md line ~114 says 'Cabinet Grotesk via Pangram Pangram'; the publisher is Indian Type Foundry on Fontshare. Lines 387-415 (font loading: 'subset for English-only') conflict with ITF FFL for Cabinet Grotesk and Clash Display, which forbid subsetting and format conversion. Cabinet Grotesk coverage statement (limited Cyrillic) is consistent with the Fontshare page, which lists 135 mostly Latin-script languages (Cyrillic not seen in the list excerpt; not fully checked).",
+  "uncertain": [
+    "verdict"
+  ]
+}

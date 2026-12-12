@@ -1,0 +1,192 @@
+{
+  "checked_on": "2026-10-14",
+  "artifact": "index.html",
+  "research": {
+    "items_completed": 3,
+    "items_total": 3,
+    "field_coverage": "19 of 19 required fields in each report",
+    "source_records": 61,
+    "distinct_primary_web_urls": 52,
+    "semantic_checks": "Source-ID consistency, valid JSON, unique chapters/prompts, intentionally unfilled template statuses and illustrative token shape passed.",
+    "evidence_boundary": "Structure and provenance checks do not establish factual truth or validate a product. Source records preserve study and retrieval limitations."
+  },
+  "browser_checks": [
+    {
+      "method": "Desktop rendered inspection",
+      "environment": "Local single-page HTTP preview; 1440 by 1000 viewport",
+      "result": "No document horizontal overflow; correct Start content and complete first viewport."
+    },
+    {
+      "method": "Mobile rendered inspection",
+      "environment": "390 by 844 viewport",
+      "result": "No document horizontal overflow; collapsed accessible chapter index and stacked example. Wide tables stay inside keyboard-focusable horizontal regions."
+    },
+    {
+      "method": "Navigation and source filtering",
+      "result": "Chapter/source routing worked; WCAG query returned the expected source record in the first build."
+    },
+    {
+      "method": "Synthetic example",
+      "result": "Main, unavailable-time and Saturday recovery path worked. No real booking was sent."
+    },
+    {
+      "method": "JSON download and independent file readback",
+      "result": "Browser downloaded project.template.json; parsed content equaled the canonical template."
+    },
+    {
+      "method": "Manual prompt selection",
+      "result": "All 3775 starter-prompt characters were selected; Escape closed the panel and restored focus to its trigger."
+    },
+    {
+      "method": "Clipboard API",
+      "result": "UI reported write completion, but the browser automation virtual clipboard could not observe navigator.clipboard writes. Actual OS clipboard acceptance is unverified; manual selection and text export are available."
+    },
+    {
+      "method": "Browser console",
+      "result": "No warnings or errors reported in the final inspected view."
+    },
+    {
+      "method": "Screenshot validity",
+      "result": "Desktop, mobile Start and mobile quality captures were reopened; they contain the intended views with no blank regions."
+    }
+  ],
+  "not_performed": [
+    "Observed use of the kit by beginner designers",
+    "Real-product user research or task validation",
+    "Full accessibility or assistive-technology evaluation",
+    "Print-output visual inspection",
+    "200 percent browser zoom inspection",
+    "Native file-protocol browser inspection; tool policy blocks that protocol",
+    "Live Open Design/ChatGPT account integration",
+    "HTML-to-design-tool round trip",
+    "Scraper installation, execution or benchmark",
+    "Mobbin flow inspection; connector required a paid plan"
+  ],
+  "mechanical_detector": {
+    "file": ".impeccable/review/detector.json",
+    "run_count": 1,
+    "status": "Warnings passed to independent reviewer",
+    "observed_warning_classes": [
+      "tight-leading",
+      "cramped-padding"
+    ],
+    "scope_note": "Repeated static warnings include 0.16x line-height and zero wrapper padding. Rendered prose uses 1.6 or 1.65 line-height; tables have padded cells inside zero-padding wrappers. The reviewer assesses whether any material defect remains."
+  },
+  "finish_review": {
+    "disposition": "ship",
+    "material_fixes": [],
+    "scope": "Read-mode direction contract, rendered desktop/mobile guide and supplied interaction evidence",
+    "limitations": "No catalog quality-bar board exists for the grounded own-world direction. The reviewer did not read the complete deep-report/source corpus or evaluate print, zoom or assistive technology."
+  },
+  "design_documentation": {
+    "status": "complete",
+    "files": [
+      "DESIGN.md",
+      ".impeccable/design.json"
+    ],
+    "scope": "Derived from the shipped HTML/CSS; no inferred product-user acceptance."
+  },
+  "actual_app_viewport": {
+    "width": 1012,
+    "document_scroll_width": 1012,
+    "screenshot": ".impeccable/review/user-1012.png",
+    "reviewer_disposition": "ship extends to the supplemental actual-width check"
+  },
+  "original_reference_files_modified": false,
+  "outcome_scope": "Research-informed reusable kit and local artifact checks; no claim of validated beginner effectiveness, real-product usability, native conformance or production readiness.",
+  "followup_refinement": {
+    "date": "2026-10-14",
+    "scope": "Starting modes and explanatory copy: idea, PRD or existing interface. No layout or interaction implementation changes.",
+    "checks": "JSON and provenance consistency passed; generated guide shows all three entry modes; all4732 starter characters selected; no document overflow at1012px or390px. No layout or interaction code changed.",
+    "evidence_boundary": "Previous independent finish review covers the design system and earlier presentation. This refinement is not a new user study.",
+    "kit_version": "1.1"
+  },
+  "current_revision": {
+    "version": "1.4.1",
+    "date": "2026-11-15",
+    "scope": "Research-before-design ordering, plain-language choice instead of a quiz, authorized participant contact, and shared completion checklist.",
+    "checks_run": [
+      "Cross-file source assertions, bundle validation, generated HTML readback and archive integrity; see local consistency-fix evidence."
+    ],
+    "rendered_review": "not_run for this text and ordering update; prior 1.4 viewport checks remain historical",
+    "observed_beginner_effectiveness": "not_tested",
+    "product_usability": "not_tested"
+  },
+  "revision_history": [
+    {
+      "version": "1.2",
+      "date": "2026-10-26",
+      "scope": "Workflow, prompts and record templates; viewer layout and interactions unchanged",
+      "historical_evidence": "All original browser checks and finish-review entries above describe version 1.1 and were not repeated for the new copy.",
+      "checks_run": [
+        "Existing bundle validation passed: three source reports, linked source IDs, 11 chapters, nine prompts and deliberately unfilled template gates",
+        "Selected-profile token hash and six unchanged research-prompt hashes passed",
+        "build_kit.py regenerated self-contained index.html from canonical JSON",
+        "Embedded HTML data and the two selected-example downloads parsed independently",
+        "Protected canonical kit, original research reports and original master-prompt hashes are unchanged",
+        "package_kit.py integrity-checked the 34-file archive"
+      ],
+      "rendered_review": "not_run",
+      "observed_beginner_effectiveness": "not_tested",
+      "product_usability": "not_tested",
+      "preservation": "Source research reports, source-index, claim-audit, illustrative tokens and original viewer template are unchanged. This staged update did not modify the protected canonical kit or original master prompts."
+    },
+    {
+      "version": "1.3",
+      "date": "2026-10-30",
+      "scope": "State-information design rules in canonical prompts and guide; regenerated HTML payload",
+      "requested_by": "User asked to replace uncomposed technical/caution subtitles with deliberate information design; important facts must remain available",
+      "checks_run": [
+        "validate_bundle.py passed: three reports, linked source IDs, 11 chapters, nine prompts, unfilled template gates and selected-token plus six master-prompt hashes",
+        "build_kit.py regenerated index.html from canonical JSON",
+        "Independent HTMLParser/JSON readback: embedded prompts, prompts-JSON export and guide-JSON export exactly match canonical sources",
+        "Full before/after inventory: only the five intended prompt/guide/documentation/generated files changed; original research, master prompts, templates, tokens and scripts byte-exact",
+        "Independent read-only prompt/guide review passed; no material defects"
+      ],
+      "rendered_review": "not_run",
+      "observed_beginner_effectiveness": "not_tested",
+      "product_usability": "not_tested",
+      "preservation": "Historical research reports, source register, claim audit, selected tokens, templates, builder/viewer and all six bundled master prompts unchanged; previous revision record retained in revision_history."
+    },
+    {
+      "version": "1.4",
+      "date": "2026-11-15",
+      "scope": "Shared design workflow, copyable prompts, new portable SKILL.md, reference-led research, product-type guidance, visual craft and bounded verification; viewer CSS and interaction implementation unchanged.",
+      "user_decisions": [
+        "Shared core with guidance by product type",
+        "Update guide and prompts and add SKILL.md",
+        "Include padding, spacing, hierarchy, font family, size, weight and useful icons"
+      ],
+      "research": {
+        "new_source_records": 13,
+        "total_source_records": 74,
+        "distinct_web_urls": 63,
+        "method": "Targeted current public-source inspection; historical three reports preserved. Mercury evidence reused from supplied images and prior recorded observations."
+      },
+      "checks_run": [
+        "Bundle structure/provenance validation: three original reports, 11 chapters, nine prompts, source IDs, new record shapes, unfilled template gates, and selected-token/research-prompt hashes passed.",
+        "Skill format validation passed.",
+        "Local Chromium rendered checks at 1440 by 1000 and 390 by 844: no document overflow in Start, Quality, References, Prompts and Sources; four captures reopened and inspected.",
+        "New craft table is readable in a contained horizontally scrollable mobile region with keyboard access; the existing viewer layout was preserved.",
+        "Actual chapter controls, source search for REFRESH03, updated prompt text selection, Escape dismissal and focus restoration passed.",
+        "The full updated starter prompt was selected; actual downloaded guide JSON equals canonical guide content; embedded prompts equal canonical prompt JSON.",
+        "No page errors or browser console errors during the final check.",
+        "Editorial review applied the no-ai-slop editing checks, preserving evidence limits and separating project preferences from general guidance."
+      ],
+      "test_harness_correction": "First attempt selected the hidden starter button from another chapter. Scoped the selector to the visible Prompts chapter and reran successfully. The initial test record is preserved in the project evidence.",
+      "rendered_review": "Local Chromium desktop and mobile viewport inspection; no physical-device or Safari check.",
+      "observed_beginner_effectiveness": "not_tested",
+      "product_usability": "not_tested",
+      "not_performed": [
+        "New Mercury runtime analysis",
+        "Full HRIS prototype regression test",
+        "Real-user study",
+        "Full assistive-technology or accessibility evaluation",
+        "Print and browser-zoom inspection",
+        "Live OS clipboard acceptance"
+      ],
+      "preservation": "Historical research reports, six bundled master prompts, selected example, original viewer template/CSS and unrelated prototype files preserved. R&D edits only route UI/UX work from its entry skill and index."
+    }
+  ],
+  "record_scope": "Top-level browser, research and finish-review fields describe the original October 2026 build. Read current_revision for the latest scope; revision_history preserves intervening checks."
+}

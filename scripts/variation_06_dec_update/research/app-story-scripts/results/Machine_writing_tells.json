@@ -1,0 +1,101 @@
+{
+ "item_name": "Machine-writing tells",
+ "decision_supported": "Which machine-writing tells the script skill may cite as measured, and which must be treated as editor advice or dropped from hard gates.",
+ "claims": [
+  {
+   "claim": "Kobak et al. 2025 found 454 excess words in 2024 (343 unique lemmas vs 180 in 2021), a lower bound of 13.5% LLM-processed abstracts (up to 40% in some subcorpora), with delves 28.0x, underscores 13.8x, showcasing 10.7x.",
+   "verdict": "verified",
+   "correct_statement": "Paper text: excess words rose to 454 in 2024 (up to 190 in 2021); 343 unique lemmas in 2024 vs 180 in 2021 (the 454 counts inflections such as delve/delves/delving). At least 13.5% of 2024 abstracts LLM-processed; the lower bound ranged from under 5% to over 40% across fields, countries and journals. delves r=28.0, underscores r=13.8, showcasing r=10.7 are frequency RATIOS (2024 vs expected) for rare words; common words are ranked by frequency gap delta instead (potential 0.052, findings 0.041, crucial 0.037). The 180 vs 2021 comparison is lemmas; the inflected count in 2021 was 190, not 180.",
+   "source_url": "https://arxiv.org/abs/2406.07016",
+   "source_type": "peer_reviewed_paper",
+   "published": "2025-07-02 (Science Advances 11(27); preprint v5, text read from arXiv PDF because PMC blocked automated access)",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation, corpus-level. More than 15 million PubMed biomedical abstracts, 2010-2024. Shows word-frequency shifts in scientific abstracts, not marketing copy or spoken scripts. Ratios apply to rare words and say nothing about how often a word appears in any one text. 13.5% is a lower bound, not an estimate of AI-written share."
+  },
+  {
+   "claim": "Excess vocabulary was overwhelmingly style words: 66% verbs and 14% adjectives.",
+   "verdict": "corrected",
+   "correct_statement": "66% verbs and 14% adjectives is the share of the 379 excess STYLE words in 2024 (not of all 454 excess words). Pre-2024 excess words were mostly content nouns (79.2%).",
+   "source_url": "https://arxiv.org/abs/2406.07016",
+   "source_type": "peer_reviewed_paper",
+   "published": "2025-07-02",
+   "date_checked": "2026-12-11",
+   "limits": "Part-of-speech tags assigned manually by the authors. PubMed abstracts only."
+  },
+  {
+   "claim": "Reinhart et al. 2025 (PNAS): GPT-4o uses present participial clauses at 5.3x and nominalizations at 2.1x the human rate; tapestry, camaraderie, intricate are over 100x; instruction-tuned models differ more than base models; 143,240 chunks.",
+   "verdict": "verified",
+   "correct_statement": "GPT-4o: present participial clauses about 5.3x human rate (d=1.38), nominalizations about 2.1x (d=1.23). The intro gives wider ranges across instruction-tuned models (2-5x and 1.5-2x). Table 1: camaraderie 162x, tapestry 155x, intricate 119x for GPT-4o; tapestry appeared in 23% of GPT-4o outputs. Instruction-tuned models (GPT-4o, Llama Instruct) deviate more than Llama base models, which are closest to humans; authors attribute it to instruction tuning. 143,240 chunks = 66,320 (HAP-E) + 76,920 (CAP). Models: GPT-4o, GPT-4o Mini, four Llama 3 variants.",
+   "source_url": "https://arxiv.org/html/2410.16107v2",
+   "source_type": "peer_reviewed_paper",
+   "published": "2025 (PNAS; read arXiv v2 text, not the PNAS page)",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation, controlled continuation task: models continued a 500-word human chunk in the same style. Text types: academic, news, fiction, spoken, blogs, TV/movie scripts (HAP-E) and COCA registers (CAP). Prompted continuation, not marketing scripts. Authors say they do not aim to build a detector."
+  },
+  {
+   "claim": "Russell et al. 2025: a majority vote of five frequent LLM users classified 299 of 300 articles correctly, outperforming commercial detectors.",
+   "verdict": "corrected",
+   "correct_statement": "Expert majority vote (3 of 5) had 99.3% true-positive and 0% false-positive rate; one AI article missed (o1-Pro). Commercial detector Pangram was close or equal: Pangram Humanizers 99.3% TPR / 2.7% FPR, Pangram 98.0% / 2.0%. Experts clearly beat GPTZero (85.3%), Fast-DetectGPT (80.0%), Binoculars (66.7%), RADAR (15.3%) and held up better under paraphrase and humanizing. Individual experts ranged 59.3% to 97.3% TPR. The paper's 300 articles are 150 human, 150 AI.",
+   "source_url": "https://arxiv.org/abs/2501.15654",
+   "source_type": "peer_reviewed_paper",
+   "published": "2025-01 (arXiv); ACL 2025",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation, small study. 300 English non-fiction articles under 1,000 words from 8 US outlets (AP, NYT, WSJ, Smithsonian etc.); AI articles by GPT-4o, Claude 3.5 Sonnet, o1-Pro. 9 annotators total, 5 experts. Authors say results may not transfer to other text types. No spoken or marketing text."
+  },
+  {
+   "claim": "Liang et al. 2024: AI peer-review words meticulous 34.7x, intricate 11.2x, commendable 9.8x.",
+   "verdict": "verified",
+   "correct_statement": "Figure 1 caption: commendable 9.8, meticulous 34.7, intricate 11.2-fold increases in the probability of occurring in a sentence, in ICLR 2024 peer reviews. Similar trend for NeurIPS, not for Nature Portfolio journals. Measure is sentence-level probability, not raw word counts. Paper estimates 6.5% to 16.9% of review text substantially LLM-modified.",
+   "source_url": "https://arxiv.org/abs/2403.07183",
+   "source_type": "peer_reviewed_paper",
+   "published": "2024 (ICML 2024; arXiv March 2024)",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation, corpus-level. AI-conference peer reviews only. Not marketing or spoken text."
+  },
+  {
+   "claim": "Wikipedia's WikiProject AI Cleanup guide (updated through November 2026) lists mid-2026 drift words (clearer, dependable, foster, leverage, multifaceted, practical, prioritize, quietly) and an 8-20 word sentence limit.",
+   "verdict": "corrected",
+   "correct_statement": "The page 'Wikipedia:Signs of AI writing' is an unreviewed editor field guide, not a study, and says so (not policy, descriptive, signs are not proof). It was edited on 10 December 2026 (history), and refers to 'As of October 2026', so 'through November 2026' is not what it shows. The 'Mid-2026 and on (GPT-6)' entry does list clearer, dependable, foster, leverage, multifaceted, practical, prioritize, quietly (plus challenge, echoed, matters, steady, universally), with 'shorter sentences around a strict 8-20 word limit', but the entry carries an 'unreliable source?' tag and the page says no examples are given for 2026 vocabulary. So the list is a Wikipedia editor claim, not a measured result.",
+   "source_url": "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing",
+   "source_type": "secondary_summary",
+   "published": "Last edit seen 2026-12-10",
+   "date_checked": "2026-12-11",
+   "limits": "Anecdote / editor judgment, with a footnote-22 source I could not read (page truncated at 100,000 of about 252,000 characters). Wikipedia articles only. Not a measured study of marketing scripts."
+  },
+  {
+   "claim": "In narrative benchmarks LLM stories omit subplots (79% vs 57% human) and use clichéd physical-emotion shorthand (81% vs 38% human).",
+   "verdict": "corrected",
+   "correct_statement": "Source is StoryScope (Russell, Rajendhran, Pham, Iyyer, Wieting; arXiv 2604.03136 v6, Aug 2026), not a generic benchmark. Table: 'no subplots' 79% AI vs 57% human; emotion conveyed through 'physical sensations and bodily metaphors' (embodied) 81% AI vs 38% human. The paper does not call it cliched; that word is the report's. Both are shares of stories carrying that labelled feature.",
+   "source_url": "https://arxiv.org/pdf/2604.03136",
+   "source_type": "preprint_or_working_paper",
+   "published": "2026-04 (v6 2026-08-10)",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation. 10,272 writing prompts, each answered by a human author and five LLMs (Claude, DeepSeek, Gemini, GPT, Kimi): 61,608 stories of about 5,000 words, features extracted by an LLM pipeline. Long-form fiction only. Not a 15-60 second app script. Preprint, not peer reviewed as far as I could see."
+  },
+  {
+   "claim": "Provost 'sentence music' rhythm rule; target 5th-grade readability for short-form hooks; 3+ consecutive sentences within +/-3 words of same length is a tell (report also says sentence-length SD >= 3.5 words in the task brief).",
+   "verdict": "uncertain",
+   "correct_statement": "Provost's 'write music' passage is a craft tip about varying sentence length from his book 100 Ways to Improve Your Writing (1985); it is advice, not a study. I found no source for '5th-grade readability for hooks', the 'more than 8th-grade' flag, the +/-3-word rule, or an SD of 3.5 words; they look invented. The only number near them is Wikipedia's '8-20 word limit' note, itself tagged unreliable. The SD 3.5 figure does not appear in the report passage lines 85-110, only in the task brief.",
+   "source_url": "https://en.wikipedia.org/wiki/Gary_Provost",
+   "source_type": "book_or_talk",
+   "published": "1985",
+   "date_checked": "2026-12-11",
+   "limits": "Craft advice (anecdote). I did not open the book; search results only for attribution. No readability or burstiness threshold was tested on short-form marketing scripts."
+  },
+  {
+   "claim": "A word list alone fails because model favourite words drift quickly after 2024.",
+   "verdict": "uncertain",
+   "correct_statement": "Direct evidence is thin. A 2025 preprint (Geng and Trotta) reports that words flagged as ChatGPT-overused, such as delve, fell in arXiv abstracts from early 2024 while others like 'significant' kept rising, and suggests humans edited after the words were publicised. Wikipedia lists era-by-era vocabulary but tags the 2026 list unreliable. I found no study measuring word-frequency change across 2025-2026 model releases. The practical point (lists go stale; people adapt) is plausible, not demonstrated for model drift.",
+   "source_url": "https://arxiv.org/abs/2502.09606",
+   "source_type": "preprint_or_working_paper",
+   "published": "2025-02",
+   "date_checked": "2026-12-11",
+   "limits": "Correlation, arXiv abstracts only; read the abstract page, not the full paper. Cause (human editing vs model change) is not settled. Not about scripts."
+  }
+ ],
+ "contradictions": "Report 11 section 'Forensic Taxonomy': (1) 66%/14% is of 379 style words, not of the 454 excess words; (2) Russell et al. experts did not clearly beat the best commercial detector (Pangram 98-99.3% TPR) - they beat the others; (3) 'updated through November 2026' vs the Wikipedia page edited 10 December 2026 and calling itself unreviewed; (4) the drift list comes from a Wikipedia entry tagged 'unreliable source?', not a study; (5) 81% vs 38% is embodied emotion in 5,000-word fiction, and 'cliched' is the report's word; (6) the readability and rhythm thresholds have no source.",
+ "practical_effect": "When a script draft contains a word from the Kobak/Reinhart/Liang lists, flag it as a soft cue (all were measured on abstracts, reviews or prose, not scripts). When the draft has trailing -ing clauses or heavy nominalizations, flag them as the best-supported grammatical tell (Reinhart: 5.3x and 2.1x, GPT-4o continuations), then check that the rewrite keeps one concrete number or UI fact. When asked to cite the 299/300 figure, say five frequent LLM users on 300 news-style articles, and do not say they beat all detectors. Do not make 5th-grade readability, SD 3.5 or the +/-3-word rule hard gates; treat them as the author's own rule of thumb. Do not rely on the mid-2026 drift word list; use grammar and structure checks and re-read the output aloud.",
+ "skill_section_affected": "Slop check (references/slop-check.md): word-list tier, grammar tier, and the wording of the evidence notes; remove or label the numeric readability and burstiness gates.",
+ "gaps": "PMC page blocked automated access (reCAPTCHA), so Kobak numbers were read from the arXiv v5 PDF text, which is the same paper. Reinhart read via arXiv v2, not the PNAS page. Wikipedia page read only to about 100,000 of 252,000 characters, so footnote 22 sources were not seen. Provost's book not opened. No study found on 2025-2026 word-frequency drift across model versions. No source found for 5th-grade hook readability or SD 3.5. None of these studies tests spoken marketing or app-story scripts.",
+ "uncertain": []
+}

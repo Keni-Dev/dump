@@ -1,0 +1,82 @@
+{
+  "report_claims": [
+    "OFL fonts may be bundled in apps and served on the web",
+    "Subsetting an OFL font with a Reserved Font Name needs renaming unless functionally equivalent",
+    "Google Sans Flex, Atkinson Hyperlegible Next, Newsreader, Hanken Grotesk, Figtree, Fraunces, Schibsted Grotesk and IBM Plex are OFL",
+    "Google Fonts copies may carry an RFN"
+  ],
+  "verdict": [
+    {
+      "claim": "OFL fonts may be bundled in commercial apps and self-hosted",
+      "status": "verified",
+      "correction": "FAQ 1.3/1.4: bundling with software under restricted licensing is allowed; selling software that includes the fonts, including 'mobile device applications', is allowed. The font itself cannot be sold on its own."
+    },
+    {
+      "claim": "What must ship with the font",
+      "status": "verified",
+      "correction": "Distribution needs copyright notices and the OFL text (OFL.txt). FAQ 1.10: the only case where the licence text can be omitted is when the font is embedded in a document or bundled within a program (and that is still advised against omitting). Practical rule: still ship OFL.txt in the repo and show an open-source/licence notice screen."
+    },
+    {
+      "claim": "Subsetting triggers RFN renaming",
+      "status": "verified",
+      "correction": "FAQ 2.6: removing glyphs/features for a webfont is modification; permitted, but would not normally allow RFN use. Exception: an optimisation that keeps Functional Equivalence (full character inventory, same smart-font behaviour, etc.) may keep the RFN (FAQ 2.7/2.8), though OFL says this is technically difficult. Only fonts that declare an RFN are affected. WOFF/WOFF2 conversion alone does not count as modification if font data is unchanged except compression and metadata is kept (FAQ 2.2)."
+    },
+    {
+      "claim": "Google Sans Flex is OFL",
+      "status": "verified",
+      "correction": "github.com/googlefonts/googlesans-flex README says 'SIL Open Font License, without Reserved Font Names'; google/fonts ofl/googlesansflex/OFL.txt is OFL 1.1 with no RFN line. But the date claim 'released Nov 2025' is uncertain: the repo has tags from 2023 (RC), v3.007 on 2025-11-07, up to v5.000 on 2026-10-09, and the google/fonts commits adding METADATA/licence are dated Sept 2026 while METADATA says date_added 2024-11-21. Do not cite a single release month."
+    },
+    {
+      "claim": "Atkinson Hyperlegible Next, Newsreader, Fraunces, Figtree, Hanken Grotesk, Schibsted Grotesk are OFL",
+      "status": "verified",
+      "correction": "google/fonts main OFL.txt for each is OFL 1.1; none contains 'Reserved Font Name' (case-insensitive count 0)."
+    },
+    {
+      "claim": "IBM Plex declares an RFN",
+      "status": "verified",
+      "correction": "google/fonts OFL.txt for ibmplexsans and ibmplexmono: 'Copyright 2017 IBM Corp. with Reserved Font Name \"Plex\"'. Subsetting or modifying Plex then requires dropping the name 'Plex' unless Functional Equivalence holds."
+    },
+    {
+      "claim": "Google Fonts copies commonly carry an RFN",
+      "status": "corrected",
+      "correction": "Of nine OFL.txt files checked (Atkinson Next, Newsreader, Fraunces, Figtree, Hanken, Schibsted, Plex Sans, Plex Mono, Google Sans Flex) only IBM Plex declared one. RFNs are the exception on Google Fonts, but check each OFL.txt. Not tested across the whole catalogue."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://openfontlicense.org/ofl-faq/",
+      "title": "OFL FAQ",
+      "publisher": "SIL International",
+      "date_checked": "2026-12-07",
+      "supports": "Sections 1.3, 1.4, 1.8, 1.10, 2.2, 2.6, 2.7, 2.8, 2.9 quoted above."
+    },
+    {
+      "url": "https://openfontlicense.org/webfonts-and-reserved-font-names/",
+      "title": "Webfonts and Reserved Font Names",
+      "publisher": "SIL International",
+      "date_checked": "2026-12-07",
+      "supports": "Defines Functional Equivalence; WOFF/WOFF2 conversion allowed without renaming only if font data unchanged and metadata kept."
+    },
+    {
+      "url": "https://github.com/googlefonts/googlesans-flex",
+      "title": "googlesans-flex repository (README, OFL.txt, releases)",
+      "publisher": "Google Fonts",
+      "date_checked": "2026-12-07",
+      "supports": "README states OFL without Reserved Font Names; release tags list read via GitHub API."
+    },
+    {
+      "url": "https://github.com/google/fonts/tree/main/ofl",
+      "title": "google/fonts ofl/<family>/OFL.txt (9 families)",
+      "publisher": "Google Fonts",
+      "date_checked": "2026-12-07",
+      "supports": "Copyright lines and RFN grep results."
+    }
+  ],
+  "limits": "Spot check of nine families on main branch on 2026-12-07; older packages or foundry-site downloads may differ. Whether a given subsetting tool qualifies as 'Functionally Equivalent' was not tested. OFL FAQ allows the app-bundle case without shipping OFL.txt, but SIL recommends shipping it; I did not check store-specific rules. Not a legal opinion.",
+  "skill_rule": "When a brand kit picks an OFL font for bundling or self-hosting, do copy that family's OFL.txt from its source, read its copyright line for 'Reserved Font Name', and only subset or instance it if there is no RFN (or keep the RFN only after confirming Functional Equivalence), then check that the shipped file name/metadata matches the licence (rename the family if an RFN font was subset) and that OFL.txt ships in the repo.",
+  "platform_scope": "SwiftUI and Expo/RN: bundling OFL fonts in the app binary is allowed (FAQ 1.4); ship OFL.txt in source and a licence screen. Web: self-hosting WOFF2 allowed; full-font WOFF2 conversion needs no rename; glyph subsetting of an RFN font (e.g. IBM Plex) requires renaming or FE evidence; non-RFN fonts can be subset freely (modified versions must still be OFL).",
+  "existing_library_conflict": "02_emotional_spec.md lines 387-415 say 'subset' and list IBM Plex Sans/Mono, Figtree and Space Grotesk: fine for Figtree, but IBM Plex is an RFN font so subsetting needs a rename or FE check. The spec has no licence-file or RFN check; Space Grotesk and Instrument Serif were not checked here. Otherwise confirms that OFL fonts (Figtree, Plex) are safe to self-host.",
+  "uncertain": [
+    "verdict"
+  ]
+}

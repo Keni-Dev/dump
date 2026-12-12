@@ -1,0 +1,55 @@
+{
+  "artifact_id": "RDA-A-CALC-v1",
+  "date": "2026-10-17",
+  "evidence_origin": "invented fixture supplied by parent; local arithmetic only",
+  "assumptions": [
+    "3% and 5% are exact, not rounded",
+    "visit and conversion definitions are consistent across months"
+  ],
+  "rows": [
+    {
+      "month": "August",
+      "visits": 1000,
+      "conversion_rate": 0.03,
+      "implied_conversions": 30
+    },
+    {
+      "month": "September",
+      "visits": 600,
+      "conversion_rate": 0.05,
+      "implied_conversions": 30
+    }
+  ],
+  "change": {
+    "rate_percentage_points": 2.0,
+    "relative_rate_percent": 66.66666666666667,
+    "visits_percent": -40.0,
+    "implied_conversions": 0
+  },
+  "counterexample": {
+    "status": "hypothetical illustration only",
+    "rows": [
+      {
+        "month": "August",
+        "channel": "organic",
+        "visits": 1000,
+        "conversions": 30
+      },
+      {
+        "month": "September",
+        "channel": "organic",
+        "visits": 300,
+        "conversions": 9
+      },
+      {
+        "month": "September",
+        "channel": "paid",
+        "visits": 300,
+        "conversions": 21
+      }
+    ],
+    "meaning": "same aggregate totals are compatible with an unchanged organic rate and a different channel mix; this does not establish what happened"
+  },
+  "inference": "causal homepage effect not identified by supplied before/after totals",
+  "checks": "all exact-rational identities and hypothetical reconciliation assertions passed"
+}

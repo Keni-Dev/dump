@@ -1,0 +1,55 @@
+topic: "UI visual craft skill: verify rule-worthy claims from the Gemini UI report"
+generated: "2026-12-07"
+status: "complete"
+completion: "5 of 5 items saved in results/, each validated 6/6 fields on 2026-12-07; proposal in PROPOSAL.md"
+decision: >-
+  Decide whether a focused UI visual craft skill should sit on top of the existing
+  UI/UX kit (research/ai-design-workflow/), and which numeric or platform rules it may state.
+input_report: "research/gemini-reports-2026-12/01-ui-visual-craft.md (385 lines, read in full 2026-12-07)"
+prior_investigation: >-
+  research/ai-design-workflow/ already verified (Oct-Nov 2026): WCAG 2.2 as the web standard and
+  2.5.8 = 24x24 CSS px with exceptions (not 44px); 2.3.3 is AAA; DTCG 2025.10 stable JSON format;
+  Apple typography/motion HIG exist and allow system fonts; universal font/color bans are not
+  evidence-backed; the 91% "AI slop converts lower" claim is unverified. Not redone here.
+platforms: "iPhone apps in SwiftUI; React Native/Expo (iOS and Android stores); websites and web apps. Flutter out of scope."
+boundary: "Brand fonts, palette and tokens belong to research/brand-kit/ (parallel session). Not researched here."
+time_range: "Platform and store rules: current as of 2026-12-07. Studies: any year."
+items:
+  - name: Apple iOS 26 platform rules
+    file: Apple_iOS_26_platform_rules.json
+    description: >-
+      Liquid Glass layer rule (glass only on navigation/controls, content on solid surfaces),
+      .regular vs .clear, glassProminent primary action, tabBarMinimizeBehavior, ConcentricRectangle,
+      custom sheet backgrounds, 44pt hit target, Dynamic Type default sizes (Body 17pt, Large Title 34pt),
+      dropped automatic uppercase list section headers, Clear/Tinted toggle in iOS 26.1, any iOS 27 change
+      claimed for September 2026, Reduce Transparency / Increase Contrast behavior.
+  - name: Android Material 3 Expressive rules
+    file: Android_Material_3_Expressive_rules.json
+    description: >-
+      48dp target; tone-based surface container roles replacing elevation overlays; BottomAppBar and
+      segmented buttons superseded by toolbars and connected button groups; Compose Material3 version
+      claims (1.5.0 stable Dec 2 2026); edge-to-edge enforcement at targetSdk 35/36; system icon grid
+      24/20dp 2dp stroke; dark theme surface tone; relevance to React Native/Expo.
+  - name: Web contrast and accessibility thresholds
+    file: Web_contrast_and_accessibility_thresholds.json
+    description: >-
+      WCAG 2.2 AA 1.4.3, 1.4.11, 1.4.12 values, 2.4.11 level, 2.5.7; APCA and WCAG 3 status in 2026;
+      whether the European Accessibility Act requires WCAG 2.2 or 2.1; OKLCH browser support and
+      color-scheme; HSL perceptual flaw.
+  - name: Store screenshot requirements 2026
+    file: Store_screenshot_requirements_2026.json
+    description: >-
+      App Store Connect required iPhone and iPad screenshot sizes as of Dec 2026 (6.9 vs 6.3 inch claim,
+      iPhone Duo claim), counts and formats; Google Play phone screenshot counts, dimensions, aspect and
+      feature graphic rules.
+  - name: Outdated rules and cross cutting claims
+    file: Outdated_rules_and_cross_cutting_claims.json
+    description: >-
+      Hoober thumb-zone repudiation (2022) and grip data; Parhi 9.2/9.6 mm; W3C text expansion for short
+      strings; RTL mirror and never-mirror lists (Material, Apple); pure black / halation claim;
+      positive polarity studies; 60-30-10; Hick's law; Baymard 2026 figures used in checklists.
+execution:
+  batch_size: 5
+  items_per_agent: 1
+  output_dir: ./results
+  note: "One researcher per item, one batch, authorized by the owner's brief (verify only rule-worthy claims)."

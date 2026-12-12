@@ -1,0 +1,18 @@
+fields:
+  evidence:
+    - name: evidence
+      description: Identify each finding, the primary source URL or local file and the limits of what it establishes. Open the sources.
+      detail_level: detailed
+    - name: prompt_change
+      description: Explain which authored instructions to preserve, revise or add for this library, and when each applies.
+      detail_level: detailed
+    - name: acceptance_case
+      description: Give representative input, expected observable result, a near miss and test status. Separate proposed tests from executed tests.
+      detail_level: detailed
+    - name: handoff
+      description: Identify the consumer of the output and what that person or next prompt needs.
+      detail_level: moderate
+    - name: dependency
+      description: Give relevant paths or source revisions, availability and a practical fallback.
+      detail_level: moderate
+uncertain: []

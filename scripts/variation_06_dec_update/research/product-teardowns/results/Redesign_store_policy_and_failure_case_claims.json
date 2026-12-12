@@ -1,0 +1,163 @@
+{
+ "item_name": "Redesign, store policy and failure case claims",
+ "decision_supported": "Which redesign, App Store policy and failure-case facts can go into the skill as written, and which need softer wording or removal.",
+ "claims": [
+  {
+   "claim": "Sonos: Spence disclosed app remediation costs of $20-30M on an earnings call",
+   "verdict": "corrected",
+   "correct_statement": "On the Aug 7, 2024 (fiscal Q3) call, CEO Patrick Spence said the app fixes would cost '$20 million to $30 million in the short term'; CFO Saori Casey said it would be incurred over Q4 FY24 and Q1 FY25 and was not fully in Q4 guidance. It is a forward estimate of spend, not a reported actual cost. The Q4 FY24 press release (Nov 13, 2024) gives no remediation total.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2024/08/08/sonos-sono-q3-2024-earnings-call-transcript/",
+   "source_type": "earnings call transcript (third-party transcript of company call); SEC 8-K press release checked for absence",
+   "published": "2024-08-08",
+   "date_checked": "2026-12-11",
+   "limits": "DISCLOSED by the company, but as management guidance (forecast), not audited actuals. Transcript read via Motley Fool, not Sonos's own IR page. The SEC Q4 release (sec.gov .../final4q24earningspressrele.htm) was opened and does not contain the figure. I did not find a later filing stating the final amount."
+  },
+  {
+   "claim": "Sonos: 8% year-over-year revenue drop (attributed to the app)",
+   "verdict": "corrected",
+   "correct_statement": "Fiscal 2024 revenue was $1,518.1M vs $1,655.3M in fiscal 2023, about -8.3%. The numbers are right, but the filing does not split how much of the drop came from the app. Sonos named the app problems and the two delayed product launches as reasons for the cut guidance; it also noted weak market conditions. Say 'revenue fell about 8% in a year the app problems hit', not 'the app caused an 8% drop'.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1314727/000131472724000023/final4q24earningspressrele.htm",
+   "source_type": "SEC 8-K exhibit 99.1 (company earnings release)",
+   "published": "2024-11-13",
+   "date_checked": "2026-12-11",
+   "limits": "DISCLOSED (company filing), full fiscal year (ended Sep 2024) vs prior fiscal year. Evidence for cause is before/after plus management statements; no controlled comparison. The Fast Company article cited by the report returned HTTP 403 and was not opened."
+  },
+  {
+   "claim": "Sonos: ~$500M market value lost because of the app",
+   "verdict": "uncertain",
+   "correct_statement": "The $500M figure appears in a WSJ column ('The $500 Million Debacle at Sonos', as syndicated) per search results; I could not open the WSJ original or find the start and end dates and prices behind it. It is a press estimate of market-cap change over a period that also includes other news and market moves, not a company figure.",
+   "source_url": "https://www.itiger.com/news/2504473041",
+   "source_type": "major press (WSJ, syndicated copy not opened)",
+   "published": "2025",
+   "date_checked": "2026-12-11",
+   "limits": "THIRD-PARTY ESTIMATE (journalist). Market cap change is correlation, not cause. Not opened, so uncertain."
+  },
+  {
+   "claim": "Sonos: CEO Patrick Spence left in January 2025",
+   "verdict": "verified",
+   "correct_statement": "On Jan 13, 2025 Sonos announced Spence stepped down as CEO and director; board member Tom Conrad became interim CEO the same day while a search for a permanent CEO began. Sonos said the timing was unrelated to its upcoming Q1 results. Press (Bloomberg, TechCrunch) tied it to the app fallout; Sonos's own release does not state that reason.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1314727/000131472725000003/exhibit991finalsonosannoun.htm",
+   "source_type": "SEC 8-K press release; TechCrunch (opened)",
+   "published": "2025-01-13",
+   "date_checked": "2026-12-11",
+   "limits": "DISCLOSED (company filing) for the fact and date. The link to the app is the press's interpretation, not stated by Sonos. SEC page itself was surfaced by search; TechCrunch was opened and confirms date and successor."
+  },
+  {
+   "claim": "Snapchat Feb 2018: 800K+ signature petition against the redesign",
+   "verdict": "corrected",
+   "correct_statement": "The Guardian reported 800,000+ signatures on Feb 13, 2018 (headline seen in search; page could not be opened). By Feb 22, 2018 Fortune reported the Change.org petition had 'over 1.2 million signatures'. So 800K is an early snapshot; 1.2M+ is the later count.",
+   "source_url": "https://fortune.com/2018/02/22/kylie-jenner-snapchat-snap-value-stock",
+   "source_type": "major press (Fortune, opened)",
+   "published": "2018-02-22",
+   "date_checked": "2026-12-11",
+   "limits": "Petition counts are an online petition (self-selected, can be signed by anyone, no check of whether signers were Snapchat users). Guardian page blocked in this tool, so the 800K figure rests on the headline in search results only."
+  },
+  {
+   "claim": "Snapchat: lost $1.3B in market value after Kylie Jenner's tweet (implied cause)",
+   "verdict": "corrected",
+   "correct_statement": "Reported: Snap shares fell about 6% on Thu Feb 22, 2018 (Fortune: as much as 7%, 'over $1 billion', market cap about $22B) after Jenner's Feb 21 tweet that she no longer opened Snapchat. $1.3B is the figure CNN/Yahoo-style coverage used; Fortune says over $1B; one outlet said $1.5B. Cause is unproven: Fortune notes the tweet came after market hours, sentiment on Snap had been negative since Feb 10, a MoffettNathanson note the same day was negative on Snap and Twitter, Twitter fell ~2%, algorithmic sentiment trading may have amplified it, and an analyst (BTIG) called the selloff overdone. Evidence type: timing correlation plus analyst commentary. The redesign backlash and the tweet cannot be separated.",
+   "source_url": "https://fortune.com/2018/02/22/kylie-jenner-snapchat-snap-value-stock",
+   "source_type": "major press (Fortune, opened); CNN page returned 503",
+   "published": "2018-02-22",
+   "date_checked": "2026-12-11",
+   "limits": "THIRD-PARTY press calculation of one day's market-cap move (single trading day, SNAP shares). Not a company disclosure. Do not present as 'redesign cost $1.3B'."
+  },
+  {
+   "claim": "Apple Guideline 4.3(b) (June 2026) lets Apple remove already-live apps in saturated categories (dating, wallpapers, simple timers, sound effects)",
+   "verdict": "corrected",
+   "correct_statement": "Current text on developer.apple.com says: for dating, flashlight, sound effects, wallpaper, simple timers and fortune telling apps, 'we will not accept new submissions unless they offer a meaningfully different or improved experience. We may remove these apps from the App Store going forward if they are not updated, improved, or do not attract customers.' So removal of live apps is in the current text ('may', conditional on not being updated or not attracting customers). Apple's own June 8, 2026 post calls its change a clarification of the basis plus added examples for 4.3(a) and 4.3(b); the word 'retroactive' and the claim of a new power come from a law-firm blog (buzko.legal, June 12), not Apple. I could not retrieve the pre-June text, so I cannot confirm which words are new.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "vendor primary (Apple guidelines page and Apple developer news)",
+   "published": "2026-06-08",
+   "date_checked": "2026-12-11",
+   "limits": "Apple news post https://developer.apple.com/news/?id=a233fmpw dated June 8, 2026 lists changes only to Introduction, 1.2, 4.3(a), 4.3(b), 4.5.3. The guidelines page shows no 'last updated' date. Apple's later news post (Oct 16, 2026, ?id=vvzx6cul) changed 1.2, 2.5.19 and Section 5, not 4.3. No Apple redline of the old vs new text found. No evidence seen that Apple has actually removed any app under this clause."
+  },
+  {
+   "claim": "Apple Guideline 3.1.2 was updated in June 2026",
+   "verdict": "corrected",
+   "correct_statement": "Apple's June 8, 2026 news post does not list 3.1.2 among changes. Current 3.1.2 (a)-(c) text covers auto-renewable subscription rules (min 7 days, ongoing value, work on all devices, free-trial info, no scam bait-and-switch). The only 3.1.2 change I found in Apple news is a revision of 3.1.2(a) cellular-carrier bundle bullet in an undated older post (?id=3cwqvk28, copyright 2026 footer only). I could not date the last change to 3.1.2.",
+   "source_url": "https://developer.apple.com/news/?id=a233fmpw",
+   "source_type": "vendor primary (Apple developer news)",
+   "published": "2026-06-08",
+   "date_checked": "2026-12-11",
+   "limits": "Evidence of absence from one Apple post plus the live page; Apple publishes no per-guideline change log, so an unannounced edit cannot be excluded."
+  },
+  {
+   "claim": "Apple Guideline 4.5.3 prohibits Live Activity spam",
+   "verdict": "verified",
+   "correct_statement": "4.5.3 reads: 'Do not use Apple Services to spam, phish, or send unsolicited messages to customers, including Game Center, Push Notifications, Live Activities, etc.' plus a rule against mining Game Center Player IDs. It is an anti-spam rule on use of Apple services, with Live Activities named as one example. Apple's June 8, 2026 post says the change clarified that Live Activities may not be used to spam, phish or send unsolicited messages. It is not a rule on how often or how helpfully an app should use Live Activities.",
+   "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+   "source_type": "vendor primary (Apple guidelines page)",
+   "published": "2026-06-08",
+   "date_checked": "2026-12-11",
+   "limits": "Quoted from Apple's page as fetched 2026-12-11 through a summarizing fetch tool; the page text was long and I read the first 100,000 of ~114,000 characters, which included 4.5.3."
+  },
+  {
+   "claim": "Arc browser shutdown date is December 22, 2026",
+   "verdict": "verified",
+   "correct_statement": "The Browser Company announced on Oct 22, 2026 that Arc stops working on Dec 22, 2026 (Mac and Windows); new Arc accounts stopped Oct 22; Arc Search lost AI features Nov 23 per TechCrunch. Accounts deactivated and data deleted within 30 days.",
+   "source_url": "https://techcrunch.com/2026/10/22/arc-browser-sunsets-december-22-as-the-browser-company-doubles-down-on-dia/",
+   "source_type": "major press reporting a company announcement (TechCrunch opened; 9to5Mac, BigGo agree)",
+   "published": "2026-10-22",
+   "date_checked": "2026-12-11",
+   "limits": "The company's own announcement is an X post (x.com/arcinternet/status/2113301454597640570) which I did not open; date confirmed by TechCrunch, 9to5Mac and BigGo agreeing. Mobile (Arc Search) details differ between outlets. Shutdown is still pending as of 2026-12-11."
+  },
+  {
+   "claim": "The Browser Company sold to Atlassian for $610M",
+   "verdict": "verified",
+   "correct_statement": "Atlassian announced on Sep 4, 2025 an agreement to buy The Browser Company for about $610M in cash, inclusive of its cash balance and subject to customary adjustments. Later accounting figure in Atlassian's 10-Q (surfaced in search, not opened by me) is a $488.3M purchase price, a different measure; closing reported Oct 20, 2025.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1650372/000165037225000040/ex991pressrelease.htm",
+   "source_type": "SEC filing (Atlassian press release exhibit)",
+   "published": "2025-09-04",
+   "date_checked": "2026-12-11",
+   "limits": "DISCLOSED by acquirer, price as announced (headline), not final accounting price. The $488.3M and Oct 20 close come from a search summary of Atlassian filings; unverified by me."
+  },
+  {
+   "claim": "Inteldo: third-party research shows Arc Spaces DAU adoption 5.52% and Live Folders 4.17% (vs 40% for Dia)",
+   "verdict": "corrected",
+   "correct_statement": "These are not Inteldo measurements. Inteldo's page (no author, no method, role-labelled AI-style reports) repeats numbers from The Browser Company's own 'Letter to Arc members 2025' dated May 26, 2025. The letter says: 'Only 5.52% of DAUs use more than one Space regularly', 'Only 4.17% use Live Folders', '0.4%' for Calendar Preview on Hover, and Dia's 'chatting with tabs and personalization features are used by 40% and 37% of DAUs'. So: Spaces figure = share of daily users using MORE THAN ONE Space (not any Space); Dia 40% = chatting with tabs only, not 'core AI adoption' overall.",
+   "source_url": "https://browsercompany.substack.com/p/letter-to-arc-members-2025",
+   "source_type": "company primary (CEO letter on company Substack)",
+   "published": "2025-05-26",
+   "date_checked": "2026-12-11",
+   "limits": "SELF-REPORTED by the company, unaudited. The letter gives no measurement window, DAU definition or method. Inteldo is an unidentified research aggregator with no stated method and should not be cited as a source. Comparison of Arc and Dia numbers mixes different features and is promotional for Dia."
+  },
+  {
+   "claim": "MKBHD Panels: ~900K downloads, ~$95K consumer spend, shut down",
+   "verdict": "verified",
+   "correct_statement": "TechCrunch (Dec 1, 2025) reports Panels shuts down Dec 31, 2025, with about 900,000 lifetime downloads and about $95,000 lifetime consumer spending per Appfigures; last month 3,000 downloads and $500; pricing $50/yr or $12/mo; launched Sept 2024 and hit #1 in photos on iOS and Google Play. About $0.11 per download is arithmetic on these two estimates (95,000 / 900,000).",
+   "source_url": "https://techcrunch.com/2025/12/01/mkbhds-wallpaper-app-panels-is-shutting-down/",
+   "source_type": "major press citing data vendor",
+   "published": "2025-12-01",
+   "date_checked": "2026-12-11",
+   "limits": "THIRD-PARTY ESTIMATE from Appfigures (iOS and Android store estimates), lifetime to about Nov 2025. Spend is estimated store revenue; may exclude web or other sources. Appfigures's own page not opened. Whether low conversion was due to price is the press's reading, not shown."
+  },
+  {
+   "claim": "Humane sold to HP for $116M",
+   "verdict": "verified",
+   "correct_statement": "TechCrunch (Feb 18, 2025): HP acquired most of Humane's assets for $116M, including its engineers and product managers (forming HP IQ) and technology such as CosmOS; Humane AI Pin devices stop working at 12 p.m. PST on Feb 28, 2025; Humane had raised more than $230M. TechCrunch gives no units-sold figure.",
+   "source_url": "https://techcrunch.com/2025/02/18/humanes-ai-pin-is-dead-as-hp-buys-startups-assets-for-116m/",
+   "source_type": "major press (TechCrunch, opened)",
+   "published": "2025-02-18",
+   "date_checked": "2026-12-11",
+   "limits": "Price as reported by Humane/HP announcements via press; HP's own release not opened. Report's unit sales and returns claims were out of scope and not checked here."
+  }
+ ],
+ "contradictions": [
+  "Report says Apple 4.3(b) was 'retroactively revised' on June 8, 2026. Apple's own post (June 8) calls it a clarification with added examples; the 'retroactive' framing is from a law-firm blog and press.",
+  "Report calls Arc/Dia DAU figures 'third-party research (Inteldo)'. The numbers are from the company's own May 2025 CEO letter.",
+  "Report implies the Jenner tweet cost Snap $1.3B. Fortune lists other contributing factors and says the link is timing and commentary only.",
+  "Sonos $20-30M was a forecast from the Aug 2024 call; the report says 'disclosed remediation costs'."
+ ],
+ "practical_effect": "Use: Sonos cost as 'management expected $20-30M' (Aug 2024), revenue -8% FY24 with cause stated as 'in the year of app problems and delayed launches', Spence left Jan 13, 2025. Snapchat: petition 1.2M+ by Feb 22, 2018; stock drop tied to tweet by timing only. Apple: cite 4.3(b) current text ('may remove... if not updated, improved or do not attract customers'), and 4.5.3 as an anti-spam rule naming Live Activities; do not cite 3.1.2 as a June 2026 change. Arc: shutdown Dec 22, 2026 (still pending); Atlassian $610M headline price. Arc feature numbers are company self-reports, not independent. Panels and Humane numbers are fine with estimate labels.",
+ "skill_section_affected": "Case-study, store-compliance and retention-loop sections of the product-teardown skill: Sonos/Snapchat redesign rules, Apple Guideline 4.3(b)/3.1.2/4.5.3 notes, Arc novelty-tax case, Panels pricing case, Humane case.",
+ "gaps": [
+  "Sonos ~$500M market-value loss: WSJ original not opened.",
+  "Guardian Feb 13, 2018 article (800K petition) and Fast Company Sonos article blocked; not opened.",
+  "Old (pre-June 2026) Apple 4.3(b) text not retrieved, so what is newly added is unconfirmed.",
+  "Date of last change to 3.1.2 not found.",
+  "Browser Company's own Arc sunset post (on X) not opened.",
+  "Jasper ARR and BeReal figures (listed in outline) were not in my 7 claims and were not checked."
+ ],
+ "uncertain": []
+}

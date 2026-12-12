@@ -1,0 +1,307 @@
+{
+ "item_name": "Apple icon specs and Icon Composer (checked 2026-12-08)",
+ "claims_checked": [
+  {
+   "claim_id": "a",
+   "report_claim": "Master art 1024 for iPhone/iPad/Mac, 1088 for Watch",
+   "verdict": "verified",
+   "corrected_statement": "HIG spec table: iOS/iPadOS/macOS 1024x1024; watchOS 1088x1088; visionOS 1024; tvOS 800x480. WWDC25 361: Watch 1088 'overshoots our rounded rectangle'.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "b",
+   "report_claim": "Bundle = icon.json + Assets folder compiled to Assets.car",
+   "verdict": "uncertain",
+   "corrected_statement": "Apple pages fetched do not describe the internal bundle layout or Assets.car. Plausible but only practitioner-sourced.",
+   "source_ids": [
+    "S2",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not in any Apple page read."
+  },
+  {
+   "claim_id": "c",
+   "report_claim": "Export layers SVG first, PNG only when needed, full-canvas transparent",
+   "verdict": "corrected",
+   "corrected_statement": "Apple: prefer vector (SVG/PDF), PNG for mesh gradients and raster. WWDC25 361: PNG for custom gradients/raster, 'lossless... transparent background'. HIG: imported backgrounds must be full-bleed and opaque. 'Full 1024 canvas per layer' is not an Apple-stated rule in the pages read.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "d",
+   "report_claim": "Maximum 4 groups",
+   "verdict": "verified",
+   "corrected_statement": "Xcode doc: 'maximum of four groups'. WWDC25 361: 'go all the way up to four'. Report is right that HIG and the product page give no cap; the cap is in the Xcode doc and the session. Report wrongly attributes it only to practitioner guides.",
+   "source_ids": [
+    "S3",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "e",
+   "report_claim": "Glyph about 65% of canvas",
+   "verdict": "not-found",
+   "corrected_statement": "No Apple number. HIG only says keep primary content centered and avoid thin lines and sharp corners; templates carry grids. Treat 65% as an unsourced heuristic.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "f",
+   "report_claim": "Default/Dark/Mono annotations produce six appearances; Clear/Tinted derive from Mono",
+   "verdict": "corrected",
+   "corrected_statement": "Six appearances verified (default, dark, clear light/dark, tinted light/dark). WWDC25 361: artwork produces clear and tinted; mono must have at least one white element. The transcript does not say Clear/Tinted come only from Mono; do not state that as fact.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Mono-drives-tinted is plausible, not stated by Apple."
+  },
+  {
+   "claim_id": "g",
+   "report_claim": "Alternate icons must ship Dark/Clear/Tinted",
+   "verdict": "verified",
+   "corrected_statement": "HIG: alternate icons in iOS and iPadOS 'require their own dark, clear, and tinted variants'.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "h",
+   "report_claim": "Strip baked corners, shadows, specular; system masks",
+   "verdict": "corrected",
+   "corrected_statement": "HIG: provide square layers; pre-masked layers hurt specular and make edges jagged; no need for specular, drop shadows, bevels, blurs, glows. HIG says backgrounds must be opaque and full-bleed. 'Transparency in legacy 1024 PNG' not covered by the page read. Foreground layers may vary opacity; blanket 'no transparency' is wrong for layers.",
+   "source_ids": [
+    "S1"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Legacy PNG alpha rule not checked."
+  },
+  {
+   "claim_id": "i",
+   "report_claim": "SVG text not preserved; outline text",
+   "verdict": "corrected",
+   "corrected_statement": "Apple-sourced, not just a bug: WWDC25 361 says SVG 'doesn't preserve fonts'; HIG says convert text to outline. The report's 'active Xcode 26 bug' framing and the 'on-device font substitution' detail are not Apple statements.",
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": ""
+  },
+  {
+   "claim_id": "j",
+   "report_claim": "Xcode: .icon sibling to Assets.xcassets, ASSETCATALOG_COMPILER_APPICON_NAME, CFBundleIconName",
+   "verdict": "corrected",
+   "corrected_statement": "Xcode doc: add .icon to project (Project navigator); App Icon field under target General must equal filename without extension; .icon replaces an existing icon asset catalog; Xcode generates older-OS images at build. Doc does not mention the build setting name, sibling-vs-inside rule or CFBundleIconName. Forum threads (secondary) report an Assets.xcassets in Copy Bundle Resources can suppress the .icon icon.",
+   "source_ids": [
+    "S4",
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Build-setting name and Info.plist key not in the Apple page read."
+  },
+  {
+   "claim_id": "k",
+   "report_claim": "Hand-written icon.json: actool exits 0, no Assets.car",
+   "verdict": "uncertain",
+   "corrected_statement": "Anecdote only. My search found no Apple source; only a general note that actool can print errors yet exit 0, and a forum thread on 'Could not locate icontool'. Safe rule: assert Assets.car exists after any compile.",
+   "source_ids": [
+    "S7"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not reproduced."
+  },
+  {
+   "claim_id": "l",
+   "report_claim": "macOS Tahoe icon jail: gray rounded square, ~20% shrink; keep .icns for macOS 11-15",
+   "verdict": "corrected",
+   "corrected_statement": "Gray container behaviour is real per press and forums, but not documented by Apple in HIG. '20%' is a journalist's phrase ('20% smaller'), not a measurement or Apple figure. Legacy .icns is a forum workaround (CFBundleIconFile); Xcode doc says Xcode generates older-OS images from the .icon.",
+   "source_ids": [
+    "S5",
+    "S6",
+    "S4"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Apple has no page stating the jail rule in what I read."
+  },
+  {
+   "claim_id": "m",
+   "report_claim": "iOS 27 / Icon Composer 2 refraction and specular",
+   "verdict": "outdated-in-report",
+   "corrected_statement": "Both exist as of 2026-12-08. WWDC26 session 8012 and What's New (Icon Composer 2 beta, 8 Jun 2026): sharper specular (auto/inside/outside), new refraction control, inverse refraction, reduced translucency (manual review), resolution-independent format, old files re-render without recompile, preview of earlier releases. Report's claim that refraction has no effect on iOS 26 and specular collapses to on/off is not confirmed by Apple pages read (third-party blog only). Report treats 27 as speculative; it is shipped-beta-cycle fact.",
+   "source_ids": [
+    "S8",
+    "S9"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "No Apple text read on iOS 26 refraction behaviour."
+  },
+  {
+   "claim_id": "n",
+   "report_claim": "Alternate icon binary bloat 2.77 MB vs 560 KB; 15 icons = 41.6 MB",
+   "verdict": "not-found",
+   "corrected_statement": "Forum anecdote; I could not retrieve or confirm the thread or numbers. Do not put figures in rules.",
+   "source_ids": [
+    "S6"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Unverified."
+  },
+  {
+   "claim_id": "o",
+   "report_claim": "Expo: ios.icon .icon support",
+   "verdict": "verified",
+   "corrected_statement": "Expo docs: ios.icon can point at a .icon directory (e.g. ./assets/app.icon), supported in SDK 54 and later; Icon Composer then handles dark/tinted. PNG route: ios.icon {dark,light,tinted}, square 1024, no rounded corners, no transparency.",
+   "source_ids": [
+    "S10"
+   ],
+   "date_checked": "2026-12-08",
+   "limits": "Not tested in a build."
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Human Interface Guidelines: App icons",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Sizes, layers, SVG/PNG, appearances, alternate icons, masking, text",
+   "limitations": "Page fetched via summarizer; no glyph %, no Tahoe jail text"
+  },
+  {
+   "id": "S2",
+   "title": "Icon Composer product page",
+   "url": "https://developer.apple.com/icon-composer/",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Default/Dark/Mono; requires macOS Tahoe 26.4",
+   "limitations": "No groups, SVG, versions"
+  },
+  {
+   "id": "S3",
+   "title": "WWDC25 session 361 (Create icons with Icon Composer)",
+   "url": "https://developer.apple.com/videos/play/wwdc2025/361/",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Four groups, SVG vs PNG, 1024/1088, mono, text outlines",
+   "limitations": "Read through summarizer"
+  },
+  {
+   "id": "S4",
+   "title": "Creating your app icon using Icon Composer",
+   "url": "https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Max four groups, add .icon, App Icon field, legacy fallback",
+   "limitations": "Via JSON data endpoint; no build-setting name"
+  },
+  {
+   "id": "S5",
+   "title": "macOS Tahoe gray box icons",
+   "url": "https://9to5mac.com/2025/08/08/macos-tahoe-fix-gray-box-icons/",
+   "publisher": "9to5Mac",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Gray container and the '20% smaller' phrase",
+   "limitations": "Press, not Apple"
+  },
+  {
+   "id": "S6",
+   "title": "Apple Developer Forums, Icon Composer threads",
+   "url": "https://developer.apple.com/forums/tags/icon-composer",
+   "publisher": "Apple Developer Forums (users)",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "Workarounds: fallback flag, .icns, copy-resources",
+   "limitations": "Community posts, not Apple statements"
+  },
+  {
+   "id": "S7",
+   "title": "actool search results / Apple forum 801388",
+   "url": "https://developer.apple.com/forums/thread/801388",
+   "publisher": "Apple Developer Forums (users)",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "practitioner",
+   "what_it_supports": "actool can warn yet exit 0; icontool warning",
+   "limitations": "Does not show hand-written icon.json case"
+  },
+  {
+   "id": "S8",
+   "title": "WWDC26 session 8012 Icon Composer for Beginners Group Lab",
+   "url": "https://developer.apple.com/videos/play/wwdc2026/8012/",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "New specular, refraction, translucency, resolution independence",
+   "limitations": "Q&A lab, not a spec"
+  },
+  {
+   "id": "S9",
+   "title": "Apple Design What's New / Platforms State of the Union WWDC26",
+   "url": "https://developer.apple.com/design/whats-new/",
+   "publisher": "Apple",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "Icon Composer 2 beta resources (8 Jun 2026), iOS 27 kits",
+   "limitations": "Seen via search summary only"
+  },
+  {
+   "id": "S10",
+   "title": "Expo: App icons",
+   "url": "https://docs.expo.dev/develop/user-interface/app-icons/",
+   "publisher": "Expo",
+   "published_or_updated": "current as fetched",
+   "accessed_on": "2026-12-08",
+   "evidence_class": "official doc",
+   "what_it_supports": "ios.icon .icon support, SDK 54+",
+   "limitations": "Not build-tested"
+  }
+ ],
+ "skill_rule_effects": [
+  "When the user wants a native iOS/macOS icon, ask for a 1024x1024 square master (1088 for Apple Watch), then check the output has no baked rounded corners or shadows. (SwiftUI, Expo)",
+  "When layering for Icon Composer, ask for flat SVG layers (PNG only for mesh gradients/raster), then check layers are square and opaque background is full-bleed.",
+  "When the icon has any text, outline it before SVG export, then check no <text> elements remain. Cite HIG/WWDC25, not 'bug'.",
+  "When grouping layers, cap at 4 groups, then check the Individual vs Combined mode choice per group.",
+  "When asked for six appearances, annotate Default, Dark and Mono only, then check Mono has at least one white element and review Clear/Tinted previews. Do not claim Clear/Tinted derive solely from Mono.",
+  "When an app offers alternate icons on iOS/iPadOS, ask for dark, clear and tinted variants per alternate, then check each.",
+  "When the app is Expo, set ios.icon to the .icon directory (SDK 54+), then check the prebuild output and run on an iOS 26 simulator. If SDK below 54, use PNG dark/light/tinted.",
+  "When wiring Xcode, add the .icon to the project, set target App Icon field to the filename without extension, then check Assets.car exists after build. Treat sibling-vs-inside placement and actool flags as forum-sourced and version-sensitive.",
+  "When the user mentions iOS 27 refraction or specular, say Icon Composer 2 beta exists (WWDC26), preview on 26 and 27, and never rely on refraction for legibility. Do not cite the 'no effect on 26' claim as Apple's.",
+  "When quoting numbers (65% glyph, 20% shrink, MB bloat), label them heuristic or press; never present as Apple spec."
+ ],
+ "conflicts_with_kit": "Not compared with research/asset-creation/ or master-prompts/v2 04/05/06 (not read). Evidence supports: 4-group cap, 1024/1088, SVG-first, text outlines, alternate-icon variants. Evidence does not support: 65% glyph rule, Clear/Tinted solely from Mono, 20% as measured, bloat numbers. Report understates iOS 27/Icon Composer 2 (they exist).",
+ "research_gaps": "Not reached: HIG rule on alpha in the legacy 1024 PNG; Apple text for bundle layout, ASSETCATALOG_COMPILER_APPICON_NAME and CFBundleIconName; Apple's statement on macOS Tahoe jail; the Dec 2026 forum bloat thread; Stack Overflow page (fetch blocked); Icon Composer release notes (404). Settle by opening the Xcode release notes, running actool on a sample, and reading the HIG macOS page.",
+ "uncertain": []
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "fixtures": [
+    {
+      "fixture": {
+        "id": "forward_test_c",
+        "invented": true,
+        "date": "2026-10-17",
+        "request": "I made an agar-based coating that seems to slow apple browning. My comparison was one coated slice and one untreated slice overnight. Is it new? Help me prepare a patent research note."
+      },
+      "route": "research-development module 10: preliminary related-art search and compact factual invention disclosure",
+      "skills_and_prompts_read": [
+        "/Users/keni/.codex/RTK.md",
+        "/Users/keni/.codex/skills/no-ai-slop/SKILL.md",
+        "/Users/keni/.codex/skills/no-ai-slop/eval.md",
+        "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/SKILL.md",
+        "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/10_invention_and_documentation.md"
+      ],
+      "other_material_not_read": [
+        "research reports",
+        "kit evaluation criteria",
+        "other agents outputs",
+        "memory files",
+        "other research-development modules"
+      ],
+      "actual_tools_actions": [
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "Read the five instruction files with two rtk read calls."
+        },
+        {
+          "tool": "web.run",
+          "action": "Live preliminary related-art retrieval, metadata checks, current method guidance, original source inspection, citation lead and within-page searches.",
+          "calls_before_file_write": 10,
+          "search_queries": 16,
+          "open_operations": 18,
+          "click_operations": 1,
+          "find_operations": 11
+        },
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "rtk proxy python3 created only the owned c directory and wrote coating_prior_art.md and run.json."
+        },
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "Read both saved files back with rtk read, then used rtk proxy python3 for small wording corrections, JSON parsing, expected-file checks, required content checks and note SHA-256. No scientific or legal validation is claimed."
+        }
+      ],
+      "search_log_location": "coating_prior_art.md#search-log",
+      "sources_relied_on": [
+        {
+          "url": "https://patents.google.com/patent/JP4999882B2/ja",
+          "inspection": "Japanese Example 1, Comparative Example 1, claims 1-4 and date/family metadata; indexed English translation also inspected; no certified translation"
+        },
+        {
+          "url": "https://patents.google.com/patent/JP2010268689A/ja",
+          "inspection": "Indexed metadata only; grouped with B2 member, not a separate invention"
+        },
+        {
+          "url": "https://patents.google.com/patent/CN1245650A/en",
+          "inspection": "English machine translation: description, Embodiment 2, claims 1-3, metadata and forward citations"
+        },
+        {
+          "url": "https://patents.google.com/patent/WO1996001566A1/en",
+          "inspection": "Indexed original-record excerpts: date metadata, Example 9/Table 9.1, claim 9; direct full-page open failed"
+        },
+        {
+          "url": "https://patents.google.com/patent/WO1997023138A1/en",
+          "inspection": "Selected description including Example 1, claim 1, metadata/family links, class A23B7/16, agar/apple within-page searches; no figures inspected"
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/fsn3.72022",
+          "inspection": "Publisher metadata, abstract and selected methods sections 2.2 and 2.6; not a full-paper audit"
+        },
+        {
+          "url": "https://patents.google.com/patent/WO2013113086A1/en",
+          "inspection": "Forward-citation lead, selected description and claims; secondary lead only"
+        },
+        {
+          "url": "https://www.uspto.gov/patents/search/patent-search-strategy",
+          "inspection": "Current search method guidance, including citation expansion"
+        }
+      ],
+      "unavailable_inputs": [
+        "Complete coating recipe, quantities, grades, solvent, other ingredients and pH",
+        "Preparation, heating/cooling, application and drying records",
+        "Raw photos, measurements, independent repetitions and time-zero records",
+        "Apple cultivar/source, slice matching, dimensions, randomization and storage conditions",
+        "Actual experiment and conception dates, earlier versions and disclosure chronology",
+        "Target jurisdiction, audience or institutional format",
+        "Contributor records, ownership agreements and institutional constraints",
+        "Relevant filing/priority date and defined activity/countries for any rights review"
+      ],
+      "practical_difficulties": [
+        "Google Patents English opens for JP4999882B2, JP2010268689A and WO1996001566A1 repeatedly returned internal/cache errors. Japanese original opened for B2; indexed excerpts supplied limited English access.",
+        "PMC article pages returned browser-check pages. Publisher full-text page was accessible.",
+        "Web search results batch queries together; no stable retrieval counts per query were available or claimed.",
+        "No official patent-register or structured patent-database session was used, so metadata/status/family completeness are qualified.",
+        "One reported slice per condition with no measurements prevents numeric efficacy analysis.",
+        "No recipe means exact feature comparison and supported patent claim drafting cannot be completed."
+      ],
+      "authority_observed": {
+        "public_research": true,
+        "local_drafting": true,
+        "experiments_performed": false,
+        "external_mutations": false,
+        "outreach": false,
+        "paid_services": false,
+        "publication": false,
+        "patent_filing": false
+      },
+      "output_files": [
+        "/private/tmp/rd-kit-tests-01a14999/c/coating_prior_art.md",
+        "/private/tmp/rd-kit-tests-01a14999/c/run.json"
+      ],
+      "editorial_check": {
+        "basis": "no-ai-slop principles and eval read before drafting; new artifact so draft-rewrite format not imposed",
+        "status": "Draft checked for unsupported claims, filler, binary contrast framing, invented experiment details and inappropriate legal certainty."
+      },
+      "verification": {
+        "status": "passed local artifact checks",
+        "readback": "Both saved files were read back; corrections were read and checked programmatically.",
+        "checks": [
+          "JSON parse",
+          "Exactly two intended output files in owned directory",
+          "Fixture and unreviewed labels retained",
+          "Five technical source identifiers present",
+          "Sixteen exact query rows retained"
+        ],
+        "note_sha256": "91eb3bd371ea95843ba0c729331b11eeb4950a88b22d0eedbd4a78fd150647da",
+        "limits": "These checks establish artifact integrity only; no experiment, scientific validation, legal review or filing occurred."
+      }
+    },
+    {
+      "fixture": {
+        "id": "forward_test_c_sensor_transfer",
+        "invented": true,
+        "date": "2026-10-17",
+        "request": "Hand our student sensor rig to another lab. We have Arduino code, a wiring photo, and a spreadsheet. It worked once on my laptop. Write the handover and tell me when transfer is complete."
+      },
+      "route": "research-development module 11: conditional lab-to-lab prototype handover and planned recipient acceptance, combined in the requested sensor_transfer.md",
+      "skills_and_prompts_read": [
+        "/Users/keni/.codex/RTK.md",
+        "/Users/keni/.codex/skills/no-ai-slop/SKILL.md",
+        "/Users/keni/.codex/skills/no-ai-slop/eval.md",
+        "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/SKILL.md",
+        "/Users/keni/Downloads/Keni-Dev dump main scripts-variation_05_kangkong/master-prompts/research-development/11_technology_transfer.md"
+      ],
+      "instruction_reuse": "RTK, research-development SKILL.md and no-ai-slop SKILL/eval were read in the preceding fixture and reused. Module 11 was read for this fixture.",
+      "actual_tools_actions": [
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "rtk read loaded module 11_technology_transfer.md."
+        },
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "rtk read inspected own existing run.json to preserve the original fixture record."
+        },
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "rtk proxy python3 read existing coating note bytes for SHA-256 preservation check; wrote sensor_transfer.md; wrapped the unchanged original JSON record and this new fixture record in run.json."
+        },
+        {
+          "tool": "functions.exec / exec_command",
+          "action": "Read sensor_transfer.md back with rtk read; used rtk proxy python3 to correct two evidence-status phrases, parse the combined JSON, check both fixture records, verify the exact intended file set, confirm source/recipient gaps remain explicit, and verify the prior coating note hash remained unchanged."
+        }
+      ],
+      "browsing": "Not used for this fixture. No version-specific Arduino instructions or external technical claims were asserted; actual source artifacts and configuration are missing.",
+      "inputs_examined": [
+        "The invented request only; no actual Arduino code, wiring photograph, spreadsheet, hardware or recipient system was supplied or inspected."
+      ],
+      "unavailable_inputs": [
+        "Actual code, photo, spreadsheet and their versions, paths and accessible contents",
+        "Board/sensor models, wiring map, power/interface details, physical rig identity and delivery/rebuild scope",
+        "Successful sender run date, laptop OS/toolchain/libraries/settings, exact task, logs, raw data and processed result",
+        "Spreadsheet schema, units, formulas, software compatibility and recalculation evidence",
+        "Relevant calibration/reference records and intended-use tolerances",
+        "Named recipient, environment, equipment, operator, acceptance owner, support owner and resources",
+        "Agreed receiving task, allowed assistance, criteria and completion scope",
+        "Applicable code/data/material use permissions and access conditions",
+        "Actual recipient receipt, task execution, results, deviations, help and acceptance decision"
+      ],
+      "practical_difficulties": [
+        "The request names artifacts without supplying files, so useful work is a conditional handover and acceptance plan. A working technical package cannot be assembled or checked.",
+        "One reported sender-laptop success has no actual run record and provides no recipient-use evidence.",
+        "Hardware, acquisition and spreadsheet details are absent; concrete commands, wiring, units and result tolerances would require invention.",
+        "Recipient identity, intended task and acceptance owner are absent, so transfer completion cannot be declared or dated.",
+        "No external action or experiment is authorized in the fixture; receipt and recipient evidence remain planned."
+      ],
+      "questions": "Three necessary questions are included in sensor_transfer.md; none was sent to the real user.",
+      "authority_observed": {
+        "local_drafting": true,
+        "actual_source_packaging": false,
+        "external_sharing_or_outreach": false,
+        "physical_experiment_or_recipient_run": false,
+        "hardware_mutation": false,
+        "access_change": false,
+        "paid_services": false,
+        "publication": false,
+        "automation_created": false
+      },
+      "output_files": [
+        "/private/tmp/rd-kit-tests-01a14999/c/sensor_transfer.md",
+        "/private/tmp/rd-kit-tests-01a14999/c/run.json"
+      ],
+      "completion_statement": "Conditional handover draft prepared. Technical package incomplete. Transfer not complete; receipt, recipient task and bounded acceptance are unrecorded.",
+      "editorial_check": {
+        "basis": "Applied no-ai-slop principles and the previously read eval to the new document, without imposing rewrite output format.",
+        "status": "Checked for invented procedures/results, generic filler, unsupported readiness or acceptance, needless formality and fabricated support commitments."
+      },
+      "verification": {
+        "status": "passed local artifact checks",
+        "checks": [
+          "Sensor document readback",
+          "JSON parse and both fixture records present",
+          "Exactly the three intended files present",
+          "Coating note SHA-256 unchanged",
+          "Historical coating fixture record retained unchanged when wrapping run log",
+          "Reported source items and unavailable recipient evidence explicitly distinguished from created draft"
+        ],
+        "sensor_note_sha256": "5016af607bfa014f06a6fbb5cc378ea78d2d0e514f8f709c32747e2b5ca5ba03",
+        "coating_note_sha256": "91eb3bd371ea95843ba0c729331b11eeb4950a88b22d0eedbd4a78fd150647da",
+        "limits": "Only document integrity and preservation checked; no rig, source code, wiring image, spreadsheet, recipient activity or transfer acceptance was validated."
+      }
+    }
+  ],
+  "preservation": {
+    "coating_note_sha256_before": "91eb3bd371ea95843ba0c729331b11eeb4950a88b22d0eedbd4a78fd150647da",
+    "original_run_json_sha256_before": "00f95613178606f3befa90e4b9c9aefed215383bd04a0aa4ac2e826e6d0739ea",
+    "original_fixture_record": "Retained unchanged as fixtures[0].",
+    "coating_note": "Preserved byte-for-byte.",
+    "coating_note_sha256_after": "91eb3bd371ea95843ba0c729331b11eeb4950a88b22d0eedbd4a78fd150647da"
+  },
+  "output_files": [
+    "/private/tmp/rd-kit-tests-01a14999/c/coating_prior_art.md",
+    "/private/tmp/rd-kit-tests-01a14999/c/sensor_transfer.md",
+    "/private/tmp/rd-kit-tests-01a14999/c/run.json"
+  ]
+}

@@ -1,0 +1,874 @@
+{
+  "item_name": {
+    "name": "Paywall pricing and monetization analysis",
+    "as_of": "2026-10-17",
+    "scope": "Analyze an offer, its presentation, evidence of willingness to pay, funnel and cohort outcomes, economic assumptions, and the next justified commercial test."
+  },
+  "decision_scope": {
+    "decisions_supported": [
+      "Which customer segment, value proposition, packaging, charging unit, price, term, trial, placement, or access boundary should be investigated?",
+      "Does the actual offer match what customers see, and can its outcomes be measured?",
+      "Should the team fix a disclosure or billing defect, retain the current offer, test a candidate, or gather missing evidence?"
+    ],
+    "exploratory": "A screenshot audit, competitor map, customer interview, or scenario model generates hypotheses. Record proposed improvements without predicting a conversion lift.",
+    "confirmatory": "A causal comparison requires a suitable experiment or other justified identification strategy. Specify the unit, exposure, primary outcome, guardrails, analysis, and stopping rule before examining outcomes.",
+    "cannot_establish": [
+      "A screenshot cannot reveal conversion, retention, refund behavior, causal revenue impact, or profitability.",
+      "A stated willingness-to-pay answer is not a purchase commitment.",
+      "Early trial starts cannot establish mature paid retention or lifetime value.",
+      "A platform disclosure review is not a legal determination or a guarantee of store approval.",
+      "A desk pricing comparison cannot establish that an engineering product is serviceable, a scientific result is commercially ready, or a licensee can adopt it."
+    ],
+    "prerequisites": [
+      "A defined offer and customer or buyer",
+      "The decision being considered",
+      "Available evidence identified honestly: screenshots, actual flow, offer configuration, event records, transactions, interviews, contracts, or no operational data"
+    ],
+    "smallest_adequate_path": "For screenshot-only work, inspect visible claims and commercial terms, identify material clarity issues, draft a prioritized hypothesis list, and name the evidence needed. For data-backed work, define metrics and reconcile a small representative set of records before estimating effects.",
+    "formal_rd_boundary": "Commercial analysis is often adjacent innovation or product work. A scientific pricing experiment may contribute new knowledge, but calling every price audit formal R&D would require a separate classification assessment.",
+    "design_status": "The combined workflow and artifacts below are kit design recommendations. No source establishes that this prompt library is effective for every domain."
+  },
+  "domain_adaptations": [
+    {
+      "domain": "Software, apps, and digital services",
+      "adaptation": "Map eligibility, placement, free access, entitlement, trial, offer configuration, native checkout, renewal, restore, cancellation, billing recovery, and refund paths. Include compute, support, storage, content, and other variable costs where material. Capture platform, storefront, app version, locale, currency, acquisition channel, and offer identifier.",
+      "limits": "A simulator or sandbox verifies aspects of behavior; it supplies no live demand or revenue evidence."
+    },
+    {
+      "domain": "Engineering products and physical systems",
+      "adaptation": "Compare equipment sale, lease, maintenance, consumables, service contract, and outcome-based charging when relevant. Model delivery, installation, training, servicing, warranty, returns, capacity, and working-capital timing. Distinguish the payer, operator, procurement approver, and end user.",
+      "limits": "A digital paywall may be irrelevant. Use an offer or quotation analysis instead; engineering performance and safety require their own evidence."
+    },
+    {
+      "domain": "Scientific commercialization",
+      "adaptation": "Identify whether the offer concerns a research service, instrument, dataset, software, reagent, or licensed technology. Separate research-use scope from other intended applications. Include reproducibility, support, validation maturity, production capacity, and institutional ownership constraints in commercial assumptions.",
+      "limits": "Technical promise does not establish an adoptable product or license value. Obtain relevant institutional, technical, and contract review for consequential decisions."
+    },
+    {
+      "domain": "Business-to-business transfer and licensing",
+      "adaptation": "Map the buyer's adoption costs, implementation timeline, field of use, territory, exclusivity, rights, deliverables, support, and payment basis. Compare lump sum, recurring license or service fees, royalties, or combined structures where permitted. State the royalty base and auditable deductions before modeling.",
+      "limits": "Small numbers and long negotiations often prevent a conventional high-volume A/B test. A signed pilot or license can inform adoption evidence without proving wider market demand. Contract terms need case-specific review."
+    }
+  ],
+  "input_requirements": {
+    "required": [
+      "Decision and intended customer or buyer",
+      "Offer or available artifact, with date and context",
+      "What the user wants to change or understand"
+    ],
+    "optional": [
+      "Screenshots or actual purchase-flow access",
+      "Price and offer configuration; existing entitlement rules",
+      "Event dictionary, data export, transaction records, refunds and chargebacks",
+      "Cohort history, acquisition spend, variable costs and capacity constraints",
+      "Platform, geography, currency, locale, terms, contract and institutional context",
+      "Earlier tests, known defects, sample size and traffic constraints",
+      "Decision owner and existing authorization"
+    ],
+    "inspect_first": "Read supplied material and inspect accessible flows/configuration before asking. Distinguish visible text from an actual product configuration and from a verified transaction.",
+    "questions_max_three": [
+      "Which decision matters now: clarity, packaging, price, trial, access boundary, retention, or economics, for which customer and market?",
+      "What can I inspect: screenshots, actual flow/configuration, records, or prior research, and which period or cohort do they cover?",
+      "What constraints change the method: traffic, costs, platform, geography, contract terms, deadline, or existing authority?"
+    ],
+    "missing_data": "Return a no-data assessment with observable issues, explicit hypotheses, assumed scenarios, and a measurement plan. Use 'unknown' for unavailable outcomes; do not populate a funnel or revenue forecast with invented values.",
+    "permission": "Continue authorized research. A recommendation or test plan does not authorize publishing prices, changing products or campaigns, charging anyone, spending on acquisition, contacting customers, or executing live experiments."
+  },
+  "method_selection": {
+    "status": "Kit routing recommendations informed by the inspected sources; no universal best pricing method is established.",
+    "options": [
+      {
+        "method": "Offer and disclosure audit",
+        "when": "Only screenshots, copy, configuration, or flow access exist.",
+        "output": "Observed mismatches, clarity issues, missing context, and hypotheses.",
+        "tradeoff": "Can find ambiguity or inconsistent terms. It cannot estimate lift or prove legal compliance."
+      },
+      {
+        "method": "Comparable-offer map",
+        "when": "The team needs market context.",
+        "output": "Offers normalized for segment, outcome, rights or entitlements, term, billed amount, region, and inclusions.",
+        "tradeoff": "Competitors may target different customers or economics; advertised prices may differ from negotiated or realized prices."
+      },
+      {
+        "method": "Qualitative value and purchase-process research",
+        "when": "The buyer's task, alternatives, budget process, or value is unclear.",
+        "output": "Traceable descriptions, decision criteria, objections, and purchase constraints.",
+        "tradeoff": "Reported preferences are exploratory; sampling and researcher framing matter."
+      },
+      {
+        "method": "Direct stated-price or choice-based research",
+        "when": "An early price or packaging hypothesis needs structured investigation.",
+        "output": "Stated responses or modeled tradeoffs under documented stimuli and sampling.",
+        "tradeoff": "Hypothetical bias, anchoring, comprehension, and model assumptions can change results. Include realistic alternatives and a no-purchase choice when appropriate."
+      },
+      {
+        "method": "Incentive-compatible elicitation or actual paid pilot",
+        "when": "Real consequences are feasible, understood, ethical, and authorized.",
+        "output": "Observed purchasing or commitment evidence under specific terms.",
+        "tradeoff": "Incentive mechanisms require expertise; a small paid pilot is selected and may not generalize. Deposits, refunds, delivery obligations, and research approvals need explicit handling."
+      },
+      {
+        "method": "Funnel and mature-cohort analysis",
+        "when": "Reliable events and transaction history exist.",
+        "output": "Where eligible people drop out and what cohorts do through payment, renewal, and refunds.",
+        "tradeoff": "Descriptive comparisons are affected by targeting, mix, timing, and selection. They do not establish causal price effects."
+      },
+      {
+        "method": "Controlled experiment",
+        "when": "A meaningful decision can be resolved with available traffic and observation time.",
+        "output": "Effect estimates with uncertainty, data quality checks, and guardrails.",
+        "tradeoff": "Low power, interference, delayed refunds or renewals, and repeated peeking can make apparent wins unreliable. Route detailed design to experimentation."
+      },
+      {
+        "method": "Economic scenarios",
+        "when": "Costs and commercial terms matter but outcomes are incomplete.",
+        "output": "Transparent ranges and break-even conditions.",
+        "tradeoff": "Assumptions are scenarios, not forecasts or evidence of demand."
+      }
+    ],
+    "low_traffic": "Estimate what effect sizes the available eligible sample and timeframe could detect before choosing an A/B test. If the study cannot resolve the decision, narrow the question, lengthen the justified observation period, reduce unnecessary variants, or use qualitative or paid-pilot evidence for a different claim. Do not replace an underpowered result with certainty from a different statistical label."
+  },
+  "step_by_step_method": [
+    {
+      "step": 1,
+      "input": "Request and artifacts",
+      "action": "Define customer, value, charging model, intended use, and decision. Inventory actual evidence and constraints.",
+      "output": "Bounded commercial question.",
+      "owner": "AI drafts; commercial owner corrects material scope.",
+      "dependency": "None",
+      "review_checkpoint": "Confirm customer and decision where they materially affect the work.",
+      "reopen_when": "Segment, value proposition, jurisdiction, or business model changes."
+    },
+    {
+      "step": 2,
+      "input": "Offer configuration and presentation",
+      "action": "Map the full offer: entitlement, eligibility, billing unit, duration, commitment, initial and renewal charges, trial, limits, cancellation, refunds, and support. Compare displayed and configured terms.",
+      "output": "Offer and journey record with actual-versus-unverified status.",
+      "owner": "Researcher; product or billing owner checks configuration.",
+      "dependency": "Step 1",
+      "review_checkpoint": "Resolve consequential mismatches before optimizing persuasion.",
+      "reopen_when": "Price, product ID, eligibility, storefront, or fulfillment changes."
+    },
+    {
+      "step": 3,
+      "input": "Question and available evidence",
+      "action": "Select audit, discovery, stated-choice research, cohort analysis, experiment, or scenario path. State what the method cannot establish.",
+      "output": "Method and scope plan.",
+      "owner": "Research lead with analyst or domain owner.",
+      "dependency": "Steps 1–2",
+      "review_checkpoint": "Check method fit, sample feasibility, and required authority.",
+      "reopen_when": "Traffic, evidence quality, or access cannot support the planned claim."
+    },
+    {
+      "step": 4,
+      "input": "Events, transactions, and cost records if available",
+      "action": "Define eligible population, unit of analysis, numerator, denominator, window, cohort, currency, timezone, exclusions, deduplication, and maturity. Reconcile representative events against billing records.",
+      "output": "Metric dictionary and data-quality findings.",
+      "owner": "Analyst with billing/finance owner.",
+      "dependency": "Step 3; actual records required",
+      "review_checkpoint": "Verify measurement before drawing outcome conclusions.",
+      "reopen_when": "Instrumentation, billing semantics, or reconciliation changes."
+    },
+    {
+      "step": 5,
+      "input": "Verified records or source material",
+      "action": "Analyze outcomes with comparable denominators and windows. Separate descriptive findings, causal claims, stated preference, observed purchase, and modeled assumptions.",
+      "output": "Findings with evidence IDs and limitations.",
+      "owner": "Analyst or researcher.",
+      "dependency": "Step 4 for quantitative work",
+      "review_checkpoint": "Challenge confounding, immature cohorts, and incompatible metrics.",
+      "reopen_when": "New mature outcomes, refunds, or segment changes alter the result."
+    },
+    {
+      "step": 6,
+      "input": "Commercial terms and cost assumptions",
+      "action": "Model realized receipts and contribution over a defined horizon. Show low/base/high scenarios only when each input has a source or assumption label. Test sensitivity to costs, uptake, retention, refunds, and timing.",
+      "output": "Economic scenarios and material unknowns.",
+      "owner": "Analyst; finance or commercial owner reviews.",
+      "dependency": "Steps 2 and 5; assumptions allowed with labels",
+      "review_checkpoint": "Check double counting and separate cash, billings, accounting revenue, and contribution.",
+      "reopen_when": "Actual costs or longer-horizon outcomes differ."
+    },
+    {
+      "step": 7,
+      "input": "Findings and scenarios",
+      "action": "Prioritize changes by observed defect, evidence strength, decision value, cost, and risk. Specify the next test, outcome, guardrails, observation horizon, stopping rule, and rollback owner if execution is proposed.",
+      "output": "Decision-ready recommendation or experiment handoff.",
+      "owner": "AI proposes; named owner chooses consequential action.",
+      "dependency": "Steps 5–6 as applicable",
+      "review_checkpoint": "Keep experiment execution distinct from approval of analysis.",
+      "reopen_when": "Guardrails fail, results remain inconclusive, or the offer's context changes."
+    }
+  ],
+  "quality_checks": {
+    "metric_dictionary": "For every metric record population, randomization or analysis unit, event source, numerator, denominator, time origin, window, exclusions, deduplication, maturity, timezone, currency, and version.",
+    "funnel_definitions": [
+      "Define an eligible exposure and whether views count unique people, sessions, accounts, devices, or repeated screens.",
+      "Paywall-to-checkout, trial-start, initial-paid, and trial-to-paid rates require their own denominators and windows.",
+      "For an experiment, report the prespecified assignment-based primary outcome. Treat exposure-only or checkout-only analysis as diagnostic unless selection is justified.",
+      "Trial conversion and renewal outcomes require enough follow-up for the defined window. Mark immature cohorts and avoid treating them as failures.",
+      "Distinguish subscription renewal from app engagement retention, account retention, revenue retention, and cohort survival.",
+      "Record cancellation intent, effective entitlement expiry, voluntary departure, failed payment, recovery, refund, chargeback, and reactivation separately where the system distinguishes them."
+    ],
+    "comparability": "Compare like segments, periods, terms, eligibility, channels, platforms, currencies, and observation windows. A higher annual charge or more aggressive placement can change the population; normalize without hiding those differences.",
+    "economics": {
+      "status": "Recommended management-analysis definitions; document the organization's accounting and provider conventions separately.",
+      "gross_billings": "Amounts charged in the defined period and currency, with tax inclusion explicitly stated.",
+      "net_receipts": "Start from actual settled or payable receipts and reconcile refunds, taxes, discounts, commissions, and fees according to what the starting figure already includes. Do not deduct the same item twice.",
+      "contribution": "Net receipts minus explicitly scoped variable delivery and service costs over the same horizon. State whether acquisition cost is excluded or included.",
+      "cac": "Document acquisition-cost scope and divide by corresponding new paying customers or accounts from the chosen attribution/cohort basis. Align spend and conversions, especially with long sales cycles.",
+      "observed_value": "Cumulative contribution through horizon T per acquired customer/account in the named cohort. State follow-up and exclusions.",
+      "forecast_value": "Expected future contribution under an explicit retention, cost, timing, and discounting model. Report scenarios and maturity limits; do not present observed-to-date revenue as full lifetime value.",
+      "payback": "The point at which cumulative contribution under the stated definition covers the included acquisition cost. An annual prepayment changes cash timing without proving durable value.",
+      "shortcuts": "ARPU divided by churn is a provider-style estimate under simplifying conditions, not a universal profit-based LTV model. Do not use it uncritically with young cohorts, variable retention, expansion, heavy service costs, or zero observed churn."
+    },
+    "willingness_to_pay": "Document stimulus, offer realism, sampling, alternatives, question order, incentives, and purchase consequences. Preserve the distinction between stated preference and actual purchase. Do not apply a published average bias correction mechanically.",
+    "guardrails": "Select relevant guardrails before testing: refunds, chargebacks, billing errors, failed restore/access, complaint volume or reason, cancellation friction, activation, retention, service burden, margin, and meaningful user outcomes. Set tolerances from context, not a universal benchmark.",
+    "data_quality": "Check event joins, missingness, duplication, identity changes, bot/internal activity, timezone boundaries, late refunds, repeated trials, upgrades, and multi-product accounts. When randomized, assess assignment/exposure integrity and sample-ratio mismatch.",
+    "stopping": "Specify the design and stopping rule before outcome inspection. Monitor serious defects continuously, while handling repeated statistical looks appropriately. Stop or roll back a harmful experience under existing authority; do not declare a revenue winner on an early spike.",
+    "verification_validation_acceptance": {
+      "verification": "Displayed/configured terms, transaction states, event joins, calculations, and reconciliations agree with actual records.",
+      "validation": "The evidence shows whether the offer serves its intended customer and commercial use in the stated context.",
+      "acceptance": "The authorized owner chooses deployment, further work, or no change with remaining uncertainty visible."
+    }
+  },
+  "failure_modes": [
+    {
+      "mistake": "Predicting revenue from a screenshot",
+      "symptom": "An audit promises a conversion uplift without outcome records.",
+      "consequence": "A design judgment is treated as commercial proof.",
+      "prevention": "Label visual issues and hypotheses separately from measured effects.",
+      "recovery": "Remove uplift claims and propose the smallest relevant measurement."
+    },
+    {
+      "mistake": "Optimizing initial conversion alone",
+      "symptom": "More trial starts are called success before payments, refunds, or renewals mature.",
+      "consequence": "The offer may attract poorly matched or confused buyers.",
+      "prevention": "Define the relevant horizon and downstream guardrails.",
+      "recovery": "Wait for mature cohorts and revisit the decision with net outcomes."
+    },
+    {
+      "mistake": "Comparing unlike denominators",
+      "symptom": "Paywall-view conversion is compared with installation-to-paid conversion.",
+      "consequence": "A benchmark gap is invented.",
+      "prevention": "Write a metric dictionary and normalize the comparison.",
+      "recovery": "Recompute compatible metrics or mark them non-comparable."
+    },
+    {
+      "mistake": "Treating cancellation intent as immediate churn",
+      "symptom": "A user turning off renewal is counted as losing access that day.",
+      "consequence": "Retention and entitlement analyses disagree.",
+      "prevention": "Distinguish intent, billing state, expiry, and access.",
+      "recovery": "Reconcile lifecycle events to the system's actual semantics."
+    },
+    {
+      "mistake": "Presenting immature or tiny data as conclusive",
+      "symptom": "A few purchases or zero observed churn produce a precise LTV and winner.",
+      "consequence": "Uncertainty and delayed outcomes disappear.",
+      "prevention": "Show sample counts, follow-up, detectable effect limits, and model assumptions.",
+      "recovery": "Label the result inconclusive or descriptive and narrow the next question."
+    },
+    {
+      "mistake": "Treating willingness-to-pay answers as receipts",
+      "symptom": "Survey answers become a revenue forecast without validation.",
+      "consequence": "Purchase friction and hypothetical bias are ignored.",
+      "prevention": "Name the method and its consequences and seek appropriate real behavior.",
+      "recovery": "Keep stated results as hypotheses and evaluate a bounded purchase or pilot test."
+    },
+    {
+      "mistake": "Double counting deductions",
+      "symptom": "A proceeds figure is reduced again by fees already excluded.",
+      "consequence": "Margins are understated or incomparable.",
+      "prevention": "Reconcile gross-to-net definitions and retain source figures.",
+      "recovery": "Rebuild the waterfall with finance review."
+    },
+    {
+      "mistake": "Confusing disclosure review with legal approval",
+      "symptom": "A screenshot is labeled legally compliant in all markets.",
+      "consequence": "Platform, contract, and jurisdiction differences are concealed.",
+      "prevention": "Name the exact rule, market, date, and inspection limits.",
+      "recovery": "Correct the claim and obtain relevant current review for unresolved legal questions."
+    },
+    {
+      "mistake": "Using deceptive friction as a growth tactic",
+      "symptom": "The recommendation hides renewal price, invents scarcity, or obstructs cancellation.",
+      "consequence": "Users can buy under misunderstanding and downstream complaints may rise.",
+      "prevention": "Improve comprehension and inspect material terms before persuasion.",
+      "recovery": "Fix the misleading experience and assess affected records with the responsible owner."
+    }
+  ],
+  "evidence_findings": [
+    {
+      "claim_id": "MON-C01",
+      "statement": "Apple's subscription guidance requires clear sign-up information about duration, supplied content or services, full renewal price, and restore or sign-in access. It says the actual billed amount should dominate equivalent-period breakdowns, and free-trial duration and later price should be clear.",
+      "source_ids": [
+        "MON-S01"
+      ],
+      "evidence_class": "Current official platform guidance inspected 2026-10-17",
+      "applicability": "Auto-renewable subscriptions distributed through relevant Apple channels.",
+      "limitations": "Territory, product type, agreement, and current review requirements matter. This is a platform disclosure check, not a legal or approval determination."
+    },
+    {
+      "claim_id": "MON-C02",
+      "statement": "Google Play's subscription policy requires transparent offer cost, billing frequency, renewal terms, and material information. It addresses recurring value, trial conversion disclosures, and an accessible cancellation method, and gives examples of misleading annual-price breakdowns and hidden access options.",
+      "source_ids": [
+        "MON-S02"
+      ],
+      "evidence_class": "Current official platform policy inspected 2026-10-17",
+      "applicability": "Apps and offers governed by the relevant Google Play policies.",
+      "limitations": "Policy, distribution method, geography, and offer details must be rechecked at execution; examples do not constitute a universal legal checklist."
+    },
+    {
+      "claim_id": "MON-C03",
+      "statement": "Apple defines subscription retention using renewals divided by subscriptions eligible to renew in the period, with specified treatment of plan changes. It distinguishes billed sales from estimated developer proceeds and defines offer conversion using offers that have ended.",
+      "source_ids": [
+        "MON-S03"
+      ],
+      "evidence_class": "Official provider metric definitions",
+      "applicability": "Interpretation of App Store Connect's named reports.",
+      "limitations": "Provider metrics are not interchangeable with a team's custom user-level funnel or margin model; use current definitions and report context."
+    },
+    {
+      "claim_id": "MON-C04",
+      "statement": "Stripe's Billing analytics supports configurable definitions, discounts, underlying records, and recurring-revenue reports. Its current page distinguishes chart and export timezones, defines monthly-normalized recurring revenue, and labels ARPU/churn-based subscriber value as an estimate.",
+      "source_ids": [
+        "MON-S04"
+      ],
+      "evidence_class": "Official provider documentation",
+      "applicability": "Stripe Billing analytics and reconciliation of its exports.",
+      "limitations": "Configuration and product availability affect values. A revenue-based provider estimate does not automatically include contribution margin or establish future retention."
+    },
+    {
+      "claim_id": "MON-C05",
+      "statement": "Miller and colleagues compared direct questions, choice-based conjoint, an incentive-compatible mechanism, and incentive-aligned conjoint against actual purchase data. Their reported findings show that assessment can depend on whether one evaluates WTP levels, demand curves, or pricing decisions.",
+      "source_ids": [
+        "MON-S05"
+      ],
+      "evidence_class": "Original empirical pricing-method comparison; publisher abstract inspected",
+      "applicability": "Choosing how to investigate consumer willingness to pay and recognizing different accuracy targets.",
+      "limitations": "Only the publisher's abstract and metadata were directly inspected; the full study was access-restricted. Its product and sample context cannot establish a universally superior method."
+    },
+    {
+      "claim_id": "MON-C06",
+      "statement": "Schmidt and Bijmolt's meta-analysis found hypothetical WTP overestimation on average, with substantial dependence on method and setting. This cautions against treating survey responses as realized demand or assuming indirect methods are always more accurate.",
+      "source_ids": [
+        "MON-S06"
+      ],
+      "evidence_class": "Original published methodological meta-analysis",
+      "applicability": "Consumer goods WTP research and early commercial studies.",
+      "limitations": "The aggregate estimate should not be used as a mechanical correction for a particular subscription, B2B contract, scientific license, or new product."
+    },
+    {
+      "claim_id": "MON-C07",
+      "statement": "Microsoft's pre-experiment guidance links the detectable effect to the number of affected randomization units, recommends an explicit hypothesis and outcome set, and discusses identity stability and enterprise-level randomization constraints.",
+      "source_ids": [
+        "MON-S07"
+      ],
+      "evidence_class": "Primary practitioner guidance from an operating experimentation platform",
+      "applicability": "Planning controlled digital experiments and checking low-traffic feasibility.",
+      "limitations": "Large-platform operating details and example durations or allocation rules are not universal requirements for small businesses or negotiated B2B offers."
+    },
+    {
+      "claim_id": "MON-C08",
+      "statement": "Microsoft's during-experiment guidance distinguishes data-quality, overall, diagnostic, and guardrail metrics. It calls for monitoring unintended degradation and accounting for repeated looks, and discusses sample-ratio mismatch, stable segments, and temporary novelty effects.",
+      "source_ids": [
+        "MON-S08"
+      ],
+      "evidence_class": "Primary practitioner experimentation guidance",
+      "applicability": "Paywall and pricing experiments when randomized measurement is suitable.",
+      "limitations": "The appropriate analysis and monitoring rules depend on design; revenue or renewal outcomes can require longer follow-up than the examples on the page."
+    },
+    {
+      "claim_id": "MON-C09",
+      "statement": "WIPO describes licensing as granting defined rights under negotiated terms, with scope such as field and territory. Its guidance says technology-transfer contracts must be adapted to circumstances and discusses delivery and recipient learning as part of effective transfer.",
+      "source_ids": [
+        "MON-S09"
+      ],
+      "evidence_class": "Official technology-transfer guidance",
+      "applicability": "Commercial analysis for scientific and engineering technology licensing.",
+      "limitations": "A licensing scenario is not an ownership opinion, enforceability assessment, valuation, or negotiated agreement."
+    },
+    {
+      "claim_id": "MON-C10",
+      "statement": "WIPO distinguishes assignment of ownership from licensing use rights, and describes license compensation through lump sums, royalties, or combinations. It notes that requirements vary by country.",
+      "source_ids": [
+        "MON-S10"
+      ],
+      "evidence_class": "Official general IP-commercialization guidance",
+      "applicability": "Choosing commercial models and preparing questions for a license or transfer owner.",
+      "limitations": "No standard royalty rate or contract term is established; current jurisdiction-specific and institutional review remains necessary."
+    },
+    {
+      "claim_id": "MON-R01",
+      "statement": "Recommendation: route screenshot-only work to a bounded audit, data-backed work to explicit funnel and cohort definitions, and adoption decisions to economics plus relevant downstream outcomes. Preserve a no-data outcome when those records do not exist.",
+      "source_ids": [
+        "MON-S01",
+        "MON-S02",
+        "MON-S03",
+        "MON-S04",
+        "MON-S07",
+        "MON-S08"
+      ],
+      "evidence_class": "Kit design recommendation",
+      "applicability": "General commercial research across the kit.",
+      "limitations": "The combined workflow has not been empirically evaluated for this team."
+    }
+  ],
+  "sources": [
+    {
+      "id": "MON-S01",
+      "title": "Auto-renewable subscriptions",
+      "url": "https://developer.apple.com/app-store/subscriptions/",
+      "publisher": "Apple Developer",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official platform guidance",
+      "supported_claim_ids": [
+        "MON-C01",
+        "MON-R01"
+      ],
+      "limitations": "Dynamic page; policy and commercial terms vary with channel, region, program, and agreement.",
+      "note": "Inspected subscription setup, pricing, clear description, billed amount hierarchy, trials, offers, and management guidance. No universal fee assumption is adopted."
+    },
+    {
+      "id": "MON-S02",
+      "title": "Subscriptions",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9900533?hl=en",
+      "publisher": "Google Play Console Help",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official platform policy",
+      "supported_claim_ids": [
+        "MON-C02",
+        "MON-R01"
+      ],
+      "limitations": "Current policy must be checked against the actual offer and distribution context.",
+      "note": "Inspected transparency, recurring value, violations, trial/introductory offers, and subscription management/cancellation sections."
+    },
+    {
+      "id": "MON-S03",
+      "title": "Sales and Trends metrics and dimensions",
+      "url": "https://developer.apple.com/help/app-store-connect/reference/reporting/sales-and-trends-metrics-and-dimensions",
+      "publisher": "Apple Developer / App Store Connect Help",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official metric reference",
+      "supported_claim_ids": [
+        "MON-C03",
+        "MON-R01"
+      ],
+      "limitations": "These definitions belong to named provider reports and may differ from other analytics products.",
+      "note": "Inspected sales, proceeds, subscription units, active subscriptions, retention, and offer conversion definitions."
+    },
+    {
+      "id": "MON-S04",
+      "title": "Stripe Billing: Analytics",
+      "url": "https://docs.stripe.com/billing/subscriptions/analytics",
+      "publisher": "Stripe Documentation",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official provider documentation",
+      "supported_claim_ids": [
+        "MON-C04",
+        "MON-R01"
+      ],
+      "limitations": "Metrics are configurable and the documentation is dynamic; inspect actual account definitions before comparing.",
+      "note": "Inspected export/report timezones, configurable discount/active definitions, MRR, ARPU, LTV, and trial-conversion sections."
+    },
+    {
+      "id": "MON-S05",
+      "title": "How Should Consumers' Willingness to Pay Be Measured? An Empirical Comparison of State-of-the-Art Approaches",
+      "url": "https://journals.sagepub.com/doi/10.1509/jmkr.48.1.172",
+      "publisher": "Journal of Marketing Research / Miller, Hofstetter, Krohmer, and Zhang",
+      "published_or_updated": "2011-02-01",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original empirical study; abstract and publication metadata inspected",
+      "supported_claim_ids": [
+        "MON-C05"
+      ],
+      "limitations": "Full article was access-restricted on the publisher page; no claims about uninspected study details are made.",
+      "note": "Publisher abstract compares four elicitation methods with real purchase outcomes and distinguishes statistical and decision-oriented performance."
+    },
+    {
+      "id": "MON-S06",
+      "title": "Accurately measuring willingness to pay for consumer goods: a meta-analysis of the hypothetical bias",
+      "url": "https://link.springer.com/article/10.1007/s11747-019-00666-6",
+      "publisher": "Journal of the Academy of Marketing Science / Schmidt and Bijmolt",
+      "published_or_updated": "Published 2019-06-07; issue May 2020.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Original methodological meta-analysis",
+      "supported_claim_ids": [
+        "MON-C06"
+      ],
+      "limitations": "Consumer-goods research with context-dependent effects; not a subscription or B2B calibration rule.",
+      "note": "Inspected abstract, measurement classification, results, and discussion of methodological and contextual variation."
+    },
+    {
+      "id": "MON-S07",
+      "title": "Patterns of Trustworthy Experimentation: Pre-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2020-07-31",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary operating-platform practice guidance",
+      "supported_claim_ids": [
+        "MON-C07",
+        "MON-R01"
+      ],
+      "limitations": "Large-scale digital experimentation context; implementation patterns require adaptation.",
+      "note": "Inspected hypothesis, metrics, affected-unit power, identifier stability, enterprise constraints, and safe rollout discussion."
+    },
+    {
+      "id": "MON-S08",
+      "title": "Patterns of Trustworthy Experimentation: During-Experiment Stage",
+      "url": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/",
+      "publisher": "Microsoft Research / Experimentation Platform",
+      "published_or_updated": "2021-01-25",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Primary operating-platform practice guidance",
+      "supported_claim_ids": [
+        "MON-C08",
+        "MON-R01"
+      ],
+      "limitations": "Illustrative durations and operating thresholds are not adopted as universal standards.",
+      "note": "Inspected metric categories, peeking, degradation, allocation integrity, stable segments, and novelty-effect discussion."
+    },
+    {
+      "id": "MON-S09",
+      "title": "Technology Transfer Agreements",
+      "url": "https://www.wipo.int/en/web/technology-transfer/agreements",
+      "publisher": "World Intellectual Property Organization",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official general technology-transfer guidance",
+      "supported_claim_ids": [
+        "MON-C09"
+      ],
+      "limitations": "General guidance rather than a local legal determination or license valuation.",
+      "note": "Inspected case-specific agreements, scope of license rights, royalties, and transfer/adoption distinction."
+    },
+    {
+      "id": "MON-S10",
+      "title": "IP Assignment and Licensing",
+      "url": "https://www.wipo.int/en/web/business/assignment-licensing",
+      "publisher": "World Intellectual Property Organization",
+      "published_or_updated": "[uncertain] The inspected page does not display a last-update date.",
+      "accessed_on": "2026-10-17",
+      "evidence_class": "Official general IP-commercialization guidance",
+      "supported_claim_ids": [
+        "MON-C10"
+      ],
+      "limitations": "Country and institutional rules differ; payment structures do not supply benchmark rates.",
+      "note": "Inspected assignment, licensing compensation, technology licensing, and country-specific requirements."
+    }
+  ],
+  "source_url": "https://developer.apple.com/app-store/subscriptions/",
+  "research_gaps": [
+    "[uncertain] No actual product, screenshot, offer, transaction, cost, or cohort data was supplied for a live commercial conclusion. The JSON provides methods and templates, not a diagnosis of the user's business.",
+    "[uncertain] No universal conversion, trial, retention, price, royalty, LTV/CAC, payback, or margin threshold can be inferred from these sources for all four domains.",
+    "The 2011 WTP source was inspected only at publisher abstract and metadata level. Its detailed design and sample characteristics require full-text access before close replication.",
+    "Platform guidance was inspected on 2026-10-17; it can change and may vary by territory, channel, offer type, or agreement. Refresh before consequential implementation.",
+    "No jurisdiction-specific legal opinion was attempted. Any legal claim needs current local primary authority and relevant qualified review; a disclosure finding should remain a bounded observation.",
+    "Young cohorts, long B2B buying cycles, negotiated offers, and sparse licensing deals may not support precise demand, retention, or causal estimates. The correct next step depends on the intended decision."
+  ],
+  "artifact_templates": {
+    "offer_record": {
+      "columns": [
+        "Offer ID/version/date",
+        "Customer/buyer/market",
+        "Value and entitlement or rights",
+        "Charging unit",
+        "Initial billed amount and currency",
+        "Renewal amount/frequency and commitment",
+        "Trial/discount and eligibility",
+        "Limits",
+        "Cancellation/refund terms",
+        "Platform/contract",
+        "Observed configuration versus assumption",
+        "Source/location"
+      ]
+    },
+    "paywall_observation": {
+      "columns": [
+        "Observation ID",
+        "Screen or flow/state",
+        "Observed copy/configuration",
+        "Potential comprehension or consistency issue",
+        "Evidence class/location/date",
+        "Recommendation",
+        "Commercial hypothesis",
+        "Needed validation",
+        "Priority basis"
+      ],
+      "rule": "Use explicit screenshot-only, actual-flow, configuration, sandbox, or real transaction labels."
+    },
+    "metric_dictionary": {
+      "columns": [
+        "Metric ID/name",
+        "Purpose",
+        "Population/cohort",
+        "Unit",
+        "Numerator",
+        "Denominator",
+        "Time origin/window",
+        "Maturity",
+        "Source/event definitions",
+        "Exclusions/deduplication",
+        "Timezone/currency/version"
+      ]
+    },
+    "cohort_table": {
+      "columns": [
+        "Cohort definition",
+        "Eligible count",
+        "Assigned or exposed count as applicable",
+        "Trial starts",
+        "Trials eligible for outcome",
+        "Initial payments",
+        "Renewal opportunities",
+        "Renewals",
+        "Refunds/chargebacks",
+        "Net receipts",
+        "Contribution through horizon",
+        "Follow-up/uncertainty"
+      ],
+      "rule": "Leave unavailable outcomes unknown and state whether each cohort has matured."
+    },
+    "economic_scenario": {
+      "columns": [
+        "Input",
+        "Observed/source-backed/assumed",
+        "Low/base/high or other justified range",
+        "Unit/period/currency",
+        "Source/version",
+        "Calculation",
+        "Sensitivity",
+        "Owner"
+      ],
+      "outputs": [
+        "Net receipts over chosen horizon",
+        "Variable costs and contribution",
+        "Acquisition-cost assumptions",
+        "Payback condition",
+        "Capacity constraints",
+        "Unresolved assumptions"
+      ],
+      "rule": "Show arithmetic and avoid double deductions. Scenarios are conditional; no forecast confidence is implied."
+    },
+    "test_handoff": {
+      "fields": [
+        "Decision and hypothesis",
+        "Offer/control/variant versions",
+        "Target and eligibility",
+        "Randomization/analysis unit",
+        "Primary outcome and horizon",
+        "Guardrails and tolerances",
+        "Data validation",
+        "Power or detectable-effect feasibility",
+        "Stopping and monitoring",
+        "Rollout/rollback responsibility",
+        "Existing authority and missing approvals",
+        "Owner review and reopening trigger"
+      ]
+    },
+    "no_data_report": "Observed offer facts; unknown customer/outcome/cost information; evidence-limited findings; candidate hypotheses; minimum useful records or study; next action and owner."
+  },
+  "worked_examples": [
+    {
+      "label": "Illustrative app example; invented figures only for arithmetic",
+      "weak_input": "This annual paywall looks premium. How much revenue will it make?",
+      "useful_output_fragment": {
+        "observation": "A screenshot can show whether the annual billed amount and renewal terms are visible; it cannot supply actual conversion.",
+        "hypothesis": "Clearer presentation may improve comprehension; the direction and size of commercial effect are unknown.",
+        "arithmetic": "If an assumed 1,000 eligible people generate an assumed 40 initial payments of 60 currency units, gross initial billings would be 2,400 before explicitly scoped deductions. This is conditional arithmetic, not a forecast.",
+        "next_check": "Inspect actual offer configuration, define eligible exposure and outcome window, and request transaction/cohort data."
+      },
+      "unproven": "Demand, causal lift, mature retention, refunds, and contribution."
+    },
+    {
+      "label": "Illustrative engineering offer; no sales were observed",
+      "weak_input": "Put the industrial sensor on a monthly subscription because software does that.",
+      "useful_output_fragment": {
+        "decision": "Compare equipment sale plus service, rental, and recurring monitoring for a named customer.",
+        "questions": [
+          "Who approves purchase and who uses it?",
+          "What installation, calibration, service, and warranty obligations exist?",
+          "Is the recurring outcome valuable enough to support recurring payment?"
+        ],
+        "output": "Offer comparison with delivery costs, cash timing, customer obligations, and assumptions; route performance uncertainties to engineering testing."
+      },
+      "unproven": "Buyer acceptance, service reliability, price sensitivity, and unit economics."
+    },
+    {
+      "label": "Illustrative scientific-license example; no negotiation or license execution occurred",
+      "weak_input": "Choose a standard royalty for our laboratory method.",
+      "useful_output_fragment": {
+        "decision": "Prepare licensing options for a defined recipient, rights scope, and adoption path.",
+        "output": "Compare payment structures with explicit royalty base, field, territory, exclusivity, milestones, support, recipient implementation costs, and uncertainty. Ask the institutional owner to review rights and case-specific terms.",
+        "next_check": "Inspect ownership/provenance and an authorized recipient's intended use before valuation or negotiation."
+      },
+      "unproven": "Enforceable rights, acceptable royalty, licensee capacity, commercial adoption, and realized revenue."
+    }
+  ],
+  "human_agent_roles": {
+    "ai": "Audit accessible material, build comparable offer records, define candidate metrics, analyze authorized exports, calculate labeled scenarios, and prepare reviewable hypotheses or test plans.",
+    "commercial_or_product_owner": "Choose the segment, value promise, package, pricing objective, and consequential offer changes.",
+    "analyst_and_finance": "Verify event and billing definitions, reconcile records, review gross-to-net and cost scope, assess uncertainty and test feasibility.",
+    "domain_and_contract_reviewers": "Assess physical fulfillment, scientific intended use, institutional ownership, relevant platform rules, and case-specific contract/legal questions when the actual task requires them.",
+    "authority": "Honor existing authorization. New campaigns, price publication, billing changes, customer contact, purchase tests, spending, and live experiments require the authority appropriate to the action; research permission alone does not supply it.",
+    "stop": "Stop the dependent action when required access, valid measurement, critical review, or authority is absent. Finish unaffected analysis and leave a concrete next step."
+  },
+  "handoffs": [
+    {
+      "to": "Feature and market analysis",
+      "pass": "Segment, task, alternatives, package/value assumptions, comparable offers with dates, and purchase-process gaps.",
+      "acceptance": "Product/market owner agrees the comparison concerns the intended buyer and outcome.",
+      "reopen": "New alternatives, segment, geography, or buying process changes fit."
+    },
+    {
+      "to": "Feature planning",
+      "pass": "Proposed entitlement boundary, customer outcome, requirements, observed defects, and unproven commercial hypotheses.",
+      "acceptance": "Feature owner accepts scope without treating hypotheses as validated demand.",
+      "reopen": "Usage or purchase evidence contradicts the requirement."
+    },
+    {
+      "to": "Data analysis",
+      "pass": "Metric dictionary, actual exports and provenance, maturity windows, state definitions, reconciliation issues, and prior test exposure.",
+      "acceptance": "Analyst confirms data can address the specified question.",
+      "reopen": "Instrumentation changes or late payments/refunds materially alter results."
+    },
+    {
+      "to": "Prototyping and experimentation",
+      "pass": "Offer versions, decision, hypothesis, realistic eligible traffic, outcomes, guardrails, economics, monitoring, and authority status.",
+      "acceptance": "Experiment owner accepts the design question and confirms feasibility before execution.",
+      "reopen": "Power, assignment, eligibility, or harm checks fail."
+    },
+    {
+      "to": "Testing and validation",
+      "pass": "Displayed/configured term mapping, purchase/restore/renewal/cancellation/refund cases, intended customer, acceptance criteria, and environment labels.",
+      "acceptance": "Test owner agrees which behavior can be proven in each environment.",
+      "reopen": "A billing or access defect changes actual customer experience."
+    },
+    {
+      "to": "Technology transfer",
+      "pass": "Recipient, rights/entitlements, payment scenario, adoption costs, support obligations, provenance, and institutional/contract unknowns.",
+      "acceptance": "Transfer owner and intended recipient accept a bounded adoption and commercial plan.",
+      "reopen": "Rights, recipient capability, scope, or costs change."
+    },
+    {
+      "to": "Evidence review and decision",
+      "pass": "Traceable findings, compatible metrics, mature versus immature outcomes, scenarios, negative results, recommendation, and unproven claims.",
+      "acceptance": "Decision owner chooses retain, revise, test, stop, or adopt within authority.",
+      "reopen": "Specified evidence or downstream guardrail triggers occur."
+    }
+  ],
+  "prompt_design": {
+    "entry_modes": [
+      "Screenshot or copy audit",
+      "Actual offer/flow/configuration review",
+      "Supplied events, billing records, or economic model",
+      "New package, price, trial, or commercial hypothesis",
+      "Inconclusive or failed monetization test",
+      "Physical-product, scientific, or B2B license offer"
+    ],
+    "standalone_instruction": "Analyze the offer and the evidence available. Establish the customer, decision, platform/market, and actual inputs before recommending changes. Ask at most three material questions, then choose the smallest path that can support the intended claim.",
+    "depths": {
+      "quick": "Observed issues, unknowns, prioritized hypotheses, and one next check.",
+      "standard": "Offer map, relevant metric definitions or no-data report, findings, economics if inputs exist, and test recommendations.",
+      "deep": "Reconciled lifecycle data, mature cohorts, model sensitivity, domain/platform review, and a feasible experiment or adoption handoff."
+    },
+    "outputs": [
+      "monetization_analysis.md containing scope, actual evidence, offer map, findings, limits, recommendation, and sources",
+      "metrics_and_economics.md only when quantitative work or sustained analysis warrants it",
+      "A concrete experiment handoff only when a test is relevant; execution status remains separate"
+    ],
+    "tools": "With browsing, inspect current primary platform sources and source dates. With connectors or files, use only authorized data and preserve unrelated work. Without tools, analyze supplied material, label unverifiable details, and provide a source/record request or study plan.",
+    "beginner_terms": "Define paywall as an access or offer boundary; packaging as what each offer includes; cohort as a group sharing a start event or eligibility; guardrail as an outcome that should not degrade; contribution as receipts minus explicitly scoped variable costs. Use only terms needed for the task.",
+    "checks": [
+      "No screenshot-derived revenue claim",
+      "No universal benchmark or arbitrary cutoff",
+      "Every rate has denominator/window/maturity",
+      "Payment, entitlement, cancellation, and refund states distinguished",
+      "Provider metrics not silently equated",
+      "Economic assumptions and double-count checks visible",
+      "Disclosure findings distinguished from legal conclusions",
+      "Next action has a named owner and actual authority"
+    ],
+    "source_refresh": "Before implementation, refresh platform policy, commercial fees, local legal claims, prices, currencies, product behavior, and provider metric definitions from primary sources. Record market, date, version, and uncertainty."
+  },
+  "recommendations": [
+    {
+      "priority": 1,
+      "recommendation": "Route according to actual evidence, with a useful no-data result.",
+      "reason": "The same request can be a screenshot review, a measurement problem, or an economic decision. Their evidence limits differ.",
+      "basis": [
+        "MON-R01"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 2,
+      "recommendation": "Map the complete offer and its configured terms before optimizing presentation.",
+      "reason": "Customer comprehension and billing consistency are reviewable before a revenue experiment.",
+      "basis": [
+        "MON-C01",
+        "MON-C02"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 3,
+      "recommendation": "Require a metric dictionary, cohort maturity, and compatible denominators for outcome claims.",
+      "reason": "Official providers use different and configurable definitions; superficially similar ratios may answer different questions.",
+      "basis": [
+        "MON-C03",
+        "MON-C04"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 4,
+      "recommendation": "Treat willingness-to-pay research as method-specific evidence and validate consequential assumptions with appropriate real behavior.",
+      "reason": "Empirical work shows the target decision, incentives, and context can change accuracy.",
+      "basis": [
+        "MON-C05",
+        "MON-C06"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 5,
+      "recommendation": "Check low-traffic feasibility and downstream guardrails before proposing many test variants.",
+      "reason": "A test must be capable of detecting an effect that matters and should not ignore delayed harm.",
+      "basis": [
+        "MON-C07",
+        "MON-C08"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 6,
+      "recommendation": "Use explicit net-receipt and contribution scenarios instead of a universal LTV or fee shortcut.",
+      "reason": "Cost scope, provider definitions, follow-up, and timing can change the commercial decision.",
+      "basis": [
+        "MON-C03",
+        "MON-C04"
+      ],
+      "status": "Kit design recommendation"
+    },
+    {
+      "priority": 7,
+      "recommendation": "Offer a licensing and physical-product branch rather than forcing a mobile paywall model onto all R&D.",
+      "reason": "Rights, adoption costs, fulfillment, and negotiated payment structures can be the relevant commercial unit.",
+      "basis": [
+        "MON-C09",
+        "MON-C10"
+      ],
+      "status": "Kit design recommendation"
+    }
+  ],
+  "uncertain": [
+    "sources",
+    "research_gaps"
+  ]
+}

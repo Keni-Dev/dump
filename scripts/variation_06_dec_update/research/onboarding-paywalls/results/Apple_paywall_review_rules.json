@@ -1,0 +1,94 @@
+{
+  "item_name": "Apple paywall review rules",
+  "decision_supported": "Which Apple App Review rules for paywalls (toggle, price prominence, restore, disclosures, Family Sharing, AI consent, iPad, trials) may be written into the skill as Apple policy versus developer-reported enforcement.",
+  "claims": [
+    {
+      "claim": "03 s3.1/4.1: Apple began rejecting free-trial toggle paywalls under Guideline 3.1.2 in mid-January 2026 (a 'ban').",
+      "verdict": "corrected",
+      "correct_statement": "Evidence is developer-reported rejection notices only. Adapty (Feb 9 2026) says rejections began mid-January 2026 with 'no announcement, no updated documentation, no grace period'. RevenueCat's post quotes the notice as 'The purchase screen includes a toggle to add or remove a free trial from the subscription purchase' and says Apple has not published a policy update; RevenueCat itself says it is not sure why. Apple's published guidelines (page 'Last Updated: October 16, 2026') contain no toggle-specific text; 3.1.2(a) only says free trials are offered 'by providing the relevant information set forth in App Store Connect' and that apps tricking users into subscriptions 'under false pretenses' are removed. So write it as 'Apple reviewers have rejected toggle paywalls citing 3.1.2 since about mid-January 2026; no written Apple rule found', not 'Apple banned/mandates'.",
+      "source_url": "https://www.revenuecat.com/blog/growth/r-i-p-toggle-paywall-we-hardly-knew-ye/",
+      "source_type": "vendor_blog",
+      "published": "2026-02-09 (RevenueCat post; Adapty post 2026-02-09 per fetch summary; RevenueCat April 23 2026 update note)",
+      "date_checked": "2026-12-07",
+      "limits": "Vendor blogs report what developers received; they are not Apple statements. Exact date of first rejection not shown. I could not open a rejection notice myself. Adapty URL https://adapty.io/blog/your-toggle-paywall-is-about-to-get-rejected/ . A RevenueCat page note says Flo Health's dedicated 14-day trial plan card 'appears to be compliant' - an observation, not Apple approval. Fetch summary flagged a metadata/date mismatch on the RevenueCat page."
+    },
+    {
+      "claim": "03 s3.1 row/4.1: Billed amount must be the most prominent price element; per-week/per-month breakdowns only smaller (attributed to Guideline 3.1.2 and Schedule 2 s3.8(b)).",
+      "verdict": "corrected",
+      "correct_statement": "The prominence rule is real but its source is Apple's 'Auto-renewable subscriptions' business page, not Guideline 3.1.2 text and not Schedule 2 s3.8(b). Apple page: 'In the purchase flow, the amount that will be billed must be the most prominent pricing element in the layout... breakdown price... should be displayed in a subordinate position and size to the annual price.' Guideline 3.1.2(c) only says 'clearly describe what the user will get for the price' and 'clearly communicate the requirements described in Schedule 2'. Schedule 2 s3.8(b) (DPLA, Schedule 2, as fetched) reads: 'You clearly and conspicuously disclose to users the following information regarding Your auto-renewing subscription: Title of auto-renewing subscription, which may be the same as the in-app product name; Length of subscription; Price of subscription, and price per unit if appropriate; Links to Your Privacy Policy and Terms of Use must be accessible within Your Licensed Application.' It permits a per-unit price but does not say billed amount must be largest. Note the page says 'must' for the billed amount, 'should' for subordinate breakdown.",
+      "source_url": "https://developer.apple.com/app-store/subscriptions/",
+      "source_type": "primary_policy",
+      "published": "Apple page, no date shown; DPLA text fetched 2026-12-07",
+      "date_checked": "2026-12-07",
+      "limits": "DPLA at https://developer.apple.com/support/terms/apple-developer-program-license-agreement/ (the s3.8(b) text appears in Schedule 2; an identical numbered clause also exists in Schedule 3 for custom apps). I did not find the DPLA revision date. Whether review enforces prominence strictly was not tested."
+    },
+    {
+      "claim": "03 s4.1: Restore mechanism required (Guideline 3.1.1).",
+      "verdict": "corrected",
+      "correct_statement": "3.1.1 wording: 'you should make sure you have a restore mechanism for any restorable in-app purchases' ('should', and it sits beside the credits/in-game currency sentence). The stronger requirement is on Apple's subscriptions page: sign-up screen must include 'A way for current subscribers to sign in or restore purchases'. Report's 'Restore Purchases or account sign-in on the sign-up screen' is supported by the subscriptions page; attributing it to 3.1.1 as a 'mandate' is looser than the text.",
+      "source_url": "https://developer.apple.com/app-store/subscriptions/",
+      "source_type": "primary_policy",
+      "published": "Guidelines page Last Updated 2026-10-16; subscriptions page undated",
+      "date_checked": "2026-12-07",
+      "limits": "Guideline URL: https://developer.apple.com/app-store/review/guidelines/. The 3.1.1 sentence was read in a fetch of the guidelines page (first 100,000 characters)."
+    },
+    {
+      "claim": "03 s4.1: Required disclosures in app and in App Store metadata: functional links to Terms of Use (EULA) and Privacy Policy; plan name, length, price.",
+      "verdict": "verified",
+      "correct_statement": "Apple subscriptions page: 'your app and App Store metadata must include links to your Terms of Use and Privacy Policy'; sign-up screen must include 'Subscription name and duration, and the content or services provided', 'Full renewal price, shown clearly and prominently, and localized', and a sign-in/restore route. Schedule 2 s3.8(b) requires title, length, price (and price per unit if appropriate) and in-app links to Privacy Policy and Terms of Use. The word 'EULA' as a metadata requirement was not found on the subscriptions page; the current guideline 3.1.2 text on the guidelines page does not itself list the Terms/Privacy link requirement.",
+      "source_url": "https://developer.apple.com/app-store/subscriptions/",
+      "source_type": "primary_policy",
+      "published": "undated (page); guidelines Last Updated 2026-10-16",
+      "date_checked": "2026-12-07",
+      "limits": "Apple's own EULA/'custom EULA field in App Store Connect' instructions were not opened. The report's advice to paste the EULA into metadata is not confirmed here."
+    },
+    {
+      "claim": "03 s2.4: Family Sharing cannot be turned off once enabled for a subscription product (App Store Connect help).",
+      "verdict": "verified",
+      "correct_statement": "App Store Connect help: 'once you turn on Family Sharing for an In-App Purchases in App Store Connect, you can't turn it off.' StoreKit doc says the same. Family size: App Store Connect help says 'up to six family members'; the StoreKit doc says 'up to five family members' (Apple's own pages disagree; six including the organizer is consistent with the report's 'organizer plus 5').",
+      "source_url": "https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases",
+      "source_type": "primary_policy",
+      "published": "undated; page footer 2026",
+      "date_checked": "2026-12-07",
+      "limits": "Also https://developer.apple.com/documentation/storekit/supporting-family-sharing-in-your-app . Report's 'Google Play does not support Family Sharing for subscriptions' was not checked here."
+    },
+    {
+      "claim": "03 s4.1: Guideline 5.1.2(i) requires explicit consent naming third-party AI providers before sending personal data (Nov 2025 update).",
+      "verdict": "corrected",
+      "correct_statement": "Current 5.1.2(i) text: 'You must clearly disclose where personal data will be shared with third parties, including with third-party AI, and obtain explicit permission before doing so.' It requires disclosure of sharing with third-party AI and explicit permission; it does not use the phrase 'naming' each provider. Naming the provider is a sensible implementation but not literal text. Date: a search result summary dated the revision to Nov 13 2025, but I did not open that Apple news post.",
+      "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "source_type": "primary_policy",
+      "published": "Guidelines page Last Updated 2026-10-16; Nov 13 2025 date [uncertain, from search snippet only]",
+      "date_checked": "2026-12-07",
+      "limits": "The Nov 2025 Apple news post was not opened (two other news IDs I opened were 2024 and May 2025 posts). Do not cite the Nov 2025 date as verified."
+    },
+    {
+      "claim": "03 s4.1/s5: Reviewers test iPhone apps on iPad (Guideline 2.4.1 or similar).",
+      "verdict": "uncertain",
+      "correct_statement": "2.4.1 says only: 'iPhone apps should run on iPad whenever possible.' It does not state that reviewers test on iPad. Claim of reviewer testing (and rejections for broken iPad layouts) is not in Apple's text; only developer reports would support it.",
+      "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "source_type": "primary_policy",
+      "published": "Guidelines page Last Updated 2026-10-16",
+      "date_checked": "2026-12-07",
+      "limits": "No Apple statement about review devices was found. Not searched in developer forums."
+    },
+    {
+      "claim": "03 s4.1: Free trial / introductory offer rules in 3.1.2 (subscriptions at least 7 days; must clearly describe what user gets).",
+      "verdict": "verified",
+      "correct_statement": "3.1.2(a): 'the subscription period must last at least seven days and be available across all of the user's devices'; free trials are offered 'by providing the relevant information set forth in App Store Connect'. 3.1.2(c): 'clearly describe what the user will get for the price'. Subscriptions page: 'In the purchase flow for a free trial, clearly indicate how long the free trial lasts and the price billed once the free trial is over.' One introductory offer per subscription group per customer. The 7-day minimum is the subscription period, not the trial length.",
+      "source_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "source_type": "primary_policy",
+      "published": "Guidelines page Last Updated 2026-10-16",
+      "date_checked": "2026-12-07",
+      "limits": "Introductory offer eligibility rules beyond the quoted lines were not exhaustively read."
+    }
+  ],
+  "contradictions": "Report 03 section 3.1 and 4.1 tables state the toggle rule as an Apple 'MANDATE'/'ban' under 3.1.2; Apple published no such text (only developer-reported rejection notices). Report attributes billed-amount prominence to 3.1.2 and Schedule 2 s3.8(b); the real source is Apple's Auto-renewable subscriptions page, and s3.8(b) says nothing about prominence. Report says 3.1.1 'mandates' restore; 3.1.1 says 'should'. master-prompts/onboarding-v2/06_monetization_compliance.md and 01_psychology.md Batch 10 were not re-read for these specific lines in this pass.",
+  "practical_effect": "When a paywall design includes a free-trial on/off toggle, ask for the target store review history or accept the risk flag, and take the action 'use separate plan cards with the trial stated on the card', then check that no switch changes the trial of the selected SKU and that the card shows trial length and post-trial price. When the paywall shows a per-week or per-month equivalent price, ask for the layout spec and take the action 'billed amount largest, breakdown smaller', then check font size and position of billed amount versus breakdown, citing Apple's subscriptions page not Schedule 2. When a paywall ships, ask for the screenshot and take the action 'verify plan name, duration, full renewal price, restore/sign-in route, and in-app plus metadata Terms and Privacy links', then check all are present and functional. When the app sends personal data to a third-party AI service, ask for the consent screen and take the action 'require disclosure and explicit permission before sending', then check the consent appears before the first request. Treat 'reviewers test on iPad' as unverified; recommend iPad QA as a precaution only.",
+  "chain_section_affected": "master-prompts/onboarding-v2/06_monetization_compliance.md (paywall config and store audit batches: add source attribution for toggle, price prominence, restore, disclosures); master-prompts/onboarding-v2/01_psychology.md Batch 10 (compliance wording 'mandate' to 'reported enforcement'). Not re-read in this pass; confirm exact lines before editing.",
+  "gaps": "Nov 13 2025 Apple news post for the 5.1.2(i) change not opened. No Apple wording on toggles found; Apple review notice text seen only via RevenueCat quote, not a primary screenshot. DPLA revision date not captured. Apple's EULA/metadata field instructions not opened. iPad testing by reviewers not evidenced. Guidelines fetch returned the first ~100k chars; 3.1.2 and 5.1.2 were inside it.",
+  "uncertain": [
+    "claims",
+    "gaps"
+  ]
+}
